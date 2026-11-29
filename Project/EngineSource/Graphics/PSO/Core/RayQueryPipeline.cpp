@@ -2,8 +2,10 @@
 #include "RayQueryPipeline.h"
 #include <algorithm>
 #include <cassert>
+#include <cstddef>
 #include "LogManager.h"
 #include "PSOManager.h"
+#include "TLAS.h"
 using namespace GameEngine;
 
 namespace {
@@ -18,7 +20,8 @@ void RayQueryPipeline::Initialize(ID3D12Device5* device, PSOManager* psoManager,
 	// PSOManagerに登録済みのルートシグネチャ、PSO、コマンドシグネチャを受け取る
 	rootSignature_ = psoManager->GetRootSignature(RayQueryPsoName::kRootSignature);
 	resetPso_ = psoManager->GetPSO(RayQueryPsoName::kReset);
-	tracePso_ = psoManager->GetPSO(RayQueryPsoName::kTrace);
+	visibilityPso_ = psoManager->GetPSO(RayQueryPsoName::kVisibility);
+	classifyPso_ = psoManager->GetPSO(RayQueryPsoName::kClassify);
 	buildArgsPso_ = psoManager->GetPSO(RayQueryPsoName::kBuildArgs);
 	aoTracePso_ = psoManager->GetPSO(RayQueryPsoName::kAOTrace);
 	aoTemporalPso_ = psoManager->GetPSO(RayQueryPsoName::kAOTemporal);
@@ -63,8 +66,7 @@ void RayQueryPipeline::UavBarrier(ID3D12GraphicsCommandList4* cmdList, ID3D12Res
 	cmdList->ResourceBarrier(1, &barrier);
 }
 
-void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQueryFrameParams& params) {
-	// 全パス共通のルート引数
+RayQueryIndices RayQueryPipeline::BuildIndices(const RayQueryFrameParams& params) const {
 	RayQueryIndices indices{};
 	indices.tlas = params.tlasSrvIndex;
 	indices.bufferRefs = params.bufferRefSrvIndex;
@@ -107,6 +109,44 @@ void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQue
 	indices.causticIntensity = causticSettings_.intensity;
 	indices.causticIceShadowDensity = std::clamp(causticSettings_.iceShadowDensity, 0.0f, 1.0f);
 	indices.causticDebugView = (causticEnabled && causticSettings_.debugView) ? 1 : 0;
+	// Visibility Buffer
+	indices.visibility = params.visibilitySrvIndex;
+	indices.visibilityInstance = 0;
+	return indices;
+}
+
+void RayQueryPipeline::DrawVisibility(ID3D12GraphicsCommandList4* cmdList, const RayQueryFrameParams& params,
+	const std::vector<TLASInstanceData>& instances) {
+	RayQueryIndices indices = BuildIndices(params);
+
+	cmdList->SetGraphicsRootSignature(rootSignature_);
+	cmdList->SetPipelineState(visibilityPso_);
+	cmdList->SetGraphicsRoot32BitConstants(static_cast<UINT>(RayQueryRootParam::kIndices),
+		sizeof(indices) / sizeof(uint32_t), &indices, 0);
+	cmdList->SetGraphicsRootConstantBufferView(static_cast<UINT>(RayQueryRootParam::kCamera), params.cameraAddress);
+	cmdList->SetGraphicsRootConstantBufferView(static_cast<UINT>(RayQueryRootParam::kLight), params.lightAddress);
+	cmdList->SetGraphicsRootShaderResourceView(static_cast<UINT>(RayQueryRootParam::kInstanceDescs), params.instanceDescAddress);
+	cmdList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+
+	// 頂点はシェーダーでBufferRefから読むので、インデックス数だけ頂点を流す
+	constexpr UINT kInstanceOffset = offsetof(RayQueryIndices, visibilityInstance) / sizeof(uint32_t);
+	for (uint32_t i = 0; i < static_cast<uint32_t>(instances.size()); ++i) {
+		const TLASInstanceData& instance = instances[i];
+		// 1次レイは全てのマスクで飛ばしていたので、マスクが0のものだけ除く
+		if (!instance.blas || instance.instanceMask == 0) { continue; }
+		const UINT indexCount = instance.blas->GetIndexCount();
+		if (indexCount == 0) { continue; }
+
+		cmdList->SetGraphicsRoot32BitConstant(static_cast<UINT>(RayQueryRootParam::kIndices), i, kInstanceOffset);
+		cmdList->DrawInstanced(indexCount, 1, 0, 0);
+	}
+}
+
+void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQueryFrameParams& params) {
+	// 全パス共通のルート引数
+	RayQueryIndices indices = BuildIndices(params);
+	const uint32_t current = frameIndex_ % 2;
+	const bool causticEnabled = causticSettings_.enabled;
 	++frameIndex_;
 
 	cmdList->SetComputeRootSignature(rootSignature_);
@@ -121,11 +161,16 @@ void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQue
 	cmdList->Dispatch(1, 1, 1);
 	UavBarrier(cmdList, counter_.GetResource());
 
-	// 1次レイを飛ばしてマテリアルごとに振り分ける
-	cmdList->SetPipelineState(tracePso_);
+	// Visibility Bufferからヒット情報を作り、マテリアルごとに振り分ける
+	TransitionResource(cmdList, params.visibilityResource,
+		D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
+	cmdList->SetPipelineState(classifyPso_);
 	cmdList->Dispatch((width_ + kTraceGroupSize - 1) / kTraceGroupSize, (height_ + kTraceGroupSize - 1) / kTraceGroupSize, 1);
 	// ヒット情報、ピクセルリスト、カウンタ、出力をまとめて待つ
 	UavBarrier(cmdList, nullptr);
+	// レンダーパス側が管理する状態に戻す
+	TransitionResource(cmdList, params.visibilityResource,
+		D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
 
 	// RTAO
 	if (rtaoSettings_.enabled) {

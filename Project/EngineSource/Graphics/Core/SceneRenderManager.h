@@ -82,6 +82,8 @@ namespace GameEngine {
 		std::string raytracingFinalPassName_ = "";
 		// UIを描画するパス
 		const std::string uiPassName_ = "UIPass";
+		// RayQueryの1次ヒットを求めるVisibility Bufferのパス
+		static constexpr const char* kVisibilityPassName = "RQVisibilityPass";
 
 		// 描画の有効状態
 		bool enableDrawRaytracing_ = false;

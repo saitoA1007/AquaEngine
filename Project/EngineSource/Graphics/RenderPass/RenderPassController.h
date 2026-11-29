@@ -55,6 +55,7 @@ namespace GameEngine {
 		uint32_t GetSrvIndex(const std::string& name);
 		uint32_t GetUavIndex(const std::string& name);
 		uint32_t GetDepthSrvIndex(const std::string& name);
+		ID3D12Resource* GetColorResource(const std::string& name);
 
 		/// <summary>
 		/// 開きっぱなしのPIXイベントを全て閉じる。コマンドリストをCloseする直前に必ず呼ぶこと。

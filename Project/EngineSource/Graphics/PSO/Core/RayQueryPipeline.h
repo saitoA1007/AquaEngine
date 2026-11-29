@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <vector>
 #include <d3d12.h>
 #include <wrl.h>
 
@@ -25,7 +26,8 @@ namespace GameEngine {
 	namespace RayQueryPsoName {
 		inline constexpr const char* kRootSignature = "RayQuery";
 		inline constexpr const char* kReset = "RQReset";
-		inline constexpr const char* kTrace = "RQTrace";
+		inline constexpr const char* kVisibility = "RQVisibility"; // ラスタライズでVisibility Bufferを作る
+		inline constexpr const char* kClassify = "RQClassify";     // Visibility Bufferからヒット情報を作る
 		inline constexpr const char* kBuildArgs = "RQBuildArgs";
 		inline constexpr const char* kAOTrace = "RQAOTrace";
 		inline constexpr const char* kAOTemporal = "RQAOTemporal";
@@ -88,6 +90,10 @@ namespace GameEngine {
 		float causticIntensity;           // 明るさ
 		float causticIceShadowDensity;    // コースティクス使用時の氷の影の濃さ
 		uint32_t causticDebugView;        // コースティクスだけを表示するか
+
+		// Visibility Buffer
+		uint32_t visibility;         // ラスタライズしたインスタンス番号+1とプリミティブ番号
+		uint32_t visibilityInstance; // ラスタライズ中のTLASのインスタンス番号
 	};
 
 	// グローバルルートシグネチャのパラメータ番号
@@ -108,12 +114,17 @@ namespace GameEngine {
 		uint32_t skyboxSrvIndex = 0;
 		D3D12_GPU_VIRTUAL_ADDRESS cameraAddress = 0;
 		D3D12_GPU_VIRTUAL_ADDRESS lightAddress = 0;
+		// Visibility Buffer
+		uint32_t visibilitySrvIndex = 0;
+		ID3D12Resource* visibilityResource = nullptr;
 	};
+
+	class PSOManager;
+	struct TLASInstanceData;
 
 	/// <summary>
 	/// RayQueryによる描画パイプライン
 	/// </summary>
-	class PSOManager;
 
 	class RayQueryPipeline {
 	public:
@@ -123,7 +134,11 @@ namespace GameEngine {
 		// 初期化
 		void Initialize(ID3D12Device5* device, PSOManager* psoManager, uint32_t width, uint32_t height);
 
-		// 描画コマンドを積む
+		// TLASのインスタンスをラスタライズしてVisibility Bufferを作る
+		void DrawVisibility(ID3D12GraphicsCommandList4* cmdList, const RayQueryFrameParams& params,
+			const std::vector<TLASInstanceData>& instances);
+
+		// 描画コマンドを積む。DrawVisibilityで作ったVisibility Bufferを1次ヒットとして使う
 		void Execute(ID3D12GraphicsCommandList4* cmdList, const RayQueryFrameParams& params);
 
 		// RTAOの設定
@@ -188,7 +203,8 @@ namespace GameEngine {
 		// PSOManagerが所有するルートシグネチャとPSO
 		ID3D12RootSignature* rootSignature_ = nullptr;
 		ID3D12PipelineState* resetPso_ = nullptr;
-		ID3D12PipelineState* tracePso_ = nullptr;
+		ID3D12PipelineState* visibilityPso_ = nullptr;
+		ID3D12PipelineState* classifyPso_ = nullptr;
 		ID3D12PipelineState* buildArgsPso_ = nullptr;
 		// RTAO
 		ID3D12PipelineState* aoTracePso_ = nullptr;
@@ -233,6 +249,9 @@ namespace GameEngine {
 
 		// 中間バッファを作成
 		void CreateBuffers();
+
+		// 全パス共通のルート引数を作る
+		RayQueryIndices BuildIndices(const RayQueryFrameParams& params) const;
 
 		// UAVバリアを張る
 		void UavBarrier(ID3D12GraphicsCommandList4* cmdList, ID3D12Resource* resource);

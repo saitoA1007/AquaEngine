@@ -104,7 +104,8 @@ void main(uint3 id : SV_DispatchThreadID)
         }
         SurfaceHit s = LoadSurfaceHit(hit);
 
-        if (material != RQ_MATERIAL_ICE)
+        // 氷のシェーディングでもマスクが不透明な物は、光を受ける面として扱う
+        if (!IsTransmissiveIce(hit, material))
         {
             // 氷を通った光だけがコースティクスになる。直接光は通常のライティングで計算済み
             if (passedIce)

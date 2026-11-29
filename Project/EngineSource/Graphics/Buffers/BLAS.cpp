@@ -19,6 +19,7 @@ void BLAS::Create(ID3D12GraphicsCommandList4* cmdList,
     // インデックスデータ
     geometryDesc_.Triangles.IndexBuffer = indexBufView.BufferLocation;
     geometryDesc_.Triangles.IndexCount = totalIndices;
+    indexCount_ = totalIndices;
     geometryDesc_.Triangles.IndexFormat = indexBufView.Format;
 
     // 1つのMeshの入力設定

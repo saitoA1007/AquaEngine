@@ -98,6 +98,10 @@ struct RQIndices
     float causticIntensity;       // 明るさ
     float causticIceShadowDensity;// コースティクス使用時の氷の影の濃さ
     uint causticDebugView;        // コースティクスだけを表示するか
+
+    // Visibility Buffer
+    uint visibility;         // ラスタライズしたインスタンス番号+1とプリミティブ番号
+    uint visibilityInstance; // ラスタライズ中のTLASのインスタンス番号
 };
 
 // 1次レイのヒット情報
@@ -248,6 +252,7 @@ RWStructuredBuffer<RQPrevCamera> GetPrevCamera() { return ResourceDescriptorHeap
 RWStructuredBuffer<int> GetCausticBounds() { return ResourceDescriptorHeap[gIndices.causticBounds]; }
 RWStructuredBuffer<uint> GetCausticAccum() { return ResourceDescriptorHeap[gIndices.causticAccum]; }
 RWStructuredBuffer<float4> GetCausticOutput() { return ResourceDescriptorHeap[gIndices.causticOutput]; }
+Texture2D<uint2> GetVisibility() { return ResourceDescriptorHeap[gIndices.visibility]; }
 
 Texture2D<float4> GetTexture(uint index)
 {
@@ -297,6 +302,39 @@ float3x4 LoadObjectToWorld(uint instanceIndex)
     float4 r1 = asfloat(gInstanceDescs.Load4(base + 16));
     float4 r2 = asfloat(gInstanceDescs.Load4(base + 32));
     return float3x4(r0, r1, r2);
+}
+
+// インスタンス情報からInstanceIDを読む
+uint LoadInstanceID(uint instanceIndex)
+{
+    return gInstanceDescs.Load(instanceIndex * 64 + 48) & 0x00FFFFFF;
+}
+
+// インスタンス情報からヒットグループ番号を読む
+uint LoadHitGroupIndex(uint instanceIndex)
+{
+    return gInstanceDescs.Load(instanceIndex * 64 + 52) & 0x00FFFFFF;
+}
+
+// インスタンス情報からインスタンスマスクを読む
+uint LoadInstanceMask(uint instanceIndex)
+{
+    return gInstanceDescs.Load(instanceIndex * 64 + 48) >> 24;
+}
+
+// 光を透過する氷か
+bool IsTransmissiveIce(RQHit hit, uint material)
+{
+    return material == RQ_MATERIAL_ICE && (LoadInstanceMask(hit.instanceIndex) & RAY_MASK_ICE) != 0;
+}
+
+// インデックスバッファの位置から、頂点のオブジェクト空間の位置を読む
+float3 LoadVertexPosition(BufferRef ref, uint indexPosition)
+{
+    ByteAddressBuffer indexBuffer = GetBuffer(ref.indexHandle);
+    ByteAddressBuffer vertexBuffer = GetBuffer(ref.vertexHandle);
+    uint index = indexBuffer.Load<uint>((indexPosition + ref.indexOffset) * 4) + ref.vertexOffset;
+    return vertexBuffer.Load<float3>(index * VERTEX_STRIDE);
 }
 
 // ============================================================

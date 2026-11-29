@@ -132,6 +132,8 @@ void SceneRenderManager::CreateRenderPasses() {
     renderPassController_->AddPass("RaytracingPass", RenderTextureMode::RtvAndUav);
     // レイトレーシング描画の深度情報を記録する。描画に使用しない
     renderPassController_->AddPass("RaytracingPassDepth", RenderTextureMode::UavOnly, 1280, 720, { 0.0f,0.0f,0.0f,1.0f }, DXGI_FORMAT_R32_FLOAT);
+    // RayQueryの1次ヒットをラスタライズで求めるVisibility Buffer
+    renderPassController_->AddPass(kVisibilityPassName, RenderTextureMode::RtvAndDsv, 1280, 720, { 0.0f,0.0f,0.0f,0.0f }, DXGI_FORMAT_R32G32_UINT);
 
     // レイトレとラスタライズを合成する用のパス
     renderPassController_->AddPass("LightingCompositePass");
@@ -281,9 +283,21 @@ void SceneRenderManager::DrawRayQuery() {
     params.skyboxSrvIndex = renderQueue_->GetSkyboxTexture();
     params.cameraAddress = cameraAddress_;
     params.lightAddress = renderQueue_->GetLightResource()->GetGpuVirtualAddress();
+    params.visibilitySrvIndex = renderPassController_->GetSrvIndex(kVisibilityPassName);
+    params.visibilityResource = renderPassController_->GetColorResource(kVisibilityPassName);
     rayQueryPipeline_->SetRtaoSettings(rtaoSettings_);
     rayQueryPipeline_->SetTextureLodSettings(textureLodSettings_);
     rayQueryPipeline_->SetCausticSettings(causticSettings_);
+
+    // 1次ヒットはレイを飛ばさず、TLASのインスタンスをラスタライズして求める
+    renderPassController_->PrePass(kVisibilityPassName);
+    renderPassController_->ClearRenderPass(kVisibilityPassName);
+    rayQueryPipeline_->DrawVisibility(commandList_, params, renderQueue_->GetRaytracingQueue());
+    renderPassController_->PostPass(kVisibilityPassName);
+    // 別のPSOに切り替わったので、次のラスタライズ描画で必ずPSOを設定し直させる
+    currentPsoName_.clear();
+
+    // 反射や屈折などの2次レイ以降をレイトレで描画する
     rayQueryPipeline_->Execute(commandList_, params);
 }
 

@@ -14,7 +14,7 @@ void Camera::Initialize(const Transform& transform, int kClientWidth, int kClien
 	transform_ = transform;
 	worldMatrix_ = Matrix4x4::MakeAffineMatrix(transform.scale, transform.rotate, transform.translate);
 	viewMatrix_ = Matrix4x4::Inverse(worldMatrix_);
-	projectionMatrix_ = Matrix4x4::MakePerspectiveFovMatrix(0.45f, static_cast<float>(kClientWidth) / static_cast<float>(kClientHeight), 0.1f, 200.0f);
+	projectionMatrix_ = Matrix4x4::MakePerspectiveFovMatrix(0.45f, static_cast<float>(kClientWidth) / static_cast<float>(kClientHeight), 0.1f, 1000.0f);
 	VPMatrix_ = viewMatrix_ * projectionMatrix_;
 
 

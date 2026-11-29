@@ -221,6 +221,16 @@ uint32_t RenderPassController::GetDepthSrvIndex(const std::string& name) {
 	return render->second->GetDepthSrvIndex();
 }
 
+ID3D12Resource* RenderPassController::GetColorResource(const std::string& name) {
+	// 登録されていなければエラー
+	auto render = renderPassList_.find(name);
+	if (render == renderPassList_.end()) {
+		assert(false && "Not found RenderPass");
+	}
+
+	return render->second->GetColorResource();
+}
+
 void RenderPassController::SetSceneFinalPass(const std::string& name) {
 	// 登録されていなければエラー
 	auto render = renderPassList_.find(name);

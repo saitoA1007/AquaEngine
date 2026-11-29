@@ -899,7 +899,7 @@ void PSOManager::DefaultLoadRayQueryPSO() {
     };
     const RayQueryShader shaders[] = {
         { RayQueryPsoName::kReset,      L"Resources/Shaders/RayQuery/RQReset.CS.hlsl" },
-        { RayQueryPsoName::kTrace,      L"Resources/Shaders/RayQuery/RQTrace.CS.hlsl" },
+        { RayQueryPsoName::kClassify,   L"Resources/Shaders/RayQuery/RQClassify.CS.hlsl" },
         { RayQueryPsoName::kBuildArgs,  L"Resources/Shaders/RayQuery/RQBuildArgs.CS.hlsl" },
         { RayQueryPsoName::kAOTrace,    L"Resources/Shaders/RayQuery/RQAOTrace.CS.hlsl" },
         { RayQueryPsoName::kAOTemporal, L"Resources/Shaders/RayQuery/RQAOTemporal.CS.hlsl" },
@@ -918,6 +918,24 @@ void PSOManager::DefaultLoadRayQueryPSO() {
         data.rootSigName = RayQueryPsoName::kRootSignature;
         data.csPath = shader.path;
         RegisterComputePSO(shader.name, data, &rootSigBuilder);
+    }
+
+    // Visibility Buffer。頂点はBufferRefから読むので入力レイアウトは使わない
+    {
+        InputLayoutBuilder inputLayoutBuilder;
+        inputLayoutBuilder.CreateNone();
+        CreatePSOData data;
+        data.rootSigName = RayQueryPsoName::kRootSignature;
+        data.vsPath = L"Resources/Shaders/RayQuery/RQVisibility.VS.hlsl";
+        data.psPath = L"Resources/Shaders/RayQuery/RQVisibility.PS.hlsl";
+        // レイと同じく裏面も描く
+        data.drawMode = DrawModel::None;
+        data.blendMode = { BlendMode::kBlendModeNone };
+        data.isDepthEnable = true;
+        data.depthFunc = D3D12_COMPARISON_FUNC_LESS;
+        data.numRenderTargets = 1;
+        data.rtvFormats = { DXGI_FORMAT_R32G32_UINT };
+        RegisterPSO(RayQueryPsoName::kVisibility, data, &rootSigBuilder, &inputLayoutBuilder);
     }
 
     // マテリアルごとのDispatch引数をGPUで作るため、Dispatchだけを行うコマンドシグネチャ

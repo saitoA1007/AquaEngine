@@ -15,10 +15,10 @@ void main(uint3 id : SV_DispatchThreadID)
     float2 uv = (float2(id.xy) + 0.5f) * cell - gIndices.causticEmitRange;
     float3 origin = frame.center + frame.T * uv.x + frame.B * uv.y;
 
-    // 氷を探すだけなので、最初のヒットが氷かどうかで判定する
+    // 氷を探すだけなので、最初のヒットが光を透過する氷かどうかで判定する
     RQHit hit;
     uint material;
-    if (!TraceClosest(MakeRay(origin, frame.dir), RAY_FLAG_NONE, RAY_MASK_ALL, hit, material) || material != RQ_MATERIAL_ICE)
+    if (!TraceClosest(MakeRay(origin, frame.dir), RAY_FLAG_NONE, RAY_MASK_ALL, hit, material) || !IsTransmissiveIce(hit, material))
     {
         return;
     }

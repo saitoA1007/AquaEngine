@@ -27,7 +27,12 @@ namespace GameEngine {
 		/// <param name="cmdList"></param>
 		void Update(ID3D12GraphicsCommandList4* cmdList, const D3D12_VERTEX_BUFFER_VIEW& vertexBufView);
 
+		// インデックス数。ラスタライズで同じ三角形を描くときに使う
+		uint32_t GetIndexCount() const { return indexCount_; }
+
 	private:
+		// インデックス数
+		uint32_t indexCount_ = 0;
 		// ジオメトリ情報
 		D3D12_RAYTRACING_GEOMETRY_DESC geometryDesc_{};
 		// 入力設定

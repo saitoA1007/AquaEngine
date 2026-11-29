@@ -17,7 +17,7 @@ DebugCamera::~DebugCamera() {
 void DebugCamera::Initialize(const Vector3& translate,int width, int height) {
 	translate_ = translate;
 	viewMatrix_ = Matrix4x4::Inverse(Matrix4x4::MakeAffineMatrix(scale_, rotate_, translate_));
-	projectionMatrix_ = Matrix4x4::MakePerspectiveFovMatrix(0.45f, static_cast<float>(width) / static_cast<float>(height), 0.1f, 200.0f);
+	projectionMatrix_ = Matrix4x4::MakePerspectiveFovMatrix(0.45f, static_cast<float>(width) / static_cast<float>(height), 0.1f, 1000.0f);
 	rotateMatrix_ = LookAt(translate_, targetPos_, { 0.0f,1.0f,0.0f });
 
 	// 単位行列を書き込んでおく
