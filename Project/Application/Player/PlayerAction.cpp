@@ -286,7 +286,13 @@ void PlayerAttackRushAction::Update() {
 	if (commonData_->state == PlayerState::kAttackRush) {
 		rushTimer_ += FpsCounter::GetGameDeltaTime() / kRushMaxTime_;
 
-		if (rushTimer_ >= 1.0f) {
+		// 水平方向の速度がなくなったら通常状態に戻る
+		Vector3 horizontalVelocity = { commonData_->velocity.x, 0.0f, commonData_->velocity.z };
+		if (horizontalVelocity.Length() <= kRushStopSpeed_) {
+			Log("Player stop attackRush");
+			commonData_->state = PlayerState::kNone;
+			commonData_->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+		} else if (rushTimer_ >= 1.0f) {
 			Log("Player end attackRush");
 			commonData_->state = PlayerState::kStiffness;
 			commonData_->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
@@ -323,6 +329,7 @@ void PlayerAttackRushAction::RegisterParameter(GameEngine::DebugParameter* param
 	param->Register("RushStrengthLevel3", kRushStrengthLevel3_, index++, subGroup);
 
 	param->Register("RushMaxTime", kRushMaxTime_, index++, subGroup);
+	param->Register("RushStopSpeed", kRushStopSpeed_, index++, subGroup);
 }
 
 //=======================================================

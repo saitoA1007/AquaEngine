@@ -14,11 +14,12 @@
             "RushChargeLevel1Ratio": 0.0,
             "RushChargeLevel2Ratio": 0.5,
             "RushChargeLevel3Ratio": 1.0,
-            "RushChargeMaxTime": 2.0,
+            "RushChargeMaxTime": 1.5,
             "RushCooldownTime": 0.5,
             "RushLockMaxTime": 1.0,
             "RushMaxSpeed": 32.0,
             "RushMaxTime": 2.0,
+            "RushStopSpeed": 2.0,
             "RushStrengthLevel1": 0.5,
             "RushStrengthLevel2": 0.800000011920929,
             "RushStrengthLevel3": 1.0
@@ -37,6 +38,15 @@
             "AttackShakeIntensity": 0.30000001192092896,
             "DamageShakeDuration": 0.6000000238418579,
             "DamageShakeIntensity": 0.30000001192092896
+        },
+        "Effect": {
+            "MoveEffectMinSpeed": 2.0
+        },
+        "HitStop": {
+            "HitStopDuration": 0.05000000074505806
+        },
+        "Invincible": {
+            "AfterMovieInvincibleTime": 2.0
         },
         "Move": {
             "AirAcceleration": 8.0,

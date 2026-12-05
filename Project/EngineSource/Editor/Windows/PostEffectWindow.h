@@ -60,7 +60,7 @@ namespace GameEngine {
 
 		void DrawInspector(PostEffectGraph& graph);
 		// Sceneノードのシーン描画の設定
-		void DrawSceneSettings(RtaoSettings& rtao, TextureLodSettings& textureLod, CausticSettings& caustic);
+		void DrawSceneSettings(RtaoSettings& rtao, TextureLodSettings& textureLod, CausticSettings& caustic, IceAbsorptionSettings& iceAbsorption);
 		void UpdateSelection();
 
 		void DrawNodes(PostEffectGraph& graph);

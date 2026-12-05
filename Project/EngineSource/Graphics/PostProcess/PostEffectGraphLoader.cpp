@@ -50,6 +50,15 @@ namespace {
         caustic.intensity = c.value("intensity", caustic.intensity);
         caustic.iceShadowDensity = c.value("iceShadowDensity", caustic.iceShadowDensity);
         caustic.debugView = c.value("debugView", caustic.debugView);
+        caustic.spectral = c.value("spectral", caustic.spectral);
+        caustic.dispersion = c.value("dispersion", caustic.dispersion);
+    }
+
+    // Sceneノードの氷の吸収の設定
+    void ReadIceAbsorptionSettings(const nlohmann::json& n, IceAbsorptionSettings& ice) {
+        if (!n.contains("iceAbsorption") || !n["iceAbsorption"].is_object()) { return; }
+        const auto& i = n["iceAbsorption"];
+        ice.strength = i.value("strength", ice.strength);
     }
 }
 
@@ -92,6 +101,7 @@ PostEffectNode* PostEffectGraphLoader::LoadNode(const nlohmann::json& n) {
         ReadSceneSettings(n, out_.graph.sceneRtao);
         ReadTextureLodSettings(n, out_.graph.sceneTextureLod);
         ReadCausticSettings(n, out_.graph.sceneCaustic);
+        ReadIceAbsorptionSettings(n, out_.graph.sceneIceAbsorption);
         return out_.graph.AddSceneNode();
     }
     if (kind == kKindUI) {

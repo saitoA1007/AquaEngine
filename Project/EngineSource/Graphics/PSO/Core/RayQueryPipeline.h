@@ -8,6 +8,7 @@
 #include "RtaoSettings.h"
 #include "TextureLodSettings.h"
 #include "CausticSettings.h"
+#include "IceAbsorptionSettings.h"
 #include "Vector4.h"
 
 namespace GameEngine {
@@ -90,6 +91,11 @@ namespace GameEngine {
 		float causticIntensity;           // 明るさ
 		float causticIceShadowDensity;    // コースティクス使用時の氷の影の濃さ
 		uint32_t causticDebugView;        // コースティクスだけを表示するか
+		uint32_t causticSpectral;         // フォトンに波長を持たせて分光させるか
+		float causticDispersion;          // 屈折率の波長依存の倍率。1で実際の氷
+
+		// 氷の吸収
+		float iceAbsorptionStrength; // 吸収係数の倍率
 
 		// Visibility Buffer
 		uint32_t visibility;         // ラスタライズしたインスタンス番号+1とプリミティブ番号
@@ -150,6 +156,9 @@ namespace GameEngine {
 
 		// コースティクスの設定
 		void SetCausticSettings(const CausticSettings& settings) { causticSettings_ = settings; }
+
+		// 氷の吸収の設定
+		void SetIceAbsorptionSettings(const IceAbsorptionSettings& settings) { iceAbsorptionSettings_ = settings; }
 
 	private:
 
@@ -241,6 +250,8 @@ namespace GameEngine {
 		TextureLodSettings textureLodSettings_;
 		// コースティクスの設定
 		CausticSettings causticSettings_;
+		// 氷の吸収の設定
+		IceAbsorptionSettings iceAbsorptionSettings_;
 
 		// フレーム番号
 		uint32_t frameIndex_ = 0;

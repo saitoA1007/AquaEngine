@@ -148,6 +148,10 @@ LockOnCameraState::LockOnCameraState(CameraController* controller, GameEngine::D
 	param->Register("LockOnFarFov", kLockOnFarFov_, index++, subGroup);
 	param->Register("LockOnFovMinDist", kLockOnFovMinDist_, index++, subGroup);
 	param->Register("LockOnFovMaxDist", kLockOnFovMaxDist_, index++, subGroup);
+	param->Register("PlayerViewMarginX", kPlayerViewMarginX_, index++, subGroup);
+	param->Register("PlayerViewMarginY", kPlayerViewMarginY_, index++, subGroup);
+	param->Register("PlayerViewRadius", kPlayerViewRadius_, index++, subGroup);
+	param->Register("MaxPullBackDistance", kMaxPullBackDistance_, index++, subGroup);
 
 	// ロックオンをオフにした時の音
 	lockOnOutSH_ = AudioManager::GetInstance().GetHandleByName("LockOnCamera_Out.mp3");
@@ -198,9 +202,40 @@ void LockOnCameraState::Update(float dt60) {
 	idealPosition.z = idealTarget.z - std::cosf(rotateMove.x) * currentDistance;
 	idealPosition.y = playerPos.y + lockOnTargetOffsetY_ + (dist * 0.1f) + (heightDiff * 1.0f);
 
+	// プレイヤーが画面外に出ないように、カメラを視線方向の後ろへ下げる
+	idealPosition = KeepPlayerInView(idealPosition, idealTarget, playerPos, targetFov);
+
 	commonData_.idealTarget = idealTarget;
 	commonData_.idealPosition = idealPosition;
 	commonData_.targetFov = targetFov;
+}
+
+Vector3 LockOnCameraState::KeepPlayerInView(const Vector3& eye, const Vector3& target, const Vector3& playerPos, float fovY) const {
+	// カメラの向きを求める
+	Vector3 toTarget = target - eye;
+	if (toTarget.LengthSquared() < 0.0001f) { return eye; }
+	Vector3 forward = Vector3::Normalize(toTarget);
+	Vector3 right = Vector3::Cross({ 0.0f,1.0f,0.0f }, forward);
+	if (right.LengthSquared() < 0.0001f) { return eye; }
+	right = Vector3::Normalize(right);
+	Vector3 up = Vector3::Cross(forward, right);
+
+	// プレイヤーをカメラ空間に変換
+	Vector3 toPlayer = playerPos - eye;
+	float x = std::fabs(toPlayer.Dot(right)) + kPlayerViewRadius_;
+	float y = std::fabs(toPlayer.Dot(up)) + kPlayerViewRadius_;
+	float z = toPlayer.Dot(forward);
+
+	// 画面端から余白を取った範囲
+	float tanHalfY = std::tanf(fovY * 0.5f) * kPlayerViewMarginY_;
+	float tanHalfX = std::tanf(fovY * 0.5f) * (1280.0f / 720.0f) * kPlayerViewMarginX_;
+	if (tanHalfX <= 0.0f || tanHalfY <= 0.0f) { return eye; }
+
+	// 視線方向に沿って下げてもプレイヤーの横と縦の位置は変わらないので、範囲内に収まるのに必要な奥行きとの差だけ下げる
+	float needZ = std::max(x / tanHalfX, y / tanHalfY);
+	float pullBack = std::clamp(needZ - z, 0.0f, kMaxPullBackDistance_);
+
+	return eye - forward * pullBack;
 }
 
 //=================================================================================

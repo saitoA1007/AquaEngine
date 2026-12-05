@@ -885,6 +885,12 @@
     <ClCompile Include="Externals\imgui\imgui_widgets.cpp">
       <Filter>Externals\imgui</Filter>
     </ClCompile>
+    <ClCompile Include="Externals\imgui\implot.cpp">
+      <Filter>Externals\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="Externals\imgui\implot_items.cpp">
+      <Filter>Externals\imgui</Filter>
+    </ClCompile>
     <ClCompile Include="EngineSource\Common\ParallelFor.cpp" />
     <ClCompile Include="Application\Scene\IceDemoScene.cpp" />
   </ItemGroup>
@@ -1564,6 +1570,9 @@
     <ClInclude Include="EngineSource\Graphics\Core\CausticSettings.h">
       <Filter>EngineSource\Graphics\Core</Filter>
     </ClInclude>
+    <ClInclude Include="EngineSource\Graphics\Core\IceAbsorptionSettings.h">
+      <Filter>EngineSource\Graphics\Core</Filter>
+    </ClInclude>
     <ClInclude Include="EngineSource\Graphics\PSO\Core\RootSignatureBuilder.h">
       <Filter>EngineSource\Graphics\PSO\Core</Filter>
     </ClInclude>
@@ -1727,6 +1736,12 @@
       <Filter>Externals\imgui</Filter>
     </ClInclude>
     <ClInclude Include="Externals\imgui\imgui_node_editor_internal.h">
+      <Filter>Externals\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Externals\imgui\implot.h">
+      <Filter>Externals\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Externals\imgui\implot_internal.h">
       <Filter>Externals\imgui</Filter>
     </ClInclude>
     <ClInclude Include="Externals\imgui\imstb_rectpack.h">

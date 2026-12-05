@@ -159,6 +159,9 @@ private:
 	// 突進している時の時間
 	float kRushMaxTime_ = 2.0f;
 
+	// この速さ以下になったら突進を終了して通常状態に戻る
+	float kRushStopSpeed_ = 1.0f;
+
 private:
 	float chargeTimer_ = 0.0f;
 	Vector3 rushDirection_;

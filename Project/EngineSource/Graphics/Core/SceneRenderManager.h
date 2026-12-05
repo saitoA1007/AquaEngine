@@ -11,6 +11,7 @@
 #include "RtaoSettings.h"
 #include "TextureLodSettings.h"
 #include "CausticSettings.h"
+#include "IceAbsorptionSettings.h"
 
 namespace GameEngine {
 
@@ -43,6 +44,8 @@ namespace GameEngine {
 		void SetTextureLodSettings(const TextureLodSettings& settings) { textureLodSettings_ = settings; }
 		// コースティクスの設定
 		void SetCausticSettings(const CausticSettings& settings) { causticSettings_ = settings; }
+		// 氷の吸収の設定
+		void SetIceAbsorptionSettings(const IceAbsorptionSettings& settings) { iceAbsorptionSettings_ = settings; }
 
 	private:
 		ID3D12GraphicsCommandList4* commandList_ = nullptr;
@@ -101,6 +104,8 @@ namespace GameEngine {
 		TextureLodSettings textureLodSettings_;
 		// コースティクスの設定
 		CausticSettings causticSettings_;
+		// 氷の吸収の設定
+		IceAbsorptionSettings iceAbsorptionSettings_;
 
 	private:
 

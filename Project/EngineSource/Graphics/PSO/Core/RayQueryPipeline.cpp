@@ -109,6 +109,10 @@ RayQueryIndices RayQueryPipeline::BuildIndices(const RayQueryFrameParams& params
 	indices.causticIntensity = causticSettings_.intensity;
 	indices.causticIceShadowDensity = std::clamp(causticSettings_.iceShadowDensity, 0.0f, 1.0f);
 	indices.causticDebugView = (causticEnabled && causticSettings_.debugView) ? 1 : 0;
+	indices.causticSpectral = causticSettings_.spectral ? 1 : 0;
+	indices.causticDispersion = std::max(causticSettings_.dispersion, 0.0f);
+	// 氷の吸収
+	indices.iceAbsorptionStrength = (std::max)(iceAbsorptionSettings_.strength, 0.0f);
 	// Visibility Buffer
 	indices.visibility = params.visibilitySrvIndex;
 	indices.visibilityInstance = 0;

@@ -9,6 +9,7 @@
 #include "RtaoSettings.h"
 #include "TextureLodSettings.h"
 #include "CausticSettings.h"
+#include "IceAbsorptionSettings.h"
 
 namespace GameEngine {
 
@@ -37,6 +38,7 @@ namespace GameEngine {
         RtaoSettings sceneRtao;
         TextureLodSettings sceneTextureLod;
         CausticSettings sceneCaustic;
+        IceAbsorptionSettings sceneIceAbsorption;
 
         int GetNextId() { return nextId++; }
 

@@ -1,4 +1,6 @@
 #pragma once
+#include <memory>
+#include <vector>
 #include"IScene.h"
 
 // エンジン機能をインクルード
@@ -12,6 +14,7 @@
 #include "IceMaterial.h"
 #include "Collider.h"
 #include "DestructibleObject.h"
+#include "ModelComponent.h"
 
 #include "Application/Scene/Transition/Fade.h"
 
@@ -52,6 +55,37 @@ public:
 	/// </summary>
 	/// <returns></returns>
 	std::unique_ptr<ITransitionEffect> GetTransitionEffect() override { return std::make_unique<Fade>(); }
+
+private: // 吸収の比較サンプル
+
+	// 厚さの違う氷の板を、スペクトルと旧RGBで1組ずつ並べる
+	void BuildAbsorptionSample();
+
+	// 比較用の氷の板を置く。frontCenterは手前の面の中心で、そこからカメラと反対向きへthicknessだけ伸ばす
+	void AddSampleSlab(const Vector3& frontCenter, float thickness, bool legacyRgb);
+
+	// 比較サンプルの吸収の計算方法を反映する
+	void ApplySampleAbsorptionMode();
+
+	// サンプルを見るカメラの位置
+	Vector3 GetSampleCameraPosition() const;
+
+	// 比較サンプルに置くオブジェクト
+	std::vector<std::unique_ptr<GameEngine::ModelComponent>> sampleObjects_;
+	// 比較サンプルの氷のマテリアル
+	std::vector<std::unique_ptr<GameEngine::IceMaterial>> sampleIceMaterials_;
+	// 各マテリアルが旧RGB側か
+	std::vector<bool> sampleIsLegacy_;
+
+	// 比較サンプルの原点。破片のデモと重ならないよう離して置く
+	const Vector3 kSampleOrigin_ = { 60.0f, 0.0f, 0.0f };
+	// 並べる氷の厚さ(ワールド単位)
+	const std::vector<float> kSampleThicknesses_ = { 0.5f, 1.0f, 2.0f, 4.0f, 8.0f };
+
+	// 比較サンプルを見るか。falseなら破片のデモを見る
+	bool showSample_ = true;
+	// 右側の板を旧RGBの吸収にするか。falseなら両方スペクトル
+	bool compareLegacy_ = true;
 
 private: // シーン機能
 

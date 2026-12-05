@@ -14,5 +14,7 @@ namespace GameEngine {
 		float intensity = 1.0f;           // コースティクスの明るさ
 		float iceShadowDensity = 0.8f;    // コースティクス使用時の氷の影の濃さ。透過光はフォトンが運ぶ
 		bool debugView = false;           // コースティクスだけを表示する
+		bool spectral = true;             // フォトンに波長を持たせて分光させる
+		float dispersion = 1.0f;          // 屈折率の波長依存の倍率。1で実際の氷
 	};
 }

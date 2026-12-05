@@ -288,6 +288,7 @@ void SceneRenderManager::DrawRayQuery() {
     rayQueryPipeline_->SetRtaoSettings(rtaoSettings_);
     rayQueryPipeline_->SetTextureLodSettings(textureLodSettings_);
     rayQueryPipeline_->SetCausticSettings(causticSettings_);
+    rayQueryPipeline_->SetIceAbsorptionSettings(iceAbsorptionSettings_);
 
     // 1次ヒットはレイを飛ばさず、TLASのインスタンスをラスタライズして求める
     renderPassController_->PrePass(kVisibilityPassName);

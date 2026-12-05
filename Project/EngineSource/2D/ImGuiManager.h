@@ -9,6 +9,7 @@
 #include "Externals/imgui/imgui_impl_dx12.h"
 #include "Externals/imgui/imgui_impl_win32.h"
 #include "Externals/imgui/ImGuizmo.h"
+#include "Externals/imgui/implot.h"
 
 #include "Externals/imgui/imgui_node_editor.h"
 #endif

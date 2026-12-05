@@ -62,6 +62,11 @@ bool PostEffectGraphSerializer::Save(const std::string& filePath, const PostEffe
                 {"intensity", caustic.intensity},
                 {"iceShadowDensity", caustic.iceShadowDensity},
                 {"debugView", caustic.debugView},
+                {"spectral", caustic.spectral},
+                {"dispersion", caustic.dispersion},
+            };
+            n["iceAbsorption"] = {
+                {"strength", graph.sceneIceAbsorption.strength},
             };
             break;
         }

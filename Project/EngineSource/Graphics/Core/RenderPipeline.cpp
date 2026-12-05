@@ -54,6 +54,7 @@ void RenderPipeline::EndFrame(ImGuiManager* imGuiManager) {
         sceneRenderManager_->SetRtaoSettings(postEffectManager_->GetGraph().sceneRtao);
         sceneRenderManager_->SetTextureLodSettings(postEffectManager_->GetGraph().sceneTextureLod);
         sceneRenderManager_->SetCausticSettings(postEffectManager_->GetGraph().sceneCaustic);
+        sceneRenderManager_->SetIceAbsorptionSettings(postEffectManager_->GetGraph().sceneIceAbsorption);
         // シーン描画を実行
         sceneRenderManager_->Execute();
     }

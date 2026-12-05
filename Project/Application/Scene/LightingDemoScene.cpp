@@ -6,6 +6,7 @@
 #include "ImguiManager.h"
 #include "FPSCounter.h"
 #include "TLAS.h"
+#include "Application/Demo/IceDemo.h"
 using namespace GameEngine;
 
 namespace {
@@ -140,6 +141,15 @@ LightingDemoScene::LightingDemoScene() {
 		// 奥の背の高い柱は壁に向けて光を落とす
 		AddIce(room, cubeModel_, { 0.12f,0.45f,0.12f }, { 0.0f,0.8f,0.0f }, { 0.05f,0.45f,-0.45f }, clearIce);
 	}
+
+	// 中ポリゴン氷
+	auto* iceMiddleModel = modelManager_->GetNameByModel("ice_middlePolygon.gltf");
+	iceMiddleModel->SetDefaultIsEnableLight(true);
+	iceMiddleModel->SetDefaultColor({ 1.0f,1.0f,1.0f,0.9f });
+	iceMiddleModel->SetDefaultIOR(1.309f);
+
+	// 氷のデモ
+	gameObjectManager_->AddObject<IceDemo>("IceD", iceMiddleModel);
 
 	cameraX_ = GetRoomX(currentRoom_);
 }

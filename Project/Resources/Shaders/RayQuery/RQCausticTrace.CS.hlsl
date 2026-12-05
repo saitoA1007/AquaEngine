@@ -93,6 +93,21 @@ void main(uint3 id : SV_DispatchThreadID)
     float3 power = float3(1.0f, 1.0f, 1.0f);
     bool passedIce = false;
 
+    // 分光するときはフォトン1本に1つの波長を持たせる。
+    bool spectral = gIndices.causticSpectral != 0;
+    float lambda = 0.0f;
+    if (spectral)
+    {
+        static const uint BAYER4[16] = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
+        uint stratum = BAYER4[(id.y & 3u) * 4u + (id.x & 3u)];
+        float offset = float(PcgHash(seed) & 0xFFFF) / 65536.0f;
+        lambda = lerp(SPECTRAL_LAMBDA_MIN, SPECTRAL_LAMBDA_MAX, (float(stratum) + offset) / 16.0f);
+        // 白色光を波長ごとに分けた1本分。全波長の平均で白になる
+        power = SpectralToRGB(lambda);
+    }
+    // 打ち切りは撃ち出したときの量との比で判断する。可視域の端の波長は初めから弱いため
+    float cutoff = 0.01f * max(MaxComponent(power), 1e-6f);
+
     [loop]
     for (int bounce = 0; bounce < CAUSTIC_MAX_BOUNCES; ++bounce)
     {
@@ -119,15 +134,28 @@ void main(uint3 id : SV_DispatchThreadID)
         IceMaterialData ice = GetBuffer(s.ref.MaterialIndex).Load<IceMaterialData>(0);
         float3 N = IcePhotonNormal(s, hit, ice, dir, coneWidth);
 
+        // 分光するときは波長ごとの屈折率を使う
+        float ior = spectral ? IceIORAtWavelength(ice.ior, lambda, gIndices.causticDispersion) : ice.ior;
+
         bool entering = dot(dir, N) < 0.0f;
         float3 n = entering ? N : -N;
-        float eta = entering ? (1.0f / ice.ior) : ice.ior;
+        float eta = entering ? (1.0f / ior) : ior;
 
         // 氷の中を進んだ距離だけ吸収する
         if (!entering)
         {
-            float absorpScale = 1.0f - ice.roughness * 0.6f;
-            power *= BeerLambert(ICE_ABSORPTION_COEFF * absorpScale, hit.t);
+            float absorpScale = IceAbsorptionScale(ice.roughness);
+            bool legacyRgb = ice.legacyRgbAbsorption != 0;
+            if (spectral)
+            {
+                // フォトンの波長だけの吸収。比較用の旧RGBは、RGBの係数をその波長の値に直して使う
+                float sigma = legacyRgb ? RGBAtWavelength(ICE_ABSORPTION_RGB_LEGACY, lambda) : IceAbsorptionAtWavelength(lambda);
+                power *= exp(-sigma * absorpScale * hit.t);
+            }
+            else
+            {
+                power *= IceTransmittance(legacyRgb, absorpScale, hit.t);
+            }
         }
 
         float3 refracted = refract(dir, n, eta);
@@ -140,19 +168,19 @@ void main(uint3 id : SV_DispatchThreadID)
         {
             // 反射した分は失う。見た目用の下限は付けずに物理的なFresnelを使う
             float cosTheta = saturate(dot(-dir, n));
-            float r0 = (1.0f - ice.ior) / (1.0f + ice.ior);
+            float r0 = (1.0f - ior) / (1.0f + ior);
             r0 *= r0;
             float F = r0 + (1.0f - r0) * pow(1.0f - cosTheta, 5.0f);
             power *= 1.0f - F;
             if (entering)
             {
-                power *= ice.color.rgb;
+                power *= spectral ? RGBAtWavelength(ice.color.rgb, lambda) : ice.color.rgb;
             }
             dir = normalize(refracted);
         }
 
         origin = s.worldPosition;
-        if (MaxComponent(power) < 0.01f)
+        if (MaxComponent(power) < cutoff)
         {
             return;
         }
