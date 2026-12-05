@@ -81,6 +81,7 @@ namespace GameEngine {
         bool IsRayQuerySupported() const { return device_->IsRayQuerySupported(); }
 
         ID3D12GraphicsCommandList4* GetCommandList() const { return command_->GetCommandList(); }
+        ID3D12CommandQueue* GetCommandQueue() const { return command_->GetQueue(); }
 
         IDXGISwapChain4* GetSwapChain() const { return swapChain_->GetSwapChain(); }
         DXGI_SWAP_CHAIN_DESC1 GetSwapChainDesc() const { return swapChain_->GetSwapChainDesc(); }

@@ -2,6 +2,7 @@
 #include "PostEffectManager.h"
 #include "PostEffectGraphSerializer.h"
 #include "LogManager.h"
+#include "Debug/GpuProfiler.h"
 using namespace GameEngine;
 
 void PostEffectManager::Initialize(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager, PSOManager* psoManager, RenderPassController* renderPassController) {
@@ -109,7 +110,10 @@ std::string PostEffectManager::ExecuteGraph(const std::string& scenePass) {
         }
         stepRes_[i] = frameResources_.Add({ renderPassController_->GetSrvIndex(*outPass), slot, step.consumers, outPass });
 
-        DrawEffect(fx, *outPass);
+        {
+            ScopedGpuTimer gpuTimer(commandList_, node->name);
+            DrawEffect(fx, *outPass);
+        }
 
         // 入力の解放
         for (int idx : inRes_) {

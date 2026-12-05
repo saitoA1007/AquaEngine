@@ -6,6 +6,7 @@
 #include "LogManager.h"
 #include "PSOManager.h"
 #include "TLAS.h"
+#include "Debug/GpuProfiler.h"
 using namespace GameEngine;
 
 namespace {
@@ -161,6 +162,7 @@ void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQue
 	cmdList->SetComputeRootShaderResourceView(static_cast<UINT>(RayQueryRootParam::kInstanceDescs), params.instanceDescAddress);
 
 	// ピクセル数をリセット
+	const uint32_t classifyTimer = GpuProfiler::GetInstance().BeginScope(cmdList, "Classify");
 	cmdList->SetPipelineState(resetPso_);
 	cmdList->Dispatch(1, 1, 1);
 	UavBarrier(cmdList, counter_.GetResource());
@@ -175,9 +177,11 @@ void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQue
 	// レンダーパス側が管理する状態に戻す
 	TransitionResource(cmdList, params.visibilityResource,
 		D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
+	GpuProfiler::GetInstance().EndScope(cmdList, classifyTimer);
 
 	// RTAO
 	if (rtaoSettings_.enabled) {
+		ScopedGpuTimer gpuTimer(cmdList, "RTAO");
 		const UINT groupX = (width_ + kTraceGroupSize - 1) / kTraceGroupSize;
 		const UINT groupY = (height_ + kTraceGroupSize - 1) / kTraceGroupSize;
 
@@ -195,32 +199,49 @@ void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQue
 	}
 
 	// 氷で屈折した光をフォトンで運び、コースティクスの照度を求める
+	// GPU時間は各パスのバリアの後までを測る
 	if (causticEnabled) {
+		ScopedGpuTimer gpuTimer(cmdList, "Caustics");
 		const UINT pixelGroupX = (width_ + kTraceGroupSize - 1) / kTraceGroupSize;
 		const UINT pixelGroupY = (height_ + kTraceGroupSize - 1) / kTraceGroupSize;
 		const UINT coarseGroup = (kCausticCoarseResolution + kTraceGroupSize - 1) / kTraceGroupSize;
 		const UINT photonGroup = (indices.causticPhotonResolution + kTraceGroupSize - 1) / kTraceGroupSize;
 
 		// 加算先と範囲をリセット
-		cmdList->SetPipelineState(causticClearPso_);
-		cmdList->Dispatch(pixelGroupX, pixelGroupY, 1);
-		UavBarrier(cmdList, nullptr);
+		{
+			ScopedGpuTimer passTimer(cmdList, "Clear");
+			cmdList->SetPipelineState(causticClearPso_);
+			cmdList->Dispatch(pixelGroupX, pixelGroupY, 1);
+			UavBarrier(cmdList, nullptr);
+		}
 
 		// 粗いフォトンで氷のある範囲を求める
-		cmdList->SetPipelineState(causticBoundsPso_);
-		cmdList->Dispatch(coarseGroup, coarseGroup, 1);
-		UavBarrier(cmdList, causticBounds_.GetResource());
+		{
+			ScopedGpuTimer passTimer(cmdList, "Bounds");
+			cmdList->SetPipelineState(causticBoundsPso_);
+			cmdList->Dispatch(coarseGroup, coarseGroup, 1);
+			UavBarrier(cmdList, causticBounds_.GetResource());
+		}
 
 		// 氷の範囲へフォトンを撃ち、着地点のピクセルへ加算する
-		cmdList->SetPipelineState(causticTracePso_);
-		cmdList->Dispatch(photonGroup, photonGroup, 1);
-		UavBarrier(cmdList, causticAccum_.GetResource());
+		{
+			ScopedGpuTimer passTimer(cmdList, "Trace");
+			cmdList->SetPipelineState(causticTracePso_);
+			cmdList->Dispatch(photonGroup, photonGroup, 1);
+			UavBarrier(cmdList, causticAccum_.GetResource());
+		}
 
 		// 周囲のフォトンを集めて照度にする
-		cmdList->SetPipelineState(causticResolvePso_);
-		cmdList->Dispatch(pixelGroupX, pixelGroupY, 1);
-		UavBarrier(cmdList, causticOutput_.GetResource());
+		{
+			ScopedGpuTimer passTimer(cmdList, "Resolve");
+			cmdList->SetPipelineState(causticResolvePso_);
+			cmdList->Dispatch(pixelGroupX, pixelGroupY, 1);
+			UavBarrier(cmdList, causticOutput_.GetResource());
+		}
 	}
+
+	// ここからシェーディング。GPU時間は関数の終わりまでを測る
+	ScopedGpuTimer shadeTimer(cmdList, "Shade");
 
 	// Dispatch引数を作る
 	cmdList->SetPipelineState(buildArgsPso_);

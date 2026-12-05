@@ -4,6 +4,7 @@
 #include "PSO/Core/PSOManager.h"
 #include "raytracingPipeline.h"
 #include "RayQueryPipeline.h"
+#include "Debug/GpuProfiler.h"
 #include "BufferRefManager.h"
 #include "ModelRenderer.h"
 #include "Animator.h"
@@ -57,19 +58,34 @@ void SceneRenderManager::Execute() {
     cameraAddress_ = frameUploader_->UploadConstant(*camera);
 
     // レイトレーシング描画コマンドを解放
-    RaytracingExecute();
+    {
+        ScopedGpuTimer gpuTimer(commandList_, "Raytracing");
+        RaytracingExecute();
+    }
 
     // ラスタライズ描画コマンドを解放
-    RasterizeExecute();
+    {
+        ScopedGpuTimer gpuTimer(commandList_, "Rasterize");
+        RasterizeExecute();
+    }
 
     // レイトレとラスタライズの描画を合成する
-    LightingComposite();
+    {
+        ScopedGpuTimer gpuTimer(commandList_, "LightingComposite");
+        LightingComposite();
+    }
 
     // 半透明描画
-    RasterizeTranslucentExecute();
+    {
+        ScopedGpuTimer gpuTimer(commandList_, "Translucent");
+        RasterizeTranslucentExecute();
+    }
 
     // 2D描画
-    Draw2dExecute();
+    {
+        ScopedGpuTimer gpuTimer(commandList_, "2D");
+        Draw2dExecute();
+    }
 
     // 半透明の描画結果を合成する
     //Composite();
@@ -291,15 +307,21 @@ void SceneRenderManager::DrawRayQuery() {
     rayQueryPipeline_->SetIceAbsorptionSettings(iceAbsorptionSettings_);
 
     // 1次ヒットはレイを飛ばさず、TLASのインスタンスをラスタライズして求める
-    renderPassController_->PrePass(kVisibilityPassName);
-    renderPassController_->ClearRenderPass(kVisibilityPassName);
-    rayQueryPipeline_->DrawVisibility(commandList_, params, renderQueue_->GetRaytracingQueue());
-    renderPassController_->PostPass(kVisibilityPassName);
+    {
+        ScopedGpuTimer gpuTimer(commandList_, "Visibility");
+        renderPassController_->PrePass(kVisibilityPassName);
+        renderPassController_->ClearRenderPass(kVisibilityPassName);
+        rayQueryPipeline_->DrawVisibility(commandList_, params, renderQueue_->GetRaytracingQueue());
+        renderPassController_->PostPass(kVisibilityPassName);
+    }
     // 別のPSOに切り替わったので、次のラスタライズ描画で必ずPSOを設定し直させる
     currentPsoName_.clear();
 
     // 反射や屈折などの2次レイ以降をレイトレで描画する
-    rayQueryPipeline_->Execute(commandList_, params);
+    {
+        ScopedGpuTimer gpuTimer(commandList_, "RayQuery");
+        rayQueryPipeline_->Execute(commandList_, params);
+    }
 }
 
 void SceneRenderManager::DrawRaytracing() {
@@ -325,6 +347,7 @@ void SceneRenderManager::DrawRaytracing() {
     commandList_->SetComputeRootConstantBufferView(static_cast<UINT>(RaytracingRootParam::kLight), renderQueue_->GetLightResource()->GetGpuVirtualAddress());
 
     // レイトレーシングを開始
+    ScopedGpuTimer gpuTimer(commandList_, "DispatchRays");
     commandList_->SetPipelineState1(raytracingPipeline_->GetStateObject());
     commandList_->DispatchRays(&raytracingPipeline_->GetDispatchRayDesc());
 }
@@ -495,7 +518,10 @@ void SceneRenderManager::RaytracingExecute() {
     SetUseRayQuery(renderQueue_->GetUseRayQuery());
 
     // tlasを更新する
-    tlas_.Update(commandList_, raytracingDrawQueueList, *frameUploader_);
+    {
+        ScopedGpuTimer gpuTimer(commandList_, "TLAS");
+        tlas_.Update(commandList_, raytracingDrawQueueList, *frameUploader_);
+    }
 
     // UAVに状態を変更
     renderPassController_->SwitchToUAV("RaytracingPass");

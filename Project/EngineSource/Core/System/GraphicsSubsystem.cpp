@@ -11,6 +11,7 @@
 #include "ParticleBehaviorGPU.h"
 #include "FractureStaticMesh.h"
 #include "Debug/PixCapture.h"
+#include "Debug/GpuProfiler.h"
 #include "ScopedTimer.h"
 using namespace GameEngine;
 
@@ -70,6 +71,9 @@ void GraphicsSubsystem::Initialize() {
         psoManager_->DefaultLoadRayQueryPSO();
         rayQueryPipeline_ = std::make_unique<RayQueryPipeline>();
         rayQueryPipeline_->Initialize(graphicsDevice_->GetDevice(), psoManager_.get(), 1280, 720);
+
+        // フレーム全体のGPU時間の計測
+        GpuProfiler::GetInstance().Initialize(graphicsDevice_->GetDevice(), graphicsDevice_->GetCommandQueue());
     }
 
     // レンダーテクスチャ機能を生成
@@ -128,6 +132,7 @@ void GraphicsSubsystem::Finalize() {
     // 実行中のフレームが使っているリソースを破棄しないよう、GPUの完了を待つ
     graphicsDevice_->WaitForGPU();
     imGuiManager_->Finalize();
+    GpuProfiler::GetInstance().Finalize();
 }
 
 void GraphicsSubsystem::BeginFrame() {
