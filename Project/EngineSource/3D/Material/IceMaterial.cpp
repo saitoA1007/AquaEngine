@@ -54,6 +54,9 @@ IceMaterial::IceMaterial() {
 	materialData_->rimColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
 	materialData_->rimIntensity = 1.0f;
 	materialData_->rimPower = 5.0f;
+
+	// 吸収はスペクトルで計算する
+	materialData_->legacyRgbAbsorption = 0;
 }
 
 IceMaterial::~IceMaterial() {

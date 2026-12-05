@@ -55,6 +55,9 @@ private:
 	HoldInput holdX_;
 	HoldInput holdY_;
 
+	// ロックオンをオンにした時の音
+	uint32_t lockOnInSH_ = 0;
+
 private:
 	// 入力し続けた時間に応じた目標回転速度を求める
 	float CalcHoldRotateSpeed(float inputDir, float baseSpeed, HoldInput& hold);
@@ -83,6 +86,22 @@ private:
 	float lockOnTargetOffsetY_ = 6.0f;
 	// 旋回速度
 	float lockOnRotateRate_ = 0.06f;
+
+	// プレイヤーを収める画面の範囲(1で画面端、小さいほど内側)
+	float kPlayerViewMarginX_ = 0.8f;
+	// 黒帯で上下が隠れるので横より狭くする
+	float kPlayerViewMarginY_ = 0.65f;
+	// プレイヤーの大きさ
+	float kPlayerViewRadius_ = 1.5f;
+	// カメラを後ろに下げる最大距離
+	float kMaxPullBackDistance_ = 40.0f;
+
+	// ロックオンをオフにした時の音
+	uint32_t lockOnOutSH_ = 0;
+
+private:
+	// プレイヤーが画面内に収まるようにカメラの位置を補正する
+	Vector3 KeepPlayerInView(const Vector3& eye, const Vector3& target, const Vector3& playerPos, float fovY) const;
 };
 
 // 入りのムービーカメラ
@@ -130,9 +149,12 @@ public:
 	void Update(float dt60) override;
 
 private:
-
-private:
-
+	// カメラの位置
+	Vector3 kPosition_ = { 0.0f,10.0f,-35.0f };
+	// ボスの位置からの注視点の高さ
+	float kTargetOffsetY_ = 6.0f;
+	// Fov
+	float kFov_ = 0.6f;
 };
 
 // タイトルカメラ

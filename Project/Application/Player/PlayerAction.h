@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 #include "IPlayerAction.h"
 
 // プレイヤーの状態
@@ -19,6 +20,13 @@ public:
 		if (isCoolActive_) { return false; }
 		currentHp_ -= damage;
 		isCoolActive_ = true;
+		return true;
+	}
+
+	// 回復する
+	bool Heal(int32_t amount) {
+		if (currentHp_ <= 0 || currentHp_ >= maxHp_) { return false; }
+		currentHp_ = std::min(currentHp_ + amount, maxHp_);
 		return true;
 	}
 
@@ -150,6 +158,9 @@ private:
 
 	// 突進している時の時間
 	float kRushMaxTime_ = 2.0f;
+
+	// この速さ以下になったら突進を終了して通常状態に戻る
+	float kRushStopSpeed_ = 1.0f;
 
 private:
 	float chargeTimer_ = 0.0f;

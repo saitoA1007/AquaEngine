@@ -49,7 +49,7 @@ namespace GameEngine {
 			float bubbleHighlight; // ハイライト強度
 			float rimIntensity; // リムライトの明るさ
 			float rimPower; // リムライトの力
-			float padding1;
+			uint32_t legacyRgbAbsorption; // 1なら吸収を以前のRGBで計算する(比較用)。0ならスペクトル
 
 			Vector4 rimColor; // リムライトの色
 		};

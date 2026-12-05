@@ -1,8 +1,12 @@
 #include "pch.h"
 #include "RayQueryPipeline.h"
+#include <algorithm>
 #include <cassert>
+#include <cstddef>
 #include "LogManager.h"
 #include "PSOManager.h"
+#include "TLAS.h"
+#include "Debug/GpuProfiler.h"
 using namespace GameEngine;
 
 namespace {
@@ -17,11 +21,16 @@ void RayQueryPipeline::Initialize(ID3D12Device5* device, PSOManager* psoManager,
 	// PSOManagerに登録済みのルートシグネチャ、PSO、コマンドシグネチャを受け取る
 	rootSignature_ = psoManager->GetRootSignature(RayQueryPsoName::kRootSignature);
 	resetPso_ = psoManager->GetPSO(RayQueryPsoName::kReset);
-	tracePso_ = psoManager->GetPSO(RayQueryPsoName::kTrace);
+	visibilityPso_ = psoManager->GetPSO(RayQueryPsoName::kVisibility);
+	classifyPso_ = psoManager->GetPSO(RayQueryPsoName::kClassify);
 	buildArgsPso_ = psoManager->GetPSO(RayQueryPsoName::kBuildArgs);
 	aoTracePso_ = psoManager->GetPSO(RayQueryPsoName::kAOTrace);
 	aoTemporalPso_ = psoManager->GetPSO(RayQueryPsoName::kAOTemporal);
 	aoBlurPso_ = psoManager->GetPSO(RayQueryPsoName::kAOBlur);
+	causticClearPso_ = psoManager->GetPSO(RayQueryPsoName::kCausticClear);
+	causticBoundsPso_ = psoManager->GetPSO(RayQueryPsoName::kCausticBounds);
+	causticTracePso_ = psoManager->GetPSO(RayQueryPsoName::kCausticTrace);
+	causticResolvePso_ = psoManager->GetPSO(RayQueryPsoName::kCausticResolve);
 	for (uint32_t i = 0; i < kMaterialCount; ++i) {
 		shadePsos_[i] = psoManager->GetPSO(RayQueryPsoName::kShade[i]);
 	}
@@ -45,6 +54,10 @@ void RayQueryPipeline::CreateBuffers() {
 	aoHistory_[1].CreateForUAV(pixelCount);
 	aoOutput_.CreateForUAV(pixelCount);
 	prevCamera_.CreateForUAV(1);
+	// コースティクス
+	causticBounds_.CreateForUAV(4);
+	causticAccum_.CreateForUAV(pixelCount * 3);
+	causticOutput_.CreateForUAV(pixelCount);
 }
 
 void RayQueryPipeline::UavBarrier(ID3D12GraphicsCommandList4* cmdList, ID3D12Resource* resource) {
@@ -54,8 +67,7 @@ void RayQueryPipeline::UavBarrier(ID3D12GraphicsCommandList4* cmdList, ID3D12Res
 	cmdList->ResourceBarrier(1, &barrier);
 }
 
-void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQueryFrameParams& params) {
-	// 全パス共通のルート引数
+RayQueryIndices RayQueryPipeline::BuildIndices(const RayQueryFrameParams& params) const {
 	RayQueryIndices indices{};
 	indices.tlas = params.tlasSrvIndex;
 	indices.bufferRefs = params.bufferRefSrvIndex;
@@ -85,6 +97,61 @@ void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQue
 	indices.aoClampGamma = rtaoSettings_.clampGamma;
 	indices.texLodEnabled = textureLodSettings_.enabled ? 1 : 0;
 	indices.texLodBias = textureLodSettings_.bias;
+	// コースティクス
+	const bool causticEnabled = causticSettings_.enabled;
+	indices.causticEnabled = causticEnabled ? 1 : 0;
+	indices.causticBounds = causticBounds_.GetUAVIndex();
+	indices.causticAccum = causticAccum_.GetUAVIndex();
+	indices.causticOutput = causticOutput_.GetUAVIndex();
+	indices.causticCoarseResolution = kCausticCoarseResolution;
+	indices.causticPhotonResolution = std::clamp(causticSettings_.photonResolution, 1u, kMaxCausticPhotonResolution);
+	indices.causticEmitRange = (std::max)(causticSettings_.emitRange, 0.1f);
+	indices.causticGatherRadius = std::clamp(causticSettings_.gatherRadius, 1u, kMaxCausticGatherRadius);
+	indices.causticIntensity = causticSettings_.intensity;
+	indices.causticIceShadowDensity = std::clamp(causticSettings_.iceShadowDensity, 0.0f, 1.0f);
+	indices.causticDebugView = (causticEnabled && causticSettings_.debugView) ? 1 : 0;
+	indices.causticSpectral = causticSettings_.spectral ? 1 : 0;
+	indices.causticDispersion = std::max(causticSettings_.dispersion, 0.0f);
+	// 氷の吸収
+	indices.iceAbsorptionStrength = (std::max)(iceAbsorptionSettings_.strength, 0.0f);
+	// Visibility Buffer
+	indices.visibility = params.visibilitySrvIndex;
+	indices.visibilityInstance = 0;
+	return indices;
+}
+
+void RayQueryPipeline::DrawVisibility(ID3D12GraphicsCommandList4* cmdList, const RayQueryFrameParams& params,
+	const std::vector<TLASInstanceData>& instances) {
+	RayQueryIndices indices = BuildIndices(params);
+
+	cmdList->SetGraphicsRootSignature(rootSignature_);
+	cmdList->SetPipelineState(visibilityPso_);
+	cmdList->SetGraphicsRoot32BitConstants(static_cast<UINT>(RayQueryRootParam::kIndices),
+		sizeof(indices) / sizeof(uint32_t), &indices, 0);
+	cmdList->SetGraphicsRootConstantBufferView(static_cast<UINT>(RayQueryRootParam::kCamera), params.cameraAddress);
+	cmdList->SetGraphicsRootConstantBufferView(static_cast<UINT>(RayQueryRootParam::kLight), params.lightAddress);
+	cmdList->SetGraphicsRootShaderResourceView(static_cast<UINT>(RayQueryRootParam::kInstanceDescs), params.instanceDescAddress);
+	cmdList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+
+	// 頂点はシェーダーでBufferRefから読むので、インデックス数だけ頂点を流す
+	constexpr UINT kInstanceOffset = offsetof(RayQueryIndices, visibilityInstance) / sizeof(uint32_t);
+	for (uint32_t i = 0; i < static_cast<uint32_t>(instances.size()); ++i) {
+		const TLASInstanceData& instance = instances[i];
+		// 1次レイは全てのマスクで飛ばしていたので、マスクが0のものだけ除く
+		if (!instance.blas || instance.instanceMask == 0) { continue; }
+		const UINT indexCount = instance.blas->GetIndexCount();
+		if (indexCount == 0) { continue; }
+
+		cmdList->SetGraphicsRoot32BitConstant(static_cast<UINT>(RayQueryRootParam::kIndices), i, kInstanceOffset);
+		cmdList->DrawInstanced(indexCount, 1, 0, 0);
+	}
+}
+
+void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQueryFrameParams& params) {
+	// 全パス共通のルート引数
+	RayQueryIndices indices = BuildIndices(params);
+	const uint32_t current = frameIndex_ % 2;
+	const bool causticEnabled = causticSettings_.enabled;
 	++frameIndex_;
 
 	cmdList->SetComputeRootSignature(rootSignature_);
@@ -95,18 +162,26 @@ void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQue
 	cmdList->SetComputeRootShaderResourceView(static_cast<UINT>(RayQueryRootParam::kInstanceDescs), params.instanceDescAddress);
 
 	// ピクセル数をリセット
+	const uint32_t classifyTimer = GpuProfiler::GetInstance().BeginScope(cmdList, "Classify");
 	cmdList->SetPipelineState(resetPso_);
 	cmdList->Dispatch(1, 1, 1);
 	UavBarrier(cmdList, counter_.GetResource());
 
-	// 1次レイを飛ばしてマテリアルごとに振り分ける
-	cmdList->SetPipelineState(tracePso_);
+	// Visibility Bufferからヒット情報を作り、マテリアルごとに振り分ける
+	TransitionResource(cmdList, params.visibilityResource,
+		D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
+	cmdList->SetPipelineState(classifyPso_);
 	cmdList->Dispatch((width_ + kTraceGroupSize - 1) / kTraceGroupSize, (height_ + kTraceGroupSize - 1) / kTraceGroupSize, 1);
 	// ヒット情報、ピクセルリスト、カウンタ、出力をまとめて待つ
 	UavBarrier(cmdList, nullptr);
+	// レンダーパス側が管理する状態に戻す
+	TransitionResource(cmdList, params.visibilityResource,
+		D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
+	GpuProfiler::GetInstance().EndScope(cmdList, classifyTimer);
 
 	// RTAO
 	if (rtaoSettings_.enabled) {
+		ScopedGpuTimer gpuTimer(cmdList, "RTAO");
 		const UINT groupX = (width_ + kTraceGroupSize - 1) / kTraceGroupSize;
 		const UINT groupY = (height_ + kTraceGroupSize - 1) / kTraceGroupSize;
 
@@ -122,6 +197,51 @@ void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQue
 		cmdList->Dispatch(groupX, groupY, 1);
 		UavBarrier(cmdList, aoOutput_.GetResource());
 	}
+
+	// 氷で屈折した光をフォトンで運び、コースティクスの照度を求める
+	// GPU時間は各パスのバリアの後までを測る
+	if (causticEnabled) {
+		ScopedGpuTimer gpuTimer(cmdList, "Caustics");
+		const UINT pixelGroupX = (width_ + kTraceGroupSize - 1) / kTraceGroupSize;
+		const UINT pixelGroupY = (height_ + kTraceGroupSize - 1) / kTraceGroupSize;
+		const UINT coarseGroup = (kCausticCoarseResolution + kTraceGroupSize - 1) / kTraceGroupSize;
+		const UINT photonGroup = (indices.causticPhotonResolution + kTraceGroupSize - 1) / kTraceGroupSize;
+
+		// 加算先と範囲をリセット
+		{
+			ScopedGpuTimer passTimer(cmdList, "Clear");
+			cmdList->SetPipelineState(causticClearPso_);
+			cmdList->Dispatch(pixelGroupX, pixelGroupY, 1);
+			UavBarrier(cmdList, nullptr);
+		}
+
+		// 粗いフォトンで氷のある範囲を求める
+		{
+			ScopedGpuTimer passTimer(cmdList, "Bounds");
+			cmdList->SetPipelineState(causticBoundsPso_);
+			cmdList->Dispatch(coarseGroup, coarseGroup, 1);
+			UavBarrier(cmdList, causticBounds_.GetResource());
+		}
+
+		// 氷の範囲へフォトンを撃ち、着地点のピクセルへ加算する
+		{
+			ScopedGpuTimer passTimer(cmdList, "Trace");
+			cmdList->SetPipelineState(causticTracePso_);
+			cmdList->Dispatch(photonGroup, photonGroup, 1);
+			UavBarrier(cmdList, causticAccum_.GetResource());
+		}
+
+		// 周囲のフォトンを集めて照度にする
+		{
+			ScopedGpuTimer passTimer(cmdList, "Resolve");
+			cmdList->SetPipelineState(causticResolvePso_);
+			cmdList->Dispatch(pixelGroupX, pixelGroupY, 1);
+			UavBarrier(cmdList, causticOutput_.GetResource());
+		}
+	}
+
+	// ここからシェーディング。GPU時間は関数の終わりまでを測る
+	ScopedGpuTimer shadeTimer(cmdList, "Shade");
 
 	// Dispatch引数を作る
 	cmdList->SetPipelineState(buildArgsPso_);

@@ -315,7 +315,7 @@ void PSOManager::CreatePSO(const std::string& psoName, const CreatePSOData& psoD
     psoDesc.DepthStencilState = depthStencilDesc;
     psoDesc.DSVFormat = DXGI_FORMAT_D32_FLOAT;
     psoDesc.NumRenderTargets = 1;
-    psoDesc.RTVFormats[0] = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
+    psoDesc.RTVFormats[0] = kSceneColorFormat;
     psoDesc.SampleDesc.Count = 1;
     psoDesc.SampleMask = D3D12_DEFAULT_SAMPLE_MASK;
     // 描画タイプ
@@ -810,6 +810,10 @@ void PSOManager::DefaultLoadPostEffectPSO() {
     defaultPostEffect.psPath = L"Resources/Shaders/PostEffect/Bloom.PS.hlsl";
     RegisterPSO("Bloom", defaultPostEffect, &rootSigBuilder, &inputLayoutBuilder);
 
+    // トーンマッピング
+    defaultPostEffect.psPath = L"Resources/Shaders/PostEffect/ToneMapping.PS.hlsl";
+    RegisterPSO("ToneMapping", defaultPostEffect, &rootSigBuilder, &inputLayoutBuilder);
+
     // ディゾルブ
     defaultPostEffect.psPath = L"Resources/Shaders/PostEffect/Dissolve/Dissolve.PS.hlsl";
     RegisterPSO("Dissolve", defaultPostEffect, &rootSigBuilder, &inputLayoutBuilder);
@@ -895,11 +899,16 @@ void PSOManager::DefaultLoadRayQueryPSO() {
     };
     const RayQueryShader shaders[] = {
         { RayQueryPsoName::kReset,      L"Resources/Shaders/RayQuery/RQReset.CS.hlsl" },
-        { RayQueryPsoName::kTrace,      L"Resources/Shaders/RayQuery/RQTrace.CS.hlsl" },
+        { RayQueryPsoName::kClassify,   L"Resources/Shaders/RayQuery/RQClassify.CS.hlsl" },
         { RayQueryPsoName::kBuildArgs,  L"Resources/Shaders/RayQuery/RQBuildArgs.CS.hlsl" },
         { RayQueryPsoName::kAOTrace,    L"Resources/Shaders/RayQuery/RQAOTrace.CS.hlsl" },
         { RayQueryPsoName::kAOTemporal, L"Resources/Shaders/RayQuery/RQAOTemporal.CS.hlsl" },
         { RayQueryPsoName::kAOBlur,     L"Resources/Shaders/RayQuery/RQAOBlur.CS.hlsl" },
+        // コースティクス
+        { RayQueryPsoName::kCausticClear,   L"Resources/Shaders/RayQuery/RQCausticClear.CS.hlsl" },
+        { RayQueryPsoName::kCausticBounds,  L"Resources/Shaders/RayQuery/RQCausticBounds.CS.hlsl" },
+        { RayQueryPsoName::kCausticTrace,   L"Resources/Shaders/RayQuery/RQCausticTrace.CS.hlsl" },
+        { RayQueryPsoName::kCausticResolve, L"Resources/Shaders/RayQuery/RQCausticResolve.CS.hlsl" },
         // マテリアルごとのシェーディング
         { RayQueryPsoName::kShade[static_cast<size_t>(RayQueryMaterial::kDefault)], L"Resources/Shaders/RayQuery/RQShadeDefault.CS.hlsl" },
         { RayQueryPsoName::kShade[static_cast<size_t>(RayQueryMaterial::kIce)],     L"Resources/Shaders/RayQuery/RQShadeIce.CS.hlsl" },
@@ -909,6 +918,24 @@ void PSOManager::DefaultLoadRayQueryPSO() {
         data.rootSigName = RayQueryPsoName::kRootSignature;
         data.csPath = shader.path;
         RegisterComputePSO(shader.name, data, &rootSigBuilder);
+    }
+
+    // Visibility Buffer。頂点はBufferRefから読むので入力レイアウトは使わない
+    {
+        InputLayoutBuilder inputLayoutBuilder;
+        inputLayoutBuilder.CreateNone();
+        CreatePSOData data;
+        data.rootSigName = RayQueryPsoName::kRootSignature;
+        data.vsPath = L"Resources/Shaders/RayQuery/RQVisibility.VS.hlsl";
+        data.psPath = L"Resources/Shaders/RayQuery/RQVisibility.PS.hlsl";
+        // レイと同じく裏面も描く
+        data.drawMode = DrawModel::None;
+        data.blendMode = { BlendMode::kBlendModeNone };
+        data.isDepthEnable = true;
+        data.depthFunc = D3D12_COMPARISON_FUNC_LESS;
+        data.numRenderTargets = 1;
+        data.rtvFormats = { DXGI_FORMAT_R32G32_UINT };
+        RegisterPSO(RayQueryPsoName::kVisibility, data, &rootSigBuilder, &inputLayoutBuilder);
     }
 
     // マテリアルごとのDispatch引数をGPUで作るため、Dispatchだけを行うコマンドシグネチャ

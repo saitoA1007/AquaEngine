@@ -14,6 +14,7 @@ class ClearUIManager;
 class PauseUIManager;
 class EnterMovieUIManager;
 class OptionUIManager;
+class ScreenFadeUIManager;
 
 // タイトル
 class TitlePhase : public IScenePhase {
@@ -33,6 +34,9 @@ private:
     TitleUIManager* titleUIManager_ = nullptr;
 
     Player* player_ = nullptr;
+
+    // タイトルBGM
+    uint32_t titleBgmSH_ = 0;
 };
 
 // チュートリアル
@@ -65,6 +69,9 @@ private:
     EnterMovieUIManager* enterMovieUIManager_ = nullptr;
     // ボスの名前を表示したか
     bool isPlayBossName_ = false;
+
+    // タイトルBGM(ムービーに入るまで鳴らす)
+    uint32_t titleBgmSH_ = 0;
 };
 
 // プレイ
@@ -94,6 +101,9 @@ private:
 
     // プレイ時間を計測
     Timer playTimer_;
+
+    // ゲームBGM
+    uint32_t gameBgmSH_ = 0;
 };
 
 // ポーズシーン
@@ -135,6 +145,41 @@ private:
 
 };
 
+// 撃破ムービー
+class ClearMoviePhase : public IScenePhase {
+public:
+    // ムービーの段階
+    enum class Step {
+        kFadeIn,  // 白で画面を覆う
+        kMovie,   // 撃破ムービーを流す
+    };
+
+public:
+    ClearMoviePhase(PhaseCommonData& commonData, Player* player, BossEnemy* bossEnemy, PlayUIManager* playUIManager,
+        CameraController* cameraController, ScreenFadeUIManager* screenFadeUIManager);
+    ~ClearMoviePhase() = default;
+
+    void Enter() override;
+
+    void Update() override;
+
+    void Exit() override;
+
+private:
+    Player* player_ = nullptr;
+    BossEnemy* bossEnemy_ = nullptr;
+    PlayUIManager* playUIManager_ = nullptr;
+    CameraController* cameraController_ = nullptr;
+
+    // 画面遷移用の白いスプライト
+    ScreenFadeUIManager* screenFadeUIManager_ = nullptr;
+
+    Step step_ = Step::kFadeIn;
+
+    // クリア時の音
+    uint32_t fanfareSH_ = 0;
+};
+
 // クリア
 class ClearPhase : public IScenePhase {
 public:
@@ -150,7 +195,8 @@ public:
 private:
     ClearUIManager* clearUIManager_ = nullptr;
 
-
+    // 戻る時の音
+    uint32_t backSH_ = 0;
 };
 
 // オプション

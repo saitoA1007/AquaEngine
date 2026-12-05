@@ -1,6 +1,7 @@
 #ifndef RQ_COMMON_HLSLI
 #define RQ_COMMON_HLSLI
 #include "../LightElement.hlsli"
+#include "RQIceSpectrum.hlsli"
 
 // マテリアルの種類
 #define RQ_MATERIAL_DEFAULT 0
@@ -18,8 +19,49 @@
 
 // 氷が落とす影の濃さ
 static const float ICE_SHADOW_DENSITY = 0.25f;
-// 氷のBeer-Lambert則の吸収係数
-static const float3 ICE_ABSORPTION_COEFF = float3(0.80f, 0.25f, 0.04f);
+// ------------------------------------------------------------
+// 氷の吸収スペクトル
+// ------------------------------------------------------------
+
+static const float ICE_ABSORPTION_SPECTRUM[ICE_SPECTRUM_COUNT] = { ICE_ABSORPTION_SPECTRUM_VALUES };
+static const float ICE_ABSORPTION_SPECTRUM_SCALE = ICE_ABSORPTION_SPECTRUM_SCALE_VALUE;
+static const float ICE_SPECTRAL_SAMPLE_SIGMA[ICE_SPECTRAL_SAMPLE_COUNT] = { ICE_SPECTRAL_SAMPLE_SIGMA_VALUES };
+static const float3 ICE_SPECTRAL_SAMPLE_WEIGHT[ICE_SPECTRAL_SAMPLE_COUNT] = { ICE_SPECTRAL_SAMPLE_WEIGHT_VALUES };
+
+// 波長(nm)での氷の吸収係数(1/ワールド単位)
+float IceAbsorptionAtWavelength(float lambda)
+{
+    float f = clamp((lambda - ICE_SPECTRUM_LAMBDA_MIN) / ICE_SPECTRUM_LAMBDA_STEP, 0.0f, float(ICE_SPECTRUM_COUNT - 1));
+    uint i = min(uint(f), uint(ICE_SPECTRUM_COUNT - 2));
+    float t = f - float(i);
+    return lerp(ICE_ABSORPTION_SPECTRUM[i], ICE_ABSORPTION_SPECTRUM[i + 1], t) * ICE_ABSORPTION_SPECTRUM_SCALE;
+}
+
+// 氷の中を距離distanceだけ進んだ白色光のRGB透過率
+float3 IceSpectralTransmittance(float absorpScale, float distance)
+{
+    float3 t = float3(0.0f, 0.0f, 0.0f);
+    [unroll]
+    for (int i = 0; i < ICE_SPECTRAL_SAMPLE_COUNT; ++i)
+    {
+        t += ICE_SPECTRAL_SAMPLE_WEIGHT[i] * exp(-ICE_SPECTRAL_SAMPLE_SIGMA[i] * ICE_ABSORPTION_SPECTRUM_SCALE * absorpScale * distance);
+    }
+    return t;
+}
+
+// 以前のRGBでの吸収係数
+static const float3 ICE_ABSORPTION_RGB_LEGACY = float3(ICE_ABSORPTION_RGB_LEGACY_VALUES);
+
+// 氷の透過率。
+float3 IceTransmittance(bool legacyRgb, float absorpScale, float distance)
+{
+    if (legacyRgb)
+    {
+        return BeerLambert(ICE_ABSORPTION_RGB_LEGACY * absorpScale, distance);
+    }
+    return IceSpectralTransmittance(absorpScale, distance);
+}
+
 // 影の中の氷にかける色
 static const float3 ICE_SHADOW_TINT = float3(0.80f, 0.87f, 1.00f);
 
@@ -85,6 +127,28 @@ struct RQIndices
     // テクスチャのLOD
     uint texLodEnabled;     // LODを計算するか
     float texLodBias;       // ミップレベルに足す値
+
+    // コースティクス
+    uint causticEnabled;          // コースティクスを使用するか
+    uint causticBounds;           // 氷のライト空間での範囲
+    uint causticAccum;            // ピクセルごとに着地したフォトンの量
+    uint causticOutput;           // 密度推定後の照度
+    uint causticCoarseResolution; // 範囲を探すフォトンの縦横の本数
+    uint causticPhotonResolution; // 氷の範囲へ撃つフォトンの縦横の本数
+    float causticEmitRange;       // 氷を探す範囲の半径
+    uint causticGatherRadius;     // フォトンを集めるピクセルの半径
+    float causticIntensity;       // 明るさ
+    float causticIceShadowDensity;// コースティクス使用時の氷の影の濃さ
+    uint causticDebugView;        // コースティクスだけを表示するか
+    uint causticSpectral;         // フォトンに波長を持たせて分光させるか
+    float causticDispersion;      // 屈折率の波長依存の倍率。1で実際の氷
+
+    // 氷の吸収
+    float iceAbsorptionStrength; // 吸収係数の倍率
+
+    // Visibility Buffer
+    uint visibility;         // ラスタライズしたインスタンス番号+1とプリミティブ番号
+    uint visibilityInstance; // ラスタライズ中のTLASのインスタンス番号
 };
 
 // 1次レイのヒット情報
@@ -195,13 +259,20 @@ struct IceMaterialData
     float bubbleHighlight;
     float rimIntensity;
     float rimPower;
-    float1 padding1;
+    uint legacyRgbAbsorption; // 1なら吸収を以前のRGBで計算する(比較用)
 
     float4 rimColor;
 };
 
 // ルート引数
 ConstantBuffer<RQIndices> gIndices : register(b2);
+
+// 氷の吸収係数に掛ける倍率。粗い氷ほど弱く、全体の強さはSceneノードで調整する
+float IceAbsorptionScale(float roughness)
+{
+    return (1.0f - roughness * 0.6f) * gIndices.iceAbsorptionStrength;
+}
+
 ConstantBuffer<Camera> gCamera : register(b0);
 cbuffer LightGroup : register(b1)
 {
@@ -232,6 +303,10 @@ RWStructuredBuffer<RQAOSample> GetAOHistoryCurrent() { return ResourceDescriptor
 RWStructuredBuffer<RQAOSample> GetAOHistoryPrevious() { return ResourceDescriptorHeap[gIndices.aoHistoryPrevious]; }
 RWStructuredBuffer<float> GetAOOutput() { return ResourceDescriptorHeap[gIndices.aoOutput]; }
 RWStructuredBuffer<RQPrevCamera> GetPrevCamera() { return ResourceDescriptorHeap[gIndices.prevCamera]; }
+RWStructuredBuffer<int> GetCausticBounds() { return ResourceDescriptorHeap[gIndices.causticBounds]; }
+RWStructuredBuffer<uint> GetCausticAccum() { return ResourceDescriptorHeap[gIndices.causticAccum]; }
+RWStructuredBuffer<float4> GetCausticOutput() { return ResourceDescriptorHeap[gIndices.causticOutput]; }
+Texture2D<uint2> GetVisibility() { return ResourceDescriptorHeap[gIndices.visibility]; }
 
 Texture2D<float4> GetTexture(uint index)
 {
@@ -281,6 +356,39 @@ float3x4 LoadObjectToWorld(uint instanceIndex)
     float4 r1 = asfloat(gInstanceDescs.Load4(base + 16));
     float4 r2 = asfloat(gInstanceDescs.Load4(base + 32));
     return float3x4(r0, r1, r2);
+}
+
+// インスタンス情報からInstanceIDを読む
+uint LoadInstanceID(uint instanceIndex)
+{
+    return gInstanceDescs.Load(instanceIndex * 64 + 48) & 0x00FFFFFF;
+}
+
+// インスタンス情報からヒットグループ番号を読む
+uint LoadHitGroupIndex(uint instanceIndex)
+{
+    return gInstanceDescs.Load(instanceIndex * 64 + 52) & 0x00FFFFFF;
+}
+
+// インスタンス情報からインスタンスマスクを読む
+uint LoadInstanceMask(uint instanceIndex)
+{
+    return gInstanceDescs.Load(instanceIndex * 64 + 48) >> 24;
+}
+
+// 光を透過する氷か
+bool IsTransmissiveIce(RQHit hit, uint material)
+{
+    return material == RQ_MATERIAL_ICE && (LoadInstanceMask(hit.instanceIndex) & RAY_MASK_ICE) != 0;
+}
+
+// インデックスバッファの位置から、頂点のオブジェクト空間の位置を読む
+float3 LoadVertexPosition(BufferRef ref, uint indexPosition)
+{
+    ByteAddressBuffer indexBuffer = GetBuffer(ref.indexHandle);
+    ByteAddressBuffer vertexBuffer = GetBuffer(ref.vertexHandle);
+    uint index = indexBuffer.Load<uint>((indexPosition + ref.indexOffset) * 4) + ref.vertexOffset;
+    return vertexBuffer.Load<float3>(index * VERTEX_STRIDE);
 }
 
 // ============================================================
@@ -347,6 +455,12 @@ bool ShadowRayHit(float3 origin, float3 direction, uint rayMask)
     return q.CommittedStatus() == COMMITTED_TRIANGLE_HIT;
 }
 
+// 氷が落とす影の濃さ。コースティクス使用時は透過光をフォトンが運ぶので濃くする
+float IceShadowDensity()
+{
+    return gIndices.causticEnabled != 0 ? gIndices.causticIceShadowDensity : ICE_SHADOW_DENSITY;
+}
+
 // 遮蔽物の種類を区別して影の透過率を求める
 float ComputeShadowFactor(float3 origin, float3 direction)
 {
@@ -358,7 +472,7 @@ float ComputeShadowFactor(float3 origin, float3 direction)
     // 氷は光を透過するため、薄い影に
     if (ShadowRayHit(origin, direction, RAY_MASK_ICE))
     {
-        return 1.0f - ICE_SHADOW_DENSITY;
+        return 1.0f - IceShadowDensity();
     }
     return 1.0f;
 }
@@ -785,12 +899,17 @@ LiteResult ShadeLiteIce(SurfaceHit s, RQHit hit, float3 rayDir, float coneWidth)
     }
     float3 worldNormal = normalize(mul((float3x3) s.objectToWorld, localNormal));
     float3 V = normalize(gCamera.worldPosition.xyz - s.worldPosition);
-    if (dot(worldNormal, V) < 0.0f) { worldNormal = -worldNormal; }
 
-    // 裏面確認
-    bool entering = dot(rayDir, worldNormal) < 0.0f;
-    float3 N = entering ? worldNormal : -worldNormal;
+    // 氷に入るか出るかは、外向きの面の法線で判定する。カメラ側へ向け直した法線では、出る面も入る面と判定されてしまう
+    float3 Ng = FetchGeometricNormalWorld(s.ref, hit.primitiveIndex, s.objectToWorld);
+    if (dot(Ng, ObjectNormalToWorld(s.vtx.normal, s.objectToWorld)) < 0.0f) { Ng = -Ng; }
+    bool entering = dot(rayDir, Ng) < 0.0f;
+    // 屈折と反射には、レイと向かい合う向きの法線を使う
+    float3 N = dot(rayDir, worldNormal) < 0.0f ? worldNormal : -worldNormal;
     float eta = entering ? (1.0f / material.ior) : material.ior;
+
+    // ハイライトとリムライトとSSSは、DXR版の見た目に合わせてカメラ側へ向け直した法線を使う
+    if (dot(worldNormal, V) < 0.0f) { worldNormal = -worldNormal; }
 
     float3 iceColor = material.color.rgb * SampleTexture(material.textureHandle, uv, lod).rgb;
 
@@ -804,8 +923,8 @@ LiteResult ShadeLiteIce(SurfaceHit s, RQHit hit, float3 rayDir, float coneWidth)
     float3 transmittance = float3(1.0f, 1.0f, 1.0f);
     if (!entering)
     {
-        float absorpScale = 1.0f - material.roughness * 0.6f;
-        transmittance = BeerLambert(ICE_ABSORPTION_COEFF * absorpScale, hitT);
+        float absorpScale = IceAbsorptionScale(material.roughness);
+        transmittance = IceTransmittance(material.legacyRgbAbsorption != 0, absorpScale, hitT);
     }
 
     float3 L = normalize(-gDirectionalLight.direction);
@@ -816,26 +935,26 @@ LiteResult ShadeLiteIce(SurfaceHit s, RQHit hit, float3 rayDir, float coneWidth)
     if (length(refracted) < 0.001f)
     {
         // 全反射
-        r.weight = transmittance;
+        r.weight = float3(1, 1, 1);
         r.nextDir = reflectDir;
     }
     else if (F <= 0.5f)
     {
         r.emitted = F * SampleEnvironment(reflectDir);
-        r.weight = (1.0f - F) * transmittance * iceColor;
+        r.weight = (1.0f - F) * iceColor;
         r.nextDir = refracted;
     }
     else
     {
-        r.emitted = (1.0f - F) * SampleEnvironment(refracted) * transmittance * iceColor;
+        r.emitted = (1.0f - F) * SampleEnvironment(refracted) * iceColor;
         r.weight = F.xxx;
         r.nextDir = reflectDir;
     }
 
     // 近似SSS
-    if (entering && material.roughness > 0.01f)
+    if (material.roughness > 0.01f && dot(rayDir, worldNormal) < 0.0f)
     {
-        r.emitted += IceFakeSSS(N, L, rayDir, lightColor, material.roughness * 0.4f) * (1.0f - F);
+        r.emitted += IceFakeSSS(worldNormal, L, rayDir, lightColor, material.roughness * 0.4f) * (1.0f - F);
     }
     // 鏡面ハイライト
     if (gDirectionalLight.active)
@@ -845,6 +964,10 @@ LiteResult ShadeLiteIce(SurfaceHit s, RQHit hit, float3 rayDir, float coneWidth)
     // リムライト
     float rimFactor = pow(1.0f - saturate(dot(worldNormal, V)), material.rimPower);
     r.emitted += material.rimColor.rgb * rimFactor * material.rimIntensity * gDirectionalLight.intensity;
+
+    // 氷の中を通ってきた分は、この面で加わる光にも先から来る光にも同じだけ吸収が掛かる
+    r.emitted *= transmittance;
+    r.weight *= transmittance;
     return r;
 }
 
@@ -912,6 +1035,145 @@ bool FetchShadePixel(uint threadIndex, uint materialType, out uint2 pixel, out R
     pixel = uint2(packed & 0xFFFF, packed >> 16);
     hit = GetHitBuffer()[pixel.y * gIndices.width + pixel.x];
     return true;
+}
+
+// ============================================================
+// フォトンによるコースティクス
+// ============================================================
+
+// フォトンを撃ち出す面の、カメラからライト側への距離
+static const float CAUSTIC_EMIT_DISTANCE = 500.0f;
+// 1本のフォトンが氷を出入りする回数の上限
+static const int CAUSTIC_MAX_BOUNCES = 8;
+// フォトンの量を整数で加算するための倍率
+static const float CAUSTIC_FIXED_SCALE = 4096.0f;
+// 範囲が見つからなかったときの印
+static const int CAUSTIC_BOUNDS_EMPTY = 0x7FFFFFFF;
+
+// フォトンを撃ち出す面の座標系
+struct CausticFrame
+{
+    float3 dir;    // 光の進む向き
+    float3 T;      // 面の横方向
+    float3 B;      // 面の縦方向
+    float3 center; // 面の中心
+};
+
+CausticFrame MakeCausticFrame()
+{
+    CausticFrame f;
+    f.dir = normalize(gDirectionalLight.direction);
+    float3 up = abs(f.dir.y) < 0.999f ? float3(0, 1, 0) : float3(1, 0, 0);
+    f.T = normalize(cross(up, f.dir));
+    f.B = cross(f.dir, f.T);
+    // カメラからライト側へ離した位置を中心にする
+    f.center = gCamera.worldPosition.xyz - f.dir * CAUSTIC_EMIT_DISTANCE;
+    return f;
+}
+
+// 範囲探索用のフォトンの間隔
+float CausticCoarseCellSize()
+{
+    return 2.0f * gIndices.causticEmitRange / float(gIndices.causticCoarseResolution);
+}
+
+// 氷の範囲(面上の座標)。氷が無ければfalse
+bool LoadCausticRect(out float2 rectMin, out float2 rectSize)
+{
+    RWStructuredBuffer<int> bounds = GetCausticBounds();
+    int4 b = int4(bounds[0], bounds[1], bounds[2], bounds[3]);
+    rectMin = float2(0, 0);
+    rectSize = float2(0, 0);
+    if (b.x > b.z || b.y > b.w)
+    {
+        return false;
+    }
+    // 粗いフォトンの間をすり抜けた分を含めるため、1つ外側まで広げる
+    float cell = CausticCoarseCellSize();
+    rectMin = float2(b.xy - 1) * cell - gIndices.causticEmitRange;
+    rectSize = float2(b.zw - b.xy + 3) * cell;
+    return true;
+}
+
+// 1本のフォトンが受け持つ面積
+float CausticPhotonArea(float2 rectSize)
+{
+    float n = float(gIndices.causticPhotonResolution);
+    return rectSize.x * rectSize.y / (n * n);
+}
+
+// ------------------------------------------------------------
+// 分光フォトン
+// ------------------------------------------------------------
+
+// フォトンに持たせる波長の範囲
+static const float SPECTRAL_LAMBDA_MIN = 380.0f;
+static const float SPECTRAL_LAMBDA_MAX = 720.0f;
+// 氷の屈折率のCauchy係数B
+static const float ICE_CAUCHY_B = 0.0032f;
+// マテリアルのiorを当てはめる基準の波長
+static const float ICE_IOR_REFERENCE_UM = 0.5893f;
+// 一様な波長で平均したSpectralToRGBが(1,1,1)になるための正規化
+static const float3 SPECTRAL_RGB_NORMALIZE = float3(1.0f / 0.51774f, 1.0f / 0.33953f, 1.0f / 0.32147f);
+
+float SpectralLobe(float x, float mean, float invSigmaLow, float invSigmaHigh)
+{
+    float t = (x - mean) * (x < mean ? invSigmaLow : invSigmaHigh);
+    return exp(-0.5f * t * t);
+}
+
+// CIE1931等色関数の解析近似
+float3 WavelengthToXYZ(float lambda)
+{
+    float x = 0.362f * SpectralLobe(lambda, 442.0f, 0.0624f, 0.0374f)
+            + 1.056f * SpectralLobe(lambda, 599.8f, 0.0264f, 0.0323f)
+            - 0.065f * SpectralLobe(lambda, 501.1f, 0.0490f, 0.0382f);
+    float y = 0.821f * SpectralLobe(lambda, 568.8f, 0.0213f, 0.0247f)
+            + 0.286f * SpectralLobe(lambda, 530.9f, 0.0613f, 0.0322f);
+    float z = 1.217f * SpectralLobe(lambda, 437.0f, 0.0845f, 0.0278f)
+            + 0.681f * SpectralLobe(lambda, 459.0f, 0.0385f, 0.0725f);
+    return float3(x, y, z);
+}
+
+// 単一波長の光をリニアsRGBへ。sRGBの外の色は負の成分を捨てる
+float3 SpectralToRGB(float lambda)
+{
+    float3 xyz = WavelengthToXYZ(lambda);
+    float3 rgb = float3(
+        dot(float3(3.2404542f, -1.5371385f, -0.4985314f), xyz),
+        dot(float3(-0.9692660f, 1.8760108f, 0.0415560f), xyz),
+        dot(float3(0.0556434f, -0.2040259f, 1.0572252f), xyz));
+    return max(rgb, 0.0f) * SPECTRAL_RGB_NORMALIZE;
+}
+
+// RGBで与えられた値を、その波長での値に直す
+float RGBAtWavelength(float3 value, float lambda)
+{
+    float3 w = SpectralToRGB(lambda);
+    float sum = w.r + w.g + w.b;
+    if (sum < 1e-5f)
+    {
+        // 範囲の端では最も近い色を使う
+        return lambda < 500.0f ? value.b : value.r;
+    }
+    return dot(w, value) / sum;
+}
+
+// 波長での氷の屈折率。iorはマテリアルの値で、dispersionは波長依存の倍率
+float IceIORAtWavelength(float ior, float lambda, float dispersion)
+{
+    float um = lambda * 1e-3f;
+    return ior + dispersion * ICE_CAUCHY_B * (1.0f / (um * um) - 1.0f / (ICE_IOR_REFERENCE_UM * ICE_IOR_REFERENCE_UM));
+}
+
+// 密度推定済みのコースティクスの照度
+float3 GetCaustic(uint2 pixel)
+{
+    if (gIndices.causticEnabled == 0)
+    {
+        return float3(0, 0, 0);
+    }
+    return GetCausticOutput()[pixel.y * gIndices.width + pixel.x].rgb;
 }
 
 #endif

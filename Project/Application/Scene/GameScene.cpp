@@ -23,6 +23,7 @@ using namespace GameEngine;
 #include "Application/UI/Managers/PauseUIManager.h"
 #include "Application/UI/Managers/EnterMovieUIManager.h"
 #include "Application/UI/Managers/OptionUIManager.h"
+#include "Application/UI/Managers/ScreenFadeUIManager.h"
 #include "AudioManager.h"
 
 GameScene::~GameScene() {
@@ -61,8 +62,13 @@ GameScene::GameScene() {
 	windModel->SetDefaultColor({ 1.0f,1.0f,1.0f,1.0f });
 	auto* rushModel = modelManager_->GetNameByModel("rushWave.obj");
 	rushModel->SetDefaultIsEnableLight(false);
+	// 氷柱の中に入れる回復用のハート
+	auto* heartModel = modelManager_->GetNameByModel("heart.gltf");
+	heartModel->SetDefaultIsEnableLight(true);
 	auto* bossRangedAttackManager = gameObjectManager_->AddObject<BossRangedAttackManager>(gameObjectManager_, iceFallModel, iceFallFractureModel,
-		textureManager_, windModel, rushModel);
+		textureManager_, windModel, rushModel, heartModel);
+	// プレイヤーのHpが減っている時にハートを入れる
+	bossRangedAttackManager->SetPlayer(player);
 
 	// 敵
 	auto* enemyModel = modelManager_->GetNameByModel("BossBird.gltf");
@@ -104,6 +110,8 @@ GameScene::GameScene() {
 	auto* enterMovieUIManager = gameObjectManager_->AddObject<EnterMovieUIManager>(fontManager_, textureManager_);
 	// オプションのUI
 	auto* optionUIManager = gameObjectManager_->AddObject<OptionUIManager>(textureManager_, fontManager_);
+	// 画面遷移用の白いスプライト
+	auto* screenFadeUIManager = gameObjectManager_->AddObject<ScreenFadeUIManager>();
 
 	// 遷移する用のテクスチャを設定
 	Dissolve* dissolve = postEffectManager_->GetPostEffect<Dissolve>("Dissolve");
@@ -111,7 +119,7 @@ GameScene::GameScene() {
 
 	// シーンフェーズを管理
 	gameObjectManager_->AddObject<GamePhaseManager>(inputCommand_, player, bossEnemy, titleUIManager, playUIManager, gameOverUIManager, clearUIManager,
-		pauseUIManager, cameraController_, dissolve, stageManager, enterMovieUIManager, optionUIManager);
+		pauseUIManager, cameraController_, dissolve, stageManager, enterMovieUIManager, optionUIManager, screenFadeUIManager);
 
 	// ライトを設定
 	auto* light = renderQueue_->GetLightManager();
@@ -135,6 +143,8 @@ void GameScene::Update() {
 	ImGui::Begin("test");
 	ImGui::DragFloat("LightIntensity", &light->directionalLight_->directionalLightData_.intensity, 0.01f);
 	ImGui::ColorEdit3("LightIntensity", &light->directionalLight_->directionalLightData_.color.x);
+	ImGui::DragFloat3("LightDir", &light->directionalLight_->directionalLightData_.direction.x,0.1f);
+	light->directionalLight_->directionalLightData_.direction.Normalize();
 	ImGui::End();
 #endif
 }

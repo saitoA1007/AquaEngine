@@ -192,6 +192,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Application\Enemy\BossAnimator.cpp" />
     <ClCompile Include="Application\Enemy\BossEnemy.cpp" />
     <ClCompile Include="Application\Enemy\BossRangedAttackManager.cpp" />
+    <ClCompile Include="Application\Enemy\RangedAttack\HealingHeart.cpp" />
     <ClCompile Include="Application\Enemy\RangedAttack\IceFall.cpp" />
     <ClCompile Include="Application\Enemy\RangedAttack\WindAttack.cpp" />
     <ClCompile Include="Application\Enemy\State\BossStateBattle.cpp" />
@@ -213,6 +214,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </ClCompile>
     <ClCompile Include="Application\Scene\TestScene.cpp" />
     <ClCompile Include="Application\Scene\AODemoScene.cpp" />
+    <ClCompile Include="Application\Scene\LightingDemoScene.cpp" />
     <ClCompile Include="Application\Scene\Transition\Fade.cpp" />
     <ClCompile Include="Application\Stage\BgIceRock.cpp" />
     <ClCompile Include="Application\Stage\BgRockField.cpp" />
@@ -223,6 +225,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Application\UI\Effects\LockOnUI.cpp" />
     <ClCompile Include="Application\UI\Managers\ClearUIManager.cpp" />
     <ClCompile Include="Application\UI\Managers\GameOverUIManager.cpp" />
+    <ClCompile Include="Application\UI\Managers\ScreenFadeUIManager.cpp" />
     <ClCompile Include="Application\UI\Managers\EnterMovieUIManager.cpp" />
     <ClCompile Include="Application\UI\Widgets\ArrowUI.cpp" />
     <ClCompile Include="Application\UI\Widgets\HpBarUI.cpp" />
@@ -365,6 +368,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="EngineSource\Core\FPSCounter.cpp" />
     <ClCompile Include="EngineSource\Graphics\Core\ResourceGarbageCollector.cpp" />
     <ClCompile Include="EngineSource\Graphics\Debug\PixCapture.cpp" />
+    <ClCompile Include="EngineSource\Graphics\Debug\GpuProfiler.cpp" />
     <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectData.cpp" />
     <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectGraphLoader.cpp" />
     <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectGraphSerializer.cpp">
@@ -628,6 +632,32 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ForcedIncludeFiles>
     </ClCompile>
+    <ClCompile Include="Externals\imgui\implot.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Development|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Development|x64'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="Externals\imgui\implot_items.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Development|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Development|x64'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ForcedIncludeFiles>
+    </ClCompile>
     <ClCompile Include="main.cpp">
       <Optimization Condition="'$(Configuration)|$(Platform)'=='Development|x64'">MaxSpeed</Optimization>
     </ClCompile>
@@ -647,6 +677,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Application\Enemy\BossEnemy.h" />
     <ClInclude Include="Application\Enemy\BossRangedAttackManager.h" />
     <ClInclude Include="Application\Enemy\IBossState.h" />
+    <ClInclude Include="Application\Enemy\RangedAttack\HealingHeart.h" />
     <ClInclude Include="Application\Enemy\RangedAttack\IceFall.h" />
     <ClInclude Include="Application\Enemy\RangedAttack\WindAttack.h" />
     <ClInclude Include="Application\Enemy\State\BossStateBattle.h" />
@@ -669,6 +700,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Application\Scene\Register\SetUpScenes.h" />
     <ClInclude Include="Application\Scene\TestScene.h" />
     <ClInclude Include="Application\Scene\AODemoScene.h" />
+    <ClInclude Include="Application\Scene\LightingDemoScene.h" />
     <ClInclude Include="Application\Scene\Transition\Fade.h" />
     <ClInclude Include="Application\Stage\BgIceRock.h" />
     <ClInclude Include="Application\Stage\BgRockField.h" />
@@ -679,6 +711,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Application\UI\Effects\LockOnUI.h" />
     <ClInclude Include="Application\UI\Managers\ClearUIManager.h" />
     <ClInclude Include="Application\UI\Managers\GameOverUIManager.h" />
+    <ClInclude Include="Application\UI\Managers\ScreenFadeUIManager.h" />
     <ClInclude Include="Application\UI\Managers\EnterMovieUIManager.h" />
     <ClInclude Include="Application\UI\Widgets\ArrowUI.h" />
     <ClInclude Include="Application\UI\Widgets\HpBarUI.h" />
@@ -833,6 +866,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="EngineSource\Graphics\DirectX\FrameContext.h" />
     <ClInclude Include="EngineSource\Graphics\Debug\DebugName.h" />
     <ClInclude Include="EngineSource\Graphics\Debug\PixCapture.h" />
+    <ClInclude Include="EngineSource\Graphics\Debug\GpuProfiler.h" />
     <ClInclude Include="EngineSource\Graphics\Debug\PixMarker.h" />
     <ClInclude Include="EngineSource\Graphics\PostProcess\IPostEffect.h" />
     <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectGraphFormat.h" />
@@ -845,6 +879,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="EngineSource\Graphics\PSO\Core\RayQueryPipeline.h" />
     <ClInclude Include="EngineSource\Graphics\Core\RtaoSettings.h" />
     <ClInclude Include="EngineSource\Graphics\Core\TextureLodSettings.h" />
+    <ClInclude Include="EngineSource\Graphics\Core\CausticSettings.h" />
+    <ClInclude Include="EngineSource\Graphics\Core\IceAbsorptionSettings.h" />
     <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\ShaderRecord.h" />
     <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\ShaderTable.h" />
     <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\ShaderTableBuilder.h" />
@@ -916,6 +952,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="EngineSource\Graphics\DirectX\DXViewportState.h" />
     <ClInclude Include="EngineSource\Graphics\DirectX\Memory\DsvManager.h" />
     <ClInclude Include="EngineSource\Graphics\RenderPass\RenderTexture.h" />
+    <ClInclude Include="EngineSource\Graphics\RenderPass\RenderFormat.h" />
     <ClInclude Include="EngineSource\Graphics\RenderPass\RenderTextureManager.h" />
     <ClInclude Include="EngineSource\Graphics\DirectX\Memory\RtvManager.h" />
     <ClInclude Include="EngineSource\Graphics\DirectX\Memory\SrvManager.h" />
@@ -974,6 +1011,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Externals\imgui\imgui_internal.h" />
     <ClInclude Include="Externals\imgui\imgui_node_editor.h" />
     <ClInclude Include="Externals\imgui\imgui_node_editor_internal.h" />
+    <ClInclude Include="Externals\imgui\implot.h" />
+    <ClInclude Include="Externals\imgui\implot_internal.h" />
     <ClInclude Include="Externals\imgui\imstb_rectpack.h" />
     <ClInclude Include="Externals\imgui\imstb_textedit.h" />
     <ClInclude Include="Externals\imgui\imstb_truetype.h" />

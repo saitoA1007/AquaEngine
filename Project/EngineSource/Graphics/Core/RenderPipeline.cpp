@@ -5,6 +5,7 @@
 #include "ResourceGarbageCollector.h"
 #include "Debug/PixMarker.h"
 #include "Debug/PixCapture.h"
+#include "Debug/GpuProfiler.h"
 using namespace GameEngine;
 
 void RenderPipeline::Initialize(GraphicsDevice* graphicsDevice, SceneRenderManager* sceneRenderManager, PostEffectManager* postEffectManager, RenderPassController* renderPassController) {
@@ -32,6 +33,9 @@ void RenderPipeline::BeginFrame() {
     // PIXのプログラマブルキャプチャが予約されていればここで開始する
     PixCapture::GetInstance().BeginFrame();
 
+    // GPU時間の計測を始める
+    GpuProfiler::GetInstance().BeginFrame(graphicsDevice_->GetCommandList());
+
     // PIX上でこのフレーム全体を括るイベントを開始
     PixBeginEvent(graphicsDevice_->GetCommandList(), PixColor::Frame, "Frame");
 
@@ -50,15 +54,19 @@ void RenderPipeline::EndFrame(ImGuiManager* imGuiManager) {
 
     {
         PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::Scene, "SceneRender");
+        ScopedGpuTimer gpuTimer(graphicsDevice_->GetCommandList(), "Scene");
         // ポストエフェクトグラフのSceneノードで調整したシーン描画の設定を渡す
         sceneRenderManager_->SetRtaoSettings(postEffectManager_->GetGraph().sceneRtao);
         sceneRenderManager_->SetTextureLodSettings(postEffectManager_->GetGraph().sceneTextureLod);
+        sceneRenderManager_->SetCausticSettings(postEffectManager_->GetGraph().sceneCaustic);
+        sceneRenderManager_->SetIceAbsorptionSettings(postEffectManager_->GetGraph().sceneIceAbsorption);
         // シーン描画を実行
         sceneRenderManager_->Execute();
     }
 
     {
         PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::PostEffect, "PostEffect");
+        ScopedGpuTimer gpuTimer(graphicsDevice_->GetCommandList(), "PostEffect");
         // ポストエフェクトを実行
         postEffectManager_->Execute();
     }
@@ -68,6 +76,7 @@ void RenderPipeline::EndFrame(ImGuiManager* imGuiManager) {
 
     {
         PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::Present, "PresentPass");
+        ScopedGpuTimer gpuTimer(graphicsDevice_->GetCommandList(), "Present");
 
         /// 最終結果を描画する
         // バックバッファをレンダーターゲットに遷移
@@ -86,6 +95,7 @@ void RenderPipeline::EndFrame(ImGuiManager* imGuiManager) {
 #ifdef USE_IMGUI
         {
             PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::UI, "ImGui");
+            ScopedGpuTimer imguiTimer(graphicsDevice_->GetCommandList(), "ImGui");
             // ImGuiを描画
             imGuiManager->Draw();
         }
@@ -100,6 +110,9 @@ void RenderPipeline::EndFrame(ImGuiManager* imGuiManager) {
 
     // フレーム全体のPIXイベントを閉じる
     PixEndEvent(graphicsDevice_->GetCommandList());
+
+    // GPU時間の計測を終え、結果を読み戻す
+    GpuProfiler::GetInstance().EndFrame(graphicsDevice_->GetCommandList());
 
     // このフレームでCPUが書き込んだ定数バッファなどをGPU側へ転送するコマンドを取得
     ID3D12CommandList* uploadCommandList = graphicsDevice_->RecordUploads();

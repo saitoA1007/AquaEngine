@@ -52,7 +52,7 @@ Wall::Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, GameEngin
 	underWallModelComponent_.SetHitGroup(1);
 
 	// 地面の位置を設定
-	destructObject_.SetGroundHeight(floorPosY_);
+	destructObject_.SetGroundHeight(floorPosY_);		
 }
 
 void Wall::SetParameter(const Transform& transform) {

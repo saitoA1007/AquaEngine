@@ -12,6 +12,8 @@ void ImGuiManager::Initialize([[maybe_unused]]ID3D12Device* device, [[maybe_unus
 	// ImGuiの初期化。
 	IMGUI_CHECKVERSION();
 	ImGui::CreateContext();
+	// グラフ描画用
+	ImPlot::CreateContext();
 	ImGuiIO& io = ImGui::GetIO();
 	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
 	
@@ -93,6 +95,7 @@ void ImGuiManager::Finalize() {
 	// ImGuiの終了処理
 	ImGui_ImplDX12_Shutdown();
 	ImGui_ImplWin32_Shutdown();
+	ImPlot::DestroyContext();
 	ImGui::DestroyContext();
 #endif
 }

@@ -62,6 +62,12 @@ public:
 	// 入りの演出を飛ばす
 	void SkipEnterMovie();
 
+	// 撃破ムービーを開始する
+	void StartDefeatMovie();
+
+	// 撃破ムービーが終わったか
+	bool IsDefeatMovieEnd() const { return stateCommonData_.isDefeatMovieEnd; }
+
 	// プレイヤーを設定
 	void SetPlayer(const Player* player) { player_ = player; }
 
@@ -108,6 +114,9 @@ private:
 	// 遠距離攻撃管理
 	BossRangedAttackManager* rangedAttackManager_ = nullptr;
 
+	// 音声
+	uint32_t eggClackSH_ = 0;
+	uint32_t bossDamagedSH_ = 0;
 private:
 
 	// 現在の当たり判定の半径を取得

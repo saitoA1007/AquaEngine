@@ -10,6 +10,8 @@
 #include "TLAS.h"
 #include "RtaoSettings.h"
 #include "TextureLodSettings.h"
+#include "CausticSettings.h"
+#include "IceAbsorptionSettings.h"
 
 namespace GameEngine {
 
@@ -40,6 +42,10 @@ namespace GameEngine {
 		void SetRtaoSettings(const RtaoSettings& settings) { rtaoSettings_ = settings; }
 		// テクスチャのLODの設定
 		void SetTextureLodSettings(const TextureLodSettings& settings) { textureLodSettings_ = settings; }
+		// コースティクスの設定
+		void SetCausticSettings(const CausticSettings& settings) { causticSettings_ = settings; }
+		// 氷の吸収の設定
+		void SetIceAbsorptionSettings(const IceAbsorptionSettings& settings) { iceAbsorptionSettings_ = settings; }
 
 	private:
 		ID3D12GraphicsCommandList4* commandList_ = nullptr;
@@ -79,6 +85,8 @@ namespace GameEngine {
 		std::string raytracingFinalPassName_ = "";
 		// UIを描画するパス
 		const std::string uiPassName_ = "UIPass";
+		// RayQueryの1次ヒットを求めるVisibility Bufferのパス
+		static constexpr const char* kVisibilityPassName = "RQVisibilityPass";
 
 		// 描画の有効状態
 		bool enableDrawRaytracing_ = false;
@@ -94,6 +102,10 @@ namespace GameEngine {
 		RtaoSettings rtaoSettings_;
 		// テクスチャのLODの設定
 		TextureLodSettings textureLodSettings_;
+		// コースティクスの設定
+		CausticSettings causticSettings_;
+		// 氷の吸収の設定
+		IceAbsorptionSettings iceAbsorptionSettings_;
 
 	private:
 

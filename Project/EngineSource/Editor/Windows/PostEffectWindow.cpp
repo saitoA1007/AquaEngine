@@ -4,11 +4,201 @@
 #include "PostProcess/PostEffectManager.h"
 #include "TextureManager.h"
 #include "RenderPassController.h"
+#include "Externals/imgui/implot.h"
+// シェーダーと同じ氷の吸収スペクトルの値
+#include "Resources/Shaders/RayQuery/RQIceSpectrum.hlsli"
+
+#include <algorithm>
+#include <array>
+#include <cmath>
 
 using namespace GameEngine;
 namespace ned = ax::NodeEditor;
 
 namespace {
+    // ============================================================
+    // 氷の吸収スペクトルのグラフ
+    // ============================================================
+    namespace IceSpectrum {
+        constexpr int kCount = ICE_SPECTRUM_COUNT;
+        constexpr int kSampleCount = ICE_SPECTRAL_SAMPLE_COUNT;
+        constexpr float kAbsorption[kCount] = { ICE_ABSORPTION_SPECTRUM_VALUES };
+        constexpr float kScale = ICE_ABSORPTION_SPECTRUM_SCALE_VALUE;
+        constexpr float kSampleLambda[kSampleCount] = { ICE_SPECTRAL_SAMPLE_LAMBDA_VALUES };
+        constexpr float kSampleSigma[kSampleCount] = { ICE_SPECTRAL_SAMPLE_SIGMA_VALUES };
+        constexpr float kSampleWeight[kSampleCount * 3] = { ICE_SPECTRAL_SAMPLE_WEIGHT_VALUES };
+        constexpr float kLegacy[3] = { ICE_ABSORPTION_RGB_LEGACY_VALUES };
+
+        // グラフに描く厚さの上限
+        constexpr float kMaxThickness = 10.0f;
+        constexpr int kThicknessPoints = 101;
+
+        // シェーダーのIceSpectralTransmittanceと同じ計算
+        std::array<float, 3> Transmittance(float absorpScale, float distance) {
+            std::array<float, 3> t = { 0.0f, 0.0f, 0.0f };
+            for (int i = 0; i < kSampleCount; ++i) {
+                float e = std::exp(-kSampleSigma[i] * kScale * absorpScale * distance);
+                for (int c = 0; c < 3; ++c) { t[c] += kSampleWeight[i * 3 + c] * e; }
+            }
+            return t;
+        }
+
+        // 以前のRGBでの透過率
+        std::array<float, 3> LegacyTransmittance(float absorpScale, float distance) {
+            std::array<float, 3> t;
+            for (int c = 0; c < 3; ++c) { t[c] = std::exp(-kLegacy[c] * absorpScale * distance); }
+            return t;
+        }
+
+        // リニアの色を表示用(sRGBのガンマ)に直す
+        ImVec4 ToDisplay(const std::array<float, 3>& rgb) {
+            auto g = [](float v) { return std::pow(std::clamp(v, 0.0f, 1.0f), 1.0f / 2.2f); };
+            return ImVec4(g(rgb[0]), g(rgb[1]), g(rgb[2]), 1.0f);
+        }
+
+        // サンプルの波長の見た目の色。R,G,Bへの割合を最大1に揃える
+        ImU32 SampleColor(int i) {
+            std::array<float, 3> w = { kSampleWeight[i * 3 + 0], kSampleWeight[i * 3 + 1], kSampleWeight[i * 3 + 2] };
+            float m = (std::max)({ w[0], w[1], w[2], 1e-6f });
+            for (float& v : w) { v /= m; }
+            return ImGui::ColorConvertFloat4ToU32(ToDisplay(w));
+        }
+
+        // strengthは描画に使っている吸収の強さ
+        void Draw(float strength) {
+            static float thickness = 3.0f;
+            static float roughness = 0.0f;
+
+            ImGui::TextDisabled("Graph preview only: Thickness and Roughness do not change the rendering");
+            ImGui::DragFloat("Thickness", &thickness, 0.1f, 0.0f, kMaxThickness);
+            if (ImGui::IsItemHovered()) {
+                ImGui::SetTooltip("Distance travelled inside the ice (world units)");
+            }
+            ImGui::SliderFloat("Roughness##IceAbsorption", &roughness, 0.0f, 1.0f);
+            if (ImGui::IsItemHovered()) {
+                ImGui::SetTooltip("Material roughness. Absorption is scaled by 1 - roughness * 0.6");
+            }
+            const float absorpScale = (1.0f - roughness * 0.6f) * strength;
+
+            // 透過した白色光の色
+            const std::array<float, 3> spectral = Transmittance(absorpScale, thickness);
+            const std::array<float, 3> legacy = LegacyTransmittance(absorpScale, thickness);
+            ImGui::ColorButton("##SpectralColor", ToDisplay(spectral), ImGuiColorEditFlags_NoTooltip, ImVec2(28, 16));
+            ImGui::SameLine();
+            ImGui::Text("Spectral  R %.3f  G %.3f  B %.3f", spectral[0], spectral[1], spectral[2]);
+            ImGui::ColorButton("##LegacyColor", ToDisplay(legacy), ImGuiColorEditFlags_NoTooltip, ImVec2(28, 16));
+            ImGui::SameLine();
+            ImGui::Text("RGB (old) R %.3f  G %.3f  B %.3f", legacy[0], legacy[1], legacy[2]);
+
+            static ImU32 sampleColors[kSampleCount];
+            for (int i = 0; i < kSampleCount; ++i) { sampleColors[i] = SampleColor(i); }
+
+            const float plotHeight = 180.0f;
+
+            // 波長ごとの吸収係数
+            if (ImPlot::BeginPlot("Absorption coefficient", ImVec2(-1, plotHeight), ImPlotFlags_NoMenus)) {
+                ImPlot::SetupAxes("Wavelength (nm)", "sigma (1/unit)", 0, ImPlotAxisFlags_AutoFit);
+                ImPlot::SetupAxisLimits(ImAxis_X1, 370.0, 730.0, ImPlotCond_Always);
+                ImPlot::SetupLegend(ImPlotLocation_NorthWest);
+
+                float xs[kCount];
+                float ys[kCount];
+                for (int i = 0; i < kCount; ++i) {
+                    xs[i] = ICE_SPECTRUM_LAMBDA_MIN + ICE_SPECTRUM_LAMBDA_STEP * static_cast<float>(i);
+                    ys[i] = kAbsorption[i] * kScale * absorpScale;
+                }
+                ImPlotSpec shade;
+                shade.FillColor = ImVec4(0.27f, 0.55f, 0.90f, 1.0f);
+                shade.FillAlpha = 0.15f;
+                shade.Flags = ImPlotItemFlags_NoLegend;
+                ImPlot::PlotShaded("##sigmaFill", xs, ys, kCount, 0.0, shade);
+
+                ImPlotSpec line;
+                line.LineColor = ImVec4(0.27f, 0.55f, 0.90f, 1.0f);
+                line.LineWeight = 2.0f;
+                ImPlot::PlotLine("sigma(lambda)", xs, ys, kCount, line);
+
+                // シェーダーが実際に使う16波長
+                float sx[kSampleCount];
+                float sy[kSampleCount];
+                for (int i = 0; i < kSampleCount; ++i) {
+                    sx[i] = kSampleLambda[i];
+                    sy[i] = kSampleSigma[i] * kScale * absorpScale;
+                }
+                ImPlotSpec marker;
+                marker.Marker = ImPlotMarker_Circle;
+                marker.MarkerSize = 4.0f;
+                marker.MarkerFillColors = sampleColors;
+                marker.MarkerLineColor = ImVec4(0.0f, 0.0f, 0.0f, 0.6f);
+                ImPlot::PlotScatter("Shader samples", sx, sy, kSampleCount, marker);
+                ImPlot::EndPlot();
+            }
+
+            // 選んだ厚さを通ったあとの波長ごとの透過率
+            if (ImPlot::BeginPlot("Transmittance by wavelength", ImVec2(-1, plotHeight), ImPlotFlags_NoMenus | ImPlotFlags_NoLegend)) {
+                ImPlot::SetupAxes("Wavelength (nm)", "Transmittance");
+                ImPlot::SetupAxesLimits(370.0, 730.0, 0.0, 1.05, ImPlotCond_Always);
+
+                float xs[kSampleCount];
+                float ys[kSampleCount];
+                for (int i = 0; i < kSampleCount; ++i) {
+                    xs[i] = kSampleLambda[i];
+                    ys[i] = std::exp(-kSampleSigma[i] * kScale * absorpScale * thickness);
+                }
+                ImPlotSpec bars;
+                bars.FillColors = sampleColors;
+                bars.LineColor = ImVec4(0.0f, 0.0f, 0.0f, 0.0f);
+                ImPlot::PlotBars("##lambdaBars", xs, ys, kSampleCount, 19.0, bars);
+                ImPlot::EndPlot();
+            }
+
+            // 厚さとRGBチャンネルごとの透過率。縦線をドラッグすると厚さを変えられる
+            if (ImPlot::BeginPlot("Transmittance by thickness", ImVec2(-1, plotHeight + 40.0f), ImPlotFlags_NoMenus)) {
+                ImPlot::SetupAxes("Thickness (world units)", "Transmittance");
+                ImPlot::SetupAxesLimits(0.0, kMaxThickness, 0.0, 1.05, ImPlotCond_Always);
+                ImPlot::SetupLegend(ImPlotLocation_NorthEast);
+
+                static float ds[kThicknessPoints];
+                static float spec[3][kThicknessPoints];
+                static float old[3][kThicknessPoints];
+                for (int i = 0; i < kThicknessPoints; ++i) {
+                    ds[i] = kMaxThickness * static_cast<float>(i) / static_cast<float>(kThicknessPoints - 1);
+                    std::array<float, 3> s = Transmittance(absorpScale, ds[i]);
+                    std::array<float, 3> o = LegacyTransmittance(absorpScale, ds[i]);
+                    for (int c = 0; c < 3; ++c) {
+                        spec[c][i] = s[c];
+                        old[c][i] = o[c];
+                    }
+                }
+                const ImVec4 channelColors[3] = {
+                    ImVec4(0.89f, 0.29f, 0.28f, 1.0f),
+                    ImVec4(0.20f, 0.70f, 0.25f, 1.0f),
+                    ImVec4(0.27f, 0.55f, 0.90f, 1.0f),
+                };
+                const char* spectralNames[3] = { "R spectral", "G spectral", "B spectral" };
+                const char* legacyNames[3] = { "R RGB (old)", "G RGB (old)", "B RGB (old)" };
+                for (int c = 0; c < 3; ++c) {
+                    ImPlotSpec oldLine;
+                    oldLine.LineColor = ImVec4(channelColors[c].x, channelColors[c].y, channelColors[c].z, 0.45f);
+                    oldLine.LineWeight = 1.0f;
+                    ImPlot::PlotLine(legacyNames[c], ds, old[c], kThicknessPoints, oldLine);
+
+                    ImPlotSpec newLine;
+                    newLine.LineColor = channelColors[c];
+                    newLine.LineWeight = 2.0f;
+                    ImPlot::PlotLine(spectralNames[c], ds, spec[c], kThicknessPoints, newLine);
+                }
+
+                double dragThickness = thickness;
+                if (ImPlot::DragLineX(0, &dragThickness, ImVec4(1.0f, 1.0f, 1.0f, 0.7f), 1.0f)) {
+                    thickness = static_cast<float>(std::clamp(dragThickness, 0.0, static_cast<double>(kMaxThickness)));
+                }
+                ImPlot::TagX(thickness, ImVec4(1.0f, 1.0f, 1.0f, 0.7f), "%.2f", thickness);
+                ImPlot::EndPlot();
+            }
+        }
+    }
+
     static ImTextureID ToImTex(TextureManager* tm, uint32_t handle) {
         D3D12_GPU_DESCRIPTOR_HANDLE h = tm->GetTextureSrvHandlesGPU(handle);
         return (ImTextureID)h.ptr;
@@ -165,7 +355,7 @@ void PostEffectWindow::DrawInspector(PostEffectGraph& graph) {
     ImGui::Separator();
 
     if (node->kind == PostEffectNodeKind::kScene) {
-        DrawSceneSettings(graph.sceneRtao, graph.sceneTextureLod);
+        DrawSceneSettings(graph.sceneRtao, graph.sceneTextureLod, graph.sceneCaustic, graph.sceneIceAbsorption);
         return;
     }
 
@@ -191,7 +381,7 @@ void PostEffectWindow::DrawInspector(PostEffectGraph& graph) {
     ImGui::EndDisabled();
 }
 
-void PostEffectWindow::DrawSceneSettings(RtaoSettings& rtao, TextureLodSettings& textureLod) {
+void PostEffectWindow::DrawSceneSettings(RtaoSettings& rtao, TextureLodSettings& textureLod, CausticSettings& caustic, IceAbsorptionSettings& iceAbsorption) {
     ImGui::TextDisabled("Scene render settings");
 
     ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x * 0.6f);
@@ -235,6 +425,64 @@ void PostEffectWindow::DrawSceneSettings(RtaoSettings& rtao, TextureLodSettings&
         }
         ImGui::EndDisabled();
         if (ImGui::Button("Reset Texture LOD")) { textureLod = TextureLodSettings{}; }
+    }
+
+    // フォトンによる氷のコースティクス
+    if (ImGui::CollapsingHeader("Caustics", ImGuiTreeNodeFlags_DefaultOpen)) {
+        ImGui::TextDisabled("RayQuery only");
+        ImGui::Checkbox("Enabled##Caustic", &caustic.enabled);
+
+        ImGui::BeginDisabled(!caustic.enabled);
+        int photonResolution = static_cast<int>(caustic.photonResolution);
+        if (ImGui::SliderInt("Photons", &photonResolution, 128, 4096)) {
+            caustic.photonResolution = static_cast<uint32_t>(photonResolution);
+        }
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Photons per side shot over the ice (N x N)");
+        }
+        ImGui::SliderFloat("Emit range", &caustic.emitRange, 1.0f, 128.0f);
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Ice within this radius around the camera casts caustics");
+        }
+        int gatherRadius = static_cast<int>(caustic.gatherRadius);
+        if (ImGui::SliderInt("Gather radius", &gatherRadius, 1, 16)) {
+            caustic.gatherRadius = static_cast<uint32_t>(gatherRadius);
+        }
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Larger: smoother but blurrier (pixels)");
+        }
+        ImGui::SliderFloat("Intensity##Caustic", &caustic.intensity, 0.0f, 4.0f);
+        ImGui::SliderFloat("Ice shadow", &caustic.iceShadowDensity, 0.0f, 1.0f);
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Shadow density of ice. The transmitted light is carried by photons");
+        }
+        ImGui::Checkbox("Spectral", &caustic.spectral);
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Each photon carries a wavelength and refracts by its own IOR");
+        }
+        ImGui::BeginDisabled(!caustic.spectral);
+        ImGui::SliderFloat("Dispersion", &caustic.dispersion, 0.0f, 30.0f);
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Scale of IOR change by wavelength. 1 = real ice");
+        }
+        ImGui::EndDisabled();
+        ImGui::Checkbox("Debug view##Caustic", &caustic.debugView);
+        ImGui::EndDisabled();
+
+        if (ImGui::Button("Reset Caustics")) { caustic = CausticSettings{}; }
+    }
+    if (ImGui::CollapsingHeader("Ice absorption")) {
+        ImGui::TextDisabled("Spectral Beer-Lambert used by RayQuery ice");
+        ImGui::SliderFloat("Strength##IceAbsorption", &iceAbsorption.strength, 0.0f, 5.0f);
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Scale of the absorption coefficient. Affects ice and caustics. 0 = clear, 1 = default");
+        }
+        if (ImGui::Button("Reset Ice absorption")) { iceAbsorption = IceAbsorptionSettings{}; }
+        ImGui::Separator();
+        // グラフは横幅いっぱいに描く
+        ImGui::PopItemWidth();
+        IceSpectrum::Draw((std::max)(iceAbsorption.strength, 0.0f));
+        ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x * 0.6f);
     }
     ImGui::PopItemWidth();
 }
@@ -294,6 +542,7 @@ void PostEffectWindow::DrawNode(PostEffectGraph& graph, PostEffectNode& node) {
     if (node.kind == PostEffectNodeKind::kScene) {
         nb.BeginContent();
         ImGui::Checkbox("RTAO", &graph.sceneRtao.enabled);
+        ImGui::Checkbox("Caustics", &graph.sceneCaustic.enabled);
     }
 
     // パラメータ

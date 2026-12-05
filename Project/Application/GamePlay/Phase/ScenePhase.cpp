@@ -8,12 +8,15 @@
 #include "Application/UI/Managers/PauseUIManager.h"
 #include "Application/UI/Managers/EnterMovieUIManager.h"
 #include "Application/UI/Managers/OptionUIManager.h"
+#include "Application/UI/Managers/ScreenFadeUIManager.h"
 #include "Application/Player/Player.h"
 #include "Application/Enemy/BossEnemy.h"
 #include "Application/Camera/CameraController.h"
 #include "Application/Utils/TimeController.h"
 #include "AudioManager.h"
 #include "FPSCounter.h"
+
+using namespace GameEngine;
 
 //=============================================================
 // タイトル
@@ -26,9 +29,20 @@ TitlePhase::TitlePhase(PhaseCommonData& commonData, CameraController* cameraCont
 	titleUIManager_ = titleUIManager;
 
 	player_ = player;
+
+	// タイトルBGM
+	titleBgmSH_ = GameEngine::AudioManager::GetInstance().GetHandleByName("Title_BGM.mp3");
 }
 
 void TitlePhase::Enter() {
+	auto& audio = GameEngine::AudioManager::GetInstance();
+	// ポーズからタイトルへ戻った場合などにゲームBGMが残らないように止める
+	audio.Stop(audio.GetHandleByName("Game_BGM.mp3"));
+	// タイトルBGMを再生
+	if (!audio.IsPlay(titleBgmSH_)) {
+		audio.Play(titleBgmSH_, 1.0f, true, "BGM");
+	}
+
 	// UIを有効
 	titleUIManager_->SetActive(true);
 	// 初期化
@@ -39,6 +53,9 @@ void TitlePhase::Enter() {
 
 	// プレイヤーの無効化
 	player_->SetActive(false);
+
+	// 戦闘開始まではダメージ判定を無効
+	player_->SetIsDamageEnabled(false);
 }
 
 void TitlePhase::Update() {
@@ -67,6 +84,9 @@ void TitlePhase::Exit() {
 
 	// オプションへ行く場合はタイトルの状態を保つ
 	if (commonData_.requestPhase == ScenePhase::kOption) { return; }
+
+	// タイトルBGMを止める
+	GameEngine::AudioManager::GetInstance().Stop(titleBgmSH_);
 
 	// フォローカメラに変更
 	cameraController_->SetChangeState(CameraState::kFollow);
@@ -112,11 +132,18 @@ void TutorialPhase::Enter() {
 	playUIManager_->SetIsDrawPlayGuide(true);
 	playUIManager_->SetIsDrawArrowUI(true);
 
+	// 戦闘開始まではダメージ判定を無効
+	player_->SetIsDamageEnabled(false);
+
 	// ポーズから戻った時以外は、ボスの名前を表示し直せるようにする
 	if (ScenePhase::kPause != commonData_.GetPrePhase()) {
 		isPlayBossName_ = false;
 		enterMovieUIManager_->Initialize();
 	}
+
+	// ポーズからやり直した場合にゲームBGMが残らないように止める
+	auto& audio = GameEngine::AudioManager::GetInstance();
+	audio.Stop(audio.GetHandleByName("Game_BGM.mp3"));
 }
 
 void TutorialPhase::Update() {
@@ -174,6 +201,12 @@ void TutorialPhase::Exit() {
 		playUIManager_->SetIsDrawArrowUI(false);
 		// プレイヤーを表示
 		player_->SetIsDraw(true);
+		// 登場シーン後のプレイヤーの初期位置
+		if (commonData_.requestPhase == ScenePhase::kPlay) {
+			player_->SetPlayerPos(Vector3(0.0f, 2.0f, -10.0f));
+			// ムービー直後はダメージを受けないようにする
+			player_->StartAfterMovieInvincible();
+		}
 		// ボスの名前を消す
 		enterMovieUIManager_->Stop();
 		// フォローカメラに変更
@@ -194,9 +227,18 @@ PlayPhase::PlayPhase(PhaseCommonData& commonData, Player* player, BossEnemy* bos
 	playUIManager_ = playUIManager;
 	// カメラ管理を取得
 	cameraController_ = cameraController;
+
+	// ゲームBGM
+	gameBgmSH_ = GameEngine::AudioManager::GetInstance().GetHandleByName("Game_BGM.mp3");
 }
 
 void PlayPhase::Enter() {
+	// ゲームBGMを再生
+	auto& audio = GameEngine::AudioManager::GetInstance();
+	if (!audio.IsPlay(gameBgmSH_)) {
+		audio.Play(gameBgmSH_, 1.0f, true, "BGM");
+	}
+
 
 	if (ScenePhase::kPause != commonData_.GetPrePhase()) {
 		// リセット
@@ -204,6 +246,9 @@ void PlayPhase::Enter() {
 	}
 	// 計測開始
 	playTimer_.Start();
+
+	// 戦闘開始なのでダメージ判定を有効
+	player_->SetIsDamageEnabled(true);
 
 	// Hpを設定
 	playUIManager_->SetCurrentBossHp(bossEnemy_->GetCurrentHp());
@@ -228,13 +273,11 @@ void PlayPhase::Update() {
 	playUIManager_->SetCurrentBossHp(bossEnemy_->GetCurrentHp());
 	playUIManager_->SetCurrentPlayerHp(player_->GetCurrentHp());
 
-	// ボスが撃破されればクリアへ移行
 	if (bossEnemy_->GetCurrentHp() <= 0) {
-		commonData_.requestPhase = ScenePhase::kClear;
-	}
-
-	// プレイヤーが撃破されればゲームオーバーへ移行
-	if (player_->GetCurrentHp() <= 0) {
+		// ボスが撃破されれば撃破ムービーへ移行
+		commonData_.requestPhase = ScenePhase::kClearMovie;
+	} else if (player_->GetCurrentHp() <= 0) {
+		// プレイヤーが撃破されればゲームオーバーへ移行
 		commonData_.requestPhase = ScenePhase::kGameOver;
 	}
 
@@ -250,6 +293,9 @@ void PlayPhase::Exit() {
 
 		// ロックオンUIを消す
 		playUIManager_->SetLockOn(false, nullptr);
+
+		// ゲームBGMを止める
+		GameEngine::AudioManager::GetInstance().Stop(gameBgmSH_);
 	}
 }
 
@@ -402,6 +448,81 @@ void GameOverPhase::Exit() {
 }
 
 //===========================================
+// 撃破ムービー
+//===========================================
+
+ClearMoviePhase::ClearMoviePhase(PhaseCommonData& commonData, Player* player, BossEnemy* bossEnemy, PlayUIManager* playUIManager,
+	CameraController* cameraController, ScreenFadeUIManager* screenFadeUIManager) : IScenePhase(commonData) {
+
+	player_ = player;
+	bossEnemy_ = bossEnemy;
+	playUIManager_ = playUIManager;
+	cameraController_ = cameraController;
+	screenFadeUIManager_ = screenFadeUIManager;
+
+	// 音声取得
+	fanfareSH_ = AudioManager::GetInstance().GetHandleByName("fanfare.mp3");
+}
+
+void ClearMoviePhase::Enter() {
+	step_ = Step::kFadeIn;
+
+	// ムービー中はダメージを受けない
+	player_->SetIsDamageEnabled(false);
+
+	// 白で画面を覆い始める
+	screenFadeUIManager_->StartFadeIn();
+}
+
+void ClearMoviePhase::Update() {
+
+	switch (step_) {
+	case Step::kFadeIn:
+		// 画面を白で覆いきったらムービーに切り替える
+		if (screenFadeUIManager_->IsFull()) {
+			// プレイ中のUIを消す
+			playUIManager_->SetIsDrawGamePlayUI(false);
+			playUIManager_->SetIsDrawPlayGuide(false);
+			playUIManager_->SetLockOn(false, nullptr);
+			// 黒帯を表示
+			playUIManager_->SetBarActive(true);
+
+			// プレイヤーを止めて表示しない
+			player_->SetActive(false);
+			player_->SetIsDraw(false);
+			// プレイヤーの演出を全て消す
+			player_->ClearAllEffects();
+
+			// 撃破ムービーのカメラに変更
+			cameraController_->SetChangeState(CameraState::kClearMovie);
+
+			// ボスの撃破ムービーを開始
+			bossEnemy_->StartDefeatMovie();
+
+			// 撃破アニメーションに合わせてクリア時の音を鳴らす
+			AudioManager::GetInstance().Play(fanfareSH_, 1.0f, false, "SE");
+
+			// 白を消していく
+			screenFadeUIManager_->StartFadeOut();
+			step_ = Step::kMovie;
+		}
+		break;
+
+	case Step::kMovie:
+		// ムービーが終わればクリアUIを表示する
+		if (bossEnemy_->IsDefeatMovieEnd()) {
+			commonData_.requestPhase = ScenePhase::kClear;
+		}
+		break;
+	}
+}
+
+void ClearMoviePhase::Exit() {
+	// 黒帯を消す
+	playUIManager_->SetBarActive(false);
+}
+
+//===========================================
 // クリア
 //===========================================
 
@@ -409,6 +530,9 @@ ClearPhase::ClearPhase(PhaseCommonData& commonData, ClearUIManager* clearUIManag
 
 	clearUIManager_ = clearUIManager;
 	clearUIManager_->SetActive(false);
+
+	// 戻る音
+	backSH_ = GameEngine::AudioManager::GetInstance().GetHandleByName("back.mp3");
 }
 
 void ClearPhase::Enter() {
@@ -427,6 +551,8 @@ void ClearPhase::Update() {
 
 	// 決定
 	if (commonData_.inputCommand->IsCommandActive("Decision")) {
+		// 戻る音を再生
+		GameEngine::AudioManager::GetInstance().Play(backSH_, 1.0f, false, "SE");
 		// リセットする
 		commonData_.resetScene = true;
 		// タイトルへ戻る

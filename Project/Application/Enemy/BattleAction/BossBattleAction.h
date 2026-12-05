@@ -23,8 +23,11 @@ public:
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
 private:
-    // 回転移動時間
-    float rotateMoveMaxTime_ = 2.0f;
+    // 回転移動の速度
+    float rotateMoveSpeed_ = 30.0f;
+
+    // 回転移動の最小時間
+    float rotateMoveMinTime_ = 0.5f;
 
     // 突進する時間
     float rushMaxTime_ = 2.0f;
@@ -41,6 +44,9 @@ private:
     float endAngle_ = 0.0f;
     float angle_ = 0.0f;
 
+    // 回転移動時間
+    float rotateMoveMaxTime_ = 1.0f;
+
     // 突進の位置
     Vector3 startRushPos_;
     Vector3 endRushPos_;
@@ -48,6 +54,9 @@ private:
     float defaultPosY_ = 5.0f;
 
     float timer_ = 0.0f;
+
+    // 突進音
+    uint32_t rushSH_ = 0;
 
 private:
 
@@ -200,6 +209,9 @@ private:
 
     float maxTime_ = 1.0f;
 
+    // 叫ぶ音
+    uint32_t screamSH_ = 0;
+
 private:
     float timer_ = 0.0f;
 
@@ -243,6 +255,9 @@ private:
     Vector3 endRotDir_;
 
     State state_ = State::kIn;
+
+    // ブレス音
+    uint32_t iceBreathSH_ = 0;
 };
 
 // リセットアクション
@@ -296,12 +311,3 @@ private:
 
     State state_ = State::kIn;
 };
-
-/// ヘルパー関数
-namespace {
-    // 角度からXZ平面上の位置を求める
-    Vector3 GetXZFromAngle(float angle, float radius, float posY);
-
-    // ベクトルをXZ平面上で回転させる
-    Vector3 RotateVectorXZ(Vector3 dir,float angle);
-}

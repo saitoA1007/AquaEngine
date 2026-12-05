@@ -19,7 +19,7 @@ namespace GameEngine {
 
 		// パスを作成する
 		void AddPass(const std::string& name, RenderTextureMode mode = RenderTextureMode::RtvAndDsv,uint32_t wid = 1280,uint32_t hei = 720,
-			Vector4 clearColor = { 0.2f,0.2f,0.2f,1.0f },DXGI_FORMAT colorFormat = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB);
+			Vector4 clearColor = { 0.2f,0.2f,0.2f,1.0f }, DXGI_FORMAT colorFormat = kSceneColorFormat);
 
 		// 描画前に呼び出す
 		void PrePass(const std::string& name);
@@ -55,6 +55,7 @@ namespace GameEngine {
 		uint32_t GetSrvIndex(const std::string& name);
 		uint32_t GetUavIndex(const std::string& name);
 		uint32_t GetDepthSrvIndex(const std::string& name);
+		ID3D12Resource* GetColorResource(const std::string& name);
 
 		/// <summary>
 		/// 開きっぱなしのPIXイベントを全て閉じる。コマンドリストをCloseする直前に必ず呼ぶこと。

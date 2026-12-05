@@ -2,6 +2,7 @@
 #include "DXC.h"
 #include <string>
 #include <filesystem>
+#include <set>
 #include "NodeSystem/MaterialGraph.h"
 
 namespace GameEngine {
@@ -72,6 +73,11 @@ namespace GameEngine {
 		/// HLSLファイルがCSOより新しいかチェック
 		/// </summary>
 		bool IsHlslNewer(const std::wstring& hlslPath, const std::wstring& csoPath);
+
+		/// <summary>
+		/// HLSLと、そこからincludeしているファイルの中で最も新しい更新日時を取得
+		/// </summary>
+		std::filesystem::file_time_type GetLatestWriteTime(const std::filesystem::path& path, std::set<std::filesystem::path>& visited);
 
 		/// <summary>
 		/// HLSLをコンパイルしてCSOとして保存

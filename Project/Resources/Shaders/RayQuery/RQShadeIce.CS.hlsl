@@ -1,9 +1,9 @@
 #include "RQCommon.hlsli"
 
 // 氷のマテリアル
-float3 IceBSDF(float3 rayDir, float hitT, float3 worldPos, float3 worldNormal, int recursive, float ior, float roughness, float3 iceColor, float shadowFactor, float coneWidth)
+float3 IceBSDF(float3 rayDir, float3 worldPos, float3 worldNormal, int recursive, float ior, float roughness, float3 iceColor, float shadowFactor, float coneWidth)
 {
-    // 裏面確認
+    // 1次レイは氷の外から当たるので、ここではいつも入る面になる。中を進んだ分の吸収は、出る面のShadeLiteIceで掛ける
     bool entering = dot(rayDir, worldNormal) < 0.0f;
     float3 N = entering ? worldNormal : -worldNormal;
     float eta = entering ? (1.0f / ior) : ior;
@@ -16,26 +16,18 @@ float3 IceBSDF(float3 rayDir, float hitT, float3 worldPos, float3 worldNormal, i
     r0 = max(r0, 0.3f);
     float F = saturate(r0 + (1.0f - r0) * pow(1.0f - cosTheta, 5.0f));
 
-    // Beer-Lambert
-    float3 transmittance = float3(1.0f, 1.0f, 1.0f);
-    if (!entering)
-    {
-        float absorpScale = 1.0f - roughness * 0.6f;
-        transmittance = BeerLambert(ICE_ABSORPTION_COEFF * absorpScale, hitT);
-    }
-
     float3 reflectDir = reflect(rayDir, N);
 
     // 屈折方向の計算
     float3 refracted = refract(rayDir, N, eta);
     if (length(refracted) < 0.001f)
     {
-        return TraceRadiance(worldPos, reflectDir, RAY_FLAG_NONE, recursive, coneWidth) * transmittance;
+        return TraceRadiance(worldPos, reflectDir, RAY_FLAG_NONE, recursive, coneWidth);
     }
 
     // 屈折
     float3 refractRadiance = TraceRadiance(worldPos, refracted, RAY_FLAG_NONE, recursive, coneWidth);
-    float3 refractColor = refractRadiance * transmittance * iceColor;
+    float3 refractColor = refractRadiance * iceColor;
 
     // 反射
     float3 reflectColor = TraceRadiance(worldPos, reflectDir, RAY_FLAG_NONE, recursive, coneWidth);
@@ -60,6 +52,13 @@ void main(uint3 id : SV_DispatchThreadID)
     RQHit hit;
     if (!FetchShadePixel(id.x, RQ_MATERIAL_ICE, pixel, hit))
     {
+        return;
+    }
+
+    // コースティクスだけを表示するときは、氷そのものは描かない
+    if (gIndices.causticDebugView != 0)
+    {
+        GetOutput()[pixel] = float4(0.0f, 0.0f, 0.0f, 1.0f);
         return;
     }
 
@@ -181,7 +180,7 @@ void main(uint3 id : SV_DispatchThreadID)
     float shadowFactor = ComputeShadowFactor(worldPosition, lightDir);
 
     float3 iceColor = material.color.rgb * textureColor.rgb;
-    float3 color = IceBSDF(rayDir, hit.t, worldPosition, worldNormal, recursive,
+    float3 color = IceBSDF(rayDir, worldPosition, worldNormal, recursive,
         material.ior, material.roughness, iceColor, shadowFactor, coneWidth);
 
     // 直射日光を失った分だけ透過、反射光をわずかに寒色へ寄せ、影の位置を判別できるようにする

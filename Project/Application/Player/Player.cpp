@@ -7,6 +7,8 @@
 #include "Model.h"
 #include "Application/CollisionConfig.h"
 #include "Application/Enemy/RangedAttack/IceFall.h"
+#include "Application/Enemy/RangedAttack/HealingHeart.h"
+#include "AudioManager.h"
 #include "Application/Enemy/BossEnemy.h"
 #include "Application/Stage/Wall.h"
 #include "Application/Stage/Floor.h"
@@ -60,6 +62,11 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 		int index = 0;
 		debugParame_->Register("MoveEffectMinSpeed", moveEffectMinSpeed_, index++, subGroup);
 	}
+	{
+		std::string subGroup = "Invincible";
+		int index = 0;
+		debugParame_->Register("AfterMovieInvincibleTime", afterMovieInvincibleTime_, index++, subGroup);
+	}
 	debugParame_->Apply();
 
 	// 当たり判定の設定
@@ -88,6 +95,9 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 	for (IPlayerAction* action : actions_) {
 		action->Initialize(&commonData_, inputCommand);
 	}
+
+	// 音を取得
+	recoverSH_ = AudioManager::GetInstance().GetHandleByName("Recover.mp3");
 }
 
 Player::~Player() {
@@ -107,6 +117,12 @@ void Player::Initialize() {
 	collider_.SetWorldPosition(worldTransform_.transform_.translate);
 
 	isDraw_ = true;
+
+	// 無敵時間をリセット
+	invincibleTimer_ = 0.0f;
+
+	// 戦闘開始まではダメージ判定を無効
+	isDamageEnabled_ = false;
 
 	// 各アクションの状態をリセット
 	for (IPlayerAction* action : actions_) {
@@ -129,6 +145,11 @@ void Player::Initialize() {
 void Player::Update() {
 	// 値の適応
 	debugParame_->ApplyIfDirty();
+
+	// 無敵時間の更新
+	if (invincibleTimer_ > 0.0f) {
+		invincibleTimer_ -= FpsCounter::GetGameDeltaTime();
+	}
 
 	// カメベクトルを更新
 	moveAction_.UpdateCameraBasis(camera_->GetWorldMatrix());
@@ -252,6 +273,20 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 	bool isFloor = (result.userData.typeID == static_cast<uint32_t>(CollisionTypeID::kGround));
 	bool isIceFall = (result.userData.typeID == static_cast<uint32_t>(CollisionTypeID::kIceFall));
 	bool isWind = (result.userData.typeID == static_cast<uint32_t>(CollisionTypeID::kWind));
+	bool isHeart = (result.userData.typeID == static_cast<uint32_t>(CollisionTypeID::kHeart));
+
+	// 回復用のハートに触れたら回復する
+	if (isHeart) {
+		HealingHeart* heart = result.userData.As<HealingHeart>();
+		// Hpが減っている時だけ取る
+		if (heart != nullptr && playerStatus_.GetCurrentHp() < playerStatus_.GetMaxHp()) {
+			if (heart->Collect()) {
+				playerStatus_.Heal(1);
+				// 回復の音
+				AudioManager::GetInstance().Play(recoverSH_, 1.0f, false, "SE");
+			}
+		}
+	}
 
 	// 床の衝突
 	if (isFloor) {
@@ -346,8 +381,14 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 }
 
 void Player::TakeDamage(int32_t damage) {
+	// ダメージ判定が無効な間はダメージを受けない
+	if (!isDamageEnabled_) { return; }
+
 	// 壁に衝突して上昇している間はダメージを受けない
 	if (bounceAction_.IsBounceRising()) { return; }
+
+	// ムービー直後などの無敵時間中はダメージを受けない
+	if (invincibleTimer_ > 0.0f) { return; }
 
 	// 無敵時間中は何もしない
 	if (!playerStatus_.TakeDamage(damage)) { return; }
@@ -359,6 +400,13 @@ void Player::TakeDamage(int32_t damage) {
 	if (camera_) {
 		camera_->StartShake(damageShakeIntensity_, damageShakeDuration_);
 	}
+}
+
+void Player::ClearAllEffects() {
+	// エフェクトを全て消す
+	effectManager_->ClearAllEffects();
+	// 振動も止める
+	StopVibration();
 }
 
 void Player::StartHitEffect(Vector3 pos) {

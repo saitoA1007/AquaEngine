@@ -8,6 +8,8 @@
 #include "Vector2.h"
 #include "RtaoSettings.h"
 #include "TextureLodSettings.h"
+#include "CausticSettings.h"
+#include "IceAbsorptionSettings.h"
 
 namespace GameEngine {
 
@@ -35,6 +37,8 @@ namespace GameEngine {
         // Sceneノードで調整するシーン描画の設定
         RtaoSettings sceneRtao;
         TextureLodSettings sceneTextureLod;
+        CausticSettings sceneCaustic;
+        IceAbsorptionSettings sceneIceAbsorption;
 
         int GetNextId() { return nextId++; }
 

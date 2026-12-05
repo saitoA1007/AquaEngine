@@ -267,6 +267,9 @@
     <ClCompile Include="Application\Enemy\BattleAction\BossBattleAction.cpp">
       <Filter>Application\Enemy\BattleAction</Filter>
     </ClCompile>
+    <ClCompile Include="Application\Enemy\RangedAttack\HealingHeart.cpp">
+      <Filter>Application\Enemy\RangedAttack</Filter>
+    </ClCompile>
     <ClCompile Include="Application\Enemy\RangedAttack\IceFall.cpp">
       <Filter>Application\Enemy\RangedAttack</Filter>
     </ClCompile>
@@ -312,6 +315,9 @@
     <ClCompile Include="Application\Scene\AODemoScene.cpp">
       <Filter>Application\Scene</Filter>
     </ClCompile>
+    <ClCompile Include="Application\Scene\LightingDemoScene.cpp">
+      <Filter>Application\Scene</Filter>
+    </ClCompile>
     <ClCompile Include="Application\Scene\GameScene.cpp">
       <Filter>Application\Scene</Filter>
     </ClCompile>
@@ -349,6 +355,9 @@
       <Filter>Application\UI\Managers</Filter>
     </ClCompile>
     <ClCompile Include="Application\UI\Managers\GameOverUIManager.cpp">
+      <Filter>Application\UI\Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="Application\UI\Managers\ScreenFadeUIManager.cpp">
       <Filter>Application\UI\Managers</Filter>
     </ClCompile>
     <ClCompile Include="Application\UI\Managers\EnterMovieUIManager.cpp">
@@ -693,6 +702,9 @@
     <ClCompile Include="EngineSource\Graphics\Debug\PixCapture.cpp">
       <Filter>EngineSource\Graphics\Debug</Filter>
     </ClCompile>
+    <ClCompile Include="EngineSource\Graphics\Debug\GpuProfiler.cpp">
+      <Filter>EngineSource\Graphics\Debug</Filter>
+    </ClCompile>
     <ClCompile Include="EngineSource\Graphics\DirectX\DXCommand.cpp">
       <Filter>EngineSource\Graphics\DirectX</Filter>
     </ClCompile>
@@ -876,6 +888,12 @@
     <ClCompile Include="Externals\imgui\imgui_widgets.cpp">
       <Filter>Externals\imgui</Filter>
     </ClCompile>
+    <ClCompile Include="Externals\imgui\implot.cpp">
+      <Filter>Externals\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="Externals\imgui\implot_items.cpp">
+      <Filter>Externals\imgui</Filter>
+    </ClCompile>
     <ClCompile Include="EngineSource\Common\ParallelFor.cpp" />
     <ClCompile Include="Application\Scene\IceDemoScene.cpp" />
   </ItemGroup>
@@ -924,6 +942,9 @@
     </ClInclude>
     <ClInclude Include="Application\Enemy\BattleAction\IBossBattleAction.h">
       <Filter>Application\Enemy\BattleAction</Filter>
+    </ClInclude>
+    <ClInclude Include="Application\Enemy\RangedAttack\HealingHeart.h">
+      <Filter>Application\Enemy\RangedAttack</Filter>
     </ClInclude>
     <ClInclude Include="Application\Enemy\RangedAttack\IceFall.h">
       <Filter>Application\Enemy\RangedAttack</Filter>
@@ -979,6 +1000,9 @@
     <ClInclude Include="Application\Scene\AODemoScene.h">
       <Filter>Application\Scene</Filter>
     </ClInclude>
+    <ClInclude Include="Application\Scene\LightingDemoScene.h">
+      <Filter>Application\Scene</Filter>
+    </ClInclude>
     <ClInclude Include="Application\Scene\GameScene.h">
       <Filter>Application\Scene</Filter>
     </ClInclude>
@@ -1019,6 +1043,9 @@
       <Filter>Application\UI\Managers</Filter>
     </ClInclude>
     <ClInclude Include="Application\UI\Managers\GameOverUIManager.h">
+      <Filter>Application\UI\Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="Application\UI\Managers\ScreenFadeUIManager.h">
       <Filter>Application\UI\Managers</Filter>
     </ClInclude>
     <ClInclude Include="Application\UI\Managers\EnterMovieUIManager.h">
@@ -1465,6 +1492,9 @@
     <ClInclude Include="EngineSource\Graphics\Debug\PixCapture.h">
       <Filter>EngineSource\Graphics\Debug</Filter>
     </ClInclude>
+    <ClInclude Include="EngineSource\Graphics\Debug\GpuProfiler.h">
+      <Filter>EngineSource\Graphics\Debug</Filter>
+    </ClInclude>
     <ClInclude Include="EngineSource\Graphics\Debug\PixMarker.h">
       <Filter>EngineSource\Graphics\Debug</Filter>
     </ClInclude>
@@ -1543,6 +1573,12 @@
     <ClInclude Include="EngineSource\Graphics\Core\TextureLodSettings.h">
       <Filter>EngineSource\Graphics\Core</Filter>
     </ClInclude>
+    <ClInclude Include="EngineSource\Graphics\Core\CausticSettings.h">
+      <Filter>EngineSource\Graphics\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="EngineSource\Graphics\Core\IceAbsorptionSettings.h">
+      <Filter>EngineSource\Graphics\Core</Filter>
+    </ClInclude>
     <ClInclude Include="EngineSource\Graphics\PSO\Core\RootSignatureBuilder.h">
       <Filter>EngineSource\Graphics\PSO\Core</Filter>
     </ClInclude>
@@ -1583,6 +1619,9 @@
       <Filter>EngineSource\Graphics\RenderPass</Filter>
     </ClInclude>
     <ClInclude Include="EngineSource\Graphics\RenderPass\RenderTexture.h">
+      <Filter>EngineSource\Graphics\RenderPass</Filter>
+    </ClInclude>
+    <ClInclude Include="EngineSource\Graphics\RenderPass\RenderFormat.h">
       <Filter>EngineSource\Graphics\RenderPass</Filter>
     </ClInclude>
     <ClInclude Include="EngineSource\Graphics\RenderPass\RenderTextureManager.h">
@@ -1703,6 +1742,12 @@
       <Filter>Externals\imgui</Filter>
     </ClInclude>
     <ClInclude Include="Externals\imgui\imgui_node_editor_internal.h">
+      <Filter>Externals\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Externals\imgui\implot.h">
+      <Filter>Externals\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Externals\imgui\implot_internal.h">
       <Filter>Externals\imgui</Filter>
     </ClInclude>
     <ClInclude Include="Externals\imgui\imstb_rectpack.h">

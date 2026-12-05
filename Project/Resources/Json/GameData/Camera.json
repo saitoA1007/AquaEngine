@@ -1,8 +1,15 @@
 {
     "Camera": {
         "ClearMovie": {
+            "Fov": 0.6000000238418579,
+            "Position": [
+                0.0,
+                20.0,
+                -35.0
+            ],
             "PositionLerpRate": 0.07000000029802322,
-            "TargetLerpRate": 0.10000000149011612
+            "TargetLerpRate": 0.10000000149011612,
+            "TargetOffsetY": 2.0
         },
         "EnterMovie": {
             "Fov": 0.699999988079071,
@@ -48,7 +55,11 @@
             "LockOnPlayerOffsetY": 1.0,
             "LockOnRotateRate": 0.05999999865889549,
             "LockOnTargetOffsetY": 13.399999618530273,
+            "MaxPullBackDistance": 13.0,
             "MinLockOnDistance": 25.0,
+            "PlayerViewMarginX": 0.800000011920929,
+            "PlayerViewMarginY": 0.6499999761581421,
+            "PlayerViewRadius": 1.5,
             "PositionLerpRate": 0.07000000029802322,
             "TargetLerpRate": 0.10000000149011612
         },

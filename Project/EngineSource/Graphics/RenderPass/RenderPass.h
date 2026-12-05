@@ -38,6 +38,9 @@ namespace GameEngine {
         uint32_t GetDepthSrvIndex() const { return renderTexture_->GetDepthSrvIndex(); }
         uint32_t GetUavIndex() const { return renderTexture_->GetUavIndex(); }
 
+        // カラーのリソース。コンピュートシェーダーで読むときの状態遷移に使う
+        ID3D12Resource* GetColorResource() const { return renderTexture_->GetResource(); }
+
         CD3DX12_GPU_DESCRIPTOR_HANDLE GetSrvHandle();
 
         const D3D12_CPU_DESCRIPTOR_HANDLE& GetRtvHandle() const { return renderTexture_->GetRtvHandle(); }
