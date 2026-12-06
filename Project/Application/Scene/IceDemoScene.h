@@ -15,8 +15,12 @@
 #include "Collider.h"
 #include "DestructibleObject.h"
 #include "ModelComponent.h"
+#include "Text.h"
+#include "Sprite.h"
 
 #include "Application/Scene/Transition/Fade.h"
+
+class FructureDemo;
 
 class IceDemoScene : public GameEngine::IScene {
 public:
@@ -97,11 +101,15 @@ private: // シーン機能
 	std::vector<std::unique_ptr<GameEngine::IceMaterial>> sampleIceMaterials_;
 	// 各マテリアルが旧RGB側か
 	std::vector<bool> sampleIsLegacy_;
+	// 各マテリアルが何番目の厚さの板か
+	std::vector<size_t> sampleThicknessIndex_;
 
 	// 比較サンプルの原点。破片のデモと重ならないよう離して置く
 	const Vector3 kSampleOrigin_ = { 60.0f, 0.0f, 0.0f };
 	// 並べる氷の厚さ(ワールド単位)
 	const std::vector<float> kSampleThicknesses_ = { 0.5f, 1.0f, 2.0f, 4.0f, 8.0f };
+	// 厚さごとの粗さ。同じ厚さの左右の板は同じ値にする
+	std::vector<float> sampleRoughness_ = std::vector<float>(kSampleThicknesses_.size(), 0.0f);
 
 	// 右側の板を旧RGBの吸収にするか。falseなら両方スペクトル
 	bool compareLegacy_ = true;
@@ -133,7 +141,61 @@ private: // シーン機能
 	int cpuFrameCount_ = 0;
 	float cpuFrameAverage_ = 0.0f;
 
+	// 破片のデモ
+	FructureDemo* fractureDemo_ = nullptr;
+
+	// 破片のデモで動かす球。当たり判定の球と同じ位置に描く
+	std::unique_ptr<GameEngine::ModelComponent> fractureBall_;
+	// 気泡を表示するか
+	bool fractureBubble_ = true;
+	// 表面の削れを表示するか
+	bool fractureSurface_ = true;
+	// 気泡と削れを戻すための元の値
+	float fractureBubbleDepth_ = 0.0f;
+	float fractureChipStrength_ = 0.0f;
+	float fractureEdgeStrength_ = 0.0f;
+	float fractureMicroStrength_ = 0.0f;
+
+private: // 操作説明
+
+	// 説明の背景
+	GameEngine::Sprite guidePanel_;
+	// デモの名前
+	std::unique_ptr<GameEngine::Text> guideTitle_;
+	// 操作方法
+	std::unique_ptr<GameEngine::Text> guideBody_;
+	// 現在の設定と計測値
+	std::unique_ptr<GameEngine::Text> guideStatus_;
+	// 説明を表示するか
+	bool isGuideVisible_ = true;
+
 private:
+
+	// キーボードでデモを操作する。リリース版でも動く
+	void UpdateKeyboard();
+
+	// デモごとのキーボード操作
+	void UpdateFractureKeyboard();
+	void UpdateAbsorptionKeyboard();
+	void UpdateCausticKeyboard();
+
+	// 表示するデモを切り替える
+	void ChangeView(DemoView view);
+
+	// 破片のデモの球を、当たり判定に合わせて動かす
+	void UpdateFractureBall();
+
+	// 破片の氷の気泡と削れを反映する
+	void ApplyFractureMaterial();
+
+	// 操作説明の文字を作る
+	void BuildGuide();
+
+	// 現在の設定を文字にする
+	void UpdateGuideStatus();
+
+	// 操作説明の位置と背景を更新する
+	void UpdateGuideLayout();
 
 	// デモごとのカメラとライトを反映する
 	void ApplyViewCameraAndLight();
@@ -150,11 +212,14 @@ private:
 	// 厚さの違う氷の板を、スペクトルと旧RGBで1組ずつ並べる
 	void BuildAbsorptionSample();
 
-	// 比較用の氷の板を置く。frontCenterは手前の面の中心で、そこからカメラと反対向きへthicknessだけ伸ばす
-	void AddSampleSlab(const Vector3& frontCenter, float thickness, bool legacyRgb);
+	// 比較用の氷の板を置く。frontCenterは手前の面の中心で、そこからカメラと反対向きへthicknessIndex番目の厚さだけ伸ばす
+	void AddSampleSlab(const Vector3& frontCenter, size_t thicknessIndex, bool legacyRgb);
 
 	// 比較サンプルの吸収の計算方法を反映する
 	void ApplySampleAbsorptionMode();
+
+	// 比較サンプルの厚さごとの粗さを反映する
+	void ApplySampleRoughness();
 
 	// サンプルを見るカメラの位置
 	Vector3 GetSampleCameraPosition() const;

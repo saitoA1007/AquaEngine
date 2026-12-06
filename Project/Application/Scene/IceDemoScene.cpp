@@ -10,6 +10,7 @@
 #include "Application/Demo/TestFructure.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 using namespace GameEngine;
 
 namespace {
@@ -32,6 +33,30 @@ namespace {
 
 	// 表示するデモの名前。DemoViewの順
 	const char* const kViewNames[] = { "Fracture demo", "Absorption sample", "Caustics load" };
+
+	// 操作説明に出すデモの名前。DemoViewの順
+	const char* const kViewTitles[] = { "破壊表現", "吸光（光の吸収）", "コースティクス（集光）" };
+
+	// 操作説明の配置
+	constexpr float kGuideMargin = 12.0f;      // 画面の端から背景まで
+	constexpr float kGuidePadding = 12.0f;     // 背景の端から文字まで
+	constexpr float kGuideTitleSize = 26.0f;   // デモの名前の大きさ
+	constexpr float kGuideTextSize = 18.0f;    // 説明の文字の大きさ
+	constexpr float kGuideGap = 10.0f;         // 段落の間隔
+	const Vector4 kGuidePanelColor = { 0.0f,0.02f,0.05f,0.6f };
+	const Vector4 kGuideTitleColor = { 0.75f,0.92f,1.0f,1.0f };
+	const Vector4 kGuideTextColor = { 1.0f,1.0f,1.0f,1.0f };
+	const Vector4 kGuideStatusColor = { 1.0f,0.9f,0.55f,1.0f };
+
+	// 操作の変化量
+	constexpr float kRoughnessStep = 0.05f;
+	constexpr float kAbsorptionStep = 0.25f;
+	constexpr float kMaxAbsorptionStrength = 4.0f;
+	constexpr uint32_t kMinPhotonResolution = 128;
+	constexpr uint32_t kMaxPhotonResolution = 4096;
+	constexpr uint32_t kMaxGatherRadius = 16;
+
+	const char* OnOff(bool value) { return value ? "オン" : "オフ"; }
 }
 
 IceDemoScene::~IceDemoScene() {}
@@ -61,13 +86,39 @@ IceDemoScene::IceDemoScene() {
 	// 破片のテスト
 	auto* testModel_ = modelManager_->GetNameByModel("test.gltf");
 	// 破片のデモ
-	gameObjectManager_->AddObject<FructureDemo>("FructureDemo", inputCommand_, testModel_);
+	fractureDemo_ = gameObjectManager_->AddObject<FructureDemo>("FructureDemo", inputCommand_, testModel_);
+
+	// 当たり判定の球は見えないので、同じ位置に球を描く
+	fractureBall_ = std::make_unique<ModelComponent>(modelManager_->GetNameByModel("sphereShade.obj"));
+	fractureBall_->materialData_->color = { 1.0f,0.45f,0.2f,1.0f };
+	UpdateFractureBall();
+
+	// 気泡と削れを切り替えても戻せるよう、元の値を覚えておく
+	{
+		auto* data = fractureDemo_->GetIceMaterial().materialData_;
+		fractureBubbleDepth_ = data->bubbleMaxDepth;
+		fractureChipStrength_ = data->chipStrength;
+		fractureEdgeStrength_ = data->edgeStrength;
+		fractureMicroStrength_ = data->microStrength;
+	}
 
 	// 吸収の計算方法を比べるサンプル
 	BuildAbsorptionSample();
 
 	// コースティクスの負荷を測るサンプル
 	BuildCausticLoadSample();
+
+	// 操作説明
+	guidePanel_.textureHandle_ = textureManager_->GetHandleByName("white2x2.png");
+	guidePanel_.color_ = kGuidePanelColor;
+	const Font* font = fontManager_->GetFont("IBMPlexSansJP-Medium");
+	guideTitle_ = std::make_unique<Text>(font, "", 48);
+	guideTitle_->color_ = kGuideTitleColor;
+	guideBody_ = std::make_unique<Text>(font, "", 512);
+	guideBody_->color_ = kGuideTextColor;
+	guideStatus_ = std::make_unique<Text>(font, "", 160);
+	guideStatus_->color_ = kGuideStatusColor;
+	BuildGuide();
 }
 
 void IceDemoScene::BuildAbsorptionSample() {
@@ -89,14 +140,16 @@ void IceDemoScene::BuildAbsorptionSample() {
 	for (size_t i = 0; i < kSampleThicknesses_.size(); ++i) {
 		const float pairX = kSampleOrigin_.x + firstX + kPairSpacing * static_cast<float>(i);
 		const float y = kSampleOrigin_.y + kSampleHeight;
-		AddSampleSlab({ pairX - kPairOffset, y, kSampleOrigin_.z }, kSampleThicknesses_[i], false);
-		AddSampleSlab({ pairX + kPairOffset, y, kSampleOrigin_.z }, kSampleThicknesses_[i], true);
+		AddSampleSlab({ pairX - kPairOffset, y, kSampleOrigin_.z }, i, false);
+		AddSampleSlab({ pairX + kPairOffset, y, kSampleOrigin_.z }, i, true);
 	}
 	ApplySampleAbsorptionMode();
+	ApplySampleRoughness();
 }
 
-void IceDemoScene::AddSampleSlab(const Vector3& frontCenter, float thickness, bool legacyRgb) {
+void IceDemoScene::AddSampleSlab(const Vector3& frontCenter, size_t thicknessIndex, bool legacyRgb) {
 	Model* cubeModel = modelManager_->GetNameByModel("cube.obj");
+	const float thickness = kSampleThicknesses_[thicknessIndex];
 
 	// 色を付けず、吸収による色だけが見えるようにする。
 	auto iceMaterial = std::make_unique<IceMaterial>();
@@ -134,12 +187,19 @@ void IceDemoScene::AddSampleSlab(const Vector3& frontCenter, float thickness, bo
 	sampleObjects_.push_back(std::move(slab));
 	sampleIceMaterials_.push_back(std::move(iceMaterial));
 	sampleIsLegacy_.push_back(legacyRgb);
+	sampleThicknessIndex_.push_back(thicknessIndex);
 }
 
 void IceDemoScene::ApplySampleAbsorptionMode() {
 	for (size_t i = 0; i < sampleIceMaterials_.size(); ++i) {
 		const bool legacy = compareLegacy_ && sampleIsLegacy_[i];
 		sampleIceMaterials_[i]->materialData_->legacyRgbAbsorption = legacy ? 1u : 0u;
+	}
+}
+
+void IceDemoScene::ApplySampleRoughness() {
+	for (size_t i = 0; i < sampleIceMaterials_.size(); ++i) {
+		sampleIceMaterials_[i]->materialData_->roughness = sampleRoughness_[sampleThicknessIndex_[i]];
 	}
 }
 
@@ -265,6 +325,13 @@ void IceDemoScene::Update() {
 		//colorGrading->SetEnableGrayscale(false);
 	}
 
+	// キーボードでの操作
+	UpdateKeyboard();
+
+	// 球は破片のデモを表示している間だけ動かす
+	fractureDemo_->SetInputEnabled(view_ == DemoView::kFracture);
+	UpdateFractureBall();
+
 	// デモごとにカメラとライトを切り替える
 	ApplyViewCameraAndLight();
 
@@ -280,6 +347,231 @@ void IceDemoScene::Update() {
 	mainCamera_->Update();
 
 	DebugUpdate();
+
+	// 操作説明
+	UpdateGuideStatus();
+	UpdateGuideLayout();
+}
+
+void IceDemoScene::UpdateKeyboard() {
+	// デモの切り替え
+	if (input_->TriggerKey(DIK_1)) { ChangeView(DemoView::kFracture); }
+	if (input_->TriggerKey(DIK_2)) { ChangeView(DemoView::kAbsorption); }
+	if (input_->TriggerKey(DIK_3)) { ChangeView(DemoView::kCausticLoad); }
+
+	// 説明の表示
+	if (input_->TriggerKey(DIK_H)) {
+		isGuideVisible_ = !isGuideVisible_;
+		BuildGuide();
+	}
+
+	switch (view_) {
+	case DemoView::kFracture: UpdateFractureKeyboard(); break;
+	case DemoView::kAbsorption: UpdateAbsorptionKeyboard(); break;
+	case DemoView::kCausticLoad: UpdateCausticKeyboard(); break;
+	default: break;
+	}
+}
+
+void IceDemoScene::UpdateFractureKeyboard() {
+	// 球の移動と元に戻す操作は破片のデモ側で行う
+	if (input_->TriggerKey(DIK_B)) {
+		fractureBubble_ = !fractureBubble_;
+		ApplyFractureMaterial();
+	}
+	if (input_->TriggerKey(DIK_F)) {
+		fractureSurface_ = !fractureSurface_;
+		ApplyFractureMaterial();
+	}
+}
+
+void IceDemoScene::UpdateAbsorptionKeyboard() {
+	if (input_->TriggerKey(DIK_T)) {
+		compareLegacy_ = !compareLegacy_;
+		ApplySampleAbsorptionMode();
+	}
+
+	// 粗さ。全ての板を同じ値にそろえる
+	float roughness = sampleRoughness_.front();
+	if (input_->TriggerKey(DIK_UP)) { roughness += kRoughnessStep; }
+	if (input_->TriggerKey(DIK_DOWN)) { roughness -= kRoughnessStep; }
+	roughness = std::clamp(roughness, 0.0f, 1.0f);
+	if (roughness != sampleRoughness_.front()) {
+		std::fill(sampleRoughness_.begin(), sampleRoughness_.end(), roughness);
+		ApplySampleRoughness();
+	}
+
+	// 吸収の強さ
+	float& strength = postEffectManager_->GetGraph().sceneIceAbsorption.strength;
+	if (input_->TriggerKey(DIK_RIGHT)) { strength += kAbsorptionStep; }
+	if (input_->TriggerKey(DIK_LEFT)) { strength -= kAbsorptionStep; }
+	strength = std::clamp(strength, 0.0f, kMaxAbsorptionStrength);
+}
+
+void IceDemoScene::UpdateCausticKeyboard() {
+	// 氷の数。左右で1つ、上下で格子の1列ずつ
+	if (input_->TriggerKey(DIK_RIGHT)) { iceCount_ += 1; }
+	if (input_->TriggerKey(DIK_LEFT)) { iceCount_ -= 1; }
+	if (input_->TriggerKey(DIK_UP)) { iceCount_ += kCausticGridSize; }
+	if (input_->TriggerKey(DIK_DOWN)) { iceCount_ -= kCausticGridSize; }
+	iceCount_ = std::clamp(iceCount_, 0, kMaxCausticIce);
+
+	if (input_->TriggerKey(DIK_C)) { useSphereIce_ = !useSphereIce_; }
+
+	CausticSettings& caustic = postEffectManager_->GetGraph().sceneCaustic;
+	if (input_->TriggerKey(DIK_E)) { caustic.enabled = !caustic.enabled; }
+	if (input_->TriggerKey(DIK_P)) { caustic.spectral = !caustic.spectral; }
+	if (input_->TriggerKey(DIK_V)) { caustic.debugView = !caustic.debugView; }
+
+	// フォトンの本数は縦横を半分か倍にする
+	if (input_->TriggerKey(DIK_Z)) { caustic.photonResolution /= 2; }
+	if (input_->TriggerKey(DIK_X)) { caustic.photonResolution *= 2; }
+	caustic.photonResolution = std::clamp(caustic.photonResolution, kMinPhotonResolution, kMaxPhotonResolution);
+
+	// 光を集める半径
+	if (input_->TriggerKey(DIK_N) && caustic.gatherRadius > 1) { caustic.gatherRadius -= 1; }
+	if (input_->TriggerKey(DIK_M) && caustic.gatherRadius < kMaxGatherRadius) { caustic.gatherRadius += 1; }
+}
+
+void IceDemoScene::ChangeView(DemoView view) {
+	if (view_ == view) { return; }
+	view_ = view;
+	BuildGuide();
+}
+
+void IceDemoScene::UpdateFractureBall() {
+	const float radius = fractureDemo_->GetTestRadius();
+	fractureBall_->worldTransform_.transform_.scale = { radius,radius,radius };
+	fractureBall_->worldTransform_.transform_.translate = fractureDemo_->GetTestPosition();
+	fractureBall_->Update();
+}
+
+void IceDemoScene::ApplyFractureMaterial() {
+	auto* data = fractureDemo_->GetIceMaterial().materialData_;
+	data->bubbleMaxDepth = fractureBubble_ ? fractureBubbleDepth_ : 0.0f;
+	data->chipStrength = fractureSurface_ ? fractureChipStrength_ : 0.0f;
+	data->edgeStrength = fractureSurface_ ? fractureEdgeStrength_ : 0.0f;
+	data->microStrength = fractureSurface_ ? fractureMicroStrength_ : 0.0f;
+}
+
+void IceDemoScene::BuildGuide() {
+	const int viewIndex = static_cast<int>(view_);
+	std::string title = "【" + std::to_string(viewIndex + 1) + "／3】" + kViewTitles[viewIndex];
+	if (!isGuideVisible_) {
+		title += "　　H：説明を表示";
+	}
+	guideTitle_->SetText(title);
+
+	std::string body = "1 2 3：デモの切り替え　　H：説明を隠す\n\n";
+	switch (view_) {
+	case DemoView::kFracture:
+		body +=
+			"オレンジの球を氷の塊にぶつけると、当たった所から壊れます。\n"
+			"ひびで揺れる破片、細かく欠ける破片、落ちて跳ねる破片を\n"
+			"確認できます。\n"
+			"\n"
+			"W A S D：球を動かす\n"
+			"R：壊れた氷を元の形に戻す\n"
+			"B：氷の中の気泡の表示を切り替える\n"
+			"F：表面の削れた凹凸の表示を切り替える";
+		break;
+	case DemoView::kAbsorption:
+		body +=
+			"氷の中を長く通った光ほど赤が吸収され、青く見えます。\n"
+			"同じ厚さの板を2枚ずつ並べ、左から厚くしています。\n"
+			"厚さ：0.5　1　2　4　8\n"
+			"各組の左はスペクトルで計算した吸収です。\n"
+			"右を旧RGBにすると、厚い板では赤がほぼ消えて深い青になり、\n"
+			"スペクトルの方は少しオレンジが残って明るい水色になります。\n"
+			"\n"
+			"T：右の板の計算を旧RGB／スペクトルで切り替える\n"
+			"上下キー：表面の粗さを変える\n"
+			"左右キー：吸収の強さを変える";
+		break;
+	case DemoView::kCausticLoad:
+		body +=
+			"氷を通って曲がった光が、床の影の中に集まる様子を確認します。\n"
+			"分光をオンにすると、集まった光が虹色に分かれます。\n"
+			"氷の数やフォトンの数を変えて、負荷も比べられます。\n"
+			"\n"
+			"左右キー：氷の数を1つ増減　　上下キー：氷の数を8つ増減\n"
+			"C：球の氷／傾けた立方体の氷を切り替える\n"
+			"E：コースティクスのオン／オフ\n"
+			"P：分光のオン／オフ\n"
+			"V：集まった光だけを表示する\n"
+			"Z X：フォトンの数を減らす／増やす\n"
+			"N M：光を集める範囲を狭く／広くする";
+		break;
+	default:
+		break;
+	}
+	guideBody_->SetText(body);
+}
+
+void IceDemoScene::UpdateGuideStatus() {
+	char buffer[256] = {};
+	switch (view_) {
+	case DemoView::kFracture:
+		snprintf(buffer, sizeof(buffer), "気泡：%s　削れ：%s　壊れた割合：%.0f％",
+			OnOff(fractureBubble_), OnOff(fractureSurface_), fractureDemo_->GetDestroyedRatio() * 100.0f);
+		break;
+	case DemoView::kAbsorption:
+		snprintf(buffer, sizeof(buffer), "右の板：%s　粗さ：%.2f　吸収の強さ：%.2f",
+			compareLegacy_ ? "旧RGB" : "スペクトル", sampleRoughness_.front(),
+			postEffectManager_->GetGraph().sceneIceAbsorption.strength);
+		break;
+	case DemoView::kCausticLoad:
+	{
+		const CausticSettings& caustic = postEffectManager_->GetGraph().sceneCaustic;
+		const float photons = static_cast<float>(caustic.photonResolution) * static_cast<float>(caustic.photonResolution) / 1.0e6f;
+		snprintf(buffer, sizeof(buffer),
+			"氷：%d個（%s）　コースティクス：%s　分光：%s\n"
+			"フォトン：%ux%u（%.2f百万）　集める範囲：%u\n"
+			"CPU：%.2f ms（%.0f FPS）",
+			iceCount_, useSphereIce_ ? "球" : "立方体", OnOff(caustic.enabled), OnOff(caustic.spectral),
+			caustic.photonResolution, caustic.photonResolution, photons, caustic.gatherRadius,
+			cpuFrameAverage_, cpuFrameAverage_ > 0.0f ? 1000.0f / cpuFrameAverage_ : 0.0f);
+		break;
+	}
+	default:
+		break;
+	}
+
+	// 変わった時だけ文字を並べ直す
+	if (guideStatus_->GetText() != buffer) {
+		guideStatus_->SetText(buffer);
+	}
+}
+
+void IceDemoScene::UpdateGuideLayout() {
+	const float left = kGuideMargin + kGuidePadding;
+	float y = kGuideMargin + kGuidePadding;
+	float width = 0.0f;
+
+	guideTitle_->position_ = { left, y };
+	guideTitle_->scale_ = { kGuideTitleSize,kGuideTitleSize };
+	guideTitle_->Update();
+	width = (std::max)(width, guideTitle_->GetSize().x);
+	y += guideTitle_->GetSize().y;
+
+	if (isGuideVisible_) {
+		y += kGuideGap;
+		guideBody_->position_ = { left, y };
+		guideBody_->scale_ = { kGuideTextSize,kGuideTextSize };
+		guideBody_->Update();
+		width = (std::max)(width, guideBody_->GetSize().x);
+		y += guideBody_->GetSize().y + kGuideGap;
+
+		guideStatus_->position_ = { left, y };
+		guideStatus_->scale_ = { kGuideTextSize,kGuideTextSize };
+		guideStatus_->Update();
+		width = (std::max)(width, guideStatus_->GetSize().x);
+		y += guideStatus_->GetSize().y;
+	}
+
+	guidePanel_.position_ = { kGuideMargin, kGuideMargin };
+	guidePanel_.size_ = { width + kGuidePadding * 2.0f, y + kGuidePadding - kGuideMargin };
+	guidePanel_.Update();
 }
 
 void IceDemoScene::DebugUpdate() {
@@ -296,7 +588,7 @@ void IceDemoScene::DebugUpdate() {
 	ImGui::Begin("Ice demo view");
 	int view = static_cast<int>(view_);
 	if (ImGui::Combo("View", &view, kViewNames, static_cast<int>(DemoView::kCount))) {
-		view_ = static_cast<DemoView>(view);
+		ChangeView(static_cast<DemoView>(view));
 	}
 	ImGui::End();
 
@@ -324,6 +616,25 @@ void IceDemoScene::DebugUpdate() {
 	}
 	ImGui::TextWrapped("Thin slabs look the same. In thick slabs the old RGB loses almost all red "
 		"and turns deep blue, while the spectral one keeps some orange and stays brighter cyan.");
+
+	// 厚さごとの粗さ。同じ厚さの左右の板に同じ値を使う
+	ImGui::SeparatorText("Roughness (per thickness)");
+	bool roughnessChanged = false;
+	for (size_t i = 0; i < kSampleThicknesses_.size(); ++i) {
+		ImGui::PushID(static_cast<int>(i));
+		char label[32];
+		snprintf(label, sizeof(label), "Thickness %.1f", kSampleThicknesses_[i]);
+		roughnessChanged |= ImGui::SliderFloat(label, &sampleRoughness_[i], 0.0f, 1.0f);
+		ImGui::PopID();
+	}
+	if (ImGui::Button("Copy first to all")) {
+		std::fill(sampleRoughness_.begin(), sampleRoughness_.end(), sampleRoughness_.front());
+		roughnessChanged = true;
+	}
+	if (roughnessChanged) {
+		ApplySampleRoughness();
+	}
+
 	ImGui::TextDisabled("Curves: PostEffect > Scene > Ice absorption");
 	ImGui::End();
 #endif
@@ -390,6 +701,19 @@ void IceDemoScene::Draw() {
 		for (size_t i = 0; i < count; ++i) {
 			ices[i]->DrawRaytracing(renderQueue_);
 		}
+	}
+
+	// 破片のデモで動かす球
+	if (view_ == DemoView::kFracture) {
+		fractureBall_->DrawRaytracing(renderQueue_);
+	}
+
+	// 操作説明
+	renderQueue_->SubmitSprite(&guidePanel_);
+	renderQueue_->SubmitText(guideTitle_.get());
+	if (isGuideVisible_) {
+		renderQueue_->SubmitText(guideBody_.get());
+		renderQueue_->SubmitText(guideStatus_.get());
 	}
 
 	// 破片を1つに集約していない

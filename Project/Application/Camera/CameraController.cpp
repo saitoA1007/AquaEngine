@@ -53,7 +53,7 @@ void CameraController::Initialize() {
 void CameraController::Update() {
 	debugParame_->ApplyIfDirty();
 	
-	float dt60 = FpsCounter::GetDeltaTime() * FpsCounter::GetMaxFrameCount();
+	float dt60 = FpsCounter::GetDeltaTime() * FpsCounter::kTargetFps;
 	
 	// カメラを切り替える
 	CameraCommonData& preCommon = currentState_->GetCommonData();

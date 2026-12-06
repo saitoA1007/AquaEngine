@@ -39,11 +39,11 @@ void PerformanceWindow::Draw() {
 
     // CPU
     ImGui::SeparatorText("CPU");
-    const float cpuMs = FpsCounter::GetDeltaTime() * 1000.0f;
-    ImGui::Text("DeltaTime : %f", FpsCounter::GetDeltaTime());
+    const float cpuMs = FpsCounter::GetMeasuredDeltaTime() * 1000.0f;
+    ImGui::Text("FPS : %.1f", FpsCounter::GetFps());
     ImGui::Text("Frame : %.2f ms", cpuMs);
+    ImGui::Text("DeltaTime(Fixed) : %f", FpsCounter::GetDeltaTime());
     ImGui::Text("FpsCount : %d", FpsCounter::GetFrameCount());
-    ImGui::Text("MaxFpsCount : %.0f", FpsCounter::GetMaxFrameCount());
 
     // フレーム時間の履歴。このウィンドウを開いている間だけ記録する
     cpuHistory_[cpuHistoryOffset_] = cpuMs;

@@ -19,13 +19,14 @@ void SetupScenes(SceneRegistry& factory) {
     // 各シーンの登録
     factory.RegisterScene<TestScene>("Test");
     factory.RegisterScene<GameScene>("Game");
+    // 氷のデモはリリース版でも操作できる
+    factory.RegisterScene<IceDemoScene>("IceDemo");
 #ifdef USE_IMGUI
     factory.RegisterScene<AODemoScene>("AODemo");
-    factory.RegisterScene<IceDemoScene>("IceDemo");
     factory.RegisterScene<LightingDemoScene>("LightingDemo");
 #endif
    
 
     // 立ち上げ時に起動するシーン
-    factory.SetDefaultScene("LightingDemo");
+    factory.SetDefaultScene("Game");
 }

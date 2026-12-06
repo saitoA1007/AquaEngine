@@ -9,7 +9,16 @@
 #include "EasingManager.h"
 #include "LogManager.h"
 #include "PlayerEffectManager.h"
+#include "AudioManager.h"
 using namespace GameEngine;
+
+// ヘルパー関数
+namespace {
+	// SEを一回鳴らす
+	void PlayPlayerSE(const uint32_t handle) {
+		AudioManager::GetInstance().Play(handle, 1.0f, false, "SE");
+	}
+}
 
 //=====================================================
 // プレイヤーが受ける物理
@@ -64,7 +73,7 @@ void PlayerPhysics::Update() {
 	commonData_->velocity.y += kFallAcceleration_ * FpsCounter::GetGameDeltaTime();
 
 	if (commonData_->state == PlayerState::kJump) {
-		if (commonData_->velocity.y <= 1.0f) {
+		if (commonData_->velocity.y <= 12.0f) {
 			if (commonData_->animator_->GetCurrentType() != PlayerAnimationType::kAirMove) {
 				// 空中アニメーション
 				commonData_->animator_->StartAnimation(PlayerAnimationType::kAirMove, "AirMove", 0.1f);
@@ -193,6 +202,20 @@ void PlayerMoveAction::RegisterParameter(GameEngine::DebugParameter* param) {
 // プレイヤーの突進アクション
 //=======================================================
 
+void PlayerAttackRushAction::OnInitialize() {
+	// 音を取得
+	AudioManager& audio = AudioManager::GetInstance();
+	rushChargeSH_ = audio.GetHandleByName("RushCharge.mp3");
+	rushLv1SH_ = audio.GetHandleByName("Rush_lv1.mp3");
+	rushLv2SH_ = audio.GetHandleByName("Rush_lv2.mp3");
+	rushLv3SH_ = audio.GetHandleByName("Rush_lv3.mp3");
+}
+
+void PlayerAttackRushAction::Reset() {
+	// チャージ中にリセットされた時に音が残らないように止める
+	AudioManager::GetInstance().Stop(rushChargeSH_);
+}
+
 void PlayerAttackRushAction::ProcessInput() {
 	// ため状態
 	if (commonData_->state == PlayerState::kNone) {
@@ -204,6 +227,8 @@ void PlayerAttackRushAction::ProcessInput() {
 			commonData_->state = PlayerState::kCharging;
 			// 溜めアニメーション
 			commonData_->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_Prepare", kRushChargeMaxTime_, false);
+			// チャージする音
+			PlayPlayerSE(rushChargeSH_);
 			Log("Player start charge");
 		}
 	}
@@ -232,12 +257,17 @@ void PlayerAttackRushAction::ProcessInput() {
 			rushDirection_ = (rushDirXZ.x == 0.0f && rushDirXZ.z == 0.0f) ? Vector3(0, 0, 1) : rushDirXZ.Normalize();
 
 			float levelMultiplier = 1.0f;
+			uint32_t rushSH = rushLv1SH_;
 			switch (rushChargeLevel_) {
-			case 1: levelMultiplier = kRushStrengthLevel1_; break;
-			case 2: levelMultiplier = kRushStrengthLevel2_; break;
-			case 3: levelMultiplier = kRushStrengthLevel3_; break;
-			default: levelMultiplier = kRushStrengthLevel1_; break;
+			case 1: levelMultiplier = kRushStrengthLevel1_; rushSH = rushLv1SH_; break;
+			case 2: levelMultiplier = kRushStrengthLevel2_; rushSH = rushLv2SH_; break;
+			case 3: levelMultiplier = kRushStrengthLevel3_; rushSH = rushLv3SH_; break;
+			default: levelMultiplier = kRushStrengthLevel1_; rushSH = rushLv1SH_; break;
 			}
+
+			// チャージする音を止めて、溜めのレベルに応じた突進する音を鳴らす
+			AudioManager::GetInstance().Stop(rushChargeSH_);
+			PlayPlayerSE(rushSH);
 			float rushSpeed = kRushMaxSpeed_ * levelMultiplier;
 			Vector3 initVel = rushDirection_ * rushSpeed;
 			commonData_->velocity.x = initVel.x;
@@ -336,6 +366,12 @@ void PlayerAttackRushAction::RegisterParameter(GameEngine::DebugParameter* param
 // プレイヤーの跳ね返りアクション
 //=======================================================
 
+void PlayerBounceAction::OnInitialize() {
+	// 音を取得
+	airMotionSH_ = AudioManager::GetInstance().GetHandleByName("airMotion.mp3");
+	reflectSH_ = AudioManager::GetInstance().GetHandleByName("Reflect.mp3");
+}
+
 void PlayerBounceAction::Update() {
 	if (!isBounceRising_) { return; }
 
@@ -382,6 +418,11 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 
 		// 上昇中はダメージを受けない
 		isBounceRising_ = true;
+
+		// 壁に当たった音
+		PlayPlayerSE(reflectSH_);
+		// 空中の移動音
+		PlayPlayerSE(airMotionSH_);
 	} else {
 
 		// 壁に衝突していたら押し戻す
@@ -430,6 +471,11 @@ void PlayerBounceAction::RegisterParameter(GameEngine::DebugParameter* param) {
 // プレイヤーの急降下攻撃アクション
 //=======================================================
 
+void PlayerAttackDownAction::OnInitialize() {
+	// 音を取得
+	airMotionSH_ = AudioManager::GetInstance().GetHandleByName("airMotion.mp3");
+}
+
 void PlayerAttackDownAction::ProcessInput() {
 
 	if (commonData_->state == PlayerState::kJump) {
@@ -451,6 +497,9 @@ void PlayerAttackDownAction::ProcessInput() {
 			attackDownPower_ = Lerp(kAttackDownMinPower_, kAttackDownMaxPower_, ratio);
 
 			commonData_->state = PlayerState::kAttackDown;
+
+			// 空中の移動音を止める
+			AudioManager::GetInstance().Stop(airMotionSH_);
 
 			// 落下攻撃アニメーション
 			commonData_->animator_->StartAnimation(PlayerAnimationType::kDownAttack, "DownAttack_Prepare", 1.0f, false);

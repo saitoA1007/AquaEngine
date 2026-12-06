@@ -177,6 +177,12 @@ private:
 
 	// 回復の音
 	uint32_t recoverSH_ = 0;
+	// 地面に着地する音
+	uint32_t landingSH_ = 0;
+	// ダメージを受ける音
+	uint32_t playerDamagedSH_ = 0;
+	// 空中の移動音(着地時に止める)
+	uint32_t airMotionSH_ = 0;
 
 private: 
 	// プレイヤー

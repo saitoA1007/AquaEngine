@@ -97,7 +97,11 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 	}
 
 	// 音を取得
-	recoverSH_ = AudioManager::GetInstance().GetHandleByName("Recover.mp3");
+	AudioManager& audio = AudioManager::GetInstance();
+	recoverSH_ = audio.GetHandleByName("Recover.mp3");
+	landingSH_ = audio.GetHandleByName("landing.mp3");
+	playerDamagedSH_ = audio.GetHandleByName("PlayerDamaged.mp3");
+	airMotionSH_ = audio.GetHandleByName("airMotion.mp3");
 }
 
 Player::~Player() {
@@ -318,6 +322,10 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 				// 着地エフェクトを開始
 				effectManager_->StartLandingEffect(Vector3(worldTransform_.transform_.translate.x, 0.0f, worldTransform_.transform_.translate.z));
 
+				// 空中の移動音を止めて、着地する音を鳴らす
+				AudioManager::GetInstance().Stop(airMotionSH_);
+				AudioManager::GetInstance().Play(landingSH_, 1.0f, false, "SE");
+
 				commonData_.state = PlayerState::kStiffness;
 				commonData_.animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
 				Log("Player End attackDown");
@@ -327,6 +335,9 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 			if (commonData_.state == PlayerState::kJump) {
 				commonData_.state = PlayerState::kNone;
 				commonData_.animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+				// 空中の移動音を止めて、着地する音を鳴らす
+				AudioManager::GetInstance().Stop(airMotionSH_);
+				AudioManager::GetInstance().Play(landingSH_, 1.0f, false, "SE");
 			}
 		}	
 	}
@@ -392,6 +403,9 @@ void Player::TakeDamage(int32_t damage) {
 
 	// 無敵時間中は何もしない
 	if (!playerStatus_.TakeDamage(damage)) { return; }
+
+	// ダメージを受ける音
+	AudioManager::GetInstance().Play(playerDamagedSH_, 1.0f, false, "SE");
 
 	// ダメージを受けた位置にエフェクトを出す
 	effectManager_->StartDamageEffect(worldTransform_.GetWorldPosition());

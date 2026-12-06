@@ -90,6 +90,9 @@ private:
 	// 氷の状態
 	bool isBreakIce_ = false;
 
+	// 壁が壊れた時の音
+	uint32_t clackSH_ = 0;
+
 	// 破片のモデル
 	GameEngine::DestructibleObject destructObject_;
 

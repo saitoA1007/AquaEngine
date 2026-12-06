@@ -31,6 +31,19 @@ public:
 		destructibleObject_.Reassemble();
 	}
 
+	// 球の操作を受け付けるか。他のデモを表示している間は止める
+	void SetInputEnabled(bool isEnabled) { isInputEnabled_ = isEnabled; }
+
+	// 当たり判定の球の位置と半径。リリース版で球を描くのに使う
+	const Vector3& GetTestPosition() const { return testPos_; }
+	float GetTestRadius() const { return radius_; }
+
+	// 破壊オブジェクトの氷のマテリアル
+	GameEngine::IceMaterial& GetIceMaterial() { return destructibleObject_.iceMaterial_; }
+
+	// 破壊された割合
+	float GetDestroyedRatio() const { return destructibleObject_.GetDestroyedRatio(); }
+
 private:
 	// 入力機能
 	GameEngine::InputCommand* inputCommand_ = nullptr;
@@ -52,6 +65,9 @@ private:
 	GameEngine::SphereCollider testCollider_;
 	Vector3 testPos_ = { 3.0f,0.0f,0.0f };
 	float radius_ = 1.0f;;
+
+	// 球の操作を受け付けるか
+	bool isInputEnabled_ = true;
 
 private:
 

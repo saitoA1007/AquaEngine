@@ -8,6 +8,7 @@
 #include "Application/Player/Player.h"
 #include "Application/Enemy/BossEnemy.h"
 #include "Application/Camera/CameraController.h"
+#include "AudioManager.h"
 using namespace GameEngine;
 
 Wall::Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, GameEngine::DebugParameter* parame) : underWallModelComponent_(model),
@@ -52,7 +53,10 @@ Wall::Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, GameEngin
 	underWallModelComponent_.SetHitGroup(1);
 
 	// 地面の位置を設定
-	destructObject_.SetGroundHeight(floorPosY_);		
+	destructObject_.SetGroundHeight(floorPosY_);
+
+	// 音を取得
+	clackSH_ = AudioManager::GetInstance().GetHandleByName("Clack.mp3");
 }
 
 void Wall::SetParameter(const Transform& transform) {
@@ -88,6 +92,8 @@ void Wall::Update() {
 		if (destructObject_.GetDestroyedRatio() >= reassembleDestroyedRatio_) {
 			if (!isBreakIce_) {
 				isBreakIce_ = true;
+				// 壁が壊れた音
+				AudioManager::GetInstance().Play(clackSH_, 1.0f, false, "SE");
 			}
 		}
 	}

@@ -4,10 +4,11 @@
 #include <algorithm>
 using namespace GameEngine;
 
-float FpsCounter::maxFrameCount_ = 1.0f;
-float FpsCounter::deltaTime_ = 1.0f / 60.0f;
-float FpsCounter::gameDeltaTime_ = 1.0f / 60.0f;
+float FpsCounter::deltaTime_ = FpsCounter::kFixedDeltaTime;
+float FpsCounter::gameDeltaTime_ = FpsCounter::kFixedDeltaTime;
 float FpsCounter::timeScale_ = 1.0f;
+float FpsCounter::fps_ = FpsCounter::kTargetFps;
+float FpsCounter::measuredDeltaTime_ = FpsCounter::kFixedDeltaTime;
 int FpsCounter::frameCount_ = 0;
 
 void FpsCounter::Initialize() {
@@ -15,30 +16,31 @@ void FpsCounter::Initialize() {
 }
 
 void FpsCounter::Update() {
+	// デルタ時間は固定で1/60秒進める
+	deltaTime_ = kFixedDeltaTime;
+
+	// ゲーム用のデルタ時間はタイムスケールを反映して毎フレーム更新する
+	gameDeltaTime_ = deltaTime_ * timeScale_;
+
+	/// FPSの計測
 	// 現在時刻を取得
 	currentTime_ = std::chrono::high_resolution_clock::now();
 
 	// 前のフレームとの経過時間を求める
 	std::chrono::duration<float> delta = currentTime_ - preTime_;
 	preTime_ = currentTime_;
+	measuredDeltaTime_ = delta.count();
 
-	// 秒数を取得
-	elapsedTime_ += delta.count();
+	// 秒数を累積
+	elapsedTime_ += measuredDeltaTime_;
 	frameCount_++;
 
 	// 1秒ごとにFPSを更新
 	if (elapsedTime_ >= 1.0f) {
-		// 最大FPSを保存
-		maxFrameCount_ = static_cast<float>(frameCount_);
+		fps_ = static_cast<float>(frameCount_) / elapsedTime_;
 		elapsedTime_ = 0.0f;
 		frameCount_ = 0;
-
-		// Δ時間を求める
-		deltaTime_ = 1.0f / maxFrameCount_;
 	}
-
-	// ゲーム用のデルタ時間はタイムスケールを反映して毎フレーム更新する
-	gameDeltaTime_ = deltaTime_ * timeScale_;
 }
 
 void FpsCounter::SetTimeScale(float timeScale) {
