@@ -51,6 +51,9 @@ public:
 	// ダメージを受けた時のエフェクト
 	void StartDamageEffect(Vector3 pos);
 
+	// 突進で壁に衝突した時の衝撃波のエフェクト
+	void StartWallHitEffect(Vector3 pos);
+
 	// 出ている全てのエフェクトを即座に消す
 	void ClearAllEffects();
 
@@ -73,6 +76,14 @@ private:
 
 	// ダメージを受けた時のエフェクト
 	std::unique_ptr<GameEngine::EffectObject> hitEffect_;
+
+	// 突進で壁に衝突した時の衝撃波(連続で当たった時のために複数持つ)
+	std::vector<std::unique_ptr<GameEngine::EffectObject>> wallHitEffects_;
+
+	// 突進中の空気を切る線のパーティクル(ワールド空間に置いて、プレイヤーが追い越していく)
+	GameEngine::ParticleBehavior* rushWindEffect_ = nullptr;
+	// 空気を切る線をプレイヤーの前方のどれだけ先に出すか
+	float rushWindForwardOffset_ = 3.0f;
 
 	// チャージエフェクト
 	GameEngine::ParticleBehavior* chargeEffect_;

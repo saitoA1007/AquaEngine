@@ -1,0 +1,48 @@
+{
+    "Duration": 1.0,
+    "IsLoop": false,
+    "Tracks": [
+        {
+            "Duration": 1.0,
+            "EmitMode": "Burst",
+            "MaxNum": 4,
+            "ModelName": "plane.obj",
+            "Name": "Ring",
+            "Offset": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "ParticleName": "PlayerWallHitRingParticle",
+            "StartTime": 0.0
+        },
+        {
+            "Duration": 1.0,
+            "EmitMode": "Burst",
+            "MaxNum": 32,
+            "ModelName": "plane.obj",
+            "Name": "Line",
+            "Offset": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "ParticleName": "PlayerWallHitLineParticle",
+            "StartTime": 0.0
+        },
+        {
+            "Duration": 1.0,
+            "EmitMode": "Burst",
+            "MaxNum": 16,
+            "ModelName": "plane.obj",
+            "Name": "Smoke",
+            "Offset": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "ParticleName": "PlayerWallHitSmokeParticle",
+            "StartTime": 0.03
+        }
+    ]
+}

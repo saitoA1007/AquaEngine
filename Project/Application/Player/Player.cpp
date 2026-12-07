@@ -374,6 +374,12 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 		// 壊れている壁では上昇せず、見えない壁として押し戻しだけ行う
 		Wall* wall = result.userData.As<Wall>();
 		bool canBounceUp = ((wall == nullptr) || !wall->IsBroken());
+
+		// 突進で壁に当たって跳ね返る瞬間に衝撃波を出す(跳ね返ると状態が変わるので先に判定する)
+		if (commonData_.state == PlayerState::kAttackRush && canBounceUp) {
+			effectManager_->StartWallHitEffect(result.contactPosition);
+		}
+
 		bounceAction_.WallBounce(worldTransform_.transform_.translate, result.contactNormal, result.penetrationDepth,
 			attackRushAction_.GetRushMaxSpeed(), canBounceUp);
 	}
