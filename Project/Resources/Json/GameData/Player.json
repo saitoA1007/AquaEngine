@@ -3,6 +3,7 @@
         "AttackDown": {
             "AttackDownAcceleration": -120.0,
             "AttackDownDistanceToMax": 5.0,
+            "AttackDownLandStuckTime": 0.4000000059604645,
             "AttackDownMaxPower": 10.0,
             "AttackDownMaxSpeed": 70.0,
             "AttackDownMinPower": 1.0,
@@ -62,7 +63,7 @@
         "ScaleAnimation": {
             "FallStretchAmount": 0.20000000298023224,
             "FallStretchSpeed": 15.0,
-            "LandSquashAmount": 1.0,
+            "LandSquashAmount": 2.0,
             "LandSquashDuration": 0.44999998807907104,
             "Level1Factor": 0.5,
             "Level2Factor": 0.699999988079071,

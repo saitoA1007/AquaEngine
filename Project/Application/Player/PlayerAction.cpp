@@ -115,7 +115,8 @@ void PlayerMoveAction::ProcessInput() {
 	}
 
 	// 目標方向
-	if (commonData_->state != PlayerState::kAttackRush) {
+	// 突進中、槍が地面に刺さっている間は向きを変えない
+	if (commonData_->state != PlayerState::kAttackRush && commonData_->state != PlayerState::kAttackDownLand) {
 		commonData_->targetDir = dir;
 	}
 
@@ -535,6 +536,15 @@ void PlayerAttackDownAction::Update() {
 			commonData_->effectManager_->StartDownAttackEffect(commonData_->transform.translate, true);
 		}
 	} else {
+		// 槍が地面に刺さっている間は落下攻撃のポーズのまま止まり、時間が経ったら通常に戻る
+		if (commonData_->state == PlayerState::kAttackDownLand) {
+			landStuckTimer_ += FpsCounter::GetGameDeltaTime();
+			if (landStuckTimer_ >= kAttackDownLandStuckTime_) {
+				commonData_->state = PlayerState::kNone;
+				commonData_->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+			}
+		}
+
 		// 落下エフェクトの停止
 		commonData_->effectManager_->StartDownAttackEffect({}, false);
 
@@ -543,6 +553,17 @@ void PlayerAttackDownAction::Update() {
 			commonData_->animator_->StopScaleAnimation();
 		}
 	}
+}
+
+void PlayerAttackDownAction::StartLandStuck() {
+	// 刺さっている間は動かない
+	commonData_->velocity.x = 0.0f;
+	commonData_->velocity.z = 0.0f;
+	// 向きを固定する
+	commonData_->targetDir = { 0.0f,0.0f,0.0f };
+	landStuckTimer_ = 0.0f;
+	// アニメーションは切り替えず、落下攻撃のポーズのままにする
+	commonData_->state = PlayerState::kAttackDownLand;
 }
 
 void PlayerAttackDownAction::RegisterParameter(GameEngine::DebugParameter* param) {
@@ -556,4 +577,5 @@ void PlayerAttackDownAction::RegisterParameter(GameEngine::DebugParameter* param
 	param->Register("AttackDownDistanceToMax", kAttackDownDistanceToMax_, index++, subGroup);
 	param->Register("AttackDownPrepareRise", kAttackDownPrepareRise_, index++, subGroup);
 	param->Register("AttackDownAcceleration", kAttackDownAcceleration_, index++, subGroup);
+	param->Register("AttackDownLandStuckTime", kAttackDownLandStuckTime_, index++, subGroup);
 }

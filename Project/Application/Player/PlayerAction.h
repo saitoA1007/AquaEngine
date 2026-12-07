@@ -255,6 +255,9 @@ public:
 
 	float GetAttackDownPower() const { return attackDownPower_; }
 
+	// 着地して槍が地面に刺さった状態を開始する
+	void StartLandStuck();
+
 	// 攻撃のレベル
 	uint32_t GetPowerLevel() const {
 		float diff = attackDownPower_ - kAttackDownMinPower_;
@@ -289,6 +292,9 @@ private:
 	// 落下攻撃の加速度
 	float kAttackDownAcceleration_ = -70.0f;
 
+	// 着地後に槍が刺さったまま動けない時間
+	float kAttackDownLandStuckTime_ = 0.5f;
+
 private:
 	// 空中の移動音
 	uint32_t airMotionSH_ = 0;
@@ -298,4 +304,7 @@ private:
 
 	bool isAttackDownPrepping_ = true;
 	float attackDownPrepareTimer_ = 0.0f;
+
+	// 着地後に槍が刺さっている経過時間
+	float landStuckTimer_ = 0.0f;
 };

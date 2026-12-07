@@ -346,8 +346,8 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 				AudioManager::GetInstance().Stop(airMotionSH_);
 				AudioManager::GetInstance().Play(landingSH_, 1.0f, false, "SE");
 
-				commonData_.state = PlayerState::kStiffness;
-				commonData_.animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+				// 槍が地面に刺さった状態にする
+				playerAttackDownAction_.StartLandStuck();
 				Log("Player End attackDown");
 			}
 
