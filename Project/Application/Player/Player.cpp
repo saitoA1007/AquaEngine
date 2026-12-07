@@ -49,6 +49,8 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 		debugParame_->Register("AttackShakeDuration", attackShakeDuration_, index++, subGroup);
 		debugParame_->Register("DamageShakeIntensity", damageShakeIntensity_, index++, subGroup);
 		debugParame_->Register("DamageShakeDuration", damageShakeDuration_, index++, subGroup);
+		debugParame_->Register("LandShakeIntensity", landShakeIntensity_, index++, subGroup);
+		debugParame_->Register("LandShakeDuration", landShakeDuration_, index++, subGroup);
 	}
 	{
 		std::string subGroup = "Vibration";
@@ -338,6 +340,11 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 
 				// 攻撃の強さに応じて横長に潰れる
 				animator_->StartScaleAnimation(PlayerScaleAnimationType::kLandSquash, playerAttackDownAction_.GetPowerLevel());
+
+				// 攻撃の強さに応じてカメラを揺らす
+				if (camera_) {
+					camera_->StartShake(landShakeIntensity_ * static_cast<float>(playerAttackDownAction_.GetPowerLevel()), landShakeDuration_);
+				}
 
 				// 着地エフェクトを開始
 				effectManager_->StartLandingEffect(Vector3(worldTransform_.transform_.translate.x, 0.0f, worldTransform_.transform_.translate.z));

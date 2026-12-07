@@ -156,6 +156,10 @@ private:
 	float damageShakeIntensity_ = 0.3f;
 	// ダメージを受けた時の揺れる時間
 	float damageShakeDuration_ = 0.6f;
+	// 落下攻撃で着地した時の揺れの強さ
+	float landShakeIntensity_ = 0.15f;
+	// 落下攻撃で着地した時の揺れる時間
+	float landShakeDuration_ = 0.4f;
 
 	// 敵に攻撃した時の振動の強さ
 	float attackVibrationIntensity_ = 0.3f;

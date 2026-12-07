@@ -38,7 +38,9 @@
             "AttackShakeDuration": 0.5,
             "AttackShakeIntensity": 0.30000001192092896,
             "DamageShakeDuration": 0.6000000238418579,
-            "DamageShakeIntensity": 0.30000001192092896
+            "DamageShakeIntensity": 0.5,
+            "LandShakeDuration": 0.4000000059604645,
+            "LandShakeIntensity": 0.029999999329447746
         },
         "Effect": {
             "MoveEffectMinSpeed": 2.0
