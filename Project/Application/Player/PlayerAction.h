@@ -136,6 +136,9 @@ public:
 	// 突進の最大速度を取得
 	float GetRushMaxSpeed() const { return  kRushMaxSpeed_; }
 
+	// 突進の溜めレベルを取得
+	uint32_t GetRushChargeLevel() const { return rushChargeLevel_; }
+
 protected:
 	void OnInitialize() override;
 

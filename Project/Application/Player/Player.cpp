@@ -32,6 +32,10 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 		&playerStatus_,           // 状態
 	};
 
+	// アニメーション管理
+	animator_ = std::make_unique<PlayerAnimator>(model, animationManager);
+	commonData_.animator_ = animator_.get();
+
 	// パラメータ機能
 	debugParame_ = std::make_unique<DebugParameter>("Player");
 	// 値を登録
@@ -67,6 +71,8 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 		int index = 0;
 		debugParame_->Register("AfterMovieInvincibleTime", afterMovieInvincibleTime_, index++, subGroup);
 	}
+	// 拡縮アニメーションの値を登録
+	animator_->RegisterParameter(debugParame_.get());
 	debugParame_->Apply();
 
 	// 当たり判定の設定
@@ -84,9 +90,6 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 		this->OnCollisionStay(result);
 		});
 
-	// アニメーション管理
-	animator_ = std::make_unique<PlayerAnimator>(model, animationManager);
-	commonData_.animator_ = animator_.get();
 	// 演出管理
 	commonData_.effectManager_ = effectManager;
 	effectManager_ = effectManager;
@@ -121,6 +124,9 @@ void Player::Initialize() {
 	collider_.SetWorldPosition(worldTransform_.transform_.translate);
 
 	isDraw_ = true;
+
+	// 拡縮をリセット
+	worldTransform_.transform_.scale = { 1.0f,1.0f,1.0f };
 
 	// 無敵時間をリセット
 	invincibleTimer_ = 0.0f;
@@ -177,6 +183,12 @@ void Player::Update() {
 	// 角度を更新
 	UpdateRotation();
 
+	// アニメーションの更新
+	animator_->Update();
+
+	// 拡縮アニメーションを反映
+	worldTransform_.transform_.scale = animator_->GetScale();
+
 	// 行列の更新
 	worldTransform_.UpdateTransformMatrix();
 	// 当たり判定の更新
@@ -184,9 +196,6 @@ void Player::Update() {
 
 	// 更新
 	commonData_.transform = worldTransform_.transform_;
-
-	// アニメーションの更新
-	animator_->Update();
 
 	// 歩きエフェクトの更新
 	UpdateMoveEffect();
@@ -279,6 +288,14 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 	bool isWind = (result.userData.typeID == static_cast<uint32_t>(CollisionTypeID::kWind));
 	bool isHeart = (result.userData.typeID == static_cast<uint32_t>(CollisionTypeID::kHeart));
 
+	// 突進中に壁、氷柱、ボスに衝突したら横長に拡縮する
+	if ((isWall || isIceFall || isBoss) && commonData_.state == PlayerState::kAttackRush) {
+		// 接触し続けている間に毎フレーム再開しないようにする
+		if (animator_->GetScaleAnimationType() != PlayerScaleAnimationType::kSquash) {
+			animator_->StartScaleAnimation(PlayerScaleAnimationType::kSquash, attackRushAction_.GetRushChargeLevel());
+		}
+	}
+
 	// 回復用のハートに触れたら回復する
 	if (isHeart) {
 		HealingHeart* heart = result.userData.As<HealingHeart>();
@@ -318,6 +335,9 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 				//if (Floor* floor = result.userData.As<Floor>()) {
 				//	floor->Break(Vector3(worldTransform_.transform_.translate.x, floor->GetWorldTransform().transform_.translate.y, worldTransform_.transform_.translate.z));
 				//}
+
+				// 攻撃の強さに応じて横長に潰れる
+				animator_->StartScaleAnimation(PlayerScaleAnimationType::kLandSquash, playerAttackDownAction_.GetPowerLevel());
 
 				// 着地エフェクトを開始
 				effectManager_->StartLandingEffect(Vector3(worldTransform_.transform_.translate.x, 0.0f, worldTransform_.transform_.translate.z));

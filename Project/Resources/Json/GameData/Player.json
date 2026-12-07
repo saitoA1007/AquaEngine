@@ -17,7 +17,7 @@
             "RushChargeMaxTime": 1.5,
             "RushCooldownTime": 0.5,
             "RushLockMaxTime": 1.0,
-            "RushMaxSpeed": 32.0,
+            "RushMaxSpeed": 50.0,
             "RushMaxTime": 2.0,
             "RushStopSpeed": 2.0,
             "RushStrengthLevel1": 0.5,
@@ -58,6 +58,20 @@
         },
         "Physics": {
             "FallAcceleration": -9.600000381469727
+        },
+        "ScaleAnimation": {
+            "FallStretchAmount": 0.20000000298023224,
+            "FallStretchSpeed": 15.0,
+            "LandSquashAmount": 1.0,
+            "LandSquashDuration": 0.44999998807907104,
+            "Level1Factor": 0.5,
+            "Level2Factor": 0.699999988079071,
+            "Level3Factor": 1.0,
+            "RushSquashAmount": 2.0,
+            "RushSquashDuration": 0.4000000059604645,
+            "RushStretchAmount": 1.0,
+            "RushStretchDuration": 0.3499999940395355,
+            "WobbleCount": 5.0
         },
         "SceneName": "Game",
         "Status": {

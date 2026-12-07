@@ -276,6 +276,8 @@ void PlayerAttackRushAction::ProcessInput() {
 			commonData_->state = PlayerState::kAttackRush;
 			// 突進アニメーション
 			commonData_->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_Main", 0.2f, false);
+			// 突進の強さに応じて縦長に拡縮する
+			commonData_->animator_->StartScaleAnimation(PlayerScaleAnimationType::kStretch, rushChargeLevel_);
 			// チャージエフェクトを無効
 			commonData_->effectManager_->StartChargeEffect({}, {}, false);
 			Log("Player start attackRush");
@@ -521,6 +523,8 @@ void PlayerAttackDownAction::Update() {
 
 			if (attackDownPrepareTimer_ >= 1.0f) {
 				isAttackDownPrepping_ = false;
+				// 落下中は攻撃の強さに応じて縦長にする
+				commonData_->animator_->StartScaleAnimation(PlayerScaleAnimationType::kFallStretch, GetPowerLevel());
 			}
 
 		} else {
@@ -533,6 +537,11 @@ void PlayerAttackDownAction::Update() {
 	} else {
 		// 落下エフェクトの停止
 		commonData_->effectManager_->StartDownAttackEffect({}, false);
+
+		// 着地以外で落下攻撃が終わった時に縦長のまま残らないように戻す
+		if (commonData_->animator_->GetScaleAnimationType() == PlayerScaleAnimationType::kFallStretch) {
+			commonData_->animator_->StopScaleAnimation();
+		}
 	}
 }
 
