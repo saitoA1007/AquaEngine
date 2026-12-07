@@ -27,6 +27,6 @@ void SetupScenes(SceneRegistry& factory) {
 #endif
    
 
-    // 立ち上げ時に起動するシーン
+    // 立ち上げ時に起動するシーンsssssss
     factory.SetDefaultScene("Game");
 }

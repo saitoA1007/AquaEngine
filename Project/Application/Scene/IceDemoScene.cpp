@@ -55,6 +55,36 @@ namespace {
 	constexpr uint32_t kMinPhotonResolution = 128;
 	constexpr uint32_t kMaxPhotonResolution = 4096;
 	constexpr uint32_t kMaxGatherRadius = 16;
+	constexpr float kFloorRoughnessStep = 0.05f;
+
+	// マウスでのカメラ操作
+	constexpr int32_t kMouseRight = 1;         // 右ボタンの番号
+	constexpr int32_t kMouseMiddle = 2;        // 中ボタンの番号
+	constexpr float kMouseRotateSpeed = 0.005f; // 1ピクセルで回る角度(ラジアン)
+	constexpr float kMousePanSpeed = 0.0015f;   // 1ピクセルで動く量。距離に比例させる
+	constexpr float kWheelZoomSpeed = 0.001f;   // ホイール1目盛り(120)で約12%近づく
+	constexpr float kMinCameraDistance = 0.5f;
+	constexpr float kMaxCameraDistance = 200.0f;
+	constexpr float kMaxCameraPitch = 1.5f;     // 真上・真下を向いて反転しないよう制限する
+
+	// 角度からカメラの前方向を求める。Cameraの回転(X→Y)と同じ向きになる
+	Vector3 GetOrbitForward(float yaw, float pitch) {
+		return { std::sin(yaw) * std::cos(pitch), -std::sin(pitch), std::cos(yaw) * std::cos(pitch) };
+	}
+
+	// コースティクスの床の色の候補。キーボードで順に切り替える
+	struct FloorColorPreset {
+		const char* name;
+		Vector4 color;
+	};
+	const FloorColorPreset kFloorColorPresets[] = {
+		{ "白",   { 0.9f,0.9f,0.9f,1.0f } },
+		{ "灰色", { 0.45f,0.45f,0.45f,1.0f } },
+		{ "黒",   { 0.08f,0.08f,0.08f,1.0f } },
+		{ "砂",   { 0.85f,0.75f,0.55f,1.0f } },
+		{ "青",   { 0.25f,0.45f,0.7f,1.0f } },
+	};
+	constexpr int kFloorColorPresetCount = static_cast<int>(std::size(kFloorColorPresets));
 
 	const char* OnOff(bool value) { return value ? "オン" : "オフ"; }
 }
@@ -74,6 +104,12 @@ IceDemoScene::IceDemoScene() {
 	mainCamera_ = std::make_unique<Camera>();
 	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,1.0f,-15.0f} }, 1280, 720);
 	mainCamera_->Update();
+
+	// デモごとのカメラの初期状態
+	for (size_t i = 0; i < orbitCameras_.size(); ++i) {
+		orbitCameras_[i] = GetDefaultOrbitCamera(static_cast<DemoView>(i));
+	}
+	preMousePosition_ = input_->GetMousePosition();
 
 	debugParame_.Register("EaseCurve", easeCurve_);
 	debugParame_.Register("MaxTime", maxTime_, 1);
@@ -116,7 +152,7 @@ IceDemoScene::IceDemoScene() {
 	guideTitle_->color_ = kGuideTitleColor;
 	guideBody_ = std::make_unique<Text>(font, "", 512);
 	guideBody_->color_ = kGuideTextColor;
-	guideStatus_ = std::make_unique<Text>(font, "", 160);
+	guideStatus_ = std::make_unique<Text>(font, "", 200);
 	guideStatus_->color_ = kGuideStatusColor;
 	BuildGuide();
 }
@@ -215,7 +251,8 @@ void IceDemoScene::BuildCausticLoadSample() {
 	causticFloor_ = std::make_unique<ModelComponent>(cubeModel);
 	causticFloor_->worldTransform_.Initialize({ {kCausticFloorHalf,0.1f,kCausticFloorHalf},{0.0f,0.0f,0.0f},
 		{kCausticOrigin_.x, kCausticOrigin_.y - 0.1f, kCausticOrigin_.z} });
-	causticFloor_->materialData_->color = { 0.9f,0.9f,0.9f,1.0f };
+	causticFloor_->materialData_->color = kFloorColorPresets[floorColorIndex_].color;
+	causticFloor_->materialData_->roughness = floorRoughness_;
 	causticFloor_->Update();
 
 	// 澄んだ氷にする。削れた凹凸と気泡は使わず、どの数でも同じ条件で比べられるようにする
@@ -275,18 +312,79 @@ Vector3 IceDemoScene::GetCausticIcePosition(size_t index) const {
 	return { kCausticOrigin_.x + x, kCausticOrigin_.y + kCausticIceHeight, kCausticOrigin_.z + z };
 }
 
+IceDemoScene::OrbitCamera IceDemoScene::GetDefaultOrbitCamera(DemoView view) const {
+	switch (view) {
+	case DemoView::kAbsorption: {
+		// 板の手前の面を正面から見る
+		const Vector3 eye = GetSampleCameraPosition();
+		return { { eye.x, eye.y, eye.z + kCameraDistance }, 0.0f, 0.0f, kCameraDistance };
+	}
+	case DemoView::kCausticLoad: {
+		// 斜め上から見下ろし、床と交わる所を注視点にする
+		const Vector3 eye = kCausticOrigin_ + kCausticCameraOffset;
+		const float distance = kCausticCameraOffset.y / std::sin(kCausticCameraPitch);
+		const Vector3 forward = GetOrbitForward(0.0f, kCausticCameraPitch);
+		return { eye + forward * distance, 0.0f, kCausticCameraPitch, distance };
+	}
+	default:
+		return { { 0.0f,1.0f,0.0f }, 0.0f, 0.0f, 15.0f };
+	}
+}
+
+void IceDemoScene::UpdateMouseCamera() {
+	// マウスの移動量。GetMouseDeltaは向きだけに正規化されるため、位置の差から求める
+	const Vector2 mousePosition = input_->GetMousePosition();
+	const float dx = mousePosition.x - preMousePosition_.x;
+	const float dy = mousePosition.y - preMousePosition_.y;
+	preMousePosition_ = mousePosition;
+
+	OrbitCamera& orbit = orbitCameras_[static_cast<size_t>(view_)];
+
+	// 0キーで初期位置に戻す
+	if (input_->TriggerKey(DIK_0)) {
+		orbit = GetDefaultOrbitCamera(view_);
+		return;
+	}
+
+	if (input_->PushMouse(kMouseMiddle)) {
+		// 中ドラッグで注視点を画面に沿って動かす。遠いほど大きく動かす
+		const Vector3 right = { std::cos(orbit.yaw), 0.0f, -std::sin(orbit.yaw) };
+		const Vector3 up = {
+			std::sin(orbit.yaw) * std::sin(orbit.pitch),
+			std::cos(orbit.pitch),
+			std::cos(orbit.yaw) * std::sin(orbit.pitch) };
+		const float speed = kMousePanSpeed * orbit.distance;
+		orbit.target -= right * (dx * speed);
+		orbit.target += up * (dy * speed);
+	} else if (input_->PushMouse(kMouseRight)) {
+		// 右ドラッグで注視点の周りを回る
+		orbit.yaw += dx * kMouseRotateSpeed;
+		orbit.pitch += dy * kMouseRotateSpeed;
+		orbit.pitch = std::clamp(orbit.pitch, -kMaxCameraPitch, kMaxCameraPitch);
+	}
+
+	// ホイールで近づく、離れる。距離に比例させて、近くでも遠くでも同じ感覚にする
+	const int32_t wheel = input_->GetWheel();
+	if (wheel != 0) {
+		orbit.distance *= 1.0f - static_cast<float>(wheel) * kWheelZoomSpeed;
+		orbit.distance = std::clamp(orbit.distance, kMinCameraDistance, kMaxCameraDistance);
+	}
+}
+
 void IceDemoScene::ApplyViewCameraAndLight() {
+	// カメラは注視点から後ろへ距離だけ離した位置に置く
+	const OrbitCamera& orbit = orbitCameras_[static_cast<size_t>(view_)];
+	const Vector3 forward = GetOrbitForward(orbit.yaw, orbit.pitch);
+	mainCamera_->transform_.translate = orbit.target - forward * orbit.distance;
+	mainCamera_->transform_.rotate = { orbit.pitch, orbit.yaw, 0.0f };
+
 	auto* light = renderQueue_->GetLightManager();
 	switch (view_) {
 	case DemoView::kAbsorption:
-		mainCamera_->transform_.translate = GetSampleCameraPosition();
-		mainCamera_->transform_.rotate = { 0.0f,0.0f,0.0f };
 		// 光が板の正面と平行になって影がちらつかないよう、カメラ側から照らす
 		light->SetDirectionalDirction({ 0.0f,-0.6f,0.8f });
 		break;
 	case DemoView::kCausticLoad:
-		mainCamera_->transform_.translate = kCausticOrigin_ + kCausticCameraOffset;
-		mainCamera_->transform_.rotate = { kCausticCameraPitch,0.0f,0.0f };
 		{
 			// 少し斜めから照らし、影の中に集まった光が氷の真下から外れて見えるようにする
 			Vector3 causticLightDir = { 0.25f,-1.0f,0.35f };
@@ -295,8 +393,6 @@ void IceDemoScene::ApplyViewCameraAndLight() {
 		}
 		break;
 	default:
-		mainCamera_->transform_.translate = { 0.0f,1.0f,-15.0f };
-		mainCamera_->transform_.rotate = { 0.0f,0.0f,0.0f };
 		light->SetDirectionalDirction(dir_);
 		break;
 	}
@@ -331,6 +427,9 @@ void IceDemoScene::Update() {
 	// 球は破片のデモを表示している間だけ動かす
 	fractureDemo_->SetInputEnabled(view_ == DemoView::kFracture);
 	UpdateFractureBall();
+
+	// マウスでカメラを操作する
+	UpdateMouseCamera();
 
 	// デモごとにカメラとライトを切り替える
 	ApplyViewCameraAndLight();
@@ -431,6 +530,18 @@ void IceDemoScene::UpdateCausticKeyboard() {
 	// 光を集める半径
 	if (input_->TriggerKey(DIK_N) && caustic.gatherRadius > 1) { caustic.gatherRadius -= 1; }
 	if (input_->TriggerKey(DIK_M) && caustic.gatherRadius < kMaxGatherRadius) { caustic.gatherRadius += 1; }
+
+	// 床の色。候補を順に切り替える
+	if (input_->TriggerKey(DIK_L)) {
+		floorColorIndex_ = (floorColorIndex_ + 1) % kFloorColorPresetCount;
+		causticFloor_->materialData_->color = kFloorColorPresets[floorColorIndex_].color;
+	}
+
+	// 床の粗さ
+	float& floorRoughness = causticFloor_->materialData_->roughness;
+	if (input_->TriggerKey(DIK_J)) { floorRoughness -= kFloorRoughnessStep; }
+	if (input_->TriggerKey(DIK_K)) { floorRoughness += kFloorRoughnessStep; }
+	floorRoughness = std::clamp(floorRoughness, 0.0f, 1.0f);
 }
 
 void IceDemoScene::ChangeView(DemoView view) {
@@ -462,7 +573,10 @@ void IceDemoScene::BuildGuide() {
 	}
 	guideTitle_->SetText(title);
 
-	std::string body = "1 2 3：デモの切り替え　　H：説明を隠す\n\n";
+	std::string body =
+		"1 2 3：デモの切り替え　　H：説明を隠す\n"
+		"右ドラッグ：カメラを回す　中ドラッグ：カメラを動かす\n"
+		"ホイール：近づく／離れる　0：カメラを元に戻す\n\n";
 	switch (view_) {
 	case DemoView::kFracture:
 		body +=
@@ -481,10 +595,10 @@ void IceDemoScene::BuildGuide() {
 			"同じ厚さの板を2枚ずつ並べ、左から厚くしています。\n"
 			"厚さ：0.5　1　2　4　8\n"
 			"各組の左はスペクトルで計算した吸収です。\n"
-			"右を旧RGBにすると、厚い板では赤がほぼ消えて深い青になり、\n"
+			"右をRGBにすると、厚い板では赤がほぼ消えて深い青になり、\n"
 			"スペクトルの方は少しオレンジが残って明るい水色になります。\n"
 			"\n"
-			"T：右の板の計算を旧RGB／スペクトルで切り替える\n"
+			"T：右の板の計算をRGB／スペクトルで切り替える\n"
 			"上下キー：表面の粗さを変える\n"
 			"左右キー：吸収の強さを変える";
 		break;
@@ -500,7 +614,9 @@ void IceDemoScene::BuildGuide() {
 			"P：分光のオン／オフ\n"
 			"V：集まった光だけを表示する\n"
 			"Z X：フォトンの数を減らす／増やす\n"
-			"N M：光を集める範囲を狭く／広くする";
+			"N M：光を集める範囲を狭く／広くする\n"
+			"L：床の色を切り替える\n"
+			"J K：床の粗さを下げる／上げる";
 		break;
 	default:
 		break;
@@ -509,7 +625,8 @@ void IceDemoScene::BuildGuide() {
 }
 
 void IceDemoScene::UpdateGuideStatus() {
-	char buffer[256] = {};
+	// 日本語は1文字3バイトになるため、余裕を持たせる
+	char buffer[512] = {};
 	switch (view_) {
 	case DemoView::kFracture:
 		snprintf(buffer, sizeof(buffer), "気泡：%s　削れ：%s　壊れた割合：%.0f％",
@@ -517,19 +634,25 @@ void IceDemoScene::UpdateGuideStatus() {
 		break;
 	case DemoView::kAbsorption:
 		snprintf(buffer, sizeof(buffer), "右の板：%s　粗さ：%.2f　吸収の強さ：%.2f",
-			compareLegacy_ ? "旧RGB" : "スペクトル", sampleRoughness_.front(),
+			compareLegacy_ ? "RGB" : "スペクトル", sampleRoughness_.front(),
 			postEffectManager_->GetGraph().sceneIceAbsorption.strength);
 		break;
 	case DemoView::kCausticLoad:
 	{
 		const CausticSettings& caustic = postEffectManager_->GetGraph().sceneCaustic;
 		const float photons = static_cast<float>(caustic.photonResolution) * static_cast<float>(caustic.photonResolution) / 1.0e6f;
+		// ImGuiで自由に色を変えた時は候補の名前が合わないので「調整」と出す
+		const Vector4& floorColor = causticFloor_->materialData_->color;
+		const Vector4& presetColor = kFloorColorPresets[floorColorIndex_].color;
+		const bool isPresetColor = floorColor.x == presetColor.x && floorColor.y == presetColor.y && floorColor.z == presetColor.z;
 		snprintf(buffer, sizeof(buffer),
 			"氷：%d個（%s）　コースティクス：%s　分光：%s\n"
 			"フォトン：%ux%u（%.2f百万）　集める範囲：%u\n"
+			"床の色：%s　床の粗さ：%.2f\n"
 			"CPU：%.2f ms（%.0f FPS）",
 			iceCount_, useSphereIce_ ? "球" : "立方体", OnOff(caustic.enabled), OnOff(caustic.spectral),
 			caustic.photonResolution, caustic.photonResolution, photons, caustic.gatherRadius,
+			isPresetColor ? kFloorColorPresets[floorColorIndex_].name : "調整", causticFloor_->materialData_->roughness,
 			cpuFrameAverage_, cpuFrameAverage_ > 0.0f ? 1000.0f / cpuFrameAverage_ : 0.0f);
 		break;
 	}
@@ -671,6 +794,12 @@ void IceDemoScene::DrawCausticLoadGui() {
 	if (ImGui::SliderInt("Gather radius", &gatherRadius, 1, 16)) {
 		caustic.gatherRadius = static_cast<uint32_t>(gatherRadius);
 	}
+
+	// 床のマテリアル
+	ImGui::SeparatorText("Floor");
+	auto* floorData = causticFloor_->materialData_;
+	ImGui::ColorEdit3("Floor color", &floorData->color.x);
+	ImGui::SliderFloat("Floor roughness", &floorData->roughness, 0.0f, 1.0f);
 
 	// フレーム時間
 	ImGui::SeparatorText("Frame");

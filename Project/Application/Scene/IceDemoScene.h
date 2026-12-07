@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 #include <memory>
 #include <vector>
 #include"IScene.h"
@@ -70,6 +71,14 @@ private: // 表示するデモの切り替え
 		kCount
 	};
 
+	// 注視点の周りを回るカメラの状態
+	struct OrbitCamera {
+		Vector3 target;  // 注視点
+		float yaw;       // Y軸周りの角度
+		float pitch;     // 見下ろす角度
+		float distance;  // 注視点からカメラまでの距離
+	};
+
 private: // シーン機能
 
 	// パラメータ機能
@@ -93,6 +102,11 @@ private: // シーン機能
 
 	// 選んでいるデモ
 	DemoView view_ = DemoView::kCausticLoad;
+
+	// デモごとのカメラ。切り替えても各デモの見ていた位置を覚えておく
+	std::array<OrbitCamera, static_cast<size_t>(DemoView::kCount)> orbitCameras_{};
+	// 前のフレームのマウスの位置
+	Vector2 preMousePosition_ = { 0.0f,0.0f };
 
 
 	// 比較サンプルに置くオブジェクト
@@ -134,6 +148,11 @@ private: // シーン機能
 	int iceCount_ = 16;
 	// 氷を球にするか。falseなら傾けた立方体
 	bool useSphereIce_ = true;
+
+	// 床の色の候補の番号
+	int floorColorIndex_ = 0;
+	// 床の粗さの初期値
+	float floorRoughness_ = 0.5f;
 
 	// CPUのフレーム時間の平均(ミリ秒)。GPU時間はエンジンのPerformanceウィンドウで見る
 	static constexpr int kAverageFrames = 30;
@@ -199,6 +218,12 @@ private:
 
 	// デモごとのカメラとライトを反映する
 	void ApplyViewCameraAndLight();
+
+	// デモごとのカメラの初期状態
+	OrbitCamera GetDefaultOrbitCamera(DemoView view) const;
+
+	// マウスでカメラを操作する。右ドラッグで回転、中ドラッグで移動、ホイールで距離
+	void UpdateMouseCamera();
 
 	// 床と、並べられるだけの氷を作る。表示する数はiceCount_で変える
 	void BuildCausticLoadSample();

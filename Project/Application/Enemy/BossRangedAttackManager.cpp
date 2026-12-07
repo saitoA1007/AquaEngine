@@ -54,6 +54,7 @@ void BossRangedAttackManager::Update() {
 
 bool BossRangedAttackManager::ShouldPutHeart(int32_t putCount) const {
     // プレイヤーのHpが減っていなければ入れない
+    return false;
     if (player_ == nullptr) { return false; }
     if (player_->GetCurrentHp() >= player_->GetMaxHp()) { return false; }
 
