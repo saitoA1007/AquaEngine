@@ -27,6 +27,9 @@ CameraController::CameraController(GameEngine::InputCommand* inputCommand, const
 	states_[CameraState::kEnterMovie] = std::make_unique<EnterMovieCameraState>(this, debugParame_.get());
 	states_[CameraState::kClearMovie] = std::make_unique<ClearMovieCameraState>(this, debugParame_.get());
 
+	// 揺れの設定
+	debugParame_->Register("ShakeReferenceDistance", shakeReferenceDistance_, 0, "Shake");
+
 	// パラメーターの値を適応
 	debugParame_->Apply();
 
@@ -112,8 +115,10 @@ void CameraController::Update() {
 	
 	// 揺れを加える
 	Vector3 shakeOffset = UpdateShake();
-	Vector3 eye = position_ + shakeOffset;
-	Vector3 target = currentTarget_ + shakeOffset;
+	Vector3 eye = position_;
+	float targetDistance = (currentTarget_ - position_).Length();
+	float shakeScale = (shakeReferenceDistance_ > 0.0f) ? targetDistance / shakeReferenceDistance_ : 1.0f;
+	Vector3 target = currentTarget_ + shakeOffset * shakeScale;
 
 	// 回転行列に変換
 	Matrix4x4 rotateMatrix_ = LookAt(eye, target, { 0.0f,1.0f,0.0f });

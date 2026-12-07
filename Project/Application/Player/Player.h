@@ -83,6 +83,9 @@ public:
 	bool IsHitWall() const { return bounceAction_.IsHitWall(); }
 	void SetIsHitWall(bool isHitWall) { bounceAction_.SetIsHitWall(isHitWall); }
 
+	// 突進で壁に衝突した瞬間の速さの割合
+	float GetWallHitSpeedRatio() const { return bounceAction_.GetHitSpeedRatio(); }
+
 	// 描画の有効を設定
 	void SetIsDraw(bool isDraw) {
 		isDraw_ = isDraw;

@@ -146,13 +146,11 @@ void Wall::OnCollisionEnter([[maybe_unused]] const GameEngine::CollisionResult& 
 	// Hpを削る
 	if (player != nullptr) {
 
-		// 突進攻撃で壁にヒットした瞬間のみ（触れているだけでは反応しない）
+		// 突進攻撃で壁にヒットした瞬間のみ
 		if (player->IsHitWall()) {
 			player->SetIsHitWall(false);
-			Vector3 velocity = player->GetVelocity();
-			velocity.y = 0.0f;
-			// 現在の速度の割合を取得
-			float ratio = velocity.Length() / player->GetRushMaxSpeed();
+			// 衝突した瞬間の速さの割合を取得
+			float ratio = player->GetWallHitSpeedRatio();
 
 			if (ratio <= 0.3f) {
 				currentHp_ -= 1;

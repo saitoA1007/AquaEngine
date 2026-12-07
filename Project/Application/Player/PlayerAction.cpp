@@ -409,6 +409,8 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 		if (kRushMaxSpeed > 0.00001f) {
 			speedRatio = std::clamp(prevSpeed / kRushMaxSpeed, 0.0f, 1.0f);
 		}
+		// 跳ね返りで速度が変わる前の速さの割合を保存する
+		hitSpeedRatio_ = speedRatio;
 		// 高さ倍率を決定
 		float heightMultiplier = Lerp(kWallBounceMinSpeedFactor_, kWallBounceMaxSpeedFactor_, speedRatio);
 

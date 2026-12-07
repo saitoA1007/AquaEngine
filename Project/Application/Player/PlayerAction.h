@@ -207,6 +207,9 @@ public:
 	// 突進で壁に衝突して上昇中か
 	bool IsBounceRising() const { return isBounceRising_; }
 
+	// 突進で壁に衝突した瞬間の速さの割合を取得
+	float GetHitSpeedRatio() const { return hitSpeedRatio_; }
+
 protected:
 	void OnInitialize() override;
 
@@ -233,6 +236,9 @@ private:
 
 	// 突進で壁に衝突して上昇中か
 	bool isBounceRising_ = false;
+
+	// 突進で壁に衝突した瞬間の速さの割合
+	float hitSpeedRatio_ = 0.0f;
 
 	// 空中の移動音
 	uint32_t airMotionSH_ = 0;
