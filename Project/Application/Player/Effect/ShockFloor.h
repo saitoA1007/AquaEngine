@@ -1,8 +1,8 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ModelComponent.h"
 
-class ShockFloor : public GameEngine::IGameObject {
+class ShockFloor : public GameEngine::GameObject {
 public:
 	ShockFloor(GameEngine::Model* model, uint32_t crackGH, uint32_t dissolveTexture, Vector3 pos);
 	~ShockFloor() = default;

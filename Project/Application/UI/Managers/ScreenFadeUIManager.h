@@ -1,10 +1,10 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "DebugParameter.h"
 #include "Sprite.h"
 
 // 画面全体を単色のスプライトで覆って遷移させる
-class ScreenFadeUIManager : public GameEngine::IGameObject {
+class ScreenFadeUIManager : public GameEngine::GameObject {
 public:
 	// フェードの段階
 	enum class Phase {

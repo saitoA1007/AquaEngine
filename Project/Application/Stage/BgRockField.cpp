@@ -37,11 +37,11 @@ void BgRockField::Update() {
 void BgRockField::Draw() {
 	// 氷の岩を描画
 	for (uint32_t i = 0; i < activeIceRockNum_; ++i) {
-		iceRocks_[i]->DrawRaytracing(renderQueue_);
+		iceRocks_[i]->DrawRaytracing(GetRenderQueue());
 	}
 	// 普通の岩を描画
 	for (uint32_t i = 0; i < activeRockNum_; ++i) {
-		rocks_[i]->DrawRaytracing(renderQueue_);
+		rocks_[i]->DrawRaytracing(GetRenderQueue());
 	}
 }
 

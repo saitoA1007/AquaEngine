@@ -71,15 +71,15 @@ void ClearUIManager::Update() {
 void ClearUIManager::Draw() {
 
 	// 背景
-	renderQueue_->SubmitSprite(&bgSprite_);
+	GetRenderQueue()->SubmitSprite(&bgSprite_);
 	// フレーム
-	renderQueue_->SubmitSprite(&frameSprite_);
+	GetRenderQueue()->SubmitSprite(&frameSprite_);
 	// クリア文字
-	renderQueue_->SubmitSprite(&clearTextSprite_);
+	GetRenderQueue()->SubmitSprite(&clearTextSprite_);
 	// クリア時間文字
-	renderQueue_->SubmitSprite(&clearTimeTextSprite_);
+	GetRenderQueue()->SubmitSprite(&clearTimeTextSprite_);
 	// ボタン
-	renderQueue_->SubmitSprite(&buttonTextSprite_);
+	GetRenderQueue()->SubmitSprite(&buttonTextSprite_);
 	// クリア時間
 	timeUI_->Draw();
 }

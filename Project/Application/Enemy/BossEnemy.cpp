@@ -175,10 +175,10 @@ void BossEnemy::Draw() {
 
 	if (stateCommonData_.isDrawEgg) {
 		// 卵モデルを描画
-		renderQueue_->SubmitRaytracingModel(eggModel_, modelComponent_.worldTransform_);
+		GetRenderQueue()->SubmitRaytracingModel(eggModel_, modelComponent_.worldTransform_);
 	} else {
 		// 描画
-		modelComponent_.DrawRaytracing(renderQueue_);
+		modelComponent_.DrawRaytracing(GetRenderQueue());
 	}
 }
 

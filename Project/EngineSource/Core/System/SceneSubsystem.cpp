@@ -3,7 +3,7 @@
 #include "ResourceSubsystem.h"
 #include "GraphicsSubsystem.h"
 #include "Collider.h"
-#include "IGameObject.h"
+#include "GameObject.h"
 using namespace GameEngine;
 
 SceneSubsystem::SceneSubsystem() = default;
@@ -20,7 +20,7 @@ void SceneSubsystem::Initialize() {
     // ゲームオブジェクト管理
     gameObjectManager_ = std::make_unique<GameObjectManager>();
     // ゲームオブジェクト基底クラスの静的初期化
-    IGameObject::StaticInitialize(renderQueue);
+    GameObject::StaticInitialize(renderQueue);
 
     // 配置用ゲームオブジェクト管理
     staticObjectManager_ = std::make_unique<StaticGameObjectManager>();

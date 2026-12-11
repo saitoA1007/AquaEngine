@@ -116,10 +116,10 @@ void Wall::Update() {
 void Wall::Draw() {
 
 	// 下に存在する壁を設置する
-	underWallModelComponent_.DrawRaytracing(renderQueue_);
+	underWallModelComponent_.DrawRaytracing(GetRenderQueue());
 
 	// 壁を描画
-	//modelComponent_.DrawRaytracing(renderQueue_);
+	//modelComponent_.DrawRaytracing(GetRenderQueue());
 
 	// 破片を描画
 	destructObject_.Draw();

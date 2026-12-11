@@ -41,7 +41,7 @@ void StaticGameObject::DebugUpdate() {
 
 void StaticGameObject::Draw() {
 	// 描画
-	modelComponent_.DrawRaytracing(renderQueue_);
+	modelComponent_.DrawRaytracing(GetRenderQueue());
 }
 
 AABB StaticGameObject::GetSelectObjectAABB() const {

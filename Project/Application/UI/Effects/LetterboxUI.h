@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Sprite.h"
 #include "WorldTransform.h"
 #include "DebugParameter.h"
@@ -7,7 +7,7 @@
 /// <summary>
 /// 画面を覆う上下の黒帯を表示
 /// </summary>
-class LetterboxUI : public GameEngine::IGameObject {
+class LetterboxUI : public GameEngine::GameObject {
 public:
 	LetterboxUI(std::string name);
 	~LetterboxUI() = default;

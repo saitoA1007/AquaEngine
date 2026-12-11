@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Application/UI/Widgets/HpBarUI.h"
 #include "Application/UI/Widgets/HpContainer.h"
 #include "Application/UI/Widgets/ArrowUI.h"
@@ -14,7 +14,7 @@ namespace GameEngine {
 /// <summary>
 /// プレイUIの管理
 /// </summary>
-class PlayUIManager : public GameEngine::IGameObject {
+class PlayUIManager : public GameEngine::GameObject {
 public:
 	PlayUIManager(GameEngine::TextureManager* textureManager, GameEngine::Model* planeModel);
 	~PlayUIManager() = default;

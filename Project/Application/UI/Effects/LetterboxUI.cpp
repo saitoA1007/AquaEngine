@@ -47,8 +47,8 @@ void LetterboxUI::Update() {
 void LetterboxUI::Draw() {
 
 	// 描画
-	renderQueue_->SubmitSprite(&upBarSprite_);
-	renderQueue_->SubmitSprite(&downBarSprite_);
+	GetRenderQueue()->SubmitSprite(&upBarSprite_);
+	GetRenderQueue()->SubmitSprite(&downBarSprite_);
 }
 
 void LetterboxUI::BarAnimation() {

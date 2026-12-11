@@ -1,7 +1,7 @@
 #pragma once
 #include <array>
 #include <vector>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Collider.h"
 #include "ModelComponent.h"
 #include "IceMaterial.h"
@@ -17,7 +17,7 @@ namespace GameEngine {
 class BossRangedAttackManager;
 class Player;
 
-class BossEnemy : public GameEngine::IGameObject {
+class BossEnemy : public GameEngine::GameObject {
 public:
 	BossEnemy(GameEngine::Model* model, GameEngine::Model* eggModel, GameEngine::WorldTransform& playerWorld, GameEngine::AnimationManager* animationManager, BossRangedAttackManager* rangedAttackManager);
 	~BossEnemy() = default;

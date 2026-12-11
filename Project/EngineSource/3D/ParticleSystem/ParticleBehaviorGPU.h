@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "StructuredBuffer.h"
 #include "ConstantBuffer.h"
 #include "ParticleData.h"
@@ -33,7 +33,7 @@ namespace GameEngine {
 		uint32_t index;
 	};
 
-	class ParticleBehaviorGPU : public IGameObject {
+	class ParticleBehaviorGPU : public GameObject {
 	public:
 		ParticleBehaviorGPU(const std::string& name, uint32_t maxNum, Model* model);
 		~ParticleBehaviorGPU() = default;

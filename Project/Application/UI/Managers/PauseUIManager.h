@@ -1,6 +1,6 @@
 #pragma once
 #include <array>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "DebugParameter.h"
 #include "Sprite.h"
 #include "Application/UI/Effects/DimmerUI.h"
@@ -14,7 +14,7 @@ namespace GameEngine {
 /// <summary>
 /// ポーズUIの管理
 /// </summary>
-class PauseUIManager : public GameEngine::IGameObject {
+class PauseUIManager : public GameEngine::GameObject {
 public:
 	
 	// 選択している状態

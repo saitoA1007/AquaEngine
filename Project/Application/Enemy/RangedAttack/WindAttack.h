@@ -1,11 +1,11 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ModelComponent.h"
 #include "DebugParameter.h"
 #include "Collider.h"
 #include "ParticleBehavior.h"
 
-class WindAttack : public GameEngine::IGameObject {
+class WindAttack : public GameEngine::GameObject {
 public:
 	WindAttack(GameEngine::Model* model, GameEngine::ParticleBehavior* windParticle);
 	~WindAttack() = default;
@@ -28,7 +28,7 @@ public:
 		endDir_ = endDir;
 		maxTime_ = maxTime;
 		timer_ = 0.0f;
-		isActive_ = true;
+		SetActive(true);
 		// 当たり判定を有効化
 		collider_.SetActive(true);
 

@@ -114,7 +114,7 @@ void FructureDemo::Move() {
 
 void FructureDemo::UpdateCameraBasis() {
 
-	Matrix4x4 cameraWorldMatrix = renderQueue_->GetDebugCameraWorldMatrix();
+	Matrix4x4 cameraWorldMatrix = GetRenderQueue()->GetDebugCameraWorldMatrix();
 
 	// カメラからのZ軸
 	Vector3 forward = {

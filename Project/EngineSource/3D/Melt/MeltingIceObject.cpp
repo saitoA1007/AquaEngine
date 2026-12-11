@@ -98,7 +98,7 @@ void MeltingIceObject::Update() {
 void MeltingIceObject::Draw() {
 	// 作り直した形をGPUへ反映する
 	mesh_.FlushIfDirty();
-	renderQueue_->SubmitRaytracingMeltingIce(mesh_, worldTransform_);
+	GetRenderQueue()->SubmitRaytracingMeltingIce(mesh_, worldTransform_);
 }
 
 void MeltingIceObject::RebuildMesh() {

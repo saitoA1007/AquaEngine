@@ -26,13 +26,13 @@ ShockWave::ShockWave(GameEngine::Model* model, GameEngine::Model* planeModel,uin
 	planeModelComponent_.materialData_->textureHandle = blastGH;
 	planeModelComponent_.materialData_->color = { 1.0f,1.0f,0.0f,0.8f };
 
-	Vector3 dir = renderQueue_->GetMainCamera().GetWorldPosition();
+	Vector3 dir = GetRenderQueue()->GetMainCamera().GetWorldPosition();
 	dir.y = 0.0f;
 	dir.Normalize();
 
 	planeModelComponent_.worldTransform_.transform_.translate = pos + (dir * 2.0f);
 	planeModelComponent_.worldTransform_.transform_.scale = { 4.0f,4.0f,1.0f };
-	planeModelComponent_.worldTransform_.UpdateWorldMatrix(Math::MakeBillboardMatrix(planeModelComponent_.worldTransform_.transform_.scale, planeModelComponent_.worldTransform_.transform_.translate, renderQueue_->GetMainCamera().GetWorldMatrix()));	
+	planeModelComponent_.worldTransform_.UpdateWorldMatrix(Math::MakeBillboardMatrix(planeModelComponent_.worldTransform_.transform_.scale, planeModelComponent_.worldTransform_.transform_.translate, GetRenderQueue()->GetMainCamera().GetWorldMatrix()));	
 }
 
 void ShockWave::Initialize() {
@@ -47,15 +47,15 @@ void ShockWave::Update() {
 	modelComponent_.materialData_->dissolveThreshold = Lerp(0.0f, 1.0f, timer_, EaseType::kEaseInQuad);
 
 	if (timer_ >= 1.0f) {
-		isDead_ = true;
+		Destroy();
 	}
 }
 
 void ShockWave::Draw() {
 	// 描画
-	modelComponent_.Draw(renderQueue_,Draw3dType::DefaultAdd);
+	modelComponent_.Draw(GetRenderQueue(),Draw3dType::DefaultAdd);
 	if (timer_ <= 0.4f) {
-		planeModelComponent_.Draw(renderQueue_, Draw3dType::DefaultAdd);
+		planeModelComponent_.Draw(GetRenderQueue(), Draw3dType::DefaultAdd);
 	}
 	
 }

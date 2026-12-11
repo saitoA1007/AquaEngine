@@ -94,8 +94,8 @@ void EnterMovieUIManager::Update() {
 void EnterMovieUIManager::Draw() {
 	if (phase_ == Phase::kNone) { return; }
 
-	renderQueue_->SubmitSprite(&upSprite_);
-	renderQueue_->SubmitText(&downtext_);
+	GetRenderQueue()->SubmitSprite(&upSprite_);
+	GetRenderQueue()->SubmitText(&downtext_);
 }
 
 void EnterMovieUIManager::Play() {

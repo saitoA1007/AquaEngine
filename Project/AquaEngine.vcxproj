@@ -287,7 +287,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="EngineSource\Core\Engine.cpp" />
     <ClCompile Include="EngineSource\Core\LoadingWIndow.cpp" />
     <ClCompile Include="EngineSource\Core\Objects\GameObjectManager.cpp" />
-    <ClCompile Include="EngineSource\Core\Objects\IGameObject.cpp" />
+    <ClCompile Include="EngineSource\Core\Objects\GameObject.cpp" />
     <ClCompile Include="EngineSource\Core\Objects\StaticGameObject.cpp" />
     <ClCompile Include="EngineSource\Core\Objects\StaticGameObjectManager.cpp" />
     <ClCompile Include="EngineSource\Core\pch.cpp">
@@ -779,6 +779,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="EngineSource\Core\LoadingWIndow.h" />
     <ClInclude Include="EngineSource\Core\Objects\GameObjectManager.h" />
     <ClInclude Include="EngineSource\Core\Objects\IGameObject.h" />
+    <ClInclude Include="EngineSource\Core\Objects\GameObject.h" />
     <ClInclude Include="EngineSource\Core\Objects\StaticGameObject.h" />
     <ClInclude Include="EngineSource\Core\Objects\StaticGameObjectManager.h" />
     <ClInclude Include="EngineSource\Core\pch.h" />

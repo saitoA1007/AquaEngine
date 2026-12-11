@@ -1,9 +1,9 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ModelComponent.h"
 #include "DebugParameter.h"
 
-class PlayerHitAttackEffect : public GameEngine::IGameObject {
+class PlayerHitAttackEffect : public GameEngine::GameObject {
 public:
 	PlayerHitAttackEffect(uint32_t texture, GameEngine::Model* planeModel);
 	~PlayerHitAttackEffect() = default;
@@ -22,7 +22,7 @@ public:
 	void Start(Vector3 pos, uint32_t level) {
 		modelComponent_.worldTransform_.transform_.translate = pos;
 		timer_ = 0.0f;
-		isActive_ = true;
+		SetActive(true);
 
 		// レベルによって大きさを変える
 		float scale = 1.0f;

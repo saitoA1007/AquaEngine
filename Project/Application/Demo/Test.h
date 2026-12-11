@@ -1,9 +1,9 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ModelComponent.h"
 #include "DebugParameter.h"
 
-class Test : public GameEngine::IGameObject {
+class Test : public GameEngine::GameObject {
 public:
 	Test(GameEngine::Model* model);
 	~Test() = default;

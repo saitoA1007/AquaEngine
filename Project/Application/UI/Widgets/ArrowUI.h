@@ -1,9 +1,9 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ModelComponent.h"
 #include "DebugParameter.h"
 
-class ArrowUI : public GameEngine::IGameObject {
+class ArrowUI : public GameEngine::GameObject {
 public:
 	ArrowUI(std::string name, uint32_t texture, GameEngine::Model* model);
 	~ArrowUI() = default;

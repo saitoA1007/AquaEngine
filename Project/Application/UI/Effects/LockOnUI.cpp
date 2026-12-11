@@ -61,7 +61,7 @@ void LockOnUI::Update() {
 	// 対象のワールド座標をスクリーン座標に変換
 	Vector3 targetPos = target_->GetWorldPosition();
 	targetPos.y += targetOffsetY_;
-	const Camera& camera = renderQueue_->GetMainCamera();
+	const Camera& camera = GetRenderQueue()->GetMainCamera();
 	// カメラの後ろにいる場合は表示しない
 	if (Math::IsBehindCamera(targetPos, camera.GetViewMatrix())) { return; }
 	const Vector2 screenPos = Math::WorldToScreen(targetPos, camera.GetVPMatrix());
@@ -124,6 +124,6 @@ void LockOnUI::Draw() {
 
 	// 描画
 	for (auto& sprite : arrowSprites_) {
-		renderQueue_->SubmitSprite(&sprite);
+		GetRenderQueue()->SubmitSprite(&sprite);
 	}
 }

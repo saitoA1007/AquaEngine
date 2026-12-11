@@ -5,7 +5,7 @@
 #include "ParticleModules.h"
 #include "DebugParameter.h"
 #include "ModulesControl.h"
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Camera.h"
 #include "WorldTransforms.h"
 #include "ParticleUpdateModules.h"
@@ -24,7 +24,7 @@ namespace GameEngine{
 		kWorld, // ワールド空間：発生時だけ親の影響を受け、その後は世界に置き去りになる
 	};
 
-	class ParticleBehavior : public IGameObject {
+	class ParticleBehavior : public GameObject {
 	public:
 		ParticleBehavior(const std::string& name, uint32_t maxNum, TextureManager* textureManager, Model* model);
 		~ParticleBehavior() = default;

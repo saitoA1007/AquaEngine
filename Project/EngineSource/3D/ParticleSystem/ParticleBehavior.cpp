@@ -41,7 +41,7 @@ ParticleBehavior::ParticleBehavior(const std::string& name, uint32_t maxNum, Tex
     maxNumInstance_ = maxNum;
     name_ = name;
     model_ = model;
-    camera_ = &renderQueue_->GetMainCamera();
+    camera_ = &GetRenderQueue()->GetMainCamera();
 
     // パーティクル配列を確保
     particles_.resize(maxNumInstance_);
@@ -124,8 +124,8 @@ void ParticleBehavior::Update(float deltaTime) {
     }
 
     Matrix4x4 cameraMatrix = camera_->GetWorldMatrix();
-    if (renderQueue_->GetUseDebugCamera()) {
-        cameraMatrix = renderQueue_->GetDebugCameraWorldMatrix();
+    if (GetRenderQueue()->GetUseDebugCamera()) {
+        cameraMatrix = GetRenderQueue()->GetDebugCameraWorldMatrix();
     }
     // 移動処理
     Move(cameraMatrix, deltaTime);
@@ -134,11 +134,11 @@ void ParticleBehavior::Update(float deltaTime) {
 void ParticleBehavior::Draw() {
 
     BlendMode blendMode = main_.isActiveBlendAdd_ ? BlendMode::kBlendModeAdd : BlendMode::kBlendModeNormal;
-    renderQueue_->SubmitInstancing(model_, currentNumInstance_, *worldTransforms_, 0.0f, blendMode, nullptr, "WBOITAccumulatePass");
+    GetRenderQueue()->SubmitInstancing(model_, currentNumInstance_, *worldTransforms_, 0.0f, blendMode, nullptr, "WBOITAccumulatePass");
 
     // トレイル
     if (trailTransforms_ && trailNumInstance_ > 0) {
-        renderQueue_->SubmitInstancing(model_, trailNumInstance_, *trailTransforms_, 0.0f, blendMode, nullptr, "WBOITAccumulatePass");
+        GetRenderQueue()->SubmitInstancing(model_, trailNumInstance_, *trailTransforms_, 0.0f, blendMode, nullptr, "WBOITAccumulatePass");
     }
 }
 

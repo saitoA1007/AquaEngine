@@ -22,7 +22,7 @@ namespace GameEngine {
         /// <returns>追加したオブジェクトのポインタ</returns>
         template<typename T, typename... Args>
         T* AddObject(Args&&... args) {
-            static_assert(std::is_base_of<IGameObject, T>::value, "T must derive from GameObjectBase");
+            static_assert(std::is_base_of<IGameObject, T>::value, "T must derive from IGameObject");
             auto obj = std::make_unique<T>(std::forward<Args>(args)...);
             T* ptr = obj.get();
             obj->Initialize();

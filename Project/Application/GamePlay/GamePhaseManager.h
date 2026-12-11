@@ -1,7 +1,7 @@
 #pragma once
 #include <unordered_map>
 #include <memory>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ScenePhaseBase.h"
 #include "PostProcess/PostEffectData.h"
 #include "Application/Utils/TimeController.h"
@@ -23,7 +23,7 @@ class EnterMovieUIManager;
 class OptionUIManager;
 class ScreenFadeUIManager;
 
-class GamePhaseManager : public GameEngine::IGameObject {
+class GamePhaseManager : public GameEngine::GameObject {
 public:
 	GamePhaseManager(GameEngine::InputCommand* inputCommand, Player* player, BossEnemy* bossEnemy,
 		TitleUIManager* titleUIManager, PlayUIManager* playUIManager, GameOverUIManager* gameOverUIManager, ClearUIManager* clearUIManager,

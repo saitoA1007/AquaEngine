@@ -187,21 +187,21 @@ void OptionUIManager::Update() {
 void OptionUIManager::Draw() {
 
 	// 背景
-	renderQueue_->SubmitSprite(&bgSprite_);
-	renderQueue_->SubmitSprite(&cursorSprite_);
+	GetRenderQueue()->SubmitSprite(&bgSprite_);
+	GetRenderQueue()->SubmitSprite(&cursorSprite_);
 
 	// ボリュームの調整バー
 	for (uint32_t i = 0; i < volumeBarSprites_.size(); ++i) {
-		renderQueue_->SubmitSprite(&volumeBarBgSprites_[i]);
-		renderQueue_->SubmitSprite(&volumeBarSprites_[i]);
+		GetRenderQueue()->SubmitSprite(&volumeBarBgSprites_[i]);
+		GetRenderQueue()->SubmitSprite(&volumeBarSprites_[i]);
 	}
 
-	renderQueue_->SubmitText(titleText_.get());
+	GetRenderQueue()->SubmitText(titleText_.get());
 	for (auto& text : labelTexts_) {
-		renderQueue_->SubmitText(text.get());
+		GetRenderQueue()->SubmitText(text.get());
 	}
 	for (auto& text : valueTexts_) {
-		renderQueue_->SubmitText(text.get());
+		GetRenderQueue()->SubmitText(text.get());
 	}
-	renderQueue_->SubmitText(guideText_.get());
+	GetRenderQueue()->SubmitText(guideText_.get());
 }

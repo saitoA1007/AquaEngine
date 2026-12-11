@@ -19,7 +19,7 @@ GamePhaseManager::GamePhaseManager(GameEngine::InputCommand* inputCommand, Playe
 
 	dissolve_ = dissolve;
 
-	updateOrder_ = 0;
+	SetUpdateOrder(0);
 
 	commonData_.inputCommand = inputCommand;
 	commonData_.timeController_ = &timeController_;

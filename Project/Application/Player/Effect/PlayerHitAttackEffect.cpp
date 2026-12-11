@@ -28,14 +28,14 @@ void PlayerHitAttackEffect::Update() {
 	timer_ += FpsCounter::GetGameDeltaTime() / maxTime_;
 
 	if (timer_ >= 1.0f) {
-		isActive_ = false;
+		SetActive(false);
 	}
 
 	// 回転
 	modelComponent_.worldTransform_.transform_.rotate.z += rotateSpeed_ * FpsCounter::GetGameDeltaTime();
 
 	// カメラのワールド行列を取得
-	Matrix4x4 cameraMatrix = renderQueue_->GetMainCamera().GetWorldMatrix();
+	Matrix4x4 cameraMatrix = GetRenderQueue()->GetMainCamera().GetWorldMatrix();
 	Matrix4x4 billboardMatrix = Math::MakeBillboardMatrix(
 		modelComponent_.worldTransform_.transform_.scale,
 		modelComponent_.worldTransform_.transform_.translate,
@@ -47,5 +47,5 @@ void PlayerHitAttackEffect::Update() {
 
 void PlayerHitAttackEffect::Draw() {
 	// 描画
-	modelComponent_.Draw(renderQueue_,Draw3dType::DefaultAdd);
+	modelComponent_.Draw(GetRenderQueue(),Draw3dType::DefaultAdd);
 }

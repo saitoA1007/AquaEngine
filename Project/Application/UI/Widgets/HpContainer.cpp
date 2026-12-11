@@ -56,7 +56,7 @@ void HpContainer::Update() {
 void HpContainer::Draw() {
 	// 描画
 	for (auto& sprite : hpSprites_) {
-		renderQueue_->SubmitSprite(sprite.get());
+		GetRenderQueue()->SubmitSprite(sprite.get());
 	}
 }
 

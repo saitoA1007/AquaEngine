@@ -95,7 +95,7 @@ void ParticleBehaviorGPU::Update() {
 void ParticleBehaviorGPU::Draw() {
 
 	// パーティクルを描画
-	renderQueue_->SubmitParticleCS(model_, maxNum_, &particleBuffer_, 0.0f);
+	GetRenderQueue()->SubmitParticleCS(model_, maxNum_, &particleBuffer_, 0.0f);
 }
 
 void ParticleBehaviorGPU::UpdateCompute() {

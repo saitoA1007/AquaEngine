@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "DebugParameter.h"
 #include "Sprite.h"
 #include "Application/UI/Widgets/TimeUI.h"
@@ -12,7 +12,7 @@ namespace GameEngine {
 /// <summary>
 /// クリアUIの管理
 /// </summary>
-class ClearUIManager : public GameEngine::IGameObject {
+class ClearUIManager : public GameEngine::GameObject {
 public:
 	ClearUIManager(GameEngine::TextureManager* textureManager);
 	~ClearUIManager() = default;

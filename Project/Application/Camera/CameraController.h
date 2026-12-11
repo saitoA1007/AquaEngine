@@ -1,14 +1,14 @@
 #pragma once
 #include <unordered_map>
 #include <random>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Camera.h"
 #include "InputCommand.h"
 #include "WorldTransform.h"
 #include "DebugParameter.h"
 #include "CameraStateBase.h"
 
-class CameraController : public GameEngine::IGameObject {
+class CameraController : public GameEngine::GameObject {
 public:
 	CameraController(GameEngine::InputCommand* inputCommand, const GameEngine::WorldTransform* targetWorld, const GameEngine::WorldTransform* playerWorld);
 	~CameraController() = default;

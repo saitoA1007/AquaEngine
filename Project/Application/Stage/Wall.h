@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ModelComponent.h"
 #include "Collider.h"
 #include "IceMaterial.h"
@@ -11,7 +11,7 @@ namespace GameEngine {
 }
 class CameraController;
 
-class Wall : public GameEngine::IGameObject {
+class Wall : public GameEngine::GameObject {
 public:
 	Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, GameEngine::DebugParameter* parame);
 	~Wall() = default;

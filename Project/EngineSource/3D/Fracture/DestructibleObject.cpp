@@ -203,15 +203,15 @@ void DestructibleObject::Draw() {
 
 	// 静的なチャンクは内部の切断面を除いた1つのメッシュとしてレイトレで描画
 	damageController_.FlushStaticMesh();
-	renderQueue_->SubmitRaytracingFractureStaticMesh(damageController_.GetStaticMesh(), worldTransform_);
+	GetRenderQueue()->SubmitRaytracingFractureStaticMesh(damageController_.GetStaticMesh(), worldTransform_);
 
 	// ひびで揺れているチャンクだけ、事前分割された破片のまま個別にレイトレで描画
 	if (breakState.HasIntact()) {
-		renderQueue_->SubmitRaytracingFracture(model_, breakState.Intact(), worldTransform_);
+		GetRenderQueue()->SubmitRaytracingFracture(model_, breakState.Intact(), worldTransform_);
 	}
 	// マクロ破片は破壊イベントごとに積み上がったバッチ全てを描画する
 	for (auto& batch : breakState.MacroDebrisBatches()) {
-		renderQueue_->SubmitRaytracingFracture(model_, *batch, worldTransform_);
+		GetRenderQueue()->SubmitRaytracingFracture(model_, *batch, worldTransform_);
 	}
 
 	// ランタイムでカットされた破片はラスタライズで描画
@@ -223,14 +223,14 @@ void DestructibleObject::Draw() {
 
 			// 積み上がったマイクロ破片バッチ全てを描画する
 			for (auto& batch : breakState.MicroDebrisBatches()) {
-				//renderQueue_->SubmitRuntimeCutFragments(*batch, &drawMaterial->GetMaterialBuffer());
-				renderQueue_->SubmitRuntimeCutIceFragments(*batch, &iceMaterial_.GetMaterialBuffer());
+				//GetRenderQueue()->SubmitRuntimeCutFragments(*batch, &drawMaterial->GetMaterialBuffer());
+				GetRenderQueue()->SubmitRuntimeCutIceFragments(*batch, &iceMaterial_.GetMaterialBuffer());
 			}
 
 			// 付着したまま動的に凹んでいるチャンクを描画する
 			for (auto& [chunkId, instance] : breakState.DentedChunks()) {
-				//renderQueue_->SubmitRuntimeCutFragments(*instance, &drawMaterial->GetMaterialBuffer());
-				renderQueue_->SubmitRuntimeCutIceFragments(*instance, &iceMaterial_.GetMaterialBuffer());
+				//GetRenderQueue()->SubmitRuntimeCutFragments(*instance, &drawMaterial->GetMaterialBuffer());
+				GetRenderQueue()->SubmitRuntimeCutIceFragments(*instance, &iceMaterial_.GetMaterialBuffer());
 			}
 		}
 	}

@@ -69,8 +69,8 @@ void TitleUIManager::Update() {
 
 void TitleUIManager::Draw() {
 	if (isDraw_ || isActiveFadeOut_) {
-		renderQueue_->SubmitSprite(&titleTextSprite_);
-		renderQueue_->SubmitSprite(&buttonTextSprite_);
-		renderQueue_->SubmitText(optionGuideText_.get());
+		GetRenderQueue()->SubmitSprite(&titleTextSprite_);
+		GetRenderQueue()->SubmitSprite(&buttonTextSprite_);
+		GetRenderQueue()->SubmitText(optionGuideText_.get());
 	}	
 }

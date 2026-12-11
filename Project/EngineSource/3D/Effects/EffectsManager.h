@@ -3,7 +3,7 @@
 #include <vector>
 #include <memory>
 #include <unordered_map>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "EffectObject.h"
 
 namespace GameEngine {
@@ -11,7 +11,7 @@ namespace GameEngine {
 	/// <summary>
 	/// エフェクトの定義データと再生インスタンスを管理するクラス
 	/// </summary>
-	class EffectsManager : public IGameObject {
+	class EffectsManager : public GameObject {
 	public:
 		EffectsManager(TextureManager* textureManager, ModelManager* modelManager);
 		~EffectsManager() override = default;

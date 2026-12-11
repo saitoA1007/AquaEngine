@@ -9,7 +9,7 @@ using namespace GameEngine;
 HealingHeart::HealingHeart(GameEngine::Model* model) : modelComponent_(model) {
 
 	// 出現するまでは無効
-	isActive_ = false;
+	SetActive(false);
 
 	// パラメータ機能
 	int index = 0;
@@ -83,7 +83,7 @@ void HealingHeart::Update() {
 }
 
 void HealingHeart::Draw() {
-	modelComponent_.DrawRaytracing(renderQueue_);
+	modelComponent_.DrawRaytracing(GetRenderQueue());
 }
 
 void HealingHeart::StartInIce(const Vector3& icePos) {
@@ -97,7 +97,7 @@ void HealingHeart::StartInIce(const Vector3& icePos) {
 
 	SetIcePosition(icePos);
 	collider_.SetActive(false);
-	isActive_ = true;
+	SetActive(true);
 }
 
 void HealingHeart::SetIcePosition(const Vector3& icePos) {
@@ -108,7 +108,7 @@ void HealingHeart::SetIcePosition(const Vector3& icePos) {
 }
 
 void HealingHeart::Release() {
-	if (!isActive_ || state_ != State::kInIce) { return; }
+	if (!IsActive() || state_ != State::kInIce) { return; }
 
 	state_ = State::kReleased;
 	moveTimer_ = 0.0f;
@@ -121,14 +121,14 @@ void HealingHeart::Release() {
 }
 
 bool HealingHeart::Collect() {
-	if (!isActive_ || state_ != State::kReleased) { return false; }
+	if (!IsActive() || state_ != State::kReleased) { return false; }
 
 	Stop();
 	return true;
 }
 
 void HealingHeart::Stop() {
-	isActive_ = false;
+	SetActive(false);
 	state_ = State::kInIce;
 	collider_.SetActive(false);
 }

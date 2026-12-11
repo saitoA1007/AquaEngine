@@ -2,7 +2,7 @@
 #include <array>
 #include <memory>
 #include <vector>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "DebugParameter.h"
 #include "ModelComponent.h"
 #include "IceMaterial.h"
@@ -11,7 +11,7 @@
 /// <summary>
 /// ステージの外側に背景の岩を円状に散らして配置する
 /// </summary>
-class BgRockField : public GameEngine::IGameObject {
+class BgRockField : public GameEngine::GameObject {
 public:
 	// 1つの輪の配置設定
 	struct RingParam {

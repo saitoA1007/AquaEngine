@@ -1,6 +1,6 @@
 #pragma once
 #include "Geometry.h"
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ModelComponent.h"
 #include "DebugParameter.h"
 #include "Collider.h"
@@ -10,7 +10,7 @@ namespace GameEngine {
 	/// <summary>
 	/// マップ配置用の静的オブジェクト
 	/// </summary>
-	class StaticGameObject : public IGameObject {
+	class StaticGameObject : public GameObject {
 	public:
 		StaticGameObject(std::string name, std::string modelName, Model* model);
 		~StaticGameObject() = default;
@@ -33,9 +33,9 @@ namespace GameEngine {
 		AABB GetSelectObjectAABB() const;
 
 		void SetActive(bool active) override {
-			isActive_ = active;
+			GameObject::SetActive(active);
 
-			if (isActive_) {
+			if (IsActive()) {
 				debugParame_->RegisterWorld("World", modelComponent_.worldTransform_);
 			} else {
 				debugParame_->RemoveGroup();

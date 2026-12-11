@@ -561,7 +561,7 @@
     <ClCompile Include="EngineSource\Core\Objects\GameObjectManager.cpp">
       <Filter>EngineSource\Core\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\Objects\IGameObject.cpp">
+    <ClCompile Include="EngineSource\Core\Objects\GameObject.cpp">
       <Filter>EngineSource\Core\Objects</Filter>
     </ClCompile>
     <ClCompile Include="EngineSource\Core\Objects\StaticGameObject.cpp">
@@ -1316,6 +1316,9 @@
       <Filter>EngineSource\Core\Objects</Filter>
     </ClInclude>
     <ClInclude Include="EngineSource\Core\Objects\IGameObject.h">
+      <Filter>EngineSource\Core\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="EngineSource\Core\Objects\GameObject.h">
       <Filter>EngineSource\Core\Objects</Filter>
     </ClInclude>
     <ClInclude Include="EngineSource\Core\Objects\StaticGameObject.h">

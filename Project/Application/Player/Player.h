@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "WorldTransform.h"
 #include "InputCommand.h"
 #include "DebugParameter.h"
@@ -14,7 +14,7 @@
 class PlayerEffectManager;
 class TimeController;
 
-class Player : public GameEngine::IGameObject {
+class Player : public GameEngine::GameObject {
 public:
 	Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model, GameEngine::AnimationManager* animationManager, PlayerEffectManager* effectManager);
 	~Player();

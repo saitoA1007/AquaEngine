@@ -67,7 +67,7 @@ void WindAttack::Update() {
 
 	if (timer_ >= 1.0f) {
 
-		isActive_ = false;
+		SetActive(false);
 		// 当たり判定を無効
 		collider_.SetActive(false);
 
@@ -85,11 +85,11 @@ void WindAttack::Update() {
 
 void WindAttack::Draw() {
 	// 描画
-	//modelComponent_.DrawRaytracing(renderQueue_);
+	//modelComponent_.DrawRaytracing(GetRenderQueue());
 }
 
 void WindAttack::Stop() {
-	isActive_ = false;
+	SetActive(false);
 	timer_ = 0.0f;
 	// 当たり判定を無効
 	collider_.SetActive(false);

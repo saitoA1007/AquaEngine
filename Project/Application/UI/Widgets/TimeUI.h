@@ -1,6 +1,6 @@
 #pragma once
 #include <array>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "DebugParameter.h"
 #include "Sprite.h"
 
@@ -9,7 +9,7 @@ namespace GameEngine {
 	class TextureManager;
 }
 
-class TimeUI : public GameEngine::IGameObject {
+class TimeUI : public GameEngine::GameObject {
 public:
 
 	// 数の構造体

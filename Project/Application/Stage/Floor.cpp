@@ -132,10 +132,10 @@ void Floor::Draw() {
 	//destructObject_.Draw();
 
 	// 外側の氷を描画
-	iceModelComponent_.DrawRaytracing(renderQueue_);
+	iceModelComponent_.DrawRaytracing(GetRenderQueue());
 
 	// 地面を描画
-	terrainModelComponent_.DrawRaytracing(renderQueue_);
+	terrainModelComponent_.DrawRaytracing(GetRenderQueue());
 }
 
 void Floor::Break(const Vector3& worldPos) {

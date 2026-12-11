@@ -1,6 +1,6 @@
 #pragma once
 #include <memory>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Collider.h"
 #include "Model.h"
 #include "WorldTransform.h"
@@ -13,7 +13,7 @@ namespace GameEngine {
 	/// <summary>
 	/// 破壊オブジェクト
 	/// </summary>
-	class DestructibleObject : public IGameObject {
+	class DestructibleObject : public GameObject {
 	public:
 		DestructibleObject(std::string name, Model* model, uint32_t colliderId, uint32_t colliderAttribute);
 		~DestructibleObject() = default;

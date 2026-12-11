@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Model.h"
 #include "WorldTransform.h"
 #include "IceMaterial.h"
@@ -12,7 +12,7 @@ namespace GameEngine {
 	/// <summary>
 	/// SDFで形を持ち、溶けて角が丸くなりながら小さくなっていく氷
 	/// </summary>
-	class MeltingIceObject : public IGameObject {
+	class MeltingIceObject : public GameObject {
 	public:
 		/// <summary>
 		/// モデルの全メッシュからSDFを作る

@@ -1,7 +1,7 @@
 #pragma once
 #include <array>
 #include <memory>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "DebugParameter.h"
 #include "Sprite.h"
 #include "Text.h"
@@ -16,7 +16,7 @@ namespace GameEngine {
 /// <summary>
 /// オプションUIの管理
 /// </summary>
-class OptionUIManager : public GameEngine::IGameObject {
+class OptionUIManager : public GameEngine::GameObject {
 public:
 
 	// 選択項目

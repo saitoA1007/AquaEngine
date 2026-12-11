@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ModelComponent.h"
 #include "DebugParameter.h"
 #include "IceMaterial.h"
@@ -8,7 +8,7 @@
 
 class HealingHeart;
 
-class IceFall : public GameEngine::IGameObject {
+class IceFall : public GameEngine::GameObject {
 public:
 	IceFall(GameEngine::Model* model, GameEngine::Model* fractureModel, Vector3 pos, int32_t& iceFallCurrentNum);
 	~IceFall();

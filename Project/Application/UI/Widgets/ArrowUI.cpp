@@ -42,7 +42,7 @@ void ArrowUI::Update() {
 	}
 
 	// カメラのワールド行列を取得
-	Matrix4x4 cameraMatrix = renderQueue_->GetMainCamera().GetWorldMatrix();
+	Matrix4x4 cameraMatrix = GetRenderQueue()->GetMainCamera().GetWorldMatrix();
 	Matrix4x4 billboardMatrix = Math::MakeBillboardMatrix(
 		modelComponent_.worldTransform_.transform_.scale,
 		modelComponent_.worldTransform_.transform_.translate + Vector3(0.0f, offsetY, 0.0f),
@@ -53,5 +53,5 @@ void ArrowUI::Update() {
 }
 
 void ArrowUI::Draw() {
-	modelComponent_.Draw(renderQueue_);
+	modelComponent_.Draw(GetRenderQueue());
 }

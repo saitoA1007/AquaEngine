@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ModelComponent.h"
 #include "DebugParameter.h"
 #include "IceMaterial.h"
@@ -7,7 +7,7 @@
 #include "Collider.h"
 #include "InputCommand.h"
 
-class FructureDemo : public GameEngine::IGameObject {
+class FructureDemo : public GameEngine::GameObject {
 public:
 	FructureDemo(std::string name, GameEngine::InputCommand* inputCommand, GameEngine::Model* model);
 	~FructureDemo() = default;

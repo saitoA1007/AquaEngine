@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "DebugParameter.h"
 #include "Sprite.h"
 #include "Application/UI/Effects/DimmerUI.h"
@@ -12,7 +12,7 @@ namespace GameEngine {
 /// <summary>
 /// ゲームオーバーUIの管理
 /// </summary>
-class GameOverUIManager : public GameEngine::IGameObject {
+class GameOverUIManager : public GameEngine::GameObject {
 public:
 
 	enum class SelectType {

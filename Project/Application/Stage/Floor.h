@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "WorldTransform.h"
 #include "Collider.h"
 #include "ModelComponent.h"
@@ -7,7 +7,7 @@
 #include "IceMaterial.h"
 #include "DestructibleObject.h"
 
-class Floor : public GameEngine::IGameObject {
+class Floor : public GameEngine::GameObject {
 public:
 	Floor(GameEngine::Model* model, GameEngine::Model* fractureModel, uint32_t iceNormalGH, uint32_t iceHeightGH, uint32_t terrainGH, uint32_t terrainNormalGH);
 	~Floor() = default;
