@@ -3,6 +3,7 @@
 #include "Vector3.h"
 #include "Matrix4x4.h"
 #include "Transform.h"
+#include "Application/Utils/IState.h"
 
 namespace GameEngine {
     // 前方宣言
@@ -53,25 +54,10 @@ struct BossBattleStateCommonData {
 /// <summary>
 /// ボスのバトル中の行動の基底クラス
 /// </summary>
-class BossBattleActionBase {
+class BossBattleActionBase : public IState<> {
 public:
     explicit BossBattleActionBase(BossBattleStateCommonData& commonData) : commonData_(commonData) {}
-    virtual ~BossBattleActionBase() = default;
-
-    /// <summary>
-    /// 攻撃の初期化
-    /// </summary>
-    virtual void Initialize() = 0;
-
-    /// <summary>
-    /// 攻撃の更新処理
-    /// </summary>
-    virtual void Update() = 0;
-
-    /// <summary>
-    /// 攻撃の終了処理
-    /// </summary>
-    virtual void Finalize() = 0;
+    ~BossBattleActionBase() override = default;
 
     /// <summary>
     /// 値を登録する

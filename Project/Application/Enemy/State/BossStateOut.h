@@ -1,7 +1,7 @@
 #pragma once
-#include "Application/Enemy/IBossState.h"
+#include "Application/Enemy/BossStateCommon.h"
 
-class BossStateOut : public IBossState {
+class BossStateOut : public IState<> {
 public:
 
 	enum class Phase {

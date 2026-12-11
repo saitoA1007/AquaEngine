@@ -18,17 +18,15 @@ BossStateBattle::BossStateBattle(BossStateCommonData& commonData, Vector3* playe
 	battleStateCommonData_.transform = commonData.worldTransform->transform_;
 
 	// 各行動を登録する
-	battleStatesTable_[BossBattleState::kRushAttack] = std::make_unique<BossRushAttackAction>(battleStateCommonData_);
-	battleStatesTable_[BossBattleState::kWait] = std::make_unique<BossWaitAction>(battleStateCommonData_);
-	battleStatesTable_[BossBattleState::kRotateMove] = std::make_unique<RotateMoveAction>(battleStateCommonData_);
-	battleStatesTable_[BossBattleState::kCrossMove] = std::make_unique<BossCrossMoveAction>(battleStateCommonData_);
-	battleStatesTable_[BossBattleState::kIceFallAttack] = std::make_unique<IceFallAttackAction>(battleStateCommonData_);
-	battleStatesTable_[BossBattleState::kWindAttack] = std::make_unique<WindAttackAction>(battleStateCommonData_);
-	battleStatesTable_[BossBattleState::kResetMove] = std::make_unique<ResetAction>(battleStateCommonData_);
+	actions_.Register(BossBattleState::kRushAttack, std::make_unique<BossRushAttackAction>(battleStateCommonData_));
+	actions_.Register(BossBattleState::kWait, std::make_unique<BossWaitAction>(battleStateCommonData_));
+	actions_.Register(BossBattleState::kRotateMove, std::make_unique<RotateMoveAction>(battleStateCommonData_));
+	actions_.Register(BossBattleState::kCrossMove, std::make_unique<BossCrossMoveAction>(battleStateCommonData_));
+	actions_.Register(BossBattleState::kIceFallAttack, std::make_unique<IceFallAttackAction>(battleStateCommonData_));
+	actions_.Register(BossBattleState::kWindAttack, std::make_unique<WindAttackAction>(battleStateCommonData_));
+	actions_.Register(BossBattleState::kResetMove, std::make_unique<ResetAction>(battleStateCommonData_));
 
-	// 初期化
-	currentBattleState_ = BossBattleState::kResetMove;
-	battleStatesTable_[currentBattleState_]->Initialize();
+	// 最初の行動は Enter で開始する
 
 	// 行動に重み付け
 	lotteryList_ = {
@@ -50,9 +48,9 @@ BossStateBattle::BossStateBattle(BossStateCommonData& commonData, Vector3* playe
 	stateCommonData_.debugParame->Register("WindAttack", lotteryList_[5].weight, index++, subGroup);
 
 	// 値を登録
-	for (auto& [key,state] : battleStatesTable_) {
-		state->RegisterParameter(stateCommonData_.debugParame);
-	}
+	actions_.ForEach([this](BossBattleActionBase& action) {
+		action.RegisterParameter(stateCommonData_.debugParame);
+	});
 
 	// 音
 	auto& audio = AudioManager::GetInstance();
@@ -66,8 +64,7 @@ BossStateBattle::BossStateBattle(BossStateCommonData& commonData, Vector3* playe
 }
 
 void BossStateBattle::Enter() {
-	currentBattleState_ = BossBattleState::kResetMove;
-	battleStatesTable_[currentBattleState_]->Initialize();
+	actions_.ChangeState(BossBattleState::kResetMove);
 
 	// 戦闘中は移動音を鳴らす
 	UpdateMoveSound();
@@ -106,26 +103,16 @@ void BossStateBattle::Update() {
 	}
 
 	// 切り替え処理
-	if (battleStatesTable_[currentBattleState_]->IsFinished()) {
-		// 終了処理をおこなう
-		battleStatesTable_[currentBattleState_]->Finalize();
-		// 状態を遷移
-		if (battleStateCommonData_.requestState.has_value()) {
-			// リクエストがあればその状態に遷移
-			currentBattleState_ = battleStateCommonData_.requestState.value();
-			battleStateCommonData_.requestState = std::nullopt;
-		} else {
-			// 次の行動を取得する
-			currentBattleState_ = SelectWeightedBattleState();
+	if (actions_.GetCurrent()->IsFinished()) {
+		// リクエストがあればその行動に、無ければ重み付けの抽選で次の行動に遷移する
+		if (!actions_.ApplyRequest(battleStateCommonData_.requestState)) {
+			actions_.ChangeState(SelectWeightedBattleState());
 		}
-		
 		Log("BossEnemy change battleState");
-		// 初期化する
-		battleStatesTable_[currentBattleState_]->Initialize();
 	}
 
 	// 指定した状態による更新処理
-	battleStatesTable_[currentBattleState_]->Update();
+	actions_.Update();
 
 	// 移動音の更新
 	UpdateMoveSound();
@@ -136,7 +123,7 @@ void BossStateBattle::Update() {
 
 void BossStateBattle::Exit() {
 	// 実行中の行動の終了処理をおこなう
-	battleStatesTable_[currentBattleState_]->Finalize();
+	actions_.Stop();
 
 	// 戦闘が終わったら移動音を止める
 	AudioManager::GetInstance().Stop(moveSH_);

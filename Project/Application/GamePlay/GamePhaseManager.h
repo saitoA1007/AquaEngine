@@ -3,6 +3,7 @@
 #include <memory>
 #include "GameObject.h"
 #include "ScenePhaseBase.h"
+#include "Application/Utils/StateMachine.h"
 #include "PostProcess/PostEffectData.h"
 #include "Application/Utils/TimeController.h"
 
@@ -39,7 +40,7 @@ public:
 private:
 
 	// 各フェーズ
-	std::unordered_map<ScenePhase, std::unique_ptr<ScenePhaseBase>> phases_;
+	StateMachine<ScenePhase, ScenePhaseBase> phases_;
 
 	// シーン遷移に使用するポストエフェクトの変化
 	GameEngine::Dissolve* dissolve_ = nullptr;
@@ -61,6 +62,11 @@ private:
 	ScreenFadeUIManager* screenFadeUIManager_ = nullptr;
 
 private:
+
+	/// <summary>
+	/// リクエストされたフェーズに切り替える
+	/// </summary>
+	void ChangePhaseByRequest();
 
 	/// <summary>
 	/// シーンを正常な状態にリセットする

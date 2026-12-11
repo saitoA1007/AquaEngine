@@ -5,7 +5,8 @@
 #include "Collider.h"
 #include "ModelComponent.h"
 #include "IceMaterial.h"
-#include "IBossState.h"
+#include "BossStateCommon.h"
+#include "Application/Utils/StateMachine.h"
 #include "Application/Enemy/BattleAction/BossBattleActionBase.h"
 
 #include "WorldTransforms.h"
@@ -50,7 +51,7 @@ public:
 
 	// 現在の状態を取得
 	BossState GetBossState() const {
-		return bossState_;
+		return states_.GetCurrentKey();
 	}
 
 	// 卵が割れたか
@@ -88,10 +89,7 @@ private:
 	GameEngine::SphereCollider collider_;
 
 	// 状態
-	std::array<std::unique_ptr<IBossState>, static_cast<size_t>(BossState::kMaxCount)> statesTable_;
-	// 現在の状態
-	IBossState* currentState_ = nullptr;
-	BossState bossState_ = BossState::kIn;
+	StateMachine<BossState, IState<>> states_;
 
 	// 各状態で共有するデータ
 	BossStateCommonData stateCommonData_;

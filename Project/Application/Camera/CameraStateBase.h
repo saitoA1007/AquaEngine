@@ -1,6 +1,7 @@
 #pragma once
 #include <optional>
 #include "Vector3.h"
+#include "Application/Utils/IState.h"
 
 // 前方宣言
 class CameraController;
@@ -38,14 +39,16 @@ struct CameraCommonData {
 	std::optional<CameraState> requestState = std::nullopt;
 };
 
-class CameraStateBase {
+/// <summary>
+/// カメラの状態の基底クラス
+/// </summary>
+class CameraStateBase : public IState<float> {
 public:
 	explicit CameraStateBase(CameraController* controller) : controller_(controller) {}
-	virtual ~CameraStateBase() = default;
+	~CameraStateBase() override = default;
 
-	virtual void Enter() {}
-	virtual void Update(float dt60) = 0;
-	virtual void Exit() {}
+	void Enter() override {}
+	void Exit() override {}
 
 	CameraCommonData& GetCommonData() { return commonData_; }
 

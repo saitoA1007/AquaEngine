@@ -27,14 +27,14 @@ GamePhaseManager::GamePhaseManager(GameEngine::InputCommand* inputCommand, Playe
 	// プレイヤーの攻撃時のヒットストップに使う
 	player->SetTimeController(&timeController_);
 
-	phases_[ScenePhase::kTitle] = std::make_unique<TitlePhase>(commonData_, cameraController, titleUIManager, player);
-	phases_[ScenePhase::kTutorial] = std::make_unique<TutorialPhase>(commonData_, cameraController, player, bossEnemy, playUIManager, enterMovieUIManager);
-	phases_[ScenePhase::kPlay] = std::make_unique<PlayPhase>(commonData_, player, bossEnemy, playUIManager, cameraController);
-	phases_[ScenePhase::kGameOver] = std::make_unique<GameOverPhase>(commonData_, gameOverUIManager);
-	phases_[ScenePhase::kClearMovie] = std::make_unique<ClearMoviePhase>(commonData_, player, bossEnemy, playUIManager, cameraController, screenFadeUIManager);
-	phases_[ScenePhase::kClear] = std::make_unique<ClearPhase>(commonData_, clearUIManager);
-	phases_[ScenePhase::kPause] = std::make_unique<PausePhase>(commonData_, pauseUIManager);
-	phases_[ScenePhase::kOption] = std::make_unique<OptionPhase>(commonData_, optionUIManager, cameraController);
+	phases_.Register(ScenePhase::kTitle, std::make_unique<TitlePhase>(commonData_, cameraController, titleUIManager, player));
+	phases_.Register(ScenePhase::kTutorial, std::make_unique<TutorialPhase>(commonData_, cameraController, player, bossEnemy, playUIManager, enterMovieUIManager));
+	phases_.Register(ScenePhase::kPlay, std::make_unique<PlayPhase>(commonData_, player, bossEnemy, playUIManager, cameraController));
+	phases_.Register(ScenePhase::kGameOver, std::make_unique<GameOverPhase>(commonData_, gameOverUIManager));
+	phases_.Register(ScenePhase::kClearMovie, std::make_unique<ClearMoviePhase>(commonData_, player, bossEnemy, playUIManager, cameraController, screenFadeUIManager));
+	phases_.Register(ScenePhase::kClear, std::make_unique<ClearPhase>(commonData_, clearUIManager));
+	phases_.Register(ScenePhase::kPause, std::make_unique<PausePhase>(commonData_, pauseUIManager));
+	phases_.Register(ScenePhase::kOption, std::make_unique<OptionPhase>(commonData_, optionUIManager, cameraController));
 
 	player_ = player;
 	bossEnemy_ = bossEnemy;
@@ -45,9 +45,9 @@ GamePhaseManager::GamePhaseManager(GameEngine::InputCommand* inputCommand, Playe
 
 void GamePhaseManager::Initialize() {
 
-	commonData_.currentPhase = ScenePhase::kTitle;
-
-	phases_[commonData_.currentPhase]->Enter();
+	phases_.ChangeState(ScenePhase::kTitle, [this] {
+		commonData_.currentPhase = ScenePhase::kTitle;
+	});
 }
 
 void GamePhaseManager::Update() {
@@ -62,24 +62,12 @@ void GamePhaseManager::Update() {
 			isResetActive_ = true;
 		} else {
 			commonData_.resetScene = false;
-			phases_[commonData_.currentPhase]->Exit();
-			// 現在のフェーズを前のフェーズとして保存
-			commonData_.SetPrePhase();
-			// 現在のフェーズを変更
-			commonData_.currentPhase = commonData_.requestPhase.value();
-			commonData_.requestPhase = std::nullopt;
-			phases_[commonData_.currentPhase]->Enter();
+			ChangePhaseByRequest();
 		}
 
 		if (isReset_) {
 			commonData_.resetScene = false;
-			phases_[commonData_.currentPhase]->Exit();
-			// 現在のフェーズを前のフェーズとして保存
-			commonData_.SetPrePhase();
-			// 現在のフェーズを変更
-			commonData_.currentPhase = commonData_.requestPhase.value();
-			commonData_.requestPhase = std::nullopt;
-			phases_[commonData_.currentPhase]->Enter();
+			ChangePhaseByRequest();
 		}
 	}
 
@@ -115,7 +103,21 @@ void GamePhaseManager::Update() {
 	}
 
 	// 更新処理
-	phases_[commonData_.currentPhase]->Update();
+	phases_.Update();
+}
+
+void GamePhaseManager::ChangePhaseByRequest() {
+	if (!commonData_.requestPhase.has_value()) { return; }
+
+	// 各フェーズのExitはリクエスト先を見て処理を変えるので、リクエストはExitの後に空にする
+	const ScenePhase next = commonData_.requestPhase.value();
+	phases_.ChangeState(next, [this, next] {
+		// 現在のフェーズを前のフェーズとして保存
+		commonData_.SetPrePhase();
+		// 現在のフェーズを変更
+		commonData_.currentPhase = next;
+		commonData_.requestPhase = std::nullopt;
+	});
 }
 
 void GamePhaseManager::SceneReset() {

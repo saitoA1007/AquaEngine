@@ -7,6 +7,7 @@
 #include "WorldTransform.h"
 #include "DebugParameter.h"
 #include "CameraStateBase.h"
+#include "Application/Utils/StateMachine.h"
 
 class CameraController : public GameEngine::GameObject {
 public:
@@ -32,7 +33,7 @@ public:
 	/// </summary>
 	/// <param name="state">状態</param>
 	void SetChangeState(CameraState state) {
-		if (currentStateType_ == state) { return; }
+		if (states_.GetCurrentKey() == state) { return; }
 		requestState = state;
 	}
 
@@ -45,10 +46,10 @@ public:
 	Vector2& GetRotateMove() { return rotateMove_; }
 
 	// 黒帯を表示させるか
-	bool UseLetterBoxUI() const { return currentStateType_ == CameraState::kLockOn; }
+	bool UseLetterBoxUI() const { return states_.GetCurrentKey() == CameraState::kLockOn; }
 
 	// ロックオン中か
-	bool IsLockOn() const { return currentStateType_ == CameraState::kLockOn; }
+	bool IsLockOn() const { return states_.GetCurrentKey() == CameraState::kLockOn; }
 
 	// 視点操作の反転設定
 	void SetInvertX(bool isInvert) { isInvertX_ = isInvert; }
@@ -94,9 +95,7 @@ private:
 	std::optional<CameraState> requestState = std::nullopt;
 
 	// 各カメラの状態
-	std::unordered_map<CameraState, std::unique_ptr<CameraStateBase>> states_;
-	CameraStateBase* currentState_ = nullptr;
-	CameraState currentStateType_ = CameraState::kFollow;
+	StateMachine<CameraState, CameraStateBase> states_;
 
 	// 切り替え直後に補間せず理想の位置へ移動するか
 	bool isSnapRequest_ = false;
@@ -113,8 +112,8 @@ private:
 	// 揺れの量を更新して取得
 	Vector3 UpdateShake();
 
-	// カメラの状態を切り替える
-	void ChangeState(CameraState next);
+	// 状態を切り替えた直後に、補間せずに移動するかを設定する
+	void ApplySnapOnEnter();
 
 	/// <summary>
 	/// カメラをターゲットの方向に向かせる

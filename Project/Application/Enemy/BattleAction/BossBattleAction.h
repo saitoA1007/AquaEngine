@@ -16,9 +16,9 @@ public:
     BossRushAttackAction(BossBattleStateCommonData& commonData);
     ~BossRushAttackAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
@@ -72,9 +72,9 @@ public:
     BossWaitAction(BossBattleStateCommonData& commonData);
     ~BossWaitAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
@@ -102,9 +102,9 @@ public:
     BossCrossMoveAction(BossBattleStateCommonData& commonData);
     ~BossCrossMoveAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
@@ -144,9 +144,9 @@ public:
     RotateMoveAction(BossBattleStateCommonData& commonData);
     ~RotateMoveAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
@@ -185,9 +185,9 @@ public:
     IceFallAttackAction(BossBattleStateCommonData& commonData);
     ~IceFallAttackAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
@@ -231,9 +231,9 @@ public:
     WindAttackAction(BossBattleStateCommonData& commonData);
     ~WindAttackAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
@@ -276,9 +276,9 @@ public:
     ResetAction(BossBattleStateCommonData& commonData);
     ~ResetAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 

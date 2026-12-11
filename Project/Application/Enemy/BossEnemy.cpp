@@ -58,14 +58,12 @@ BossEnemy::BossEnemy(GameEngine::Model* model, GameEngine::Model* eggModel, Game
 	stateCommonData_.debugParame = debugParame_.get();
 
 	// 状態の生成
-	statesTable_[static_cast<size_t>(BossState::kIn)] = std::make_unique<BossStateIn>(stateCommonData_);
-	statesTable_[static_cast<size_t>(BossState::kBattle)] = std::make_unique<BossStateBattle>(stateCommonData_, &playerWorld.transform_.translate, rangedAttackManager);
-	statesTable_[static_cast<size_t>(BossState::kOut)] = std::make_unique<BossStateOut>(stateCommonData_);
+	states_.Register(BossState::kIn, std::make_unique<BossStateIn>(stateCommonData_));
+	states_.Register(BossState::kBattle, std::make_unique<BossStateBattle>(stateCommonData_, &playerWorld.transform_.translate, rangedAttackManager));
+	states_.Register(BossState::kOut, std::make_unique<BossStateOut>(stateCommonData_));
 
 	// 最初の状態を設定する
-	bossState_ = BossState::kIn;
-	currentState_ = statesTable_[static_cast<size_t>(BossState::kIn)].get();
-	currentState_->Enter();
+	states_.ChangeState(BossState::kIn);
 
 	// 当たり判定を設定
 	collider_.SetRadius(colliderRadius_);
@@ -113,18 +111,13 @@ void BossEnemy::Initialize() {
 	}
 
 	// 初期化
-	if (currentState_) {
-		currentState_->Exit();
-	}
-	bossState_ = BossState::kIn;
-	currentState_ = statesTable_[static_cast<size_t>(BossState::kIn)].get();
-	currentState_->Enter();
+	states_.ChangeState(BossState::kIn);
 }
 
 void BossEnemy::SkipEnterMovie() {
-	if (bossState_ != BossState::kIn) { return; }
+	if (states_.GetCurrentKey() != BossState::kIn) { return; }
 
-	BossStateIn* inState = dynamic_cast<BossStateIn*>(currentState_);
+	BossStateIn* inState = dynamic_cast<BossStateIn*>(states_.GetCurrent());
 	if (inState) {
 		inState->Skip();
 	}
@@ -144,17 +137,10 @@ void BossEnemy::Update() {
 	debugParame_->ApplyIfDirty();
 
 	// 状態変更が有効であれば、切り替える
-	if (stateCommonData_.bossStateRequest) {
-		currentState_->Exit();
-		bossState_ = stateCommonData_.bossStateRequest.value();
-		currentState_ = nullptr;
-		currentState_ = statesTable_[static_cast<size_t>(*stateCommonData_.bossStateRequest)].get();
-		currentState_->Enter();
-		stateCommonData_.bossStateRequest = std::nullopt;
-	}
+	states_.ApplyRequest(stateCommonData_.bossStateRequest);
 
 	// 現在の状態の更新処理
-	currentState_->Update();
+	states_.Update();
 
 	// 行列の更新
 	modelComponent_.Update();
@@ -193,7 +179,7 @@ void BossEnemy::OnCollisionEnter([[maybe_unused]] const GameEngine::CollisionRes
 		if (player == nullptr) { return; }
 	}
 
-	if (bossState_ == BossState::kIn) {
+	if (states_.GetCurrentKey() == BossState::kIn) {
 
 		// 卵の破壊フラグを有効
 		if (player != nullptr) {
@@ -215,7 +201,7 @@ void BossEnemy::OnCollisionEnter([[maybe_unused]] const GameEngine::CollisionRes
 				// ヒット時の演出
 				player->StartHitEffect(stateCommonData_.worldTransform->transform_.translate + Vector3(0.0f,10.0f,0.0f));
 				// 戦闘中にダメージを受けた音
-				if (bossState_ == BossState::kBattle) {
+				if (states_.GetCurrentKey() == BossState::kBattle) {
 					AudioManager::GetInstance().Play(bossDamagedSH_, 1.0f, false, "SE");
 				}
 			}
@@ -237,9 +223,9 @@ float BossEnemy::GetCurrentColliderRadius() const {
 }
 
 BossBattleState BossEnemy::GetBattleState() const {
-	if (bossState_ != BossState::kBattle) { return BossBattleState::kWait; }
+	if (states_.GetCurrentKey() != BossState::kBattle) { return BossBattleState::kWait; }
 
 	// 現在の状態を取得
-	BossStateBattle* battleState = dynamic_cast<BossStateBattle*>(statesTable_[static_cast<size_t>(bossState_)].get());
+	BossStateBattle* battleState = dynamic_cast<BossStateBattle*>(states_.GetCurrent());
 	return battleState->GetBattleState();
 }

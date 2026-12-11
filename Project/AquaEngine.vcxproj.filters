@@ -946,7 +946,7 @@
     <ClInclude Include="Application\Enemy\BossRangedAttackManager.h">
       <Filter>Application\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="Application\Enemy\IBossState.h">
+    <ClInclude Include="Application\Enemy\BossStateCommon.h">
       <Filter>Application\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="Application\Enemy\BattleAction\BossBattleAction.h">
@@ -1269,6 +1269,12 @@
     </ClInclude>
     <ClInclude Include="EngineSource\Common\FatalError.h">
       <Filter>EngineSource\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Application\Utils\IState.h">
+      <Filter>Application\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Application\Utils\StateMachine.h">
+      <Filter>Application\Utils</Filter>
     </ClInclude>
     <ClInclude Include="EngineSource\Common\CrashHandle.h">
       <Filter>EngineSource\Common</Filter>

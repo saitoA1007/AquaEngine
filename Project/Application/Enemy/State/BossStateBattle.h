@@ -1,6 +1,7 @@
 #pragma once
 #include <unordered_map>
-#include "Application/Enemy/IBossState.h"
+#include "Application/Utils/StateMachine.h"
+#include "Application/Enemy/BossStateCommon.h"
 #include "Application/Enemy/BattleAction/BossBattleActionBase.h"
 
 // 前方宣言
@@ -8,7 +9,7 @@ namespace GameEngine {
 	class GameObjectManager;
 }
 
-class BossStateBattle : public IBossState {
+class BossStateBattle : public IState<> {
 public:
 	// 行動に重みを付ける
 	struct BehaviorWeight {
@@ -36,14 +37,13 @@ public:
 	void Exit() override;
 
 	// 現在の状態を取得
-	BossBattleState GetBattleState() const { return currentBattleState_; }
+	BossBattleState GetBattleState() const { return actions_.GetCurrentKey(); }
 
 private:
 	BossStateCommonData& stateCommonData_;
 
 	// 戦いの状態テーブル
-	std::unordered_map<BossBattleState, std::unique_ptr<BossBattleActionBase>> battleStatesTable_;
-	BossBattleState currentBattleState_;
+	StateMachine<BossBattleState, BossBattleActionBase> actions_;
 
 	BossBattleStateCommonData battleStateCommonData_;
 
@@ -52,7 +52,7 @@ private:
 
 	// 移動音
 	uint32_t moveSH_ = 0;
-	// 行動固有の音(鳴っている間は移動音を止める)
+	// 行動固有の音
 	std::vector<uint32_t> actionSHs_;
 
 private:

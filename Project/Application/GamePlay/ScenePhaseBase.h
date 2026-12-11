@@ -1,5 +1,6 @@
 #pragma once
 #include <optional>
+#include "Application/Utils/IState.h"
 
 // 前方宣言
 namespace GameEngine {
@@ -55,25 +56,13 @@ private:
     ScenePhase prePhase = ScenePhase::kTitle;
 };
 
-class ScenePhaseBase {
+/// <summary>
+/// シーンのフェーズの基底クラス
+/// </summary>
+class ScenePhaseBase : public IState<> {
 public:
     explicit ScenePhaseBase(PhaseCommonData& commonData) : commonData_(commonData) {}
-    virtual ~ScenePhaseBase() = default;
-
-    /// <summary>
-    /// 入り
-    /// </summary>
-    virtual void Enter() = 0;
-
-    /// <summary>
-    /// 更新処理
-    /// </summary>
-    virtual void Update() = 0;
-
-    /// <summary>
-    /// 終わり
-    /// </summary>
-    virtual void Exit() = 0;
+    ~ScenePhaseBase() override = default;
 
 protected:
     PhaseCommonData& GetCommonData() const { return commonData_; }

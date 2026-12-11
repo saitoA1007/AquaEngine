@@ -40,7 +40,7 @@ BossRushAttackAction::BossRushAttackAction(BossBattleStateCommonData& commonData
 	rushSH_ = AudioManager::GetInstance().GetHandleByName("Rush.mp3");
 }
 
-void BossRushAttackAction::Initialize() {
+void BossRushAttackAction::Enter() {
 	SetFinished(false);
 	timer_ = 0.0f;
 	state_ = State::kMove;
@@ -89,7 +89,7 @@ void BossRushAttackAction::Update() {
 	}
 }
 
-void BossRushAttackAction::Finalize() {
+void BossRushAttackAction::Exit() {
 	// 途中で中断された場合も突進エフェクトを無効化する
 	GetCommonData().rangedAttackManager->SetRush(GetCommonData().transform.translate, { 0.0f,0.0f,1.0f }, false);
 }
@@ -222,7 +222,7 @@ BossWaitAction::BossWaitAction(BossBattleStateCommonData& commonData) : BossBatt
 
 }
 
-void BossWaitAction::Initialize() {
+void BossWaitAction::Enter() {
 	timer_ = 0.0f;
 	SetFinished(false);
 
@@ -237,7 +237,7 @@ void BossWaitAction::Update() {
 	}
 }
 
-void BossWaitAction::Finalize() {
+void BossWaitAction::Exit() {
 
 }
 
@@ -256,7 +256,7 @@ BossCrossMoveAction::BossCrossMoveAction(BossBattleStateCommonData& commonData) 
 
 }
 
-void BossCrossMoveAction::Initialize() {
+void BossCrossMoveAction::Enter() {
 	SetFinished(false);
 	timer_ = 0.0f;
 	// 開始位置
@@ -332,7 +332,7 @@ void BossCrossMoveAction::Update() {
 	}
 }
 
-void BossCrossMoveAction::Finalize() {
+void BossCrossMoveAction::Exit() {
 }
 
 void BossCrossMoveAction::RegisterParameter(GameEngine::DebugParameter* param) {
@@ -354,7 +354,7 @@ RotateMoveAction::RotateMoveAction(BossBattleStateCommonData& commonData) : Boss
 
 }
 
-void RotateMoveAction::Initialize() {
+void RotateMoveAction::Enter() {
 	SetFinished(false);
 	timer_ = 0.0f;
 	
@@ -458,7 +458,7 @@ void RotateMoveAction::Update() {
 	}
 }
 
-void RotateMoveAction::Finalize() {
+void RotateMoveAction::Exit() {
 }
 
 void RotateMoveAction::RegisterParameter(GameEngine::DebugParameter* param) {
@@ -479,7 +479,7 @@ IceFallAttackAction::IceFallAttackAction(BossBattleStateCommonData& commonData) 
 	screamSH_ = AudioManager::GetInstance().GetHandleByName("Scream.mp3");
 }
 
-void IceFallAttackAction::Initialize() {
+void IceFallAttackAction::Enter() {
 	SetFinished(false);
 	timer_ = 0.0f;
 
@@ -505,7 +505,7 @@ void IceFallAttackAction::Update() {
 	}
 }
 
-void IceFallAttackAction::Finalize() {
+void IceFallAttackAction::Exit() {
 
 }
 
@@ -529,7 +529,7 @@ WindAttackAction::WindAttackAction(BossBattleStateCommonData& commonData) : Boss
 	iceBreathSH_ = AudioManager::GetInstance().GetHandleByName("IceBreath.mp3");
 }
 
-void WindAttackAction::Initialize() {
+void WindAttackAction::Enter() {
 	SetFinished(false);
 	timer_ = 0.0f;
 	state_ = State::kIn;
@@ -613,7 +613,7 @@ void WindAttackAction::Update() {
 	}
 }
 
-void WindAttackAction::Finalize() {
+void WindAttackAction::Exit() {
 
 }
 
@@ -635,7 +635,7 @@ ResetAction::ResetAction(BossBattleStateCommonData& commonData) : BossBattleActi
 
 }
 
-void ResetAction::Initialize() {
+void ResetAction::Enter() {
 	SetFinished(false);
 	timer_ = 0.0f;
 	state_ = State::kIn;
@@ -745,7 +745,7 @@ void ResetAction::Update() {
 
 }
 
-void ResetAction::Finalize() {
+void ResetAction::Exit() {
 }
 
 void ResetAction::RegisterParameter(GameEngine::DebugParameter* param) {

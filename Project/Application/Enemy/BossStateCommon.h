@@ -3,6 +3,7 @@
 #include "WorldTransform.h"
 #include "DebugParameter.h"
 #include "BossAnimator.h"
+#include "Application/Utils/IState.h"
 
 // ボスの基本的な状態
 enum class BossState {
@@ -41,12 +42,4 @@ struct BossStateCommonData {
 
 	// パラメータの保存用
 	GameEngine::DebugParameter* debugParame = nullptr;
-};
-
-class IBossState {
-public:
-	virtual ~IBossState() = default;
-	virtual void Enter() = 0;
-	virtual void Update() = 0;
-	virtual void Exit() = 0;
 };
