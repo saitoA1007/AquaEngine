@@ -114,14 +114,14 @@ EffectEditorWindow::EffectEditorWindow(TextureManager* textureManager, ModelMana
 	RefreshEffectList();
 }
 
-void EffectEditorWindow::Draw() {
+void EffectEditorWindow::Draw(bool& isOpen) {
 	std::string title = "Effect Editor";
 	if (hasAsset_) {
 		title += " - " + asset_.name + (isDirty_ ? "*" : "");
 	}
 	title += "###EffectEditor";
 
-	const bool isOpen = ImGui::Begin(title.c_str(), &isActive);
+	const bool isVisible = ImGui::Begin(title.c_str(), &isOpen);
 
 	// フォーカス中はこのウィンドウのショートカットを優先する
 	if (ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows)) {
@@ -129,7 +129,7 @@ void EffectEditorWindow::Draw() {
 		HandleShortcuts();
 	}
 
-	if (isOpen) {
+	if (isVisible) {
 		DrawFileBar();
 
 		if (hasAsset_) {
@@ -176,7 +176,7 @@ void EffectEditorWindow::Draw() {
 	CommitChanges();
 
 	// ウィンドウを閉じた場合はプレビューを消す
-	if (!isActive) {
+	if (!isOpen) {
 		preview_.reset();
 		return;
 	}

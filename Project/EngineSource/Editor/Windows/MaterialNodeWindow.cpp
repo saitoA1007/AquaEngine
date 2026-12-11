@@ -101,10 +101,10 @@ MaterialNodeWindow::MaterialNodeWindow(PSOManager* psoManager, TextureManager* t
     InitializeAndLoadAllMaterials();
 }
 
-void MaterialNodeWindow::Draw() {
-    if (!isActive) return;
+void MaterialNodeWindow::Draw(bool& isOpen) {
+    if (!isOpen) return;
 
-    ImGui::Begin("MaterialNodeWindow", &isActive);
+    ImGui::Begin("MaterialNodeWindow", &isOpen);
 
     DrawMaterialToolbar();
 

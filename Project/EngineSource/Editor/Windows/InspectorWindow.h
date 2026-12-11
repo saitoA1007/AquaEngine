@@ -11,7 +11,7 @@ namespace GameEngine {
 	public:
 		InspectorWindow(GameParamEditor* gameParamEditor, TextureManager* textureManager);
 
-		void Draw() override;
+		void Draw(bool& isOpen) override;
 		std::string GetName() const override { return "ParameterInspector"; }
 
 	private:

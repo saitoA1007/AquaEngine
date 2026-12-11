@@ -11,7 +11,7 @@ namespace GameEngine {
 
 	class PerformanceWindow : public IEditorWindow {
 	public:
-		void Draw() override;
+		void Draw(bool& isOpen) override;
 		std::string GetName() const override { return "Performance"; };
 
 	private:

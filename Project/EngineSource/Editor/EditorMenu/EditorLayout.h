@@ -4,7 +4,7 @@
 #include <filesystem>
 #include <memory>
 
-#include "Windows/IEditorWindow.h"
+#include "EditorWindowManager.h"
 
 #include <json.hpp>
 using json = nlohmann::json;
@@ -18,13 +18,13 @@ namespace GameEngine {
 		/// ウィンドウレイアウトをjsonファイルに保存する
 		/// </summary>
 		/// <param name="windows"></param>
-		void SaveLayout(const std::vector<std::unique_ptr<IEditorWindow>>& windows) const;
+		void SaveLayout(const std::vector<EditorWindowEntry>& windows) const;
 
 		/// <summary>
 		/// jsonファイルからウィンドウレイアウトを取得する
 		/// </summary>
 		/// <param name="windows"></param>
-		void LoadLayout(std::vector<std::unique_ptr<IEditorWindow>>& windows);
+		void LoadLayout(std::vector<EditorWindowEntry>& windows);
 
 	private:
 

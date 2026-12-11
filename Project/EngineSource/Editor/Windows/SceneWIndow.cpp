@@ -11,11 +11,11 @@ SceneWindow::SceneWindow(RenderPassController* renderPassController, AddObjectBa
 	debugCamera_ = debugCamera;
 }
 
-void SceneWindow::Draw() {
+void SceneWindow::Draw(bool& isOpen) {
 	// ウィンドウが表示されていない場合はデバックカメラを操作できないようにする
 	debugCamera_->SetIsInputEnabled(false);
 
-    ImGui::Begin("GameScene", &isActive);
+    ImGui::Begin("GameScene", &isOpen);
 	// 描画した結果を移す
 	ImVec2 sceneWindowSize = ImGui::GetContentRegionAvail();
 	D3D12_GPU_DESCRIPTOR_HANDLE srvHandle = renderPassController_->GetSrvHandle(renderPassController_->GetPresentPass());

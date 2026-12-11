@@ -25,8 +25,8 @@ AssetWindow::AssetWindow(TextureManager* textureManager) {
     }
 }
 
-void AssetWindow::Draw() {
-    ImGui::Begin("Asset", &isActive);
+void AssetWindow::Draw(bool& isOpen) {
+    ImGui::Begin("Asset", &isOpen);
 
     // 2列のテーブルを作成して画面を左右に分割する
     if (ImGui::BeginTable("AssetSplitter", 2, ImGuiTableFlags_Resizable)) {

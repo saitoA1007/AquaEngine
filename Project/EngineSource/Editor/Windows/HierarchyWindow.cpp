@@ -10,10 +10,10 @@ HierarchyWindow::HierarchyWindow(GameParamEditor* gameParamEditor) {
     gameParamEditor_ = gameParamEditor;
 }
 
-void HierarchyWindow::Draw() {
-    if (!isActive) return;
+void HierarchyWindow::Draw(bool& isOpen) {
+    if (!isOpen) return;
 
-    if (!ImGui::Begin("Hierarchy", &isActive)) {
+    if (!ImGui::Begin("Hierarchy", &isOpen)) {
         ImGui::End();
         return;
     }

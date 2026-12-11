@@ -13,7 +13,7 @@ namespace GameEngine {
 	public:
 		AssetWindow(TextureManager* textureManager);
 
-		void Draw() override;
+		void Draw(bool& isOpen) override;
 		std::string GetName() const override { return "Asset"; };
 
 	private:

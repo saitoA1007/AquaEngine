@@ -261,8 +261,8 @@ PostEffectWindow::~PostEffectWindow() {
     if (context_) { ned::DestroyEditor(context_); }
 }
 
-void PostEffectWindow::Draw() {
-    ImGui::Begin("PostEffect", &isActive);
+void PostEffectWindow::Draw(bool& isOpen) {
+    ImGui::Begin("PostEffect", &isOpen);
     if (!postEffectManager_) { ImGui::TextUnformatted("PostEffectManager is not set."); ImGui::End(); return; }
 
     PostEffectGraph& graph = postEffectManager_->GetGraph();

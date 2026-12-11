@@ -5,12 +5,12 @@
 using namespace GameEngine;
 
 void EditorWindowManager::RegisterWindow(std::unique_ptr<IEditorWindow> window) {
-	windows_.push_back(std::move(window));
+	windows_.push_back({ std::move(window), true });
 }
 
 void EditorWindowManager::DrawAllWindows() {
-    for (auto& window : windows_) {
-        if (window->isActive)
-            window->Draw();
+    for (auto& entry : windows_) {
+        if (entry.isOpen)
+            entry.window->Draw(entry.isOpen);
     }
 }

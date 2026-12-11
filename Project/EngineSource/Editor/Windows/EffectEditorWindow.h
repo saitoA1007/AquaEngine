@@ -42,7 +42,7 @@ namespace GameEngine {
 		EffectEditorWindow(TextureManager* textureManager, ModelManager* modelManager, GameParamEditor* gameParamEditor,
 			EffectsManager* effectsManager);
 
-		void Draw() override;
+		void Draw(bool& isOpen) override;
 		std::string GetName() const override { return "EffectEditor"; }
 
 		/// <summary>

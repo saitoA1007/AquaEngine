@@ -9,7 +9,7 @@ namespace GameEngine {
 	/// </summary>
 	class PixWindow : public IEditorWindow {
 	public:
-		void Draw() override;
+		void Draw(bool& isOpen) override;
 		std::string GetName() const override { return "PIXCapture"; }
 
 	private:

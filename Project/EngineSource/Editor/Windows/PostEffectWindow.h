@@ -16,7 +16,7 @@ namespace GameEngine {
 		PostEffectWindow(PostEffectManager* postEffectManager, TextureManager* textureManager, RenderPassController* renderPassController);
 		~PostEffectWindow();
 
-		void Draw() override;
+		void Draw(bool& isOpen) override;
 		std::string GetName() const override { return "PostEffect"; };
 
 	private:

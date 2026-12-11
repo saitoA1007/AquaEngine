@@ -23,10 +23,10 @@ InspectorWindow::InspectorWindow(GameParamEditor* gameParamEditor, TextureManage
     loadIconTextureHandle_ = textureManager_->GetTextureSrvHandlesGPU(loadIconGH);
 }
 
-void InspectorWindow::Draw() {
-    if (!isActive) return;
+void InspectorWindow::Draw(bool& isOpen) {
+    if (!isOpen) return;
 
-    if (!ImGui::Begin("Inspector", &isActive)) {
+    if (!ImGui::Begin("Inspector", &isOpen)) {
         ImGui::End();
         return;
     }

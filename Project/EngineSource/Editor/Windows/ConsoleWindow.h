@@ -7,7 +7,7 @@ namespace GameEngine {
 
 	class ConsoleWindow : public IEditorWindow {
 	public:
-		void Draw() override;
+		void Draw(bool& isOpen) override;
 		std::string GetName() const override { return "Console"; };
 
 	private:

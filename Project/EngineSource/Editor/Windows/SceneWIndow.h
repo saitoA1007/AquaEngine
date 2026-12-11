@@ -12,7 +12,7 @@ namespace GameEngine {
 
 		SceneWindow(RenderPassController* renderPassController, AddObjectBar* addObjectBar, DebugCamera* debugCamera);
 
-		void Draw() override;
+		void Draw(bool& isOpen) override;
 		std::string GetName() const override { return "SceneView"; };
 
 	private:

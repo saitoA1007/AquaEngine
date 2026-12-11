@@ -5,8 +5,8 @@
 
 using namespace GameEngine;
 
-void ConsoleWindow::Draw() {
-    ImGui::Begin("Console", &isActive);
+void ConsoleWindow::Draw(bool& isOpen) {
+    ImGui::Begin("Console", &isOpen);
 
     // ログのデータを取得取得する
     auto& logManager = LogManager::GetInstance();

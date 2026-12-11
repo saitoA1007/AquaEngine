@@ -34,8 +34,8 @@ void PerformanceWindow::PlotFrameHistory(const char* id, const float* values, in
     ImGui::PlotLines(id, values, count, offset, overlay, 0.0f, (std::max)(maxValue * 1.1f, 0.1f), { -1.0f,60.0f });
 }
 
-void PerformanceWindow::Draw() {
-    ImGui::Begin("Performance", &isActive);
+void PerformanceWindow::Draw(bool& isOpen) {
+    ImGui::Begin("Performance", &isOpen);
 
     // CPU
     ImGui::SeparatorText("CPU");

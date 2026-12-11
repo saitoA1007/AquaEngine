@@ -16,8 +16,8 @@ void EditorMenuBar::Run(EditorWindowManager* windowManager) {
 
 		// ウィンドウを表示するかを管理するメニュー
 		if (ImGui::BeginMenu("Window")) {
-			for (auto& window : windowManager->GetWindows()) {
-				ImGui::MenuItem(window->GetName().c_str(), nullptr, &window->isActive);
+			for (auto& entry : windowManager->GetWindows()) {
+				ImGui::MenuItem(entry.window->GetName().c_str(), nullptr, &entry.isOpen);
 			}
 			ImGui::EndMenu();
 		}

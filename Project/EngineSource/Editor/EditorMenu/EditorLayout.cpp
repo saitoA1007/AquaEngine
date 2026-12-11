@@ -7,12 +7,12 @@
 
 using namespace GameEngine;
 
-void EditorLayout::SaveLayout(const std::vector<std::unique_ptr<IEditorWindow>>& windows) const {
+void EditorLayout::SaveLayout(const std::vector<EditorWindowEntry>& windows) const {
 	json layoutJson = json::object();
 
 	// すべてのウィンドウの状態をJSONオブジェクトにまとめる
-	for (const auto& window : windows) {
-		layoutJson[window->GetName()] = window->isActive;
+	for (const auto& entry : windows) {
+		layoutJson[entry.window->GetName()] = entry.isOpen;
 	}
 
 	// 保存先フォルダが無ければ生成する
@@ -37,7 +37,7 @@ void EditorLayout::SaveLayout(const std::vector<std::unique_ptr<IEditorWindow>>&
 	file.close();
 }
 
-void EditorLayout::LoadLayout(std::vector<std::unique_ptr<IEditorWindow>>& windows) {
+void EditorLayout::LoadLayout(std::vector<EditorWindowEntry>& windows) {
 
 	// ファイルがなければ現在のウィンドウ状態で生成して終了
 	if (!std::filesystem::exists(kFilePath)) {
@@ -68,11 +68,11 @@ void EditorLayout::LoadLayout(std::vector<std::unique_ptr<IEditorWindow>>& windo
 	}
 
 	// 登録されているウィンドウの状態をJSONから読み込む
-	for (auto& window : windows) {
-		const std::string name = window->GetName();
+	for (auto& entry : windows) {
+		const std::string name = entry.window->GetName();
 
 		if (layoutJson.contains(name) && layoutJson[name].is_boolean()) {
-			window->isActive = layoutJson[name].get<bool>();
+			entry.isOpen = layoutJson[name].get<bool>();
 		}
 	}
 }

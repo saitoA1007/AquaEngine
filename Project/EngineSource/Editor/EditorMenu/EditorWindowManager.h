@@ -6,6 +6,14 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 登録したウィンドウと、その表示状態
+	/// </summary>
+	struct EditorWindowEntry {
+		std::unique_ptr<IEditorWindow> window;
+		bool isOpen = true;
+	};
+
 	class EditorWindowManager {
 	public:
 
@@ -24,10 +32,10 @@ namespace GameEngine {
 		/// 登録しているウィンドウデータを取得する
 		/// </summary>
 		/// <returns></returns>
-		std::vector<std::unique_ptr<IEditorWindow>>& GetWindows() { return windows_; }
-		const std::vector<std::unique_ptr<IEditorWindow>>& GetWindows() const { return windows_; }
+		std::vector<EditorWindowEntry>& GetWindows() { return windows_; }
+		const std::vector<EditorWindowEntry>& GetWindows() const { return windows_; }
 
 	private:
-		std::vector<std::unique_ptr<IEditorWindow>> windows_;
+		std::vector<EditorWindowEntry> windows_;
 	};
 }

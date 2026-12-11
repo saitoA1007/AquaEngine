@@ -4,8 +4,8 @@
 
 using namespace GameEngine;
 
-void PixWindow::Draw() {
-	ImGui::Begin("PIX Capture", &isActive);
+void PixWindow::Draw(bool& isOpen) {
+	ImGui::Begin("PIX Capture", &isOpen);
 
 	auto& pix = PixCapture::GetInstance();
 

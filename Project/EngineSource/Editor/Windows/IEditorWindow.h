@@ -6,10 +6,22 @@ namespace GameEngine {
 	class IEditorWindow {
 	public:
 		virtual ~IEditorWindow() = default;
-		virtual void Draw() = 0;
+
+		/// <summary>
+		/// ウィンドウを描画する
+		/// </summary>
+		/// <param name="isOpen">表示状態。閉じるボタンが押されたらfalseになる</param>
+		virtual void Draw(bool& isOpen) = 0;
+
+		/// <summary>
+		/// ウィンドウ名を取得する
+		/// </summary>
 		virtual std::string GetName() const = 0;
 
-		bool isActive = true;
+	protected:
+		IEditorWindow() = default;
+		IEditorWindow(const IEditorWindow&) = delete;
+		IEditorWindow& operator=(const IEditorWindow&) = delete;
 	};
 
 	/// <summary>

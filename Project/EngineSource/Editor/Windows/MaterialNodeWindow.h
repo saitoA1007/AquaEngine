@@ -18,7 +18,7 @@ namespace GameEngine {
 		MaterialNodeWindow(PSOManager* psoManager, TextureManager* textureManager);
 		~MaterialNodeWindow() = default;
 
-		void Draw() override;
+		void Draw(bool& isOpen) override;
 		std::string GetName() const override { return "MaterialNodeWindow"; }
 
 		void Render(MaterialGraph& graph);

@@ -11,7 +11,7 @@ namespace GameEngine {
     public:
         HierarchyWindow(GameParamEditor* gameParamEditor);
 
-        void Draw() override;
+        void Draw(bool& isOpen) override;
         std::string GetName() const override { return "ParameterHierarchy"; }
 
     private:
