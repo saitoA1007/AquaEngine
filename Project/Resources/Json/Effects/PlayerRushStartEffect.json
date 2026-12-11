@@ -1,0 +1,48 @@
+{
+    "Duration": 1.0,
+    "IsLoop": false,
+    "Tracks": [
+        {
+            "Duration": 1.0,
+            "EmitMode": "Burst",
+            "MaxNum": 2,
+            "ModelName": "plane.obj",
+            "Name": "Ring",
+            "Offset": [
+                0.0,
+                0.0,
+                1.2
+            ],
+            "ParticleName": "PlayerRushStartRingParticle",
+            "StartTime": 0.0
+        },
+        {
+            "Duration": 1.0,
+            "EmitMode": "Burst",
+            "MaxNum": 2,
+            "ModelName": "plane.obj",
+            "Name": "Twirl",
+            "Offset": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "ParticleName": "PlayerRushStartTwirlParticle",
+            "StartTime": 0.0
+        },
+        {
+            "Duration": 1.0,
+            "EmitMode": "Burst",
+            "MaxNum": 2,
+            "ModelName": "plane.obj",
+            "Name": "TwirlBack",
+            "Offset": [
+                0.0,
+                0.0,
+                -1.5
+            ],
+            "ParticleName": "PlayerRushStartTwirlBackParticle",
+            "StartTime": 0.05
+        }
+    ]
+}

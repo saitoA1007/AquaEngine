@@ -32,6 +32,10 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 		&playerStatus_,           // 状態
 	};
 
+	// アニメーション管理
+	animator_ = std::make_unique<PlayerAnimator>(model, animationManager);
+	commonData_.animator_ = animator_.get();
+
 	// パラメータ機能
 	debugParame_ = std::make_unique<DebugParameter>("Player");
 	// 値を登録
@@ -45,6 +49,8 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 		debugParame_->Register("AttackShakeDuration", attackShakeDuration_, index++, subGroup);
 		debugParame_->Register("DamageShakeIntensity", damageShakeIntensity_, index++, subGroup);
 		debugParame_->Register("DamageShakeDuration", damageShakeDuration_, index++, subGroup);
+		debugParame_->Register("LandShakeIntensity", landShakeIntensity_, index++, subGroup);
+		debugParame_->Register("LandShakeDuration", landShakeDuration_, index++, subGroup);
 	}
 	{
 		std::string subGroup = "Vibration";
@@ -67,6 +73,8 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 		int index = 0;
 		debugParame_->Register("AfterMovieInvincibleTime", afterMovieInvincibleTime_, index++, subGroup);
 	}
+	// 拡縮アニメーションの値を登録
+	animator_->RegisterParameter(debugParame_.get());
 	debugParame_->Apply();
 
 	// 当たり判定の設定
@@ -84,9 +92,6 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 		this->OnCollisionStay(result);
 		});
 
-	// アニメーション管理
-	animator_ = std::make_unique<PlayerAnimator>(model, animationManager);
-	commonData_.animator_ = animator_.get();
 	// 演出管理
 	commonData_.effectManager_ = effectManager;
 	effectManager_ = effectManager;
@@ -97,7 +102,11 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 	}
 
 	// 音を取得
-	recoverSH_ = AudioManager::GetInstance().GetHandleByName("Recover.mp3");
+	AudioManager& audio = AudioManager::GetInstance();
+	recoverSH_ = audio.GetHandleByName("Recover.mp3");
+	landingSH_ = audio.GetHandleByName("landing.mp3");
+	playerDamagedSH_ = audio.GetHandleByName("PlayerDamaged.mp3");
+	airMotionSH_ = audio.GetHandleByName("airMotion.mp3");
 }
 
 Player::~Player() {
@@ -117,6 +126,9 @@ void Player::Initialize() {
 	collider_.SetWorldPosition(worldTransform_.transform_.translate);
 
 	isDraw_ = true;
+
+	// 拡縮をリセット
+	worldTransform_.transform_.scale = { 1.0f,1.0f,1.0f };
 
 	// 無敵時間をリセット
 	invincibleTimer_ = 0.0f;
@@ -173,6 +185,12 @@ void Player::Update() {
 	// 角度を更新
 	UpdateRotation();
 
+	// アニメーションの更新
+	animator_->Update();
+
+	// 拡縮アニメーションを反映
+	worldTransform_.transform_.scale = animator_->GetScale();
+
 	// 行列の更新
 	worldTransform_.UpdateTransformMatrix();
 	// 当たり判定の更新
@@ -180,9 +198,6 @@ void Player::Update() {
 
 	// 更新
 	commonData_.transform = worldTransform_.transform_;
-
-	// アニメーションの更新
-	animator_->Update();
 
 	// 歩きエフェクトの更新
 	UpdateMoveEffect();
@@ -275,6 +290,14 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 	bool isWind = (result.userData.typeID == static_cast<uint32_t>(CollisionTypeID::kWind));
 	bool isHeart = (result.userData.typeID == static_cast<uint32_t>(CollisionTypeID::kHeart));
 
+	// 突進中に壁、氷柱、ボスに衝突したら横長に拡縮する
+	if ((isWall || isIceFall || isBoss) && commonData_.state == PlayerState::kAttackRush) {
+		// 接触し続けている間に毎フレーム再開しないようにする
+		if (animator_->GetScaleAnimationType() != PlayerScaleAnimationType::kSquash) {
+			animator_->StartScaleAnimation(PlayerScaleAnimationType::kSquash, attackRushAction_.GetRushChargeLevel());
+		}
+	}
+
 	// 回復用のハートに触れたら回復する
 	if (isHeart) {
 		HealingHeart* heart = result.userData.As<HealingHeart>();
@@ -315,11 +338,23 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 				//	floor->Break(Vector3(worldTransform_.transform_.translate.x, floor->GetWorldTransform().transform_.translate.y, worldTransform_.transform_.translate.z));
 				//}
 
+				// 攻撃の強さに応じて横長に潰れる
+				animator_->StartScaleAnimation(PlayerScaleAnimationType::kLandSquash, playerAttackDownAction_.GetPowerLevel());
+
+				// 攻撃の強さに応じてカメラを揺らす
+				if (camera_) {
+					camera_->StartShake(landShakeIntensity_ * static_cast<float>(playerAttackDownAction_.GetPowerLevel()), landShakeDuration_);
+				}
+
 				// 着地エフェクトを開始
 				effectManager_->StartLandingEffect(Vector3(worldTransform_.transform_.translate.x, 0.0f, worldTransform_.transform_.translate.z));
 
-				commonData_.state = PlayerState::kStiffness;
-				commonData_.animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+				// 空中の移動音を止めて、着地する音を鳴らす
+				AudioManager::GetInstance().Stop(airMotionSH_);
+				AudioManager::GetInstance().Play(landingSH_, 1.0f, false, "SE");
+
+				// 槍が地面に刺さった状態にする
+				playerAttackDownAction_.StartLandStuck();
 				Log("Player End attackDown");
 			}
 
@@ -327,6 +362,9 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 			if (commonData_.state == PlayerState::kJump) {
 				commonData_.state = PlayerState::kNone;
 				commonData_.animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+				// 空中の移動音を止めて、着地する音を鳴らす
+				AudioManager::GetInstance().Stop(airMotionSH_);
+				AudioManager::GetInstance().Play(landingSH_, 1.0f, false, "SE");
 			}
 		}	
 	}
@@ -336,6 +374,12 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 		// 壊れている壁では上昇せず、見えない壁として押し戻しだけ行う
 		Wall* wall = result.userData.As<Wall>();
 		bool canBounceUp = ((wall == nullptr) || !wall->IsBroken());
+
+		// 突進で壁に当たって跳ね返る瞬間に衝撃波を出す(跳ね返ると状態が変わるので先に判定する)
+		if (commonData_.state == PlayerState::kAttackRush && canBounceUp) {
+			effectManager_->StartWallHitEffect(result.contactPosition);
+		}
+
 		bounceAction_.WallBounce(worldTransform_.transform_.translate, result.contactNormal, result.penetrationDepth,
 			attackRushAction_.GetRushMaxSpeed(), canBounceUp);
 	}
@@ -392,6 +436,9 @@ void Player::TakeDamage(int32_t damage) {
 
 	// 無敵時間中は何もしない
 	if (!playerStatus_.TakeDamage(damage)) { return; }
+
+	// ダメージを受ける音
+	AudioManager::GetInstance().Play(playerDamagedSH_, 1.0f, false, "SE");
 
 	// ダメージを受けた位置にエフェクトを出す
 	effectManager_->StartDamageEffect(worldTransform_.GetWorldPosition());

@@ -83,6 +83,9 @@ public:
 	bool IsHitWall() const { return bounceAction_.IsHitWall(); }
 	void SetIsHitWall(bool isHitWall) { bounceAction_.SetIsHitWall(isHitWall); }
 
+	// 突進で壁に衝突した瞬間の速さの割合
+	float GetWallHitSpeedRatio() const { return bounceAction_.GetHitSpeedRatio(); }
+
 	// 描画の有効を設定
 	void SetIsDraw(bool isDraw) {
 		isDraw_ = isDraw;
@@ -153,6 +156,10 @@ private:
 	float damageShakeIntensity_ = 0.3f;
 	// ダメージを受けた時の揺れる時間
 	float damageShakeDuration_ = 0.6f;
+	// 落下攻撃で着地した時の揺れの強さ
+	float landShakeIntensity_ = 0.15f;
+	// 落下攻撃で着地した時の揺れる時間
+	float landShakeDuration_ = 0.4f;
 
 	// 敵に攻撃した時の振動の強さ
 	float attackVibrationIntensity_ = 0.3f;
@@ -177,6 +184,12 @@ private:
 
 	// 回復の音
 	uint32_t recoverSH_ = 0;
+	// 地面に着地する音
+	uint32_t landingSH_ = 0;
+	// ダメージを受ける音
+	uint32_t playerDamagedSH_ = 0;
+	// 空中の移動音(着地時に止める)
+	uint32_t airMotionSH_ = 0;
 
 private: 
 	// プレイヤー

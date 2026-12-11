@@ -288,6 +288,39 @@ void Mesh::CreateBLAS(ID3D12GraphicsCommandList4* cmdList, const bool& isUpdate)
 	blas_->Create(cmdList, GetVertexBufferView(), GetIndexBufferView(), GetTotalVertices(), GetTotalIndices(), isUpdate);
 }
 
+void Mesh::ReadTriangles(std::vector<Vector3>& positions, std::vector<uint32_t>& indices) const {
+	const uint32_t vertexCount = GetTotalVertices();
+	const uint32_t indexCount = GetTotalIndices();
+	if (vertexCount == 0 || indexCount == 0) {
+		return;
+	}
+	const uint32_t baseVertex = static_cast<uint32_t>(positions.size());
+
+	// 頂点バッファとインデックスバッファはアップロードヒープにあるので、マップして読み出せる
+	D3D12_RANGE readRange = { 0, sizeof(VertexData) * vertexCount };
+	VertexData* vertexData = nullptr;
+	if (SUCCEEDED(vertexBuffer_.GetResource()->Map(0, &readRange, reinterpret_cast<void**>(&vertexData)))) {
+		positions.reserve(positions.size() + vertexCount);
+		for (uint32_t i = 0; i < vertexCount; ++i) {
+			const Vector4& p = vertexData[i].position;
+			positions.push_back({ p.x, p.y, p.z });
+		}
+		D3D12_RANGE writtenRange = { 0, 0 };
+		vertexBuffer_.GetResource()->Unmap(0, &writtenRange);
+	}
+
+	readRange = { 0, sizeof(uint32_t) * indexCount };
+	uint32_t* indexData = nullptr;
+	if (SUCCEEDED(indexBuffer_.GetResource()->Map(0, &readRange, reinterpret_cast<void**>(&indexData)))) {
+		indices.reserve(indices.size() + indexCount);
+		for (uint32_t i = 0; i < indexCount; ++i) {
+			indices.push_back(indexData[i] + baseVertex);
+		}
+		D3D12_RANGE writtenRange = { 0, 0 };
+		indexBuffer_.GetResource()->Unmap(0, &writtenRange);
+	}
+}
+
 void Mesh::CreateVertexBuffer(const std::vector<VertexData>& vertices) {
 
 	// ローカルAABBを計算

@@ -35,8 +35,35 @@ namespace GameEngine {
 		// 元に戻るアニメーションを再生中か
 		bool IsReassembling() const { return damageController_.IsReassembling(); }
 
-		// 破片を全て消し、すぐに無傷の状態へ戻す
-		void ResetToIntact() { damageController_.ResetToIntact(); }
+		// 破片を全て消し、すぐに無傷の状態へ戻す。溶けた状態も元に戻す
+		void ResetToIntact() {
+			damageController_.ResetToIntact();
+			ResetMelt();
+		}
+
+		/// <summary>
+		/// 溶け始める。今の溶けた割合から続けて溶けていく
+		/// </summary>
+		/// <param name="duration">溶け始めから溶けきるまでの秒数</param>
+		void StartMelt(float duration);
+
+		// 溶けるのを止める。溶けた割合はそのまま残る
+		void StopMelt() { isMelting_ = false; }
+
+		// 溶けた状態を消して、溶ける前の氷に戻す
+		void ResetMelt();
+
+		// 溶けた割合を直接設定する(0~1)
+		void SetMeltAmount(float amount);
+
+		// 溶けた割合(0~1)
+		float GetMeltAmount() const { return meltAmount_; }
+
+		// 溶けている途中か
+		bool IsMelting() const { return isMelting_; }
+
+		// 溶けきったか
+		bool IsMelted() const { return meltAmount_ >= 1.0f; }
 
 		// 最下層のチャンクをアンカーとして切り離さないようにするか
 		void SetUseAnchor(bool isUse) { damageController_.SetUseAnchor(isUse); }
@@ -82,6 +109,19 @@ namespace GameEngine {
 		// 氷のマテリアル
 		IceMaterial iceMaterial_;
 
+		// 溶けきったときの横幅の倍率。溶けるほど低く平たく潰れていく
+		float meltMinScaleXZ_ = 0.6f;
+		// 溶けきったときの高さの倍率
+		float meltMinScaleY_ = 0.0f;
+
+	private:
+
+		// 溶ける進行と、溶けた形、マテリアルへの反映
+		void UpdateMelt(float deltaTime);
+
+		// 溶けて縮んだ形にする行列
+		Matrix4x4 MakeMeltMatrix() const;
+
 	private:
 		// 名前
 		std::string name_ = "noName";
@@ -99,7 +139,18 @@ namespace GameEngine {
 		// ダメージ判定、破砕伝播、爆発、ひび割れ物理
 		FractureDamageController damageController_;
 
+		// 溶けた割合。0で溶けていない、1で溶けきった
+		float meltAmount_ = 0.0f;
+		// 溶けている途中か
+		bool isMelting_ = false;
+		// 溶け始めから溶けきるまでの秒数
+		float meltDuration_ = 5.0f;
+		// 水の流れを動かすための経過時間
+		float meltTime_ = 0.0f;
+		// 溶けきって当たり判定を切ったか
+		bool isMeltColliderDisabled_ = false;
+
 		// パラメータ機能
-		std::unique_ptr<DebugParameter> debugParameter_;		
+		std::unique_ptr<DebugParameter> debugParameter_;
 	};
 }

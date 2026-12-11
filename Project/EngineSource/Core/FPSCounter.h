@@ -7,6 +7,13 @@ namespace GameEngine {
 	class FpsCounter {
 	public:
 
+		// 基準のフレームレート
+		static constexpr float kTargetFps = 60.0f;
+		// 1フレームで進める固定のデルタ時間
+		static constexpr float kFixedDeltaTime = 1.0f / kTargetFps;
+
+	public:
+
 		/// <summary>
 		/// 初期化
 		/// </summary>
@@ -22,7 +29,7 @@ namespace GameEngine {
 		/// <summary>
 		/// デルタ時間を取得する。ヒットストップなどで止まらないオブジェクトに使用可能
 		/// </summary>
-		/// <returns>デルタ時間（秒）</returns>
+		/// <returns>固定のデルタ時間（1/60秒）</returns>
 		static float GetDeltaTime() { return deltaTime_; }
 
 		/// <summary>
@@ -44,10 +51,16 @@ namespace GameEngine {
 		static float GetTimeScale() { return timeScale_; }
 
 		/// <summary>
-		/// 直近1秒間のFPSを取得する
+		/// 計測した直近1秒間のFPSを取得する
 		/// </summary>
 		/// <returns>FPS</returns>
-		static float GetMaxFrameCount() { return maxFrameCount_; }
+		static float GetFps() { return fps_; }
+
+		/// <summary>
+		/// 計測した前のフレームからの経過時間を取得する
+		/// </summary>
+		/// <returns>経過時間（秒）</returns>
+		static float GetMeasuredDeltaTime() { return measuredDeltaTime_; }
 
 		/// <summary>
 		/// 現在の1秒間で経過したフレーム数を取得する
@@ -64,15 +77,19 @@ namespace GameEngine {
 		// 時間の累積
 		float elapsedTime_ = 0.0f;
 
-		// 直近1秒間のFPS
-		static float maxFrameCount_;
-		// デルタ時間
+		// デルタ時間。固定で1/60秒
 		static float deltaTime_;
 		// ゲーム用のデルタ時間。ヒットストップなどの加工をおこなう
 		static float gameDeltaTime_;
 		// ゲーム用のタイムスケール
 		static float timeScale_;
-		// fpsの累積
+
+		/// FPSの計測用
+		// 計測した直近1秒間のFPS
+		static float fps_;
+		// 計測した前のフレームからの経過時間
+		static float measuredDeltaTime_;
+		// 現在の1秒間で経過したフレーム数
 		static int frameCount_;
 	};
 }

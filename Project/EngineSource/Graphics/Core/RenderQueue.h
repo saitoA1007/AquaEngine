@@ -17,6 +17,7 @@
 namespace GameEngine {
 
     class FractureStaticMesh;
+    class MeltingIceMesh;
 
     /// <summary>
     /// 溜めた描画コマンドを解放する機能
@@ -164,6 +165,9 @@ namespace GameEngine {
 
         // 静的なチャンクを1つにまとめたメッシュをレイトレで描画
         void SubmitRaytracingFractureStaticMesh(const FractureStaticMesh& staticMesh, WorldTransform& worldTransform);
+
+        // 溶けて形が変わる氷のメッシュをレイトレで描画
+        void SubmitRaytracingMeltingIce(const MeltingIceMesh& mesh, WorldTransform& worldTransform);
 
         void SubmitRuntimeCutFragments(FractureInstance& fractureInstance, const GpuResource* material, const float& alpha = 1.0f, const std::string& passName = "DefaultPass");
 

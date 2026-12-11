@@ -9,7 +9,16 @@
 #include "EasingManager.h"
 #include "LogManager.h"
 #include "PlayerEffectManager.h"
+#include "AudioManager.h"
 using namespace GameEngine;
+
+// ヘルパー関数
+namespace {
+	// SEを一回鳴らす
+	void PlayPlayerSE(const uint32_t handle) {
+		AudioManager::GetInstance().Play(handle, 1.0f, false, "SE");
+	}
+}
 
 //=====================================================
 // プレイヤーが受ける物理
@@ -64,7 +73,7 @@ void PlayerPhysics::Update() {
 	commonData_->velocity.y += kFallAcceleration_ * FpsCounter::GetGameDeltaTime();
 
 	if (commonData_->state == PlayerState::kJump) {
-		if (commonData_->velocity.y <= 1.0f) {
+		if (commonData_->velocity.y <= 12.0f) {
 			if (commonData_->animator_->GetCurrentType() != PlayerAnimationType::kAirMove) {
 				// 空中アニメーション
 				commonData_->animator_->StartAnimation(PlayerAnimationType::kAirMove, "AirMove", 0.1f);
@@ -106,7 +115,8 @@ void PlayerMoveAction::ProcessInput() {
 	}
 
 	// 目標方向
-	if (commonData_->state != PlayerState::kAttackRush) {
+	// 突進中、槍が地面に刺さっている間は向きを変えない
+	if (commonData_->state != PlayerState::kAttackRush && commonData_->state != PlayerState::kAttackDownLand) {
 		commonData_->targetDir = dir;
 	}
 
@@ -193,6 +203,20 @@ void PlayerMoveAction::RegisterParameter(GameEngine::DebugParameter* param) {
 // プレイヤーの突進アクション
 //=======================================================
 
+void PlayerAttackRushAction::OnInitialize() {
+	// 音を取得
+	AudioManager& audio = AudioManager::GetInstance();
+	rushChargeSH_ = audio.GetHandleByName("RushCharge.mp3");
+	rushLv1SH_ = audio.GetHandleByName("Rush_lv1.mp3");
+	rushLv2SH_ = audio.GetHandleByName("Rush_lv2.mp3");
+	rushLv3SH_ = audio.GetHandleByName("Rush_lv3.mp3");
+}
+
+void PlayerAttackRushAction::Reset() {
+	// チャージ中にリセットされた時に音が残らないように止める
+	AudioManager::GetInstance().Stop(rushChargeSH_);
+}
+
 void PlayerAttackRushAction::ProcessInput() {
 	// ため状態
 	if (commonData_->state == PlayerState::kNone) {
@@ -204,6 +228,8 @@ void PlayerAttackRushAction::ProcessInput() {
 			commonData_->state = PlayerState::kCharging;
 			// 溜めアニメーション
 			commonData_->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_Prepare", kRushChargeMaxTime_, false);
+			// チャージする音
+			PlayPlayerSE(rushChargeSH_);
 			Log("Player start charge");
 		}
 	}
@@ -232,12 +258,17 @@ void PlayerAttackRushAction::ProcessInput() {
 			rushDirection_ = (rushDirXZ.x == 0.0f && rushDirXZ.z == 0.0f) ? Vector3(0, 0, 1) : rushDirXZ.Normalize();
 
 			float levelMultiplier = 1.0f;
+			uint32_t rushSH = rushLv1SH_;
 			switch (rushChargeLevel_) {
-			case 1: levelMultiplier = kRushStrengthLevel1_; break;
-			case 2: levelMultiplier = kRushStrengthLevel2_; break;
-			case 3: levelMultiplier = kRushStrengthLevel3_; break;
-			default: levelMultiplier = kRushStrengthLevel1_; break;
+			case 1: levelMultiplier = kRushStrengthLevel1_; rushSH = rushLv1SH_; break;
+			case 2: levelMultiplier = kRushStrengthLevel2_; rushSH = rushLv2SH_; break;
+			case 3: levelMultiplier = kRushStrengthLevel3_; rushSH = rushLv3SH_; break;
+			default: levelMultiplier = kRushStrengthLevel1_; rushSH = rushLv1SH_; break;
 			}
+
+			// チャージする音を止めて、溜めのレベルに応じた突進する音を鳴らす
+			AudioManager::GetInstance().Stop(rushChargeSH_);
+			PlayPlayerSE(rushSH);
 			float rushSpeed = kRushMaxSpeed_ * levelMultiplier;
 			Vector3 initVel = rushDirection_ * rushSpeed;
 			commonData_->velocity.x = initVel.x;
@@ -246,6 +277,8 @@ void PlayerAttackRushAction::ProcessInput() {
 			commonData_->state = PlayerState::kAttackRush;
 			// 突進アニメーション
 			commonData_->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_Main", 0.2f, false);
+			// 突進の強さに応じて縦長に拡縮する
+			commonData_->animator_->StartScaleAnimation(PlayerScaleAnimationType::kStretch, rushChargeLevel_);
 			// チャージエフェクトを無効
 			commonData_->effectManager_->StartChargeEffect({}, {}, false);
 			Log("Player start attackRush");
@@ -336,6 +369,12 @@ void PlayerAttackRushAction::RegisterParameter(GameEngine::DebugParameter* param
 // プレイヤーの跳ね返りアクション
 //=======================================================
 
+void PlayerBounceAction::OnInitialize() {
+	// 音を取得
+	airMotionSH_ = AudioManager::GetInstance().GetHandleByName("airMotion.mp3");
+	reflectSH_ = AudioManager::GetInstance().GetHandleByName("Reflect.mp3");
+}
+
 void PlayerBounceAction::Update() {
 	if (!isBounceRising_) { return; }
 
@@ -370,6 +409,8 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 		if (kRushMaxSpeed > 0.00001f) {
 			speedRatio = std::clamp(prevSpeed / kRushMaxSpeed, 0.0f, 1.0f);
 		}
+		// 跳ね返りで速度が変わる前の速さの割合を保存する
+		hitSpeedRatio_ = speedRatio;
 		// 高さ倍率を決定
 		float heightMultiplier = Lerp(kWallBounceMinSpeedFactor_, kWallBounceMaxSpeedFactor_, speedRatio);
 
@@ -382,6 +423,11 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 
 		// 上昇中はダメージを受けない
 		isBounceRising_ = true;
+
+		// 壁に当たった音
+		PlayPlayerSE(reflectSH_);
+		// 空中の移動音
+		PlayPlayerSE(airMotionSH_);
 	} else {
 
 		// 壁に衝突していたら押し戻す
@@ -430,6 +476,11 @@ void PlayerBounceAction::RegisterParameter(GameEngine::DebugParameter* param) {
 // プレイヤーの急降下攻撃アクション
 //=======================================================
 
+void PlayerAttackDownAction::OnInitialize() {
+	// 音を取得
+	airMotionSH_ = AudioManager::GetInstance().GetHandleByName("airMotion.mp3");
+}
+
 void PlayerAttackDownAction::ProcessInput() {
 
 	if (commonData_->state == PlayerState::kJump) {
@@ -452,6 +503,9 @@ void PlayerAttackDownAction::ProcessInput() {
 
 			commonData_->state = PlayerState::kAttackDown;
 
+			// 空中の移動音を止める
+			AudioManager::GetInstance().Stop(airMotionSH_);
+
 			// 落下攻撃アニメーション
 			commonData_->animator_->StartAnimation(PlayerAnimationType::kDownAttack, "DownAttack_Prepare", 1.0f, false);
 
@@ -472,6 +526,8 @@ void PlayerAttackDownAction::Update() {
 
 			if (attackDownPrepareTimer_ >= 1.0f) {
 				isAttackDownPrepping_ = false;
+				// 落下中は攻撃の強さに応じて縦長にする
+				commonData_->animator_->StartScaleAnimation(PlayerScaleAnimationType::kFallStretch, GetPowerLevel());
 			}
 
 		} else {
@@ -482,9 +538,34 @@ void PlayerAttackDownAction::Update() {
 			commonData_->effectManager_->StartDownAttackEffect(commonData_->transform.translate, true);
 		}
 	} else {
+		// 槍が地面に刺さっている間は落下攻撃のポーズのまま止まり、時間が経ったら通常に戻る
+		if (commonData_->state == PlayerState::kAttackDownLand) {
+			landStuckTimer_ += FpsCounter::GetGameDeltaTime();
+			if (landStuckTimer_ >= kAttackDownLandStuckTime_) {
+				commonData_->state = PlayerState::kNone;
+				commonData_->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+			}
+		}
+
 		// 落下エフェクトの停止
 		commonData_->effectManager_->StartDownAttackEffect({}, false);
+
+		// 着地以外で落下攻撃が終わった時に縦長のまま残らないように戻す
+		if (commonData_->animator_->GetScaleAnimationType() == PlayerScaleAnimationType::kFallStretch) {
+			commonData_->animator_->StopScaleAnimation();
+		}
 	}
+}
+
+void PlayerAttackDownAction::StartLandStuck() {
+	// 刺さっている間は動かない
+	commonData_->velocity.x = 0.0f;
+	commonData_->velocity.z = 0.0f;
+	// 向きを固定する
+	commonData_->targetDir = { 0.0f,0.0f,0.0f };
+	landStuckTimer_ = 0.0f;
+	// アニメーションは切り替えず、落下攻撃のポーズのままにする
+	commonData_->state = PlayerState::kAttackDownLand;
 }
 
 void PlayerAttackDownAction::RegisterParameter(GameEngine::DebugParameter* param) {
@@ -498,4 +579,5 @@ void PlayerAttackDownAction::RegisterParameter(GameEngine::DebugParameter* param
 	param->Register("AttackDownDistanceToMax", kAttackDownDistanceToMax_, index++, subGroup);
 	param->Register("AttackDownPrepareRise", kAttackDownPrepareRise_, index++, subGroup);
 	param->Register("AttackDownAcceleration", kAttackDownAcceleration_, index++, subGroup);
+	param->Register("AttackDownLandStuckTime", kAttackDownLandStuckTime_, index++, subGroup);
 }

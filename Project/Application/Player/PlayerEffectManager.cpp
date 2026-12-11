@@ -83,6 +83,28 @@ PlayerEffectManager::PlayerEffectManager(GameEngine::GameObjectManager* objectMa
 
 	// ダメージを受けた時のエフェクト
 	hitEffect_ = effectsManager_->GetEffect("PlayerHitEffect");
+
+	// 突進で壁に衝突した時の衝撃波
+	wallHitEffects_.reserve(2);
+	for (int i = 0; i < 2; ++i) {
+		std::unique_ptr<EffectObject> effectObject = effectsManager_->GetEffect("PlayerWallHitEffect");
+		if (effectObject) {
+			wallHitEffects_.push_back(std::move(effectObject));
+		}
+	}
+
+	// 突進開始時の空気の渦とリング
+	rushStartEffect_ = effectsManager_->GetEffect("PlayerRushStartEffect");
+	if (rushStartEffect_) {
+		rushStartMatrix_ = Matrix4x4::MakeTranslateMatrix({ 0.0f,0.0f,0.0f });
+		rushStartEffect_->SetParent(&rushStartMatrix_, ParticleSimulationSpace::kLocal);
+	}
+	// 突進開始時の足元の土煙
+	rushStartDustEffect_ = effectsManager_->GetEffect("PlayerRushStartDustEffect");
+
+	// 突進中の空気を切る線
+	rushWindEffect_ =objectManager_->AddObject<ParticleBehavior>("PlayerRushWindParticle", 64, textureManager, planeXYmodel);
+	rushWindEffect_->SetIsLoop(false);
 }
 
 void PlayerEffectManager::Update() {
@@ -123,6 +145,19 @@ void PlayerEffectManager::Update() {
 	if (hitEffect_) {
 		hitEffect_->Update();
 	}
+
+	// 壁に衝突した時のエフェクトの更新
+	for (auto& effect : wallHitEffects_) {
+		effect->Update();
+	}
+
+	// 突進開始時のエフェクトの更新
+	if (rushStartEffect_) {
+		rushStartEffect_->Update();
+	}
+	if (rushStartDustEffect_) {
+		rushStartDustEffect_->Update();
+	}
 }
 
 void PlayerEffectManager::Draw() {
@@ -142,6 +177,19 @@ void PlayerEffectManager::Draw() {
 	// ダメージを受けた時のエフェクトの描画
 	if (hitEffect_) {
 		hitEffect_->Draw();
+	}
+
+	// 壁に衝突した時のエフェクトの描画
+	for (auto& effect : wallHitEffects_) {
+		effect->Draw();
+	}
+
+	// 突進開始時のエフェクトの描画
+	if (rushStartEffect_) {
+		rushStartEffect_->Draw();
+	}
+	if (rushStartDustEffect_) {
+		rushStartDustEffect_->Draw();
 	}
 }
 
@@ -224,11 +272,37 @@ void PlayerEffectManager::StartRushEffect(const Matrix4x4& parentMatrix, bool is
 	// 突進中はプレイヤーの行列に追従させる
 	if (isActive) {
 		rushParentMatrix_ = parentMatrix;
+
+		// 空気を切る線はプレイヤーの少し前に出し、後ろ向きに流す
+		Vector3 pos = { parentMatrix.m[3][0], parentMatrix.m[3][1], parentMatrix.m[3][2] };
+		Vector3 forward = { parentMatrix.m[2][0], 0.0f, parentMatrix.m[2][2] };
+		if (forward.LengthSquared() > 0.0001f) {
+			forward = Vector3::Normalize(forward);
+			rushWindEffect_->SetEmitterPos(pos + forward * rushWindForwardOffset_);
+			rushWindEffect_->SetDirection(forward * -1.0f);
+		}
+	}
+	// 突進中だけ発生させ、出ている線は消えるまで表示する
+	if (rushWindEffect_->IsLoop() != isActive) {
+		rushWindEffect_->SetIsLoop(isActive);
 	}
 
 	// 突進を始めた時だけ最初から再生する
 	if (isActive && !isRushEffectActive_) {
 		rushAttackEffect_->Play({ 0.0f,0.0f,0.0f });
+
+		// 突進直後の空気の渦とリングを、突進を始めた位置と向きに出す
+		Vector3 pos = { parentMatrix.m[3][0], parentMatrix.m[3][1], parentMatrix.m[3][2] };
+		if (rushStartEffect_) {
+			// 拡縮アニメーションの影響を受けないように、位置と向きだけの行列にする
+			float yaw = std::atan2f(parentMatrix.m[2][0], parentMatrix.m[2][2]);
+			rushStartMatrix_ = Matrix4x4::MakeAffineMatrix(Vector3(1.0f, 1.0f, 1.0f), Vector3(0.0f, yaw, 0.0f), pos);
+			rushStartEffect_->Play({ 0.0f,0.0f,0.0f });
+		}
+		// 足元に土煙を出す
+		if (rushStartDustEffect_) {
+			rushStartDustEffect_->Play({ pos.x, rushStartDustHeight_, pos.z });
+		}
 	}
 
 	// 突進が終わったら発生を止め、出ているパーティクルは消えるまで表示する
@@ -260,8 +334,21 @@ void PlayerEffectManager::ClearAllEffects() {
 		hitEffect_->StopImmediate();
 	}
 
+	// 壁に衝突した時のエフェクト
+	for (auto& effect : wallHitEffects_) {
+		effect->StopImmediate();
+	}
+
+	// 突進開始時のエフェクト
+	if (rushStartEffect_) {
+		rushStartEffect_->StopImmediate();
+	}
+	if (rushStartDustEffect_) {
+		rushStartDustEffect_->StopImmediate();
+	}
+
 	// パーティクルの発生を止めて、出ているものを消す
-	for (ParticleBehavior* particle : { blastEffect_, afterEffect_, landingEffect_, moveEffect_, chargeEffect_ }) {
+	for (ParticleBehavior* particle : { blastEffect_, afterEffect_, landingEffect_, moveEffect_, chargeEffect_, rushWindEffect_ }) {
 		particle->SetIsLoop(false);
 		particle->Clear();
 	}
@@ -269,6 +356,19 @@ void PlayerEffectManager::ClearAllEffects() {
 	// 時間経過で発生を止める処理も終わらせる
 	timer_ = 1.0f;
 	afterTimer_ = 1.0f;
+}
+
+void PlayerEffectManager::StartWallHitEffect(Vector3 pos) {
+	if (wallHitEffects_.empty()) { return; }
+
+	// 再生していないものを使う。全て再生中なら最初のものを再生し直す
+	for (auto& effect : wallHitEffects_) {
+		if (!effect->IsPlaying()) {
+			effect->Play(pos);
+			return;
+		}
+	}
+	wallHitEffects_.front()->Play(pos);
 }
 
 void PlayerEffectManager::StartDamageEffect(Vector3 pos) {

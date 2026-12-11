@@ -58,7 +58,9 @@ void FructureDemo::Update() {
 	debugParame_->ApplyIfDirty();
 
 	// 移動
-	Move();
+	if (isInputEnabled_) {
+		Move();
+	}
 
 	// 破片の更新
 	destructibleObject_.Update();

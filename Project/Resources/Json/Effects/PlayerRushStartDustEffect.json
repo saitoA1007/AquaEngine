@@ -1,0 +1,20 @@
+{
+    "Duration": 1.0,
+    "IsLoop": false,
+    "Tracks": [
+        {
+            "Duration": 1.0,
+            "EmitMode": "Burst",
+            "MaxNum": 16,
+            "ModelName": "plane.obj",
+            "Name": "Dust",
+            "Offset": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "ParticleName": "PlayerRushStartDustParticle",
+            "StartTime": 0.0
+        }
+    ]
+}

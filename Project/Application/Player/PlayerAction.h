@@ -127,11 +127,20 @@ public:
 
 	void Update() override;
 
+	// 状態をリセットする
+	void Reset() override;
+
 	// パラメータを登録する
 	void RegisterParameter(GameEngine::DebugParameter* param) override;
 
 	// 突進の最大速度を取得
 	float GetRushMaxSpeed() const { return  kRushMaxSpeed_; }
+
+	// 突進の溜めレベルを取得
+	uint32_t GetRushChargeLevel() const { return rushChargeLevel_; }
+
+protected:
+	void OnInitialize() override;
 
 private:
 	// 突撃予備動作最大時間
@@ -169,6 +178,13 @@ private:
 
 	float rushTimer_ = 0.0f;
 	float coolTime_ = 0.0f;
+
+	// チャージする音
+	uint32_t rushChargeSH_ = 0;
+	// 突進する音(Lv1~Lv3)
+	uint32_t rushLv1SH_ = 0;
+	uint32_t rushLv2SH_ = 0;
+	uint32_t rushLv3SH_ = 0;
 };
 
 // 跳ね返りアクション
@@ -190,6 +206,12 @@ public:
 
 	// 突進で壁に衝突して上昇中か
 	bool IsBounceRising() const { return isBounceRising_; }
+
+	// 突進で壁に衝突した瞬間の速さの割合を取得
+	float GetHitSpeedRatio() const { return hitSpeedRatio_; }
+
+protected:
+	void OnInitialize() override;
 
 private:
 	// 跳ね上がり後の高さ
@@ -214,6 +236,14 @@ private:
 
 	// 突進で壁に衝突して上昇中か
 	bool isBounceRising_ = false;
+
+	// 突進で壁に衝突した瞬間の速さの割合
+	float hitSpeedRatio_ = 0.0f;
+
+	// 空中の移動音
+	uint32_t airMotionSH_ = 0;
+	// 突進で壁に当たった時の音
+	uint32_t reflectSH_ = 0;
 };
 
 // 急降下攻撃アクション
@@ -231,6 +261,9 @@ public:
 
 	float GetAttackDownPower() const { return attackDownPower_; }
 
+	// 着地して槍が地面に刺さった状態を開始する
+	void StartLandStuck();
+
 	// 攻撃のレベル
 	uint32_t GetPowerLevel() const {
 		float diff = attackDownPower_ - kAttackDownMinPower_;
@@ -244,6 +277,9 @@ public:
 		}
 		return level;
 	}
+
+protected:
+	void OnInitialize() override;
 
 private:
 	// 落下前の硬直時間
@@ -262,10 +298,19 @@ private:
 	// 落下攻撃の加速度
 	float kAttackDownAcceleration_ = -70.0f;
 
+	// 着地後に槍が刺さったまま動けない時間
+	float kAttackDownLandStuckTime_ = 0.5f;
+
 private:
+	// 空中の移動音
+	uint32_t airMotionSH_ = 0;
+
 	// 攻撃の強さ
 	float attackDownPower_ = 0.0f;
 
 	bool isAttackDownPrepping_ = true;
 	float attackDownPrepareTimer_ = 0.0f;
+
+	// 着地後に槍が刺さっている経過時間
+	float landStuckTimer_ = 0.0f;
 };

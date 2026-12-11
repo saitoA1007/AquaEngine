@@ -105,6 +105,8 @@ private:
 	float shakeIntensity_ = 0.0f;
 	float shakeDuration_ = 0.0f;
 	float shakeTimer_ = 1.0f; // 1.0f以上で停止中
+	// 揺れの基準の距離
+	float shakeReferenceDistance_ = 15.0f;
 	std::mt19937 randomEngine_{ std::random_device{}() };
 private:
 

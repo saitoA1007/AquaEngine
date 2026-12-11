@@ -57,6 +57,16 @@ IceMaterial::IceMaterial() {
 
 	// 吸収はスペクトルで計算する
 	materialData_->legacyRgbAbsorption = 0;
+
+	// 溶ける表現。meltAmountが0の間は何も変わらない
+	materialData_->meltAmount = 0.0f;
+	materialData_->meltTime = 0.0f;
+	materialData_->meltFlowScale = 0.5f;
+	materialData_->meltFlowSpeed = 0.6f;
+	materialData_->meltFlowStrength = 0.08f;
+	materialData_->meltDropScale = 0.12f;
+	materialData_->meltDropDensity = 0.35f;
+	materialData_->meltWetSpecular = 1.5f;
 }
 
 IceMaterial::~IceMaterial() {

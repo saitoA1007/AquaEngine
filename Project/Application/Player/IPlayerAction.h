@@ -18,6 +18,7 @@ enum class PlayerState {
 	kAttackRush,  // 突進
 	kCharging,    // 突進するためのチャージ
 	kAttackDown,  // 落下攻撃
+	kAttackDownLand, // 落下攻撃の着地後
 	kStiffness,   // 硬直
 
 	kMaxCount

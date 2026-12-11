@@ -90,6 +90,13 @@ namespace GameEngine {
 		// ローカル空間でのAABBを取得
 		const AABB& GetLocalAABB() const { return localAABB_; }
 
+		/// <summary>
+		/// 頂点の位置とインデックスをCPUへ読み出す。SDFの作成など、ロード後に形を調べるときに使う
+		/// </summary>
+		/// <param name="positions">頂点の位置を末尾に追加する</param>
+		/// <param name="indices">インデックスを末尾に追加する。positionsに追加する前の頂点数を足して並べる</param>
+		void ReadTriangles(std::vector<Vector3>& positions, std::vector<uint32_t>& indices) const;
+
 	private:
 		VertexBuffer<VertexData> vertexBuffer_;
 
