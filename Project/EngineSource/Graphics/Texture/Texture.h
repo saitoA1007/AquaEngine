@@ -14,8 +14,9 @@ namespace GameEngine {
         Texture() = default;
         ~Texture();
 
-        // テクスチャの作成
-        void Create(const std::string& filePath, ID3D12GraphicsCommandList* cmdList, bool isSRGB = true, bool useCache = true);
+        // テクスチャの作成。読み込みに失敗した場合は false を返し、SRV は確保しない
+        [[nodiscard]]
+        bool Create(const std::string& filePath, ID3D12GraphicsCommandList* cmdList, bool isSRGB = true, bool useCache = true);
        
         // ゲッター
         uint32_t GetSrvIndex() const { return srvIndex_; }
@@ -32,6 +33,8 @@ namespace GameEngine {
         DirectX::ScratchImage mipImage_;
 
         uint32_t srvIndex_ = 0;
+        // SRV を確保済みか（失敗時に 0 番 = 白テクスチャを解放しないため）
+        bool hasSrvIndex_ = false;
         CD3DX12_CPU_DESCRIPTOR_HANDLE srvHandleCPU_;
         CD3DX12_GPU_DESCRIPTOR_HANDLE srvHandleGPU_;
     };

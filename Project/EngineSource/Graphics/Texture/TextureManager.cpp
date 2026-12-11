@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cctype>
 #include "LogManager.h"
+#include "FatalError.h"
 using namespace GameEngine;
 
 bool TextureManager::IsDataTexture(const std::string& filePath) {
@@ -62,7 +63,15 @@ void TextureManager::RegisterTexture(const std::string& fileName) {
 	// 登録する
 	auto texture = std::make_unique<Texture>();
 	// 法線マップなどのデータテクスチャはsRGB変換をかけずに読み込む
-	texture->Create(fileName, commandList_, !IsDataTexture(fileName));
+	if (!texture->Create(fileName, commandList_, !IsDataTexture(fileName))) {
+		// 最初の白テクスチャは代わりが無いので続行できない
+		if (textures_.empty()) {
+			FatalError("既定の白テクスチャを読み込めないため起動できません。\n" + fileName);
+		}
+		// 登録しないことで、この名前の参照は白テクスチャ（ハンドル 0）になる
+		LogManager::GetInstance().Log("[Warning] Texture is replaced with white texture: " + fileName);
+		return;
+	}
 	textures_[textureName] = std::move(texture);
 }
 

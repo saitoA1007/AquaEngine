@@ -9,12 +9,12 @@ using namespace GameEngine;
 Texture::~Texture() {
 	resource_.Reset();
 	// srvの解放
-	if (srvManager_) {
+	if (srvManager_ && hasSrvIndex_) {
 		srvManager_->ReleaseIndex(srvIndex_);
 	}
 }
 
-void Texture::Create(const std::string& filePath, ID3D12GraphicsCommandList* cmdList, bool isSRGB, bool useCache) {
+bool Texture::Create(const std::string& filePath, ID3D12GraphicsCommandList* cmdList, bool isSRGB, bool useCache) {
 	// テクスチャ名を記録
 	fileName_ = filePath;
 
@@ -31,7 +31,7 @@ void Texture::Create(const std::string& filePath, ID3D12GraphicsCommandList* cmd
 	}
 	if (!mipImage_.GetImages()) {
 		LogManager::GetInstance().Log("Failed to load texture: " + fileName_);
-		assert(false);
+		return false;
 	}
 	const DirectX::TexMetadata* metadata = &mipImage_.GetMetadata();
 
@@ -41,7 +41,7 @@ void Texture::Create(const std::string& filePath, ID3D12GraphicsCommandList* cmd
 	resource_ = TextureLoader::CreateTextureResource(device_, *metadata);
 	if (!resource_) {
 		LogManager::GetInstance().Log("Failed to create textureResource for: " + fileName_);
-		assert(false);
+		return false;
 	}
 
 	/// CPUからGPUへデータを送る
@@ -50,7 +50,8 @@ void Texture::Create(const std::string& filePath, ID3D12GraphicsCommandList* cmd
 	Microsoft::WRL::ComPtr<ID3D12Resource> intermediateResources = TextureLoader::UploadTextureData(device_, cmdList, resource_.Get(), mipImage_);
 	if (!intermediateResources) {
 		LogManager::GetInstance().Log("Failed to upload texture data for: " + fileName_);
-		assert(false);
+		resource_.Reset();
+		return false;
 	}
 
 	// リソースの破棄を登録する
@@ -61,6 +62,7 @@ void Texture::Create(const std::string& filePath, ID3D12GraphicsCommandList* cmd
 	// srvインデックスを取得
 	uint32_t index = srvManager_->AllocateSrvIndex(SrvHeapType::Texture);
 	srvIndex_ = index;
+	hasSrvIndex_ = true;
 
 	// metaDataを基にSRVの設定
 	D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc{};
@@ -84,4 +86,5 @@ void Texture::Create(const std::string& filePath, ID3D12GraphicsCommandList* cmd
 
 	// テクスチャーの読み込みを完了するログ
 	LogManager::GetInstance().Log("End LoadTexture : " + fileName_ + "\n");
+	return true;
 }

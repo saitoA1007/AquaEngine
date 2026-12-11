@@ -17,7 +17,7 @@ EffectObject::EffectObject(const EffectAsset& asset, TextureManager* textureMana
 		if (track.particleName.empty()) {
 			continue;
 		}
-		Model* model = modelManager->GetNameByModel(track.modelName);
+		Model* model = modelManager->FindModel(track.modelName);
 		if (model == nullptr) {
 			Log("EffectObject: " + name_ + " / " + track.name + " : model \"" + track.modelName + "\" not found");
 			continue;

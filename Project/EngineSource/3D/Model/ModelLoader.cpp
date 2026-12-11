@@ -2,6 +2,7 @@
 #define NOMINMAX
 #include "ModelLoader.h"
 #include <cassert>
+#include <stdexcept>
 #include "LogManager.h"
 #include "MyMath.h"
 #include "Model.h"
@@ -463,7 +464,14 @@ ModelData ModelLoader::LoadModelFile(const std::string& directoryPath, const std
 	std::string filePath = directoryPath + "/" + filename + "/" + objFilename;
 	// 法線を持たないモデルに対応するため、法線がない場合はフラット法線を生成する
 	const aiScene* scene = importer.ReadFile(filePath.c_str(), aiProcess_Triangulate | aiProcess_GenNormals | aiProcess_FlipWindingOrder | aiProcess_FlipUVs | aiProcess_CalcTangentSpace);
-	assert(scene && scene->HasMeshes()); // メッシュがないのは対応しない
+	// 読み込めない、またはメッシュがないモデルは対応しない
+	// ワーカースレッドで呼ばれるのでログは書かず、例外で呼び出し元に理由を返す
+	if (!scene) {
+		throw std::runtime_error(filePath + " : " + importer.GetErrorString());
+	}
+	if (!scene->HasMeshes()) {
+		throw std::runtime_error(filePath + " : mesh not found");
+	}
 
 	// アニメーションデータの確認をする
 	modelData.isAnimation_ = (scene->mNumAnimations != 0) ? true : false;

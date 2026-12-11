@@ -363,6 +363,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="EngineSource\Collision\Collider.cpp" />
     <ClCompile Include="EngineSource\Collision\CollisionManager.cpp" />
     <ClCompile Include="EngineSource\Collision\CollisionUtils.cpp" />
+    <ClCompile Include="EngineSource\Common\FatalError.cpp" />
     <ClCompile Include="EngineSource\Common\LogManager.cpp" />
     <ClCompile Include="EngineSource\Editor\EditorMenu\ViewOptionsBar.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
@@ -854,6 +855,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="EngineSource\Collision\CollisionVisitor.h" />
     <ClInclude Include="EngineSource\Collision\UserData.h" />
     <ClInclude Include="EngineSource\Common\ConvertString.h" />
+    <ClInclude Include="EngineSource\Common\FatalError.h" />
     <ClInclude Include="EngineSource\Common\CrashHandle.h" />
     <ClInclude Include="EngineSource\Common\CreateBufferResource.h" />
     <ClInclude Include="EngineSource\Common\DepthStencilTexture.h" />

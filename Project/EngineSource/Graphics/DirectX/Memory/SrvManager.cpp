@@ -4,6 +4,22 @@
 #include "DescriptorHeap.h"
 #include <cassert>
 #include "ResourceGarbageCollector.h"
+#include "FatalError.h"
+#include "LogManager.h"
+#include <format>
+
+namespace {
+	const char* ToString(GameEngine::SrvHeapType type) {
+		switch (type) {
+		case GameEngine::SrvHeapType::Texture:    return "Texture";
+		case GameEngine::SrvHeapType::System:     return "System";
+		case GameEngine::SrvHeapType::Buffer:     return "Buffer";
+		case GameEngine::SrvHeapType::AccessData: return "AccessData";
+		case GameEngine::SrvHeapType::Other:      return "Other";
+		default:                                  return "Unknown";
+		}
+	}
+}
 
 using namespace GameEngine;
 
@@ -45,8 +61,9 @@ uint32_t SrvManager::AllocateSrvIndex(SrvHeapType srvHeapType) {
 		index = range.current++;
 	} else {
 		// 枯渇エラー
-		assert(0 && "Descriptor Heap Range Run Out");
-		return 0;
+		FatalError(std::format("SRV の {} 用の枠（{} 個）を使い切りました。\n"
+			"DescriptorCounts.h の上限を増やしてください。",
+			ToString(srvHeapType), range.end - range.start));
 	}
 
 	// インデックスのタイプを設定
@@ -82,4 +99,16 @@ D3D12_GPU_DESCRIPTOR_HANDLE SrvManager::GetGPUHandle(uint32_t index) const {
 
 uint32_t SrvManager::GetStartSrvIndex(SrvHeapType type) {
 	return ranges_[type].start;
+}
+
+void SrvManager::LogUsage() const {
+	for (SrvHeapType type : { SrvHeapType::Texture, SrvHeapType::System, SrvHeapType::AccessData, SrvHeapType::Buffer, SrvHeapType::Other }) {
+		auto it = ranges_.find(type);
+		if (it == ranges_.end()) {
+			continue;
+		}
+		const HeapRange& range = it->second;
+		const uint32_t used = (range.current - range.start) - static_cast<uint32_t>(range.freeList.size());
+		LogManager::GetInstance().Log(std::format("SRV usage {} : {} / {}", ToString(type), used, range.end - range.start));
+	}
 }

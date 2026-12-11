@@ -28,6 +28,11 @@ namespace GameEngine {
 		uint32_t AllocateSrvIndex(SrvHeapType srvHeapType);
 
 		/// <summary>
+		/// 種類ごとの使用数、上限をログに出力する
+		/// </summary>
+		void LogUsage() const;
+
+		/// <summary>
 		/// インデックスを削除
 		/// </summary>
 		/// <param name="index"></param>

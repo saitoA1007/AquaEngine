@@ -110,8 +110,13 @@ namespace GameEngine {
 		/// </summary>
 		/// <param name="name"></param>
 		/// <returns></returns>
+		/// 名前からモデルを取得する。見つからない場合は FatalError で終了する
 		[[nodiscard]]
 		Model* GetNameByModel(const std::string& name) const;
+
+		/// 名前からモデルを探す。見つからない場合は nullptr を返す
+		[[nodiscard]]
+		Model* FindModel(const std::string& name) const;
 
 		/// <summary>
 		/// モデルデータ達
@@ -136,6 +141,8 @@ namespace GameEngine {
 
 		std::vector<ModelFile> loadFiles_;
 		std::vector<std::unique_ptr<ModelData>> parsedModels_;
+		// パースに失敗したらエラーを書く用
+		std::vector<std::string> parseErrors_;
 		std::future<void> parseFuture_;
 
 	private:

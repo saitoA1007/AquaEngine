@@ -1,4 +1,5 @@
 #include "pch.h"
+#include "FatalError.h"
 #include "GraphicsDevice.h"
 #include <cassert>
 #include <format>
@@ -159,8 +160,11 @@ void GraphicsDevice::CheckDeviceStatus() {
         // 落ちる直前にGPUが何を実行していたかをログへ出す
         LogDREDInfo(device_->GetDevice());
 #endif
-        // デバイスの異常状態
-        assert(false && "Remove Device");
+        // デバイスは復帰できないので、理由を表示して終了する
+        FatalError(std::format(
+            "GPU との接続が失われたため終了します。\n"
+            "GPU ドライバのクラッシュや更新、GPU の取り外しなどが原因の可能性があります。\n"
+            "理由コード: 0x{:08X}", static_cast<uint32_t>(hr)));
     }
 }
 

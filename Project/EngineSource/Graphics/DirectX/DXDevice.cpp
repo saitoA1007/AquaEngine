@@ -3,6 +3,7 @@
 #include<cassert>
 #include"LogManager.h"
 #include"ConvertString.h"
+#include"FatalError.h"
 
 using namespace Microsoft::WRL;
 using namespace GameEngine;
@@ -30,7 +31,9 @@ void DXDevice::CreateFactory() {
     // HRESULTはWindow系のエラーコードであり、
     // 関数が成功したかどうかをSUCCEEDEDマクロで判定出来る
     HRESULT hr = CreateDXGIFactory(IID_PPV_ARGS(&dxgiFactory_));
-    assert(SUCCEEDED(hr));
+    if (FAILED(hr)) {
+        FatalError(std::format("DXGI ファクトリーを作成できないため起動できません。(0x{:08X})", static_cast<uint32_t>(hr)));
+    }
 
     LogManager::GetInstance().Log("End　Create Factory");
 }
@@ -50,7 +53,11 @@ void DXDevice::CreateDevice() {
         // アダプターの情報を取得する
         DXGI_ADAPTER_DESC3 adapterDesc{};
         hr = useAdapter->GetDesc3(&adapterDesc);
-        assert(SUCCEEDED(hr));   // 取得出来ないのが一大事
+        if (FAILED(hr)) {
+            // 情報を取得できないアダプタは使わない
+            useAdapter = nullptr;
+            continue;
+        }
         // ソフトウェアアダプタでなければ採用
         if (!(adapterDesc.Flags & DXGI_ADAPTER_FLAG3_SOFTWARE)) {
             // 採用したアダプタの情報をログに出力。wstringの方なので注意
@@ -59,7 +66,9 @@ void DXDevice::CreateDevice() {
         }
         useAdapter = nullptr; // ソフトウェアアダプタの場合は見なかったことにする
     }
-    assert(useAdapter != nullptr);
+    if (useAdapter == nullptr) {
+        FatalError("DirectX 12 に対応した GPU が見つからないため起動できません。");
+    }
 
     // 機能レベルとログを出力用の文字列
     D3D_FEATURE_LEVEL featureLevels[] = {
@@ -77,8 +86,10 @@ void DXDevice::CreateDevice() {
             break;
         }
     }
-    // デバイスの生成がうまくいかなかったので軌道できない
-    assert(device_ != nullptr);
+    // デバイスの生成がうまくいかなかったので起動できない
+    if (device_ == nullptr) {
+        FatalError("この PC の GPU では Direct3D 12（機能レベル 12.0 以上）のデバイスを作成できないため起動できません。");
+    }
 
     // レイトレーシングが使用出来るか確認
     CheckRaytracingEnable();
@@ -91,7 +102,7 @@ void DXDevice::CheckRaytracingEnable() {
     HRESULT hr = device_->CheckFeatureSupport(D3D12_FEATURE_D3D12_OPTIONS5, &option, sizeof(option));
 
     if (FAILED(hr) || option.RaytracingTier == D3D12_RAYTRACING_TIER_NOT_SUPPORTED) {
-        assert(false && "dont support raytracing");
+        FatalError("この PC の GPU は DirectX Raytracing（DXR）に対応していないため起動できません。");
     }
 
     LogManager::GetInstance().Log("Raytracing is supported");
@@ -102,21 +113,21 @@ void DXDevice::CheckRaytracingEnable() {
         LogManager::GetInstance().Log("RayQuery is supported (DXR Tier1.1)");
     } else {
         LogManager::GetInstance().Log("RayQuery is not supported (DXR Tier1.0)");
-        assert(false && "RayQuery is not supported (DXR Tier1.0)");
+        FatalError("この PC の GPU は DirectX Raytracing Tier 1.1（RayQuery）に対応していないため起動できません。");
     }
 
     // ShaderModel6.6以上が使用出来るか確認
     D3D12_FEATURE_DATA_SHADER_MODEL shaderModel = { D3D_SHADER_MODEL_6_6 };
     hr = device_->CheckFeatureSupport(D3D12_FEATURE_SHADER_MODEL, &shaderModel, sizeof(shaderModel));
     if (FAILED(hr) || shaderModel.HighestShaderModel < D3D_SHADER_MODEL_6_6) {
-        assert(false && "dont support shader model 6.6");
+        FatalError("この PC の GPU は Shader Model 6.6 に対応していないため起動できません。GPU ドライバを更新すると対応する場合があります。");
     }
 
     // ResourceBindingTier3が使用出来るか確認
     D3D12_FEATURE_DATA_D3D12_OPTIONS options = {};
     hr = device_->CheckFeatureSupport(D3D12_FEATURE_D3D12_OPTIONS, &options, sizeof(options));
     if (FAILED(hr) || options.ResourceBindingTier < D3D12_RESOURCE_BINDING_TIER_3) {
-        assert(false && "dont support resource binding tier 3");
+        FatalError("この PC の GPU は Resource Binding Tier 3 に対応していないため起動できません。");
     }
 
     LogManager::GetInstance().Log("Dynamic Resources are supported");

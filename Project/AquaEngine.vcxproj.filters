@@ -540,6 +540,9 @@
     <ClCompile Include="EngineSource\Common\CreateBufferResource.cpp">
       <Filter>EngineSource\Common</Filter>
     </ClCompile>
+    <ClCompile Include="EngineSource\Common\FatalError.cpp">
+      <Filter>EngineSource\Common</Filter>
+    </ClCompile>
     <ClCompile Include="EngineSource\Common\LogManager.cpp">
       <Filter>EngineSource\Common</Filter>
     </ClCompile>
@@ -1262,6 +1265,9 @@
       <Filter>EngineSource\Collision</Filter>
     </ClInclude>
     <ClInclude Include="EngineSource\Common\ConvertString.h">
+      <Filter>EngineSource\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="EngineSource\Common\FatalError.h">
       <Filter>EngineSource\Common</Filter>
     </ClInclude>
     <ClInclude Include="EngineSource\Common\CrashHandle.h">

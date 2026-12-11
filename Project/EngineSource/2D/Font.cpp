@@ -84,7 +84,11 @@ bool Font::Load(const std::string& jsonPath, const std::string& imagePath, ID3D1
 
 	// アトラス画像はSDFの距離値なのでリニアとして読み込む
 	texture_ = std::make_unique<Texture>();
-	texture_->Create(imagePath, cmdList, false, false);
+	if (!texture_->Create(imagePath, cmdList, false, false)) {
+		texture_.reset();
+		LogManager::GetInstance().Log("Failed to load font atlas : " + imagePath);
+		return false;
+	}
 
 	LogManager::GetInstance().Log("End LoadFont : " + jsonPath + "\n");
 	return true;

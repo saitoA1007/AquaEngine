@@ -98,6 +98,9 @@ void ResourceSubsystem::LoadAllResources() {
 		// モデルに実際にテクスチャを適応させる
 		modelManager_->ApplyTexutre(textureManager_.get());
 	}
+
+	// 上限を増やすタイミングが分かるよう、SRV の使用数を記録しておく
+	GetContext().graphics->GetGraphicsDevice()->GetSrvManager()->LogUsage();
 }
 
 void ResourceSubsystem::Finalize() {

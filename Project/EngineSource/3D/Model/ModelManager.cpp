@@ -4,6 +4,7 @@
 #include <iostream>
 #include "ParallelFor.h"
 #include "LogManager.h"
+#include "FatalError.h"
 
 using namespace GameEngine;
 
@@ -38,6 +39,8 @@ void ModelManager::BeginLoadAllModel() {
 	loadFiles_ = EnumerateModelFiles();
 	parsedModels_.clear();
 	parsedModels_.resize(loadFiles_.size());
+	parseErrors_.clear();
+	parseErrors_.resize(loadFiles_.size());
 
 	// 背景でパース開始
 	parseFuture_ = std::async(std::launch::async, [this] {
@@ -45,8 +48,13 @@ void ModelManager::BeginLoadAllModel() {
 			try {
 				parsedModels_[i] = loader_.ParseModel(loadFiles_[i].fileName, loadFiles_[i].folderPath);
 			}
+			catch (const std::exception& e) {
+				parsedModels_[i] = nullptr;
+				parseErrors_[i] = e.what();
+			}
 			catch (...) {
 				parsedModels_[i] = nullptr;
+				parseErrors_[i] = "unknown error";
 			}
 			});
 		});
@@ -58,11 +66,15 @@ void ModelManager::FinishLoadAllModel() {
 
 	// GPUリソース作成と登録
 	for (size_t i = 0; i < loadFiles_.size(); ++i) {
-		if (!parsedModels_[i]) { continue; }
+		if (!parsedModels_[i]) {
+			LogManager::GetInstance().Log("[Error] Failed to load model : " + loadFiles_[i].fileName + " (" + parseErrors_[i] + ")");
+			continue;
+		}
 		RegisterModel(loadFiles_[i].fileName,
 			loader_.BuildModel(loadFiles_[i].fileName, std::move(parsedModels_[i])));
 	}
 	parsedModels_.clear();
+	parseErrors_.clear();
 	loadFiles_.clear();
 }
 
@@ -213,6 +225,15 @@ Model* ModelManager::GetHandleByModel(uint32_t handle) const {
 
 [[nodiscard]]
 Model* ModelManager::GetNameByModel(const std::string& name) const {
+	Model* model = FindModel(name);
+	if (!model) {
+		FatalError("モデル \"" + name + "\" が見つからないため続行できません。\n"
+			"Resources/Models にファイルがあるか、ログに読み込みエラーが出ていないか確認してください。");
+	}
+	return model;
+}
+
+Model* ModelManager::FindModel(const std::string& name) const {
 
 	auto getHandle = nameToHandles_.find(name);
 	if (getHandle == nameToHandles_.end()) {
