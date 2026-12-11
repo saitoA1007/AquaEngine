@@ -70,13 +70,13 @@ bool PlayerStatus::IsBlinkHidden() const {
 
 void PlayerPhysics::Update() {
 	// 重力を適応
-	commonData_->velocity.y += kFallAcceleration_ * FpsCounter::GetGameDeltaTime();
+	GetCommonData()->velocity.y += kFallAcceleration_ * FpsCounter::GetGameDeltaTime();
 
-	if (commonData_->state == PlayerState::kJump) {
-		if (commonData_->velocity.y <= 12.0f) {
-			if (commonData_->animator_->GetCurrentType() != PlayerAnimationType::kAirMove) {
+	if (GetCommonData()->state == PlayerState::kJump) {
+		if (GetCommonData()->velocity.y <= 12.0f) {
+			if (GetCommonData()->animator_->GetCurrentType() != PlayerAnimationType::kAirMove) {
 				// 空中アニメーション
-				commonData_->animator_->StartAnimation(PlayerAnimationType::kAirMove, "AirMove", 0.1f);
+				GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kAirMove, "AirMove", 0.1f);
 			}
 		}
 	}
@@ -95,32 +95,32 @@ void PlayerPhysics::RegisterParameter(GameEngine::DebugParameter* param) {
 
 void PlayerMoveAction::ProcessInput() {
 
-	bool isJump = commonData_->state == PlayerState::kJump;
+	bool isJump = GetCommonData()->state == PlayerState::kJump;
 
 	Vector3 dir = { 0,0,0 };
 	// XZの目標速度
 	Vector3 desiredVelocityXZ = { 0,0,0 };
 
 	// 移動の操作
-	Vector2 stick = inputCommand_->GetLeftStick();
+	Vector2 stick = GetInputCommand()->GetLeftStick();
 	if (stick.x != 0.0f || stick.y != 0.0f) {
 		// パッドのスティックは傾けた向きをそのまま使い、360度の方向に移動する
 		dir = cameraForwardXZ_ * -stick.y + cameraRightXZ_ * stick.x;
 	} else {
 		// キーボード、十字キーは8方向
-		if (inputCommand_->IsCommandActive("MoveUp")) { dir -= cameraForwardXZ_; }
-		if (inputCommand_->IsCommandActive("MoveDown")) { dir += cameraForwardXZ_; }
-		if (inputCommand_->IsCommandActive("MoveLeft")) { dir -= cameraRightXZ_; }
-		if (inputCommand_->IsCommandActive("MoveRight")) { dir += cameraRightXZ_; }
+		if (GetInputCommand()->IsCommandActive("MoveUp")) { dir -= cameraForwardXZ_; }
+		if (GetInputCommand()->IsCommandActive("MoveDown")) { dir += cameraForwardXZ_; }
+		if (GetInputCommand()->IsCommandActive("MoveLeft")) { dir -= cameraRightXZ_; }
+		if (GetInputCommand()->IsCommandActive("MoveRight")) { dir += cameraRightXZ_; }
 	}
 
 	// 目標方向
 	// 突進中、槍が地面に刺さっている間は向きを変えない
-	if (commonData_->state != PlayerState::kAttackRush && commonData_->state != PlayerState::kAttackDownLand) {
-		commonData_->targetDir = dir;
+	if (GetCommonData()->state != PlayerState::kAttackRush && GetCommonData()->state != PlayerState::kAttackDownLand) {
+		GetCommonData()->targetDir = dir;
 	}
 
-	if (commonData_->state == PlayerState::kNone || commonData_->state == PlayerState::kJump) {
+	if (GetCommonData()->state == PlayerState::kNone || GetCommonData()->state == PlayerState::kJump) {
 		if (dir.x != 0.0f || dir.z != 0.0f) {
 			dir.y = 0.0f;
 			dir.Normalize();
@@ -147,8 +147,8 @@ void PlayerMoveAction::ProcessInput() {
 	}
 
 	// 適応
-	commonData_->velocity.x = MoveTowards(commonData_->velocity.x, target.x, deltaSpeed);
-	commonData_->velocity.z = MoveTowards(commonData_->velocity.z, target.z, deltaSpeed);
+	GetCommonData()->velocity.x = MoveTowards(GetCommonData()->velocity.x, target.x, deltaSpeed);
+	GetCommonData()->velocity.z = MoveTowards(GetCommonData()->velocity.z, target.z, deltaSpeed);
 }
 
 void PlayerMoveAction::UpdateCameraBasis(const Matrix4x4& cameraWorldMatrix) {
@@ -219,15 +219,15 @@ void PlayerAttackRushAction::Reset() {
 
 void PlayerAttackRushAction::ProcessInput() {
 	// ため状態
-	if (commonData_->state == PlayerState::kNone) {
-		if (inputCommand_->IsCommandActive("RushCharge")) {
+	if (GetCommonData()->state == PlayerState::kNone) {
+		if (GetInputCommand()->IsCommandActive("RushCharge")) {
 			chargeTimer_ = 0.0f;
 			// 溜め開始時はレベルをリセット
 			rushChargeLevel_ = 0;
 			// 現在の状態
-			commonData_->state = PlayerState::kCharging;
+			GetCommonData()->state = PlayerState::kCharging;
 			// 溜めアニメーション
-			commonData_->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_Prepare", kRushChargeMaxTime_, false);
+			GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_Prepare", kRushChargeMaxTime_, false);
 			// チャージする音
 			PlayPlayerSE(rushChargeSH_);
 			Log("Player start charge");
@@ -235,8 +235,8 @@ void PlayerAttackRushAction::ProcessInput() {
 	}
 
 	// 発射状態
-	if (commonData_->state == PlayerState::kCharging) {
-		if (inputCommand_->IsCommandActive("RushStart")) {
+	if (GetCommonData()->state == PlayerState::kCharging) {
+		if (GetInputCommand()->IsCommandActive("RushStart")) {
 			// 予備動作時間を溜め比率で決定
 			float chargeRatio_ = std::clamp(chargeTimer_, 0.0f, 1.0f);
 			// 溜め比率に応じてレベル決定
@@ -251,9 +251,9 @@ void PlayerAttackRushAction::ProcessInput() {
 			coolTime_ = 0.0f;
 
 			// 突進方向を決める
-			Vector3 rushDirXZ = { commonData_->targetDir.x, 0.0f, commonData_->targetDir.z };
+			Vector3 rushDirXZ = { GetCommonData()->targetDir.x, 0.0f, GetCommonData()->targetDir.z };
 			if (rushDirXZ.x == 0.0f && rushDirXZ.z == 0.0f) { 
-				rushDirXZ = { commonData_->currentDir.x, 0.0f, commonData_->currentDir.z }; 
+				rushDirXZ = { GetCommonData()->currentDir.x, 0.0f, GetCommonData()->currentDir.z }; 
 			}
 			rushDirection_ = (rushDirXZ.x == 0.0f && rushDirXZ.z == 0.0f) ? Vector3(0, 0, 1) : rushDirXZ.Normalize();
 
@@ -271,16 +271,16 @@ void PlayerAttackRushAction::ProcessInput() {
 			PlayPlayerSE(rushSH);
 			float rushSpeed = kRushMaxSpeed_ * levelMultiplier;
 			Vector3 initVel = rushDirection_ * rushSpeed;
-			commonData_->velocity.x = initVel.x;
-			commonData_->velocity.z = initVel.z;
+			GetCommonData()->velocity.x = initVel.x;
+			GetCommonData()->velocity.z = initVel.z;
 			// 現在の状態
-			commonData_->state = PlayerState::kAttackRush;
+			GetCommonData()->state = PlayerState::kAttackRush;
 			// 突進アニメーション
-			commonData_->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_Main", 0.2f, false);
+			GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_Main", 0.2f, false);
 			// 突進の強さに応じて縦長に拡縮する
-			commonData_->animator_->StartScaleAnimation(PlayerScaleAnimationType::kStretch, rushChargeLevel_);
+			GetCommonData()->animator_->StartScaleAnimation(PlayerScaleAnimationType::kStretch, rushChargeLevel_);
 			// チャージエフェクトを無効
-			commonData_->effectManager_->StartChargeEffect({}, {}, false);
+			GetCommonData()->effectManager_->StartChargeEffect({}, {}, false);
 			Log("Player start attackRush");
 		}
 	}
@@ -289,7 +289,7 @@ void PlayerAttackRushAction::ProcessInput() {
 void PlayerAttackRushAction::Update() {
 
 	// ため時間計測
-	if (commonData_->state == PlayerState::kCharging) {
+	if (GetCommonData()->state == PlayerState::kCharging) {
 		chargeTimer_ += FpsCounter::GetGameDeltaTime() / kRushChargeMaxTime_;
 
 		// 予備動作時間を溜め比率で決定
@@ -312,32 +312,32 @@ void PlayerAttackRushAction::Update() {
 		}
 
 		// チャージ演出
-		commonData_->effectManager_->StartChargeEffect(commonData_->transform.translate, color, true);
+		GetCommonData()->effectManager_->StartChargeEffect(GetCommonData()->transform.translate, color, true);
 	}
 
 	// 突進
-	if (commonData_->state == PlayerState::kAttackRush) {
+	if (GetCommonData()->state == PlayerState::kAttackRush) {
 		rushTimer_ += FpsCounter::GetGameDeltaTime() / kRushMaxTime_;
 
 		// 水平方向の速度がなくなったら通常状態に戻る
-		Vector3 horizontalVelocity = { commonData_->velocity.x, 0.0f, commonData_->velocity.z };
+		Vector3 horizontalVelocity = { GetCommonData()->velocity.x, 0.0f, GetCommonData()->velocity.z };
 		if (horizontalVelocity.Length() <= kRushStopSpeed_) {
 			Log("Player stop attackRush");
-			commonData_->state = PlayerState::kNone;
-			commonData_->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+			GetCommonData()->state = PlayerState::kNone;
+			GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
 		} else if (rushTimer_ >= 1.0f) {
 			Log("Player end attackRush");
-			commonData_->state = PlayerState::kStiffness;
-			commonData_->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+			GetCommonData()->state = PlayerState::kStiffness;
+			GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
 		}
 	}
 
 	// 突進硬直のクールタイム
-	if (commonData_->state == PlayerState::kStiffness) {
+	if (GetCommonData()->state == PlayerState::kStiffness) {
 		coolTime_ += FpsCounter::GetGameDeltaTime() / kRushCooldownTime_;
 
 		if (coolTime_ >= 1.0f) {
-			commonData_->state = PlayerState::kNone;
+			GetCommonData()->state = PlayerState::kNone;
 		}
 	}
 
@@ -379,7 +379,7 @@ void PlayerBounceAction::Update() {
 	if (!isBounceRising_) { return; }
 
 	// 上昇が終わった、または別の状態に移ったら解除
-	if (commonData_->state != PlayerState::kJump || commonData_->velocity.y <= 0.0f) {
+	if (GetCommonData()->state != PlayerState::kJump || GetCommonData()->velocity.y <= 0.0f) {
 		isBounceRising_ = false;
 	}
 }
@@ -392,17 +392,17 @@ void PlayerBounceAction::Reset() {
 void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection, const float& penetrationDepth, const float kRushMaxSpeed, bool canBounceUp) {
 
 	// ラッシュ状態からの突進で、壁が存在していれば上に飛ぶ
-	if (commonData_->state == PlayerState::kAttackRush && canBounceUp) {
+	if (GetCommonData()->state == PlayerState::kAttackRush && canBounceUp) {
 
 		// ヒットフラグを有効
 		isHitWall_ = true;
 
 		// 跳ね返りアニメーション
-		commonData_->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_End", 1.0f, false);
+		GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_End", 1.0f, false);
 
 		//currentBounceLockTime_ = kWallBounceLockTime_;
 
-		Vector3 prevHoriz = { commonData_->velocity.x, 0.0f, commonData_->velocity.z };
+		Vector3 prevHoriz = { GetCommonData()->velocity.x, 0.0f, GetCommonData()->velocity.z };
 		float prevSpeed = prevHoriz.Length();
 		// 速度比を計算
 		float speedRatio = 0.0f;
@@ -415,11 +415,11 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 		float heightMultiplier = Lerp(kWallBounceMinSpeedFactor_, kWallBounceMaxSpeedFactor_, speedRatio);
 
 		// 水平方向の反発速度は従来通り
-		commonData_->velocity = bounceDirection * (kWallBounceAwaySpeed_ * kWallBounceReflectFactor_);
+		GetCommonData()->velocity = bounceDirection * (kWallBounceAwaySpeed_ * kWallBounceReflectFactor_);
 		// 上方向速度は強さと速度倍率に応じて変化
-		commonData_->velocity.y = kWallBounceUpSpeed_ * kWallBounceReflectFactor_ * heightMultiplier;
+		GetCommonData()->velocity.y = kWallBounceUpSpeed_ * kWallBounceReflectFactor_ * heightMultiplier;
 
-		commonData_->state = PlayerState::kJump;
+		GetCommonData()->state = PlayerState::kJump;
 
 		// 上昇中はダメージを受けない
 		isBounceRising_ = true;
@@ -439,7 +439,7 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 		pos.z += correction.z;
 
 		// 速度と方向を変更する
-		Vector3 velocityXZ = { commonData_->velocity.x, 0.0f, commonData_->velocity.z };
+		Vector3 velocityXZ = { GetCommonData()->velocity.x, 0.0f, GetCommonData()->velocity.z };
 		float dot = velocityXZ.Dot(dirXZ);
 		if (dot < 0.0f) {
 			Vector3 reflected = {
@@ -447,12 +447,12 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 				0.0f,
 				velocityXZ.z - 2.0f * dot * dirXZ.z
 			};
-			commonData_->velocity.x = reflected.x * kWallHitReflectFactor_;
-			commonData_->velocity.z = reflected.z * kWallHitReflectFactor_;
+			GetCommonData()->velocity.x = reflected.x * kWallHitReflectFactor_;
+			GetCommonData()->velocity.z = reflected.z * kWallHitReflectFactor_;
 			Vector3 newDir = { reflected.x, 0.0f, reflected.z };
 			float len = newDir.Length();
 			if (len > 0.00001f) {
-				commonData_->targetDir = Vector3::Normalize(newDir);
+				GetCommonData()->targetDir = Vector3::Normalize(newDir);
 			}
 		}
 	}
@@ -483,17 +483,17 @@ void PlayerAttackDownAction::OnInitialize() {
 
 void PlayerAttackDownAction::ProcessInput() {
 
-	if (commonData_->state == PlayerState::kJump) {
-		if (inputCommand_->IsCommandActive("AttackDown")) {
-			commonData_->velocity.x = 0.0f;
-			commonData_->velocity.z = 0.0f;
+	if (GetCommonData()->state == PlayerState::kJump) {
+		if (GetInputCommand()->IsCommandActive("AttackDown")) {
+			GetCommonData()->velocity.x = 0.0f;
+			GetCommonData()->velocity.z = 0.0f;
 			attackDownPower_ = 0.0f;
 			// 準備状態に入る
 			isAttackDownPrepping_ = true;
 			attackDownPrepareTimer_ = 0.0f;
 
 			// 攻撃力計算
-			float fallDistance = commonData_->transform.translate.y;
+			float fallDistance = GetCommonData()->transform.translate.y;
 			if (fallDistance < 0.0f) fallDistance = 0.0f;
 			float ratio = 0.0f;
 			if (kAttackDownDistanceToMax_ > 0.00001f) {
@@ -501,13 +501,13 @@ void PlayerAttackDownAction::ProcessInput() {
 			}
 			attackDownPower_ = Lerp(kAttackDownMinPower_, kAttackDownMaxPower_, ratio);
 
-			commonData_->state = PlayerState::kAttackDown;
+			GetCommonData()->state = PlayerState::kAttackDown;
 
 			// 空中の移動音を止める
 			AudioManager::GetInstance().Stop(airMotionSH_);
 
 			// 落下攻撃アニメーション
-			commonData_->animator_->StartAnimation(PlayerAnimationType::kDownAttack, "DownAttack_Prepare", 1.0f, false);
+			GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kDownAttack, "DownAttack_Prepare", 1.0f, false);
 
 			Log("Player start attackDown");
 		}
@@ -516,56 +516,56 @@ void PlayerAttackDownAction::ProcessInput() {
 
 void PlayerAttackDownAction::Update() {
 
-	if (commonData_->state == PlayerState::kAttackDown) {
+	if (GetCommonData()->state == PlayerState::kAttackDown) {
 
 		if (isAttackDownPrepping_) {
 
 			attackDownPrepareTimer_ += FpsCounter::GetGameDeltaTime() / kAttackPreDownTime_;
 
-			commonData_->velocity.y += kAttackDownPrepareRise_ * FpsCounter::GetGameDeltaTime();
+			GetCommonData()->velocity.y += kAttackDownPrepareRise_ * FpsCounter::GetGameDeltaTime();
 
 			if (attackDownPrepareTimer_ >= 1.0f) {
 				isAttackDownPrepping_ = false;
 				// 落下中は攻撃の強さに応じて縦長にする
-				commonData_->animator_->StartScaleAnimation(PlayerScaleAnimationType::kFallStretch, GetPowerLevel());
+				GetCommonData()->animator_->StartScaleAnimation(PlayerScaleAnimationType::kFallStretch, GetPowerLevel());
 			}
 
 		} else {
 			// 下への加速度
-			commonData_->velocity.y += kAttackDownAcceleration_ * FpsCounter::GetGameDeltaTime();
+			GetCommonData()->velocity.y += kAttackDownAcceleration_ * FpsCounter::GetGameDeltaTime();
 
 			// 落下エフェクトを再生
-			commonData_->effectManager_->StartDownAttackEffect(commonData_->transform.translate, true);
+			GetCommonData()->effectManager_->StartDownAttackEffect(GetCommonData()->transform.translate, true);
 		}
 	} else {
 		// 槍が地面に刺さっている間は落下攻撃のポーズのまま止まり、時間が経ったら通常に戻る
-		if (commonData_->state == PlayerState::kAttackDownLand) {
+		if (GetCommonData()->state == PlayerState::kAttackDownLand) {
 			landStuckTimer_ += FpsCounter::GetGameDeltaTime();
 			if (landStuckTimer_ >= kAttackDownLandStuckTime_) {
-				commonData_->state = PlayerState::kNone;
-				commonData_->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+				GetCommonData()->state = PlayerState::kNone;
+				GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
 			}
 		}
 
 		// 落下エフェクトの停止
-		commonData_->effectManager_->StartDownAttackEffect({}, false);
+		GetCommonData()->effectManager_->StartDownAttackEffect({}, false);
 
 		// 着地以外で落下攻撃が終わった時に縦長のまま残らないように戻す
-		if (commonData_->animator_->GetScaleAnimationType() == PlayerScaleAnimationType::kFallStretch) {
-			commonData_->animator_->StopScaleAnimation();
+		if (GetCommonData()->animator_->GetScaleAnimationType() == PlayerScaleAnimationType::kFallStretch) {
+			GetCommonData()->animator_->StopScaleAnimation();
 		}
 	}
 }
 
 void PlayerAttackDownAction::StartLandStuck() {
 	// 刺さっている間は動かない
-	commonData_->velocity.x = 0.0f;
-	commonData_->velocity.z = 0.0f;
+	GetCommonData()->velocity.x = 0.0f;
+	GetCommonData()->velocity.z = 0.0f;
 	// 向きを固定する
-	commonData_->targetDir = { 0.0f,0.0f,0.0f };
+	GetCommonData()->targetDir = { 0.0f,0.0f,0.0f };
 	landStuckTimer_ = 0.0f;
 	// アニメーションは切り替えず、落下攻撃のポーズのままにする
-	commonData_->state = PlayerState::kAttackDownLand;
+	GetCommonData()->state = PlayerState::kAttackDownLand;
 }
 
 void PlayerAttackDownAction::RegisterParameter(GameEngine::DebugParameter* param) {

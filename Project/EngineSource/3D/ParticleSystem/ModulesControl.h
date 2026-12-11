@@ -14,7 +14,7 @@ namespace GameEngine {
 			bool isActive = false;
 			bool isCreated = false;
 			std::string mainGroupName = "null";
-			std::function<std::unique_ptr<IParticleModule>()> maker;
+			std::function<std::unique_ptr<ParticleModuleBase>()> maker;
 		};
 
 	public:
@@ -52,7 +52,7 @@ namespace GameEngine {
 		DebugParameter* param_ = nullptr;
 
 		// モジュール
-		std::unordered_map<std::string, std::unique_ptr<IParticleModule>> modules_;
+		std::unordered_map<std::string, std::unique_ptr<ParticleModuleBase>> modules_;
 
 		// モジュールの管理
 		std::unordered_map<std::string, ModuleData> enableModules_;
@@ -64,7 +64,7 @@ namespace GameEngine {
 			// 登録
 			ModuleData moduleData;
 			moduleData.mainGroupName = mainGroupName;
-			static_assert(std::is_base_of<IParticleModule, T>::value, "T must derive from IParticleModule");
+			static_assert(std::is_base_of<ParticleModuleBase, T>::value, "T must derive from ParticleModuleBase");
 			moduleData.maker = []() { return std::make_unique<T>(); };
 			enableModules_[moduleName] = moduleData;
 

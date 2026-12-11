@@ -24,9 +24,9 @@ namespace GameEngine {
 	};
 
 	// パーティクルの拡張機能の基底クラス
-	class IParticleModule {
+	class ParticleModuleBase {
 	public:
-		virtual ~IParticleModule() = default;
+		virtual ~ParticleModuleBase() = default;
 
 		void SetGroupName(const std::string& groupName, const std::string mainSubGroupName) {
 			groupName_ = groupName;
@@ -45,10 +45,11 @@ namespace GameEngine {
 		virtual void Update([[maybe_unused]]ParticleData& particleData, [[maybe_unused]]float time) { return; }
 		
 	protected:
+		const std::string& GetGroupName() const { return groupName_; }
+		const std::string& GetMainSubGroupName() const { return mainSubGroupName_; }
+
+	private:
 		std::string groupName_ = "null";
 		std::string mainSubGroupName_ = "null";
-		ParticleData* particleData_ = nullptr;
-		bool isActiveCreate_ = false;
-		bool isActiveUpdate_ = false;
 	};
 }

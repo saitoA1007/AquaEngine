@@ -1,9 +1,9 @@
 #pragma once
 #include <algorithm>
-#include "IPlayerAction.h"
+#include "PlayerActionBase.h"
 
 // プレイヤーの状態
-class PlayerStatus : public IPlayerAction {
+class PlayerStatus : public PlayerActionBase {
 public:
 	void Update() override;
 
@@ -67,7 +67,7 @@ private:
 };
 
 // プレイヤーが常に受ける物理
-class PlayerPhysics : public IPlayerAction {
+class PlayerPhysics : public PlayerActionBase {
 public:
 	void Update() override;
 
@@ -85,7 +85,7 @@ private:
 };
 
 // 移動アクション
-class PlayerMoveAction : public IPlayerAction {
+class PlayerMoveAction : public PlayerActionBase {
 public:
 	// 入力
 	void ProcessInput() override;
@@ -121,7 +121,7 @@ private:
 };
 
 // 突進アクション
-class PlayerAttackRushAction : public IPlayerAction {
+class PlayerAttackRushAction : public PlayerActionBase {
 public:
 	void ProcessInput() override;
 
@@ -188,7 +188,7 @@ private:
 };
 
 // 跳ね返りアクション
-class PlayerBounceAction : public IPlayerAction {
+class PlayerBounceAction : public PlayerActionBase {
 public:
 	void Update() override;
 
@@ -247,7 +247,7 @@ private:
 };
 
 // 急降下攻撃アクション
-class PlayerAttackDownAction : public IPlayerAction {
+class PlayerAttackDownAction : public PlayerActionBase {
 public:
 	void ProcessInput() override;
 

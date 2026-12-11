@@ -39,7 +39,7 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 	// パラメータ機能
 	debugParame_ = std::make_unique<DebugParameter>("Player");
 	// 値を登録
-	for (IPlayerAction* action : actions_) {
+	for (PlayerActionBase* action : actions_) {
 		action->RegisterParameter(debugParame_.get());
 	}
 	{
@@ -97,7 +97,7 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 	effectManager_ = effectManager;
 
 	// 各アクションを初期化
-	for (IPlayerAction* action : actions_) {
+	for (PlayerActionBase* action : actions_) {
 		action->Initialize(&commonData_, inputCommand);
 	}
 
@@ -137,7 +137,7 @@ void Player::Initialize() {
 	isDamageEnabled_ = false;
 
 	// 各アクションの状態をリセット
-	for (IPlayerAction* action : actions_) {
+	for (PlayerActionBase* action : actions_) {
 		action->Reset();
 	}
 
@@ -167,12 +167,12 @@ void Player::Update() {
 	moveAction_.UpdateCameraBasis(camera_->GetWorldMatrix());
 
 	// 入力処理
-	for (IPlayerAction* action : actions_) {
+	for (PlayerActionBase* action : actions_) {
 		action->ProcessInput();
 	}
 
 	// 更新処理
-	for (IPlayerAction* action : actions_) {
+	for (PlayerActionBase* action : actions_) {
 		action->Update();
 	}
 

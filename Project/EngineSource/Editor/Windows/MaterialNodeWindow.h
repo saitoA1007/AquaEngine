@@ -66,7 +66,7 @@ namespace GameEngine {
 		void HandleContextMenu(MaterialGraph& graph);
 
 		// ノードを描画
-		void DrawNode(MaterialGraph& graph, IMaterialNode& node);
+		void DrawNode(MaterialGraph& graph, MaterialNodeBase& node);
 
 		// マテリアルノード用のツールバー
 		void DrawMaterialToolbar();

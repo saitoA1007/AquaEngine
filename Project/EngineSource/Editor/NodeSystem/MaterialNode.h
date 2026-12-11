@@ -12,7 +12,7 @@ namespace GameEngine {
     };
 
     // 数学ノード
-    class MathNode : public IMaterialNode {
+    class MathNode : public MaterialNodeBase {
     public:
         MathNode(MaterialGraph& g);
 
@@ -32,7 +32,7 @@ namespace GameEngine {
     };
 
     // 定数ノード
-    class ConstantNode : public IMaterialNode {
+    class ConstantNode : public MaterialNodeBase {
     public:
         ConstantNode(MaterialGraph& g);
 
@@ -47,7 +47,7 @@ namespace GameEngine {
     };
 
     // カラーノード
-    class ColorNode : public IMaterialNode {
+    class ColorNode : public MaterialNodeBase {
     public:
         ColorNode(MaterialGraph& g);
 
@@ -60,7 +60,7 @@ namespace GameEngine {
     };
 
     // テクスチャノード
-    class TextureSampleNode : public IMaterialNode {
+    class TextureSampleNode : public MaterialNodeBase {
     public:
         TextureSampleNode(MaterialGraph& g);
 
@@ -86,7 +86,7 @@ namespace GameEngine {
     };
 
     // マスターサーフェスノード
-    class PBROutputNode : public IMaterialNode {
+    class PBROutputNode : public MaterialNodeBase {
     public:
         PBROutputNode(MaterialGraph& g);
 
@@ -99,7 +99,7 @@ namespace GameEngine {
     };
 
     // カメラ
-    class CameraNode : public IMaterialNode {
+    class CameraNode : public MaterialNodeBase {
     public:
         CameraNode(MaterialGraph& g);
 
@@ -115,7 +115,7 @@ namespace GameEngine {
     };
 
     // ライトノード
-    class LightNode : public IMaterialNode {
+    class LightNode : public MaterialNodeBase {
     public:
         LightNode(MaterialGraph& g);
 

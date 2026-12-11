@@ -5,19 +5,19 @@
 namespace GameEngine {
 
 	// 速度変化
-	class VelocityOverLifeTimeModule : public IParticleModule {
+	class VelocityOverLifeTimeModule : public ParticleModuleBase {
 	public:
 		~VelocityOverLifeTimeModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("EaseCurve", easeCurve_, index++, subGroup);
 			param->Register("EndVelocity", endVelocity_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("EaseCurve", subGroup);
 			param->RemoveItem("EndVelocity", subGroup);
 		}
@@ -30,13 +30,13 @@ namespace GameEngine {
 	};
 
 	// サイズを変化させる
-	class SizeOverLifeTimeModule : public IParticleModule {
+	class SizeOverLifeTimeModule : public ParticleModuleBase {
 	public:
 		~SizeOverLifeTimeModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("EaseCurve", easeCurve_, index++, subGroup);
 			param->Register("SeparateAxesEndSize", separateAxesEndSize_, index++, subGroup);
 			param->Register("EndSize", endSize_, index++, subGroup);
@@ -44,7 +44,7 @@ namespace GameEngine {
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("EaseCurve", subGroup);
 			param->RemoveItem("SeparateAxesEndSize", subGroup);
 			param->RemoveItem("EndSize", subGroup);
@@ -66,19 +66,19 @@ namespace GameEngine {
 	};
 
 	// 透明度補間
-	class AlphaOverLifeTimeModule : public IParticleModule {
+	class AlphaOverLifeTimeModule : public ParticleModuleBase {
 	public:
 		~AlphaOverLifeTimeModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("EaseCurve", easeCurve_, index++, subGroup);
 			param->Register("EndAlpha", endAlpha_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("EaseCurve", subGroup);
 			param->RemoveItem("EndAlpha", subGroup);
 		}
@@ -91,19 +91,19 @@ namespace GameEngine {
 	};
 
 	// 色変化
-	class ColorOverLifeTimeModule : public IParticleModule {
+	class ColorOverLifeTimeModule : public ParticleModuleBase {
 	public:
 		~ColorOverLifeTimeModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("EndColor", endRGB_, index++, subGroup);
 			param->Register("EaseCurve", easeCurve_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("EndColor", subGroup);
 			param->RemoveItem("EaseCurve", subGroup);
 		}
@@ -124,20 +124,20 @@ namespace GameEngine {
 	};
 
 	// 引力モジュール
-	class AttractionModule : public IParticleModule {
+	class AttractionModule : public ParticleModuleBase {
 	public:
 		~AttractionModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("TargetPos", targetPos_, index++, subGroup);
 			param->Register("Strength", strength_, index++, subGroup);
 			param->Register("Damping", damping_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("TargetPos", subGroup);
 			param->RemoveItem("Strength", subGroup);
 			param->RemoveItem("Damping", subGroup);
@@ -158,13 +158,13 @@ namespace GameEngine {
 	};
 
 	// らせんモジュール
-	class VortexModule : public IParticleModule {
+	class VortexModule : public ParticleModuleBase {
 	public:
 		~VortexModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("CenterPos", centerPos_, index++, subGroup);
 			param->Register("RotationSpeed", rotationSpeed_, index++, subGroup);
 			param->Register("AttractionSpeed", attractionSpeed_, index++, subGroup);
@@ -172,7 +172,7 @@ namespace GameEngine {
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("CenterPos", subGroup);
 			param->RemoveItem("RotationSpeed", subGroup);
 			param->RemoveItem("AttractionSpeed", subGroup);
@@ -196,20 +196,20 @@ namespace GameEngine {
 	};
 
 	// 重力場モジュール
-	class GravityFieldModule : public IParticleModule {
+	class GravityFieldModule : public ParticleModuleBase {
 	public:
 		~GravityFieldModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("Direction", direction_, index++, subGroup);
 			param->Register("Strength", strength_, index++, subGroup);
 			param->Register("MaxSpeed", maxSpeed_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("Direction", subGroup);
 			param->RemoveItem("Strength", subGroup);
 			param->RemoveItem("MaxSpeed", subGroup);
@@ -233,7 +233,7 @@ namespace GameEngine {
 	};
 
 	// 速度方向に回転を向けさせる
-	class RotationByVelocityModule : public IParticleModule {
+	class RotationByVelocityModule : public ParticleModuleBase {
 	public:
 		~RotationByVelocityModule() = default;
 
@@ -245,13 +245,13 @@ namespace GameEngine {
 	};
 
 	// トレイル
-	class TrailModule : public IParticleModule {
+	class TrailModule : public ParticleModuleBase {
 	public:
 		~TrailModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("TrailLength", trailLength_, index++, subGroup);
 			param->Register("RecordInterval", recordInterval_, index++, subGroup);
 			param->Register("StartScale", startScale_, index++, subGroup);
@@ -263,7 +263,7 @@ namespace GameEngine {
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("TrailLength", subGroup);
 			param->RemoveItem("RecordInterval", subGroup);
 			param->RemoveItem("StartScale", subGroup);

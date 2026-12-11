@@ -14,7 +14,7 @@ const Pin* MaterialGraph::FindPin(int pinId) const {
     return nullptr;
 }
 
-IMaterialNode* MaterialGraph::FindNode(int nodeId) const {
+MaterialNodeBase* MaterialGraph::FindNode(int nodeId) const {
     for (auto& node : nodes) {
         if (node->GetId() == nodeId) { 
             return node.get(); 

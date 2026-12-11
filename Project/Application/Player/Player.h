@@ -211,7 +211,7 @@ private:
 	PlayerStatus playerStatus_;
 
 	// 一括処理用のアクション一覧
-	std::vector<IPlayerAction*> actions_;
+	std::vector<PlayerActionBase*> actions_;
 
 private:
 

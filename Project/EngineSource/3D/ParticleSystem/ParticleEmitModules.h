@@ -7,18 +7,18 @@ namespace GameEngine {
 	class TextureManager;
 
 	// テクスチャ
-	class TextureModule : public IParticleModule {
+	class TextureModule : public ParticleModuleBase {
 	public:
 		~TextureModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("Texture", textureData_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("Texture", subGroup);
 		}
 
@@ -35,18 +35,18 @@ namespace GameEngine {
 	};
 
 	// 速度の生成
-	class VelocityEmitModule : public IParticleModule {
+	class VelocityEmitModule : public ParticleModuleBase {
 	public:
 		~VelocityEmitModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("RangeVelocity", velocityRange_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("RangeVelocity", subGroup);
 		}
 
@@ -57,13 +57,13 @@ namespace GameEngine {
 	};
 
 	// 方向を指定した速度の生成
-	class DirectionEmitModule : public IParticleModule {
+	class DirectionEmitModule : public ParticleModuleBase {
 	public:
 		~DirectionEmitModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("Direction", direction_, index++, subGroup);
 			param->Register("MinSpeed", minSpeed_, index++, subGroup);
 			param->Register("MaxSpeed", maxSpeed_, index++, subGroup);
@@ -71,7 +71,7 @@ namespace GameEngine {
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("Direction", subGroup);
 			param->RemoveItem("MinSpeed", subGroup);
 			param->RemoveItem("MaxSpeed", subGroup);
@@ -94,18 +94,18 @@ namespace GameEngine {
 	};
 
 	// 回転の生成
-	class RotateEmitModule : public IParticleModule {
+	class RotateEmitModule : public ParticleModuleBase {
 	public:
 		~RotateEmitModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("RangeRotate", rotateRange_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("RangeRotate", subGroup);
 		}
 
@@ -116,19 +116,19 @@ namespace GameEngine {
 	};
 
 	// サイズの生成
-	class ScaleEmitModule : public IParticleModule {
+	class ScaleEmitModule : public ParticleModuleBase {
 	public:
 		~ScaleEmitModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("SeparateAxes", separateAxes_, index++, subGroup);
 			param->Register("RangeScale", scaleRange_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("SeparateAxes", subGroup);
 			param->RemoveItem("RangeScale", subGroup);
 		}
@@ -141,18 +141,18 @@ namespace GameEngine {
 	};
 
 	// 回転速度
-	class RotateVelocityEmitModule : public IParticleModule {
+	class RotateVelocityEmitModule : public ParticleModuleBase {
 	public:
 		~RotateVelocityEmitModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("RangeRotateVelocity", velocityRange_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("RangeRotateVelocity", subGroup);
 		}
 
@@ -163,16 +163,16 @@ namespace GameEngine {
 	};
 
 	// 発射形状
-	class ShapeEmitModule : public IParticleModule {
+	class ShapeEmitModule : public ParticleModuleBase {
 	public:
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("Shape", emitterShape_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("Shape", subGroup);
 		}
 
@@ -188,19 +188,19 @@ namespace GameEngine {
 	};
 
 	// 色
-	class ColorEmitModule : public IParticleModule {
+	class ColorEmitModule : public ParticleModuleBase {
 	public:
 		~ColorEmitModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("MinColor", minColor_, index++, subGroup);
 			param->Register("MaxColor", maxColor_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("MinColor", subGroup);
 			param->RemoveItem("MaxColor", subGroup);
 		}
@@ -213,19 +213,19 @@ namespace GameEngine {
 	};
 
 	// 生存時間の生成
-	class LifeTimeEmitModule : public IParticleModule {
+	class LifeTimeEmitModule : public ParticleModuleBase {
 	public:
 		~LifeTimeEmitModule() = default;
 
 		void Register(DebugParameter* param) override {
 			int index = 1;
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->Register("MinLifeTime", minLifeTime_, index++, subGroup);
 			param->Register("MaxLifeTime", maxLifeTime_, index++, subGroup);
 		}
 
 		void Remove(DebugParameter* param) override {
-			std::string subGroup = groupName_ + "/" + mainSubGroupName_;
+			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
 			param->RemoveItem("MinLifeTime", subGroup);
 			param->RemoveItem("MaxLifeTime", subGroup);
 		}

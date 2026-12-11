@@ -1,8 +1,8 @@
 #pragma once
-#include "IBossBattleAction.h"
+#include "BossBattleActionBase.h"
 
 // 突進攻撃
-class BossRushAttackAction : public IBossBattleAction {
+class BossRushAttackAction : public BossBattleActionBase {
 public:
     // 移動状態
     enum class State {
@@ -67,7 +67,7 @@ private:
 };
 
 // 待機
-class BossWaitAction : public IBossBattleAction {
+class BossWaitAction : public BossBattleActionBase {
 public:
     BossWaitAction(BossBattleStateCommonData& commonData);
     ~BossWaitAction() = default;
@@ -86,7 +86,7 @@ private:
 };
 
 // 横断する動き
-class BossCrossMoveAction : public IBossBattleAction {
+class BossCrossMoveAction : public BossBattleActionBase {
 public:
 
     // 横断の状態
@@ -139,7 +139,7 @@ private:
 };
 
 // ステージに沿って移動
-class RotateMoveAction : public IBossBattleAction {
+class RotateMoveAction : public BossBattleActionBase {
 public:
     RotateMoveAction(BossBattleStateCommonData& commonData);
     ~RotateMoveAction() = default;
@@ -180,7 +180,7 @@ private:
 };
 
 // 氷柱攻撃
-class IceFallAttackAction : public IBossBattleAction {
+class IceFallAttackAction : public BossBattleActionBase {
 public:
     IceFallAttackAction(BossBattleStateCommonData& commonData);
     ~IceFallAttackAction() = default;
@@ -218,7 +218,7 @@ private:
 };
 
 // 風攻撃
-class WindAttackAction : public IBossBattleAction {
+class WindAttackAction : public BossBattleActionBase {
 public:
 
     enum class State {
@@ -261,7 +261,7 @@ private:
 };
 
 // リセットアクション
-class ResetAction : public IBossBattleAction {
+class ResetAction : public BossBattleActionBase {
 public:
 
     enum class State {

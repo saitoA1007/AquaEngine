@@ -1,6 +1,6 @@
 #pragma once
 #include <numbers>
-#include "Application/Camera/ICameraState.h"
+#include "Application/Camera/CameraStateBase.h"
 
 // 前方宣言
 namespace GameEngine {
@@ -8,7 +8,7 @@ namespace GameEngine {
 }
 
 // 追跡カメラ
-class FollowCameraState : public ICameraState {
+class FollowCameraState : public CameraStateBase {
 public:
 	FollowCameraState(CameraController* controller, GameEngine::DebugParameter* param);
 
@@ -64,7 +64,7 @@ private:
 };
 
 // ロックオンカメラ
-class LockOnCameraState : public ICameraState {
+class LockOnCameraState : public CameraStateBase {
 public:
 	LockOnCameraState(CameraController* controller, GameEngine::DebugParameter* param);
 
@@ -105,7 +105,7 @@ private:
 };
 
 // 入りのムービーカメラ
-class EnterMovieCameraState : public ICameraState {
+class EnterMovieCameraState : public CameraStateBase {
 public:
 	// カメラの状態
 	enum class Phase {
@@ -141,7 +141,7 @@ private:
 };
 
 // クリアのムービーカメラ
-class ClearMovieCameraState : public ICameraState {
+class ClearMovieCameraState : public CameraStateBase {
 public:
 	ClearMovieCameraState(CameraController* controller, GameEngine::DebugParameter* param);
 
@@ -158,7 +158,7 @@ private:
 };
 
 // タイトルカメラ
-class TitleCameraState : public ICameraState {
+class TitleCameraState : public CameraStateBase {
 public:
 	TitleCameraState(CameraController* controller, GameEngine::DebugParameter* param);
 

@@ -2,7 +2,7 @@
 #include <unordered_map>
 #include <memory>
 #include "IGameObject.h"
-#include "IScenePhase.h"
+#include "ScenePhaseBase.h"
 #include "PostProcess/PostEffectData.h"
 #include "Application/Utils/TimeController.h"
 
@@ -39,7 +39,7 @@ public:
 private:
 
 	// 各フェーズ
-	std::unordered_map<ScenePhase, std::unique_ptr<IScenePhase>> phases_;
+	std::unordered_map<ScenePhase, std::unique_ptr<ScenePhaseBase>> phases_;
 
 	// シーン遷移に使用するポストエフェクトの変化
 	GameEngine::Dissolve* dissolve_ = nullptr;

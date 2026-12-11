@@ -6,7 +6,7 @@
 #include "InputCommand.h"
 #include "WorldTransform.h"
 #include "DebugParameter.h"
-#include "ICameraState.h"
+#include "CameraStateBase.h"
 
 class CameraController : public GameEngine::IGameObject {
 public:
@@ -94,8 +94,8 @@ private:
 	std::optional<CameraState> requestState = std::nullopt;
 
 	// 各カメラの状態
-	std::unordered_map<CameraState, std::unique_ptr<ICameraState>> states_;
-	ICameraState* currentState_ = nullptr;
+	std::unordered_map<CameraState, std::unique_ptr<CameraStateBase>> states_;
+	CameraStateBase* currentState_ = nullptr;
 	CameraState currentStateType_ = CameraState::kFollow;
 
 	// 切り替え直後に補間せず理想の位置へ移動するか

@@ -40,9 +40,11 @@ namespace GameEngine {
 	};
 
 	// ノードの基底クラス
-	class IMaterialNode {
+	class MaterialNodeBase {
 	public:
-		virtual ~IMaterialNode() = default;
+		virtual ~MaterialNodeBase() = default;
+		MaterialNodeBase(const MaterialNodeBase&) = delete;
+		MaterialNodeBase& operator=(const MaterialNodeBase&) = delete;
 
 		// hlsl生成
 		virtual std::string GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const = 0;
@@ -73,19 +75,25 @@ namespace GameEngine {
 
 		std::vector<Pin>& GetInputs() { return inputs_; }
 		std::vector<Pin>& GetOutputs() { return outputs_; }
+		const std::vector<Pin>& GetInputs() const { return inputs_; }
+		const std::vector<Pin>& GetOutputs() const { return outputs_; }
 
 	protected:
+		MaterialNodeBase(int id, std::string label) : id_(id), label_(std::move(label)) {}
+
+		TextureManager* GetTextureManager() const { return textureManager_; }
+
+	private:
 		TextureManager* textureManager_ = nullptr;
 		int id_;
 		std::string label_;
 		std::vector<Pin> inputs_;
 		std::vector<Pin> outputs_;
-		Vector2 pos_;
 	};
 
 	// マテリアルノードデータ
 	struct MaterialGraph {
-		std::vector<std::unique_ptr<IMaterialNode>> nodes;
+		std::vector<std::unique_ptr<MaterialNodeBase>> nodes;
 		std::vector<Link> links;
 		int nextId = 1;
 
@@ -95,7 +103,7 @@ namespace GameEngine {
 		const Pin* FindPin(int pinId) const;
 
 		// ノードIDからノードを検索
-		IMaterialNode* FindNode(int nodeId) const;
+		MaterialNodeBase* FindNode(int nodeId) const;
 
 		bool IsPinLinked(int pinId) const;
 	};

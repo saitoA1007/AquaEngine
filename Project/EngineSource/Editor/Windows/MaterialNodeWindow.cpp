@@ -13,7 +13,7 @@ namespace {
         return (ImTextureID)h.ptr;
     }
 
-    static ImU32 HeaderTint(IMaterialNode& node) {
+    static ImU32 HeaderTint(MaterialNodeBase& node) {
         if (uint32_t c = node.GetHeaderColor()) { return c; }
         if (node.GetOutputs().empty()) { return IM_COL32(248, 140, 120, 255); }  // 出力ノード
         if (node.GetInputs().empty()) { return IM_COL32(130, 220, 150, 255); }   // 入力ノード
@@ -34,8 +34,8 @@ namespace {
 
         // 型のチェック
         if (startPin->pinType != endPin->pinType) {
-            IMaterialNode* startNode = graph.FindNode(startPin->parentNodeId);
-            IMaterialNode* endNode = graph.FindNode(endPin->parentNodeId);
+            MaterialNodeBase* startNode = graph.FindNode(startPin->parentNodeId);
+            MaterialNodeBase* endNode = graph.FindNode(endPin->parentNodeId);
 
             // 数値型かどうかを判定するラムダ
             auto isNumeric = [](PinType t) {
@@ -219,8 +219,8 @@ void MaterialNodeWindow::HandleLinkCreation(MaterialGraph& graph) {
                     const Pin* startPin = graph.FindPin(sId);
                     const Pin* endPin = graph.FindPin(eId);
                     if (startPin && endPin) {
-                        IMaterialNode* startNode = graph.FindNode(startPin->parentNodeId);
-                        IMaterialNode* endNode = graph.FindNode(endPin->parentNodeId);
+                        MaterialNodeBase* startNode = graph.FindNode(startPin->parentNodeId);
+                        MaterialNodeBase* endNode = graph.FindNode(endPin->parentNodeId);
 
                         // startNodeにはendPinの型を、endNodeにはstartPinの型を通知
                         if (startNode) { startNode->OnConnectTypePropagate(endPin->pinType); }
@@ -275,7 +275,7 @@ void MaterialNodeWindow::HandleContextMenu(MaterialGraph& graph) {
     ned::Resume();
 }
 
-void MaterialNodeWindow::DrawNode(MaterialGraph& graph, IMaterialNode& node) {
+void MaterialNodeWindow::DrawNode(MaterialGraph& graph, MaterialNodeBase& node) {
     node.SetTextureManager(textureManager_);
 
     NodeUI::NodeBuilder nb(nodeStyle_);

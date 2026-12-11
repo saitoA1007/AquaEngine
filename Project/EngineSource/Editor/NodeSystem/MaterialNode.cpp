@@ -21,12 +21,11 @@ namespace {
 // 数式ノード
 //=======================================================
 
-MathNode::MathNode(MaterialGraph& g) {
-    id_ = g.GetNextId();
-    label_ = "Math";
-    inputs_.push_back({ g.GetNextId(), "A", PinType::kFloat4, PinKind::kInput, id_ });
-    inputs_.push_back({ g.GetNextId(), "B", PinType::kFloat4, PinKind::kInput, id_ });
-    outputs_.push_back({ g.GetNextId(), "Result", PinType::kFloat4, PinKind::kOutput, id_ });
+MathNode::MathNode(MaterialGraph& g)
+    : MaterialNodeBase(g.GetNextId(), "Math") {
+    GetInputs().push_back({ g.GetNextId(), "A", PinType::kFloat4, PinKind::kInput, GetId() });
+    GetInputs().push_back({ g.GetNextId(), "B", PinType::kFloat4, PinKind::kInput, GetId() });
+    GetOutputs().push_back({ g.GetNextId(), "Result", PinType::kFloat4, PinKind::kOutput, GetId() });
 }
 
 void MathNode::DrawNodeUI() {
@@ -34,8 +33,8 @@ void MathNode::DrawNodeUI() {
     const char* currentLabel = operationNames[static_cast<int>(operation_)];
 
     // ノード単位でIDが衝突しないよう固定IDにする
-    std::string buttonId = std::format("{}###MathOpBtn{}", currentLabel, id_);
-    std::string popupId = std::format("MathOpPopup{}", id_);
+    std::string buttonId = std::format("{}###MathOpBtn{}", currentLabel, GetId());
+    std::string popupId = std::format("MathOpPopup{}", GetId());
 
     //ノード内には現在値を表示するボタンだけを置く
     ImGui::SetNextItemWidth(100.0f);
@@ -73,8 +72,8 @@ std::string MathNode::GenerateHLSL(const std::unordered_map<int, std::string>& p
     }
 
     // 適切なデフォルト値を使って変数名を取得
-    std::string a = GetPinVar(pinVars, inputs_[0].id, defaultStr);
-    std::string b = GetPinVar(pinVars, inputs_[1].id, defaultStr);
+    std::string a = GetPinVar(pinVars, GetInputs()[0].id, defaultStr);
+    std::string b = GetPinVar(pinVars, GetInputs()[1].id, defaultStr);
 
     std::string op = "+";
     switch (operation_) {
@@ -84,7 +83,7 @@ std::string MathNode::GenerateHLSL(const std::unordered_map<int, std::string>& p
     case MathOperation::kDivide: op = "/"; break;
     }
 
-    return std::format("{} v{} = {} {} {};\\n", typeStr, outputs_[0].id, a, op, b);
+    return std::format("{} v{} = {} {} {};\\n", typeStr, GetOutputs()[0].id, a, op, b);
 }
 
 void MathNode::OnConnectTypePropagate(PinType newType) {
@@ -95,9 +94,9 @@ void MathNode::OnConnectTypePropagate(PinType newType) {
         valueType_ = newType; 
 
         // ピンの型を変更する
-        inputs_[0].pinType = newType;
-        inputs_[1].pinType = newType;
-        outputs_[0].pinType = newType;
+        GetInputs()[0].pinType = newType;
+        GetInputs()[1].pinType = newType;
+        GetOutputs()[0].pinType = newType;
     }
 }
 
@@ -105,14 +104,13 @@ void MathNode::OnConnectTypePropagate(PinType newType) {
 // 定数ノード
 //====================================================
 
-ConstantNode::ConstantNode(MaterialGraph& g) {
-    id_ = g.GetNextId();
-    label_ = "Constant";
-    outputs_.push_back({ g.GetNextId(), "Value", PinType::kFloat, PinKind::kOutput, id_ });
+ConstantNode::ConstantNode(MaterialGraph& g)
+    : MaterialNodeBase(g.GetNextId(), "Constant") {
+    GetOutputs().push_back({ g.GetNextId(), "Value", PinType::kFloat, PinKind::kOutput, GetId() });
 }
 
 std::string ConstantNode::GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const {
-    return std::format("float v{} = {};\n", outputs_[0].id, value_);
+    return std::format("float v{} = {};\n", GetOutputs()[0].id, value_);
 }
 
 void ConstantNode::DrawNodeUI() {
@@ -125,15 +123,14 @@ void ConstantNode::DrawNodeUI() {
 // カラーノード
 //============================================================
 
-ColorNode::ColorNode(MaterialGraph& g) {
-    id_ = g.GetNextId();
-    label_ = "Color";
-    outputs_.push_back({ g.GetNextId(), "RGBA", PinType::kFloat4, PinKind::kOutput, id_ });
+ColorNode::ColorNode(MaterialGraph& g)
+    : MaterialNodeBase(g.GetNextId(), "Color") {
+    GetOutputs().push_back({ g.GetNextId(), "RGBA", PinType::kFloat4, PinKind::kOutput, GetId() });
 }
 
 std::string ColorNode::GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const {
     return std::format("float4 v{} = float4({}, {}, {}, {});\n",
-        outputs_[0].id, color_[0], color_[1], color_[2], color_[3]);
+        GetOutputs()[0].id, color_[0], color_[1], color_[2], color_[3]);
 }
 
 void ColorNode::DrawNodeUI() {
@@ -147,26 +144,25 @@ void ColorNode::DrawNodeUI() {
 // テクスチャノード
 //=======================================================
 
-TextureSampleNode::TextureSampleNode(MaterialGraph& g) {
-    id_ = g.GetNextId();
-    label_ = "Texture_Sample";
-    inputs_.push_back({ g.GetNextId(), "UV", PinType::kFloat2, PinKind::kInput, id_ });
-    outputs_.push_back({ g.GetNextId(), "RGBA", PinType::kFloat4, PinKind::kOutput, id_ });
-    outputs_.push_back({ g.GetNextId(), "RGB",  PinType::kFloat3, PinKind::kOutput, id_ });
-    outputs_.push_back({ g.GetNextId(), "A",    PinType::kFloat,  PinKind::kOutput, id_ });
-    textureName = "tex_" + std::to_string(id_);
+TextureSampleNode::TextureSampleNode(MaterialGraph& g)
+    : MaterialNodeBase(g.GetNextId(), "Texture_Sample") {
+    GetInputs().push_back({ g.GetNextId(), "UV", PinType::kFloat2, PinKind::kInput, GetId() });
+    GetOutputs().push_back({ g.GetNextId(), "RGBA", PinType::kFloat4, PinKind::kOutput, GetId() });
+    GetOutputs().push_back({ g.GetNextId(), "RGB",  PinType::kFloat3, PinKind::kOutput, GetId() });
+    GetOutputs().push_back({ g.GetNextId(), "A",    PinType::kFloat,  PinKind::kOutput, GetId() });
+    textureName = "tex_" + std::to_string(GetId());
 }
 
 std::string TextureSampleNode::GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const {
-    std::string uv = GetPinVar(pinVars, inputs_[0].id, "input.texcoord");
+    std::string uv = GetPinVar(pinVars, GetInputs()[0].id, "input.texcoord");
 
     // バインドレース配列をハンドルで直接添字アクセスする
     return std::format(
         "float4 v{0} = gTexture[{1}].Sample(gSampler, {2});\n"
         "float3 v{3} = v{0}.rgb;\n"
         "float  v{4} = v{0}.a;\n",
-        outputs_[0].id, textureHandle_, uv,
-        outputs_[1].id, outputs_[2].id
+        GetOutputs()[0].id, textureHandle_, uv,
+        GetOutputs()[1].id, GetOutputs()[2].id
     );
 }
 
@@ -179,8 +175,8 @@ void TextureSampleNode::DrawNodeUI() {
 
     // サムネイル
     ImTextureID tex{};
-    if (hasTexture_ && textureManager_) {
-        tex = (ImTextureID)textureManager_->GetTextureSrvHandlesGPU(textureHandle_).ptr;
+    if (hasTexture_ && GetTextureManager()) {
+        tex = (ImTextureID)GetTextureManager()->GetTextureSrvHandlesGPU(textureHandle_).ptr;
     }
     NodeUI::DrawImagePreview(tex, ImVec2(kTexPreviewSize, kTexPreviewSize));
 
@@ -204,11 +200,11 @@ void TextureSampleNode::DrawNodeUI() {
 }
 
 void TextureSampleNode::ResolveTexture() {
-    if (!textureManager_ || texFile_.empty()) {
+    if (!GetTextureManager() || texFile_.empty()) {
         hasTexture_ = false; 
         return; 
     }
-    textureHandle_ = textureManager_->GetHandleByName(texFile_);
+    textureHandle_ = GetTextureManager()->GetHandleByName(texFile_);
     hasTexture_ = true;
 }
 
@@ -221,32 +217,30 @@ void TextureSampleNode::SetTexture(const std::string& fileName) {
 // PBRの出力ノード
 //=============================================================
 
-PBROutputNode::PBROutputNode(MaterialGraph& g) {
-    id_ = g.GetNextId();
-    label_ = "PBR_Output";
-    inputs_.push_back({ g.GetNextId(), "BaseColor",  PinType::kFloat4, PinKind::kInput, id_ });
-    inputs_.push_back({ g.GetNextId(), "Metallic",   PinType::kFloat,  PinKind::kInput, id_ });
-    inputs_.push_back({ g.GetNextId(), "Roughness",  PinType::kFloat,  PinKind::kInput, id_ });
-    inputs_.push_back({ g.GetNextId(), "Normal",     PinType::kFloat3, PinKind::kInput, id_ });
-    inputs_.push_back({ g.GetNextId(), "Emissive",   PinType::kFloat3, PinKind::kInput, id_ });
+PBROutputNode::PBROutputNode(MaterialGraph& g)
+    : MaterialNodeBase(g.GetNextId(), "PBR_Output") {
+    GetInputs().push_back({ g.GetNextId(), "BaseColor",  PinType::kFloat4, PinKind::kInput, GetId() });
+    GetInputs().push_back({ g.GetNextId(), "Metallic",   PinType::kFloat,  PinKind::kInput, GetId() });
+    GetInputs().push_back({ g.GetNextId(), "Roughness",  PinType::kFloat,  PinKind::kInput, GetId() });
+    GetInputs().push_back({ g.GetNextId(), "Normal",     PinType::kFloat3, PinKind::kInput, GetId() });
+    GetInputs().push_back({ g.GetNextId(), "Emissive",   PinType::kFloat3, PinKind::kInput, GetId() });
 }
 
 //=============================================================
 // カメラノード
 //=============================================================
 
-CameraNode::CameraNode(MaterialGraph& g) {
-    id_ = g.GetNextId();
-    label_ = "Camera";
-    outputs_.push_back({ g.GetNextId(), "WorldPosition", PinType::kFloat3, PinKind::kOutput, id_ });
-    outputs_.push_back({ g.GetNextId(), "ViewDirection",  PinType::kFloat3, PinKind::kOutput, id_ });
+CameraNode::CameraNode(MaterialGraph& g)
+    : MaterialNodeBase(g.GetNextId(), "Camera") {
+    GetOutputs().push_back({ g.GetNextId(), "WorldPosition", PinType::kFloat3, PinKind::kOutput, GetId() });
+    GetOutputs().push_back({ g.GetNextId(), "ViewDirection",  PinType::kFloat3, PinKind::kOutput, GetId() });
 }
 
 std::string CameraNode::GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const {
     return std::format(
         "float3 v{0} = gCamera.worldPosition;\n"
         "float3 v{1} = normalize(gCamera.worldPosition - input.worldPosition);\n",
-        outputs_[0].id, outputs_[1].id
+        GetOutputs()[0].id, GetOutputs()[1].id
     );
 }
 
@@ -254,19 +248,18 @@ std::string CameraNode::GenerateHLSL(const std::unordered_map<int, std::string>&
 // ライトノード
 //===============================================================
 
-LightNode::LightNode(MaterialGraph& g) {
-    id_ = g.GetNextId();
-    label_ = "Light";
-    outputs_.push_back({ g.GetNextId(), "Direction", PinType::kFloat3, PinKind::kOutput, id_ });
-    outputs_.push_back({ g.GetNextId(), "Color",     PinType::kFloat3, PinKind::kOutput, id_ });
+LightNode::LightNode(MaterialGraph& g)
+    : MaterialNodeBase(g.GetNextId(), "Light") {
+    GetOutputs().push_back({ g.GetNextId(), "Direction", PinType::kFloat3, PinKind::kOutput, GetId() });
+    GetOutputs().push_back({ g.GetNextId(), "Color",     PinType::kFloat3, PinKind::kOutput, GetId() });
 }
 
 void LightNode::DrawNodeUI() {
     static const char* lightTypeNames[] = { "Directional", "Point", "Spot" };
     const char* currentLabel = lightTypeNames[static_cast<int>(lightType_)];
 
-    std::string buttonId = std::format("{}###LightTypeBtn{}", currentLabel, id_);
-    std::string popupId = std::format("LightTypePopup{}", id_);
+    std::string buttonId = std::format("{}###LightTypeBtn{}", currentLabel, GetId());
+    std::string popupId = std::format("LightTypePopup{}", GetId());
 
     ImGui::SetNextItemWidth(100.0f);
     if (ImGui::Button(buttonId.c_str(), ImVec2(100.0f, 0.0f))) {
@@ -299,7 +292,7 @@ std::string LightNode::GenerateHLSL(const std::unordered_map<int, std::string>& 
             "float3 v{1} = normalize(toLight{0});\n"
             "float attenLight{0} = pow(saturate(-distLight{0} / gPointLight.radius + 1.0f), gPointLight.decay);\n"
             "float3 v{2} = gPointLight.color.rgb * gPointLight.intensity * attenLight{0} * (float)gPointLight.active;\n",
-            id_, outputs_[0].id, outputs_[1].id
+            GetId(), GetOutputs()[0].id, GetOutputs()[1].id
         );
 
     case LightType::kSpot:
@@ -312,7 +305,7 @@ std::string LightNode::GenerateHLSL(const std::unordered_map<int, std::string>& 
             "float attenLight{0} = pow(1.0f / distLight{0}, gSpotLight.decay) * saturate(1.0f - distLight{0} / gSpotLight.distance);\n"
             "float3 v{1} = normalize(-gSpotLight.direction);\n"
             "float3 v{2} = gSpotLight.color.rgb * gSpotLight.intensity * attenLight{0} * falloffLight{0} * (float)gSpotLight.active;\n",
-            id_, outputs_[0].id, outputs_[1].id
+            GetId(), GetOutputs()[0].id, GetOutputs()[1].id
         );
 
     case LightType::kDirectional:
@@ -320,7 +313,7 @@ std::string LightNode::GenerateHLSL(const std::unordered_map<int, std::string>& 
         return std::format(
             "float3 v{0} = normalize(-gDirectionalLight.direction);\n"
             "float3 v{1} = gDirectionalLight.color.rgb * gDirectionalLight.intensity * (float)gDirectionalLight.active;\n",
-            outputs_[0].id, outputs_[1].id
+            GetOutputs()[0].id, GetOutputs()[1].id
         );
     }
 }

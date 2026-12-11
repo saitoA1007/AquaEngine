@@ -1,7 +1,7 @@
 #pragma once
 #include <unordered_map>
 #include "Application/Enemy/IBossState.h"
-#include "Application/Enemy/BattleAction/IBossBattleAction.h"
+#include "Application/Enemy/BattleAction/BossBattleActionBase.h"
 
 // 前方宣言
 namespace GameEngine {
@@ -42,7 +42,7 @@ private:
 	BossStateCommonData& stateCommonData_;
 
 	// 戦いの状態テーブル
-	std::unordered_map<BossBattleState, std::unique_ptr<IBossBattleAction>> battleStatesTable_;
+	std::unordered_map<BossBattleState, std::unique_ptr<BossBattleActionBase>> battleStatesTable_;
 	BossBattleState currentBattleState_;
 
 	BossBattleStateCommonData battleStateCommonData_;

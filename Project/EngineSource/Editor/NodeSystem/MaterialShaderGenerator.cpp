@@ -28,7 +28,7 @@ void MaterialShaderGenerator::TopologicalSortRecursive(
     assert(!visiting.contains(nodeId) && "MaterialGraph: 循環参照が検出されました");
     visiting.insert(nodeId);
 
-    IMaterialNode* node = graph.FindNode(nodeId);
+    MaterialNodeBase* node = graph.FindNode(nodeId);
     assert(node && "MaterialGraph: ノードが見つかりません");
 
     // 入力ピンに繋がっている上流ノードを先に処理する
@@ -68,7 +68,7 @@ std::string MaterialShaderGenerator::Generate(const MaterialGraph& graph) {
     // トポロジカル順にHLSLコードを連結
     std::string body;
     for (int nodeId : order) {
-        if (IMaterialNode* node = graph.FindNode(nodeId)) {
+        if (MaterialNodeBase* node = graph.FindNode(nodeId)) {
             body += node->GenerateHLSL(pinVars);
         }
     }

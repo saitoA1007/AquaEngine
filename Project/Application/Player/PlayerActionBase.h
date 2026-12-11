@@ -47,9 +47,9 @@ struct PlayerCommonData {
 };
 
 // プレイヤーアクションの基底クラス
-class IPlayerAction {
+class PlayerActionBase {
 public:
-	virtual ~IPlayerAction() = default;
+	virtual ~PlayerActionBase() = default;
 
 	// 初期化
 	void Initialize(PlayerCommonData* commonData, GameEngine::InputCommand* inputCommand) {
@@ -71,12 +71,17 @@ public:
 	virtual void RegisterParameter([[maybe_unused]] GameEngine::DebugParameter* param) {}
 
 protected:
+	// 派生クラス固有の初期化
+	virtual void OnInitialize() {}
+
+	// プレイヤーの共通状態
+	PlayerCommonData* GetCommonData() const { return commonData_; }
+	// 入力機能
+	GameEngine::InputCommand* GetInputCommand() const { return inputCommand_; }
+
+private:
 	// プレイヤーの共通状態
 	PlayerCommonData* commonData_ = nullptr;
 	// 入力機能
 	GameEngine::InputCommand* inputCommand_ = nullptr;
-
-protected:
-	// 派生クラス固有の初期化
-	virtual void OnInitialize() {}
 };

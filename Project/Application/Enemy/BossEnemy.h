@@ -6,7 +6,7 @@
 #include "ModelComponent.h"
 #include "IceMaterial.h"
 #include "IBossState.h"
-#include "Application/Enemy/BattleAction/IBossBattleAction.h"
+#include "Application/Enemy/BattleAction/BossBattleActionBase.h"
 
 #include "WorldTransforms.h"
 

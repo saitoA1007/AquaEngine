@@ -53,10 +53,10 @@ struct BossBattleStateCommonData {
 /// <summary>
 /// ボスのバトル中の行動の基底クラス
 /// </summary>
-class IBossBattleAction {
+class BossBattleActionBase {
 public:
-    IBossBattleAction(BossBattleStateCommonData& commonData) : commonData_(commonData) {}
-    virtual ~IBossBattleAction() = default;
+    explicit BossBattleActionBase(BossBattleStateCommonData& commonData) : commonData_(commonData) {}
+    virtual ~BossBattleActionBase() = default;
 
     /// <summary>
     /// 攻撃の初期化
@@ -84,6 +84,13 @@ public:
     bool IsFinished() const { return isFinished_; }
 
 protected:
+    // 共通データ
+    BossBattleStateCommonData& GetCommonData() const { return commonData_; }
+
+    // 完了状態を設定する
+    void SetFinished(bool isFinished) { isFinished_ = isFinished; }
+
+private:
     // 共通データ
     BossBattleStateCommonData& commonData_;
 

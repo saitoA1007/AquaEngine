@@ -38,10 +38,10 @@ struct CameraCommonData {
 	std::optional<CameraState> requestState = std::nullopt;
 };
 
-class ICameraState {
+class CameraStateBase {
 public:
-	ICameraState(CameraController* controller) : controller_(controller) {}
-	virtual ~ICameraState() = default;
+	explicit CameraStateBase(CameraController* controller) : controller_(controller) {}
+	virtual ~CameraStateBase() = default;
 
 	virtual void Enter() {}
 	virtual void Update(float dt60) = 0;
@@ -50,6 +50,9 @@ public:
 	CameraCommonData& GetCommonData() { return commonData_; }
 
 protected:
+	CameraController* GetController() const { return controller_; }
+
+private:
 	CameraController* controller_ = nullptr;
 	CameraCommonData commonData_;
 };

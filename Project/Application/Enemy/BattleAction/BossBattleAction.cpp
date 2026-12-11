@@ -36,22 +36,22 @@ namespace {
 // 突進攻撃
 //=============================================================
 
-BossRushAttackAction::BossRushAttackAction(BossBattleStateCommonData& commonData) : IBossBattleAction(commonData) {
+BossRushAttackAction::BossRushAttackAction(BossBattleStateCommonData& commonData) : BossBattleActionBase(commonData) {
 	rushSH_ = AudioManager::GetInstance().GetHandleByName("Rush.mp3");
 }
 
 void BossRushAttackAction::Initialize() {
-	isFinished_ = false;
+	SetFinished(false);
 	timer_ = 0.0f;
 	state_ = State::kMove;
 
-	Vector3 myDir = commonData_.transform.translate;
+	Vector3 myDir = GetCommonData().transform.translate;
 	myDir.y = 0.0f;
 	myDir.Normalize();
 	// 最初の角度
 	startAngle_ = std::atan2f(myDir.z, myDir.x);
 
-	Vector3 playerDir = *commonData_.playerPos;
+	Vector3 playerDir = *GetCommonData().playerPos;
 	playerDir.y = 0.0f;
 	playerDir.Normalize();
 	playerDir = playerDir * -1.0f;
@@ -62,16 +62,16 @@ void BossRushAttackAction::Initialize() {
 	angle_ = startAngle_;
 
 	// 回り込む距離(円弧の長さ)から移動時間を求める
-	float moveDistance = std::fabs(diffAngle) * commonData_.stageRadius;
+	float moveDistance = std::fabs(diffAngle) * GetCommonData().stageRadius;
 	rotateMoveMaxTime_ = std::max(moveDistance / rotateMoveSpeed_, rotateMoveMinTime_);
 
 	// 突進の位置を取得
-	startRushPos_ = playerDir * commonData_.stageRadius;
+	startRushPos_ = playerDir * GetCommonData().stageRadius;
 	startRushPos_.y = defaultPosY_;
-	endRushPos_ = myDir * commonData_.stageRadius;
+	endRushPos_ = myDir * GetCommonData().stageRadius;
 	endRushPos_.y = defaultPosY_;
 
-	commonData_.animator->StartAnimation(BossAnimationType::kRush, "Rush_End", rushMaxTime_, false);
+	GetCommonData().animator->StartAnimation(BossAnimationType::kRush, "Rush_End", rushMaxTime_, false);
 }
 
 void BossRushAttackAction::Update() {
@@ -91,7 +91,7 @@ void BossRushAttackAction::Update() {
 
 void BossRushAttackAction::Finalize() {
 	// 途中で中断された場合も突進エフェクトを無効化する
-	commonData_.rangedAttackManager->SetRush(commonData_.transform.translate, { 0.0f,0.0f,1.0f }, false);
+	GetCommonData().rangedAttackManager->SetRush(GetCommonData().transform.translate, { 0.0f,0.0f,1.0f }, false);
 }
 
 void BossRushAttackAction::RegisterParameter(GameEngine::DebugParameter* param) {
@@ -121,20 +121,20 @@ void BossRushAttackAction::RotateMove() {
 	}
 
 	// 膨らむような円の軌跡
-	float radius = commonData_.stageRadius + r;
+	float radius = GetCommonData().stageRadius + r;
 
 	// 回転移動
-	commonData_.transform.translate = GetXZFromAngle(angle_, radius, defaultPosY_);
+	GetCommonData().transform.translate = GetXZFromAngle(angle_, radius, defaultPosY_);
 	
 	// 回転
-	commonData_.transform.rotate.z = 0.2f;
+	GetCommonData().transform.rotate.z = 0.2f;
 	Vector3 prePos = GetXZFromAngle(preAngle, radius, defaultPosY_);
-	Vector3 dir = commonData_.transform.translate - prePos;
+	Vector3 dir = GetCommonData().transform.translate - prePos;
 	dir.Normalize();
-	commonData_.transform.rotate.y = std::atan2f(dir.x, dir.z);
+	GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 
 	// 突進エフェクト
-	commonData_.rangedAttackManager->SetRush(commonData_.transform.translate + (dir * 4.0f), dir, true);
+	GetCommonData().rangedAttackManager->SetRush(GetCommonData().transform.translate + (dir * 4.0f), dir, true);
 
 	if (timer_ >= 1.0f) {
 		state_ = State::kRush;
@@ -144,12 +144,12 @@ void BossRushAttackAction::RotateMove() {
 		PlayBossSE(rushSH_);
 
 		// プレイヤーの位置から突進する位置を求める
-		Vector3 targetDir = *commonData_.playerPos - commonData_.transform.translate;
+		Vector3 targetDir = *GetCommonData().playerPos - GetCommonData().transform.translate;
 		targetDir.y = 0.0f;
 		targetDir.Normalize();
 
 		// ボスのステージの中心方向へのベクトル
-		Vector3 myDir = commonData_.transform.translate * -1.0f;
+		Vector3 myDir = GetCommonData().transform.translate * -1.0f;
 		myDir.y = 0.0f;
 		myDir.Normalize();
 
@@ -171,13 +171,13 @@ void BossRushAttackAction::RotateMove() {
 		targetDir = Vector3(std::cosf(rushAngle), 0.0f, std::sinf(rushAngle));
 
 		// 突進する位置を求める
-		float rushDistance = commonData_.stageRadius * 2.0f * std::cosf(diffAngle);
+		float rushDistance = GetCommonData().stageRadius * 2.0f * std::cosf(diffAngle);
 		rushDistance *= rushDistanceRatio_;
-		endRushPos_ = commonData_.transform.translate + targetDir * rushDistance;
+		endRushPos_ = GetCommonData().transform.translate + targetDir * rushDistance;
 		endRushPos_.y = 2.0f;
 
 		// アニメーション
-		commonData_.animator->StartAnimation(BossAnimationType::kRush, "Rush_End", rushMaxTime_, false);
+		GetCommonData().animator->StartAnimation(BossAnimationType::kRush, "Rush_End", rushMaxTime_, false);
 	}
 }
 
@@ -185,32 +185,32 @@ void BossRushAttackAction::RushAttack() {
 	timer_ += FpsCounter::GetGameDeltaTime() / rushMaxTime_;
 
 	// 移動
-	commonData_.transform.translate = Lerp(startRushPos_, endRushPos_,timer_,EaseType::kEaseOutQuad);
+	GetCommonData().transform.translate = Lerp(startRushPos_, endRushPos_,timer_,EaseType::kEaseOutQuad);
 
 	// 高さ
 	if (timer_ <= 0.3f) {
 		float localT = timer_ / 0.3f;
-		commonData_.transform.translate.y = Lerp(startRushPos_.y, 0.0f, localT,EaseType::kEaseOutQuad);
+		GetCommonData().transform.translate.y = Lerp(startRushPos_.y, 0.0f, localT,EaseType::kEaseOutQuad);
 	} else if (timer_ >= 0.7f) {
 		float localT = (timer_ - 0.7f) / 0.3f;
-		commonData_.transform.translate.y = Lerp(0.0f, endRushPos_.y, localT,EaseType::kEaseInQuad);
+		GetCommonData().transform.translate.y = Lerp(0.0f, endRushPos_.y, localT,EaseType::kEaseInQuad);
 	}
 
 	// 回転
 	Vector3 dir = endRushPos_ - startRushPos_;
 	dir.Normalize();
-	commonData_.transform.rotate.y = std::atan2f(dir.x, dir.z);
-	commonData_.transform.rotate.z = 0.0f;
+	GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
+	GetCommonData().transform.rotate.z = 0.0f;
 
 	// 突進エフェクト
-	commonData_.rangedAttackManager->SetRush(commonData_.transform.translate + (dir * 4.0f), dir, true);
+	GetCommonData().rangedAttackManager->SetRush(GetCommonData().transform.translate + (dir * 4.0f), dir, true);
 
 	if (timer_ >= 1.0f) {
-		isFinished_ = true;
-		commonData_.requestState = BossBattleState::kResetMove;
+		SetFinished(true);
+		GetCommonData().requestState = BossBattleState::kResetMove;
 
 		// 突進エフェクトの無効化
-		commonData_.rangedAttackManager->SetRush(commonData_.transform.translate, dir, false);
+		GetCommonData().rangedAttackManager->SetRush(GetCommonData().transform.translate, dir, false);
 	}
 }
 
@@ -218,22 +218,22 @@ void BossRushAttackAction::RushAttack() {
 // 待機
 //===============================================================
 
-BossWaitAction::BossWaitAction(BossBattleStateCommonData& commonData) : IBossBattleAction(commonData) {
+BossWaitAction::BossWaitAction(BossBattleStateCommonData& commonData) : BossBattleActionBase(commonData) {
 
 }
 
 void BossWaitAction::Initialize() {
 	timer_ = 0.0f;
-	isFinished_ = false;
+	SetFinished(false);
 
-	commonData_.animator->StartAnimation(BossAnimationType::kMove, "基本移動");
+	GetCommonData().animator->StartAnimation(BossAnimationType::kMove, "基本移動");
 }
 
 void BossWaitAction::Update() {
 	timer_ += FpsCounter::GetGameDeltaTime() / maxTime_;
 
 	if (timer_ >= 1.0f) {
-		isFinished_ = true;
+		SetFinished(true);
 	}
 }
 
@@ -252,15 +252,15 @@ void BossWaitAction::RegisterParameter(GameEngine::DebugParameter* param) {
 // 横断移動
 //===============================================================
 
-BossCrossMoveAction::BossCrossMoveAction(BossBattleStateCommonData& commonData) : IBossBattleAction(commonData) {
+BossCrossMoveAction::BossCrossMoveAction(BossBattleStateCommonData& commonData) : BossBattleActionBase(commonData) {
 
 }
 
 void BossCrossMoveAction::Initialize() {
-	isFinished_ = false;
+	SetFinished(false);
 	timer_ = 0.0f;
 	// 開始位置
-	startPos_ = commonData_.transform.translate;
+	startPos_ = GetCommonData().transform.translate;
 	Vector3 startDir = startPos_;
 	startDir.y = 0.0f;
 	startDir.Normalize();
@@ -271,10 +271,10 @@ void BossCrossMoveAction::Initialize() {
 	dir *= -1.0f;
 
 	// 終盤の位置を取得
-	endPos_ = dir * (commonData_.stageRadius * crossEndRatio_);
+	endPos_ = dir * (GetCommonData().stageRadius * crossEndRatio_);
 
 	// 現在の向いている方向を求める
-	startCurrentRotDir_ = Math::YawToDirection(commonData_.transform.rotate.y);
+	startCurrentRotDir_ = Math::YawToDirection(GetCommonData().transform.rotate.y);
 	startCurrentRotDir_.Normalize();
 	// 最初の内の最後に向く方向
 	endRotDir_ = Vector3::Normalize(endPos_);
@@ -282,7 +282,7 @@ void BossCrossMoveAction::Initialize() {
 	// 最終的に向く方向
 	finalRotDir_ = endRotDir_ * -1.0f;
 
-	commonData_.animator->StartAnimation(BossAnimationType::kMove, "基本移動");
+	GetCommonData().animator->StartAnimation(BossAnimationType::kMove, "基本移動");
 }
 
 void BossCrossMoveAction::Update() {
@@ -304,9 +304,9 @@ void BossCrossMoveAction::Update() {
 
 	// 移動
 	Vector3 pos = Lerp(startPos_, endPos_, timer_, EaseType::kEaseInOutQuad);
-	commonData_.transform.translate = pos;
-	commonData_.transform.translate.y = defaultPosY_;
-	commonData_.transform.translate.y += posY;
+	GetCommonData().transform.translate = pos;
+	GetCommonData().transform.translate.y = defaultPosY_;
+	GetCommonData().transform.translate.y += posY;
 
 	/// 回転
 	Vector3 dir = { 0,0,1 };
@@ -317,18 +317,18 @@ void BossCrossMoveAction::Update() {
 		// 回転
 		dir = Slerp(startCurrentRotDir_, endRotDir_, localT, EaseType::kEaseInQuad);
 		// Y軸周りの角度
-		commonData_.transform.rotate.y = std::atan2f(dir.x, dir.z);
+		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 	} else if (timer_ >= 0.8f) {
 
 		float localT = (timer_ - 0.8f) / 0.2f;
 		// 回転
 		dir = Slerp(endRotDir_, finalRotDir_, localT, EaseType::kEaseOutQuad);
 		// Y軸周りの角度
-		commonData_.transform.rotate.y = std::atan2f(dir.x, dir.z);
+		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 	}
 	
 	if (timer_ >= 1.0f) {
-		isFinished_ = true;
+		SetFinished(true);
 	}
 }
 
@@ -350,15 +350,15 @@ void BossCrossMoveAction::RegisterParameter(GameEngine::DebugParameter* param) {
 // 回転移動
 //===============================================================
 
-RotateMoveAction::RotateMoveAction(BossBattleStateCommonData& commonData) : IBossBattleAction(commonData) {
+RotateMoveAction::RotateMoveAction(BossBattleStateCommonData& commonData) : BossBattleActionBase(commonData) {
 
 }
 
 void RotateMoveAction::Initialize() {
-	isFinished_ = false;
+	SetFinished(false);
 	timer_ = 0.0f;
 	
-	Vector3 myDir = commonData_.transform.translate;
+	Vector3 myDir = GetCommonData().transform.translate;
 	myDir.y = 0.0f;
 	myDir.Normalize();
 	// 最初の角度
@@ -376,25 +376,25 @@ void RotateMoveAction::Initialize() {
 	endAngle_ = startAngle_ + rotOffset;
 
 	// 上下移動する回数を求める
-	float radius = commonData_.stageRadius + offsetStageRadius_;
+	float radius = GetCommonData().stageRadius + offsetStageRadius_;
 	Vector3 endPos = GetXZFromAngle(endAngle_, radius, defaultPosY_);
 	float angleDiff = std::fabs(endPos.Length());
-	cycleCount_ = angleDiff / (commonData_.stageRadius * 0.5f);
+	cycleCount_ = angleDiff / (GetCommonData().stageRadius * 0.5f);
 
 	// 最初の回転するための角度を求める
-	startCurrentRotDir_ = commonData_.transform.translate;
+	startCurrentRotDir_ = GetCommonData().transform.translate;
 	startCurrentRotDir_.y = 0.0f;
 	startCurrentRotDir_.Normalize();
 	// 最初の内の最後に向く方向
 	float angle = Lerp(startAngle_, endAngle_, 0.2f);
 	Vector3 prePos = GetXZFromAngle(angle, radius, defaultPosY_);
-	endRotDir_ = Vector3::Normalize(prePos - commonData_.transform.translate);
+	endRotDir_ = Vector3::Normalize(prePos - GetCommonData().transform.translate);
 	// 最終的に向く方向
 	angle = Lerp(startAngle_, endAngle_, 1.0f);
 	prePos = GetXZFromAngle(angle, radius, defaultPosY_);
 	finalRotDir_ = Vector3::Normalize(prePos * -1.0f);
 
-	commonData_.animator->StartAnimation(BossAnimationType::kMove, "基本移動");
+	GetCommonData().animator->StartAnimation(BossAnimationType::kMove, "基本移動");
 }
 
 void RotateMoveAction::Update() {
@@ -406,7 +406,7 @@ void RotateMoveAction::Update() {
 	angle_ = Lerp(startAngle_, endAngle_, timer_);
 
 	// 半径を取得
-	float radius = commonData_.stageRadius + offsetStageRadius_;
+	float radius = GetCommonData().stageRadius + offsetStageRadius_;
 
 	// 縦移動
 	float posY = 0.0f;
@@ -422,8 +422,8 @@ void RotateMoveAction::Update() {
 	}
 
 	// 回転移動
-	commonData_.transform.translate = GetXZFromAngle(angle_, radius, defaultPosY_);
-	commonData_.transform.translate.y += posY;
+	GetCommonData().transform.translate = GetXZFromAngle(angle_, radius, defaultPosY_);
+	GetCommonData().transform.translate.y += posY;
 
 	/// 回転
 	Vector3 dir = { 0,0,1 };
@@ -435,14 +435,14 @@ void RotateMoveAction::Update() {
 		// 回転
 		dir = Slerp(startCurrentRotDir_, endRotDir_, localT, EaseType::kEaseInQuad);
 		// Y軸周りの角度
-		commonData_.transform.rotate.y = std::atan2f(dir.x, dir.z);
+		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 
 	} else if (timer_ <= 0.8f) {
 		// 回転
 		Vector3 prePos = GetXZFromAngle(preAngle, radius, defaultPosY_);
-		dir = commonData_.transform.translate - prePos;
+		dir = GetCommonData().transform.translate - prePos;
 		dir.Normalize();
-		commonData_.transform.rotate.y = std::atan2f(dir.x, dir.z);
+		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 		// 保存
 		startCurrentRotDir_ = dir;
 	} else {
@@ -450,11 +450,11 @@ void RotateMoveAction::Update() {
 		// 回転
 		dir = Slerp(startCurrentRotDir_, finalRotDir_, localT, EaseType::kEaseOutQuad);
 		// Y軸周りの角度
-		commonData_.transform.rotate.y = std::atan2f(dir.x, dir.z);
+		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 	}
 
 	if (timer_ >= 1.0f) {
-		isFinished_ = true;
+		SetFinished(true);
 	}
 }
 
@@ -475,25 +475,25 @@ void RotateMoveAction::RegisterParameter(GameEngine::DebugParameter* param) {
 // 氷柱攻撃
 //==========================================================================
 
-IceFallAttackAction::IceFallAttackAction(BossBattleStateCommonData& commonData) : IBossBattleAction(commonData) {
+IceFallAttackAction::IceFallAttackAction(BossBattleStateCommonData& commonData) : BossBattleActionBase(commonData) {
 	screamSH_ = AudioManager::GetInstance().GetHandleByName("Scream.mp3");
 }
 
 void IceFallAttackAction::Initialize() {
-	isFinished_ = false;
+	SetFinished(false);
 	timer_ = 0.0f;
 
 	// 叫びモージョンに以降
-	commonData_.animator->StartAnimation(BossAnimationType::kScream, "Scream", maxTime_, false);
+	GetCommonData().animator->StartAnimation(BossAnimationType::kScream, "Scream", maxTime_, false);
 
 	// 半径を求める
-	float radius = commonData_.stageRadius * rangeRadiusRatio_;
+	float radius = GetCommonData().stageRadius * rangeRadiusRatio_;
 
 	// 叫ぶ音
 	PlayBossSE(screamSH_);
 
 	// 氷柱攻撃
-	commonData_.rangedAttackManager->StartIceFall(radius, minDistance_, iceFallNum_, iceFallMaxNum_, maxIter_);
+	GetCommonData().rangedAttackManager->StartIceFall(radius, minDistance_, iceFallNum_, iceFallMaxNum_, maxIter_);
 }
 
 void IceFallAttackAction::Update() {
@@ -501,7 +501,7 @@ void IceFallAttackAction::Update() {
 
 
 	if (timer_ >= 1.0f) {
-		isFinished_ = true;
+		SetFinished(true);
 	}
 }
 
@@ -525,17 +525,17 @@ void IceFallAttackAction::RegisterParameter(GameEngine::DebugParameter* param) {
 // 風攻撃
 //==========================================================================
 
-WindAttackAction::WindAttackAction(BossBattleStateCommonData& commonData) : IBossBattleAction(commonData) {
+WindAttackAction::WindAttackAction(BossBattleStateCommonData& commonData) : BossBattleActionBase(commonData) {
 	iceBreathSH_ = AudioManager::GetInstance().GetHandleByName("IceBreath.mp3");
 }
 
 void WindAttackAction::Initialize() {
-	isFinished_ = false;
+	SetFinished(false);
 	timer_ = 0.0f;
 	state_ = State::kIn;
 
 	// 現在の方向を求める
-	startCurrentRotDir_ = commonData_.transform.translate;
+	startCurrentRotDir_ = GetCommonData().transform.translate;
 	startCurrentRotDir_.y = 0.0f;
 	startCurrentRotDir_.Normalize();
 	startCurrentRotDir_ *= -1.0f;
@@ -544,7 +544,7 @@ void WindAttackAction::Initialize() {
 	startRotDir_ = RotateVectorXZ(startCurrentRotDir_, angle);
 	endRotDir_ = RotateVectorXZ(startCurrentRotDir_, -angle);
 
-	commonData_.animator->StartAnimation(BossAnimationType::kBreath, "IceBreath_Prepare", inMaxTime_,false);
+	GetCommonData().animator->StartAnimation(BossAnimationType::kBreath, "IceBreath_Prepare", inMaxTime_,false);
 }
 
 void WindAttackAction::Update() {
@@ -557,13 +557,13 @@ void WindAttackAction::Update() {
 		// 回転
 		Vector3 dir = Slerp(startCurrentRotDir_, startRotDir_, timer_);
 		// Y軸周りの角度
-		commonData_.transform.rotate.y = std::atan2f(dir.x, dir.z);
+		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 
 		if (timer_ >= 1.0f) {
 			state_ = State::kMain;
 			timer_ = 0.0f;
 
-			commonData_.animator->StartAnimation(BossAnimationType::kBreath, "IceBreath_Main", mainMaxTime_, false);
+			GetCommonData().animator->StartAnimation(BossAnimationType::kBreath, "IceBreath_Main", mainMaxTime_, false);
 
 			// 風攻撃を開始
 			Vector3 startDir = startRotDir_;
@@ -573,7 +573,7 @@ void WindAttackAction::Update() {
 			endDir.y = windDirY_;
 			endDir.Normalize();
 			// 風の演出
-			commonData_.rangedAttackManager->StartWind(commonData_.transform.translate, startDir, endDir, mainMaxTime_);
+			GetCommonData().rangedAttackManager->StartWind(GetCommonData().transform.translate, startDir, endDir, mainMaxTime_);
 			// 風攻撃の音
 			PlayBossSE(iceBreathSH_);
 		}
@@ -586,12 +586,12 @@ void WindAttackAction::Update() {
 		// 回転
 		Vector3 dir = Slerp(startRotDir_, endRotDir_, timer_);
 		// Y軸周りの角度
-		commonData_.transform.rotate.y = std::atan2f(dir.x, dir.z);
+		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 
 		if (timer_ >= 1.0f) {
 			state_ = State::kOut;
 			timer_ = 0.0f;
-			commonData_.animator->StartAnimation(BossAnimationType::kMove, "基本移動");
+			GetCommonData().animator->StartAnimation(BossAnimationType::kMove, "基本移動");
 		}
 		break;
 	}
@@ -603,10 +603,10 @@ void WindAttackAction::Update() {
 		// 回転
 		Vector3 dir = Slerp(endRotDir_, startCurrentRotDir_, timer_);
 		// Y軸周りの角度
-		commonData_.transform.rotate.y = std::atan2f(dir.x, dir.z);
+		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 
 		if (timer_ >= 1.0f) {
-			isFinished_ = true;
+			SetFinished(true);
 		}
 		break;
 	}
@@ -631,21 +631,21 @@ void WindAttackAction::RegisterParameter(GameEngine::DebugParameter* param) {
 // 位置と方向をリセット
 //================================================================================
 
-ResetAction::ResetAction(BossBattleStateCommonData& commonData) : IBossBattleAction(commonData) {
+ResetAction::ResetAction(BossBattleStateCommonData& commonData) : BossBattleActionBase(commonData) {
 
 }
 
 void ResetAction::Initialize() {
-	isFinished_ = false;
+	SetFinished(false);
 	timer_ = 0.0f;
 	state_ = State::kIn;
 
 	// 最初の位置を求める
-	startPos_ = commonData_.transform.translate;
+	startPos_ = GetCommonData().transform.translate;
 
 	// ステージの中心からのベクトルを求める
-	Vector3 dir = commonData_.transform.translate;
-	if (commonData_.transform.translate.x == 0.0f && commonData_.transform.translate.z == 0.0f) {
+	Vector3 dir = GetCommonData().transform.translate;
+	if (GetCommonData().transform.translate.x == 0.0f && GetCommonData().transform.translate.z == 0.0f) {
 		dir = { 0.0f,0.0f,1.0f };
 	}
 
@@ -657,11 +657,11 @@ void ResetAction::Initialize() {
 	dir.Normalize();
 
 	// 最後の位置を求める
-	endPos_ = dir * (commonData_.stageRadius * 0.8f);
+	endPos_ = dir * (GetCommonData().stageRadius * 0.8f);
 	endPos_.y = defaultPosY_;
 
 	// 現在の向いている方向を求める
-	inStartRotDir_ = Math::YawToDirection(commonData_.transform.rotate.y);
+	inStartRotDir_ = Math::YawToDirection(GetCommonData().transform.rotate.y);
 
 	// 進む方向を求める
 	inEndRotDir_ = endPos_ - startPos_;
@@ -690,7 +690,7 @@ void ResetAction::Initialize() {
 		outRotateMaxTime_ = 0.0001f;
 	}
 
-	commonData_.animator->StartAnimation(BossAnimationType::kMove, "基本移動");
+	GetCommonData().animator->StartAnimation(BossAnimationType::kMove, "基本移動");
 }
 
 void ResetAction::Update() {
@@ -703,10 +703,10 @@ void ResetAction::Update() {
 		// 回転
 		Vector3 dir = Slerp(inStartRotDir_, inEndRotDir_, timer_);
 		// Y軸周りの角度
-		commonData_.transform.rotate.y = std::atan2f(dir.x, dir.z);
+		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 
 		if (timer_ >= 1.0f) {
-			commonData_.transform.rotate.y = std::atan2f(inEndRotDir_.x, inEndRotDir_.z);
+			GetCommonData().transform.rotate.y = std::atan2f(inEndRotDir_.x, inEndRotDir_.z);
 			timer_ = 0.0f;
 			state_ = State::kMain;
 		}
@@ -717,12 +717,12 @@ void ResetAction::Update() {
 		timer_ += FpsCounter::GetGameDeltaTime() / moveMaxTime_;
 
 		// 移動
-		commonData_.transform.translate = Lerp(startPos_, endPos_, timer_, EaseType::kEaseInOutQuad);
+		GetCommonData().transform.translate = Lerp(startPos_, endPos_, timer_, EaseType::kEaseInOutQuad);
 
 		if (timer_ >= 1.0f) {
 			timer_ = 0.0f;
 			state_ = State::kOut;
-			commonData_.transform.translate = endPos_;
+			GetCommonData().transform.translate = endPos_;
 		}
 		break;
 	}
@@ -733,11 +733,11 @@ void ResetAction::Update() {
 		// 回転
 		Vector3 dir = Slerp(outStartRotDir_, outEndRotDir_, timer_);
 		// Y軸周りの角度
-		commonData_.transform.rotate.y = std::atan2f(dir.x, dir.z);
+		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 
 		if (timer_ >= 1.0f) {
-			commonData_.transform.translate = endPos_;
-			isFinished_ = true;
+			GetCommonData().transform.translate = endPos_;
+			SetFinished(true);
 		}
 		break;
 	}

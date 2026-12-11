@@ -55,10 +55,10 @@ private:
     ScenePhase prePhase = ScenePhase::kTitle;
 };
 
-class IScenePhase {
+class ScenePhaseBase {
 public:
-    IScenePhase(PhaseCommonData& commonData) : commonData_(commonData) {}
-    virtual ~IScenePhase() = default;
+    explicit ScenePhaseBase(PhaseCommonData& commonData) : commonData_(commonData) {}
+    virtual ~ScenePhaseBase() = default;
 
     /// <summary>
     /// 入り
@@ -76,5 +76,8 @@ public:
     virtual void Exit() = 0;
 
 protected:
+    PhaseCommonData& GetCommonData() const { return commonData_; }
+
+private:
     PhaseCommonData& commonData_;
 };
