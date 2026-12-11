@@ -3,14 +3,14 @@
 #include "Vector4.h"
 #include "Vector3.h"
 #include "Vector2.h"
-#include "IPostEffect.h"
+#include "PostEffectBase.h"
 
 namespace GameEngine {
 
     /// <summary>
     /// 色調補正、画面装飾の処理
     /// </summary>
-    class ColorGrading : public IPostEffect {
+    class ColorGrading : public PostEffectBase {
     public:
         struct alignas(16) ColorGradingData {
             uint32_t textureHandle;
@@ -55,7 +55,7 @@ namespace GameEngine {
     /// <summary>
     /// ラジアルブラー
     /// </summary>
-    class RadialBlur : public IPostEffect {
+    class RadialBlur : public PostEffectBase {
     public:
         struct alignas(16) RadialBlurData {
             Vector2 centerPos; // 中心点
@@ -78,7 +78,7 @@ namespace GameEngine {
     };
 
     // 輝度マスク
-    class HighLumMask : public IPostEffect {
+    class HighLumMask : public PostEffectBase {
         struct HighLumMaskData {
             uint32_t textureHandle;
             float highLumMask; // 閾値
@@ -108,7 +108,7 @@ namespace GameEngine {
     };
 
     // 縦のぼかし
-    class GaussVertical : public IPostEffect {
+    class GaussVertical : public PostEffectBase {
         struct GaussianBlurData {
             uint32_t textureHandle;
             float sd; // 標準偏差
@@ -137,7 +137,7 @@ namespace GameEngine {
     };
 
     // 横のぼかし
-    class GaussHorizontal : public IPostEffect {
+    class GaussHorizontal : public PostEffectBase {
         struct GaussianBlurData {
             uint32_t textureHandle;
             float sd; // 標準偏差
@@ -166,7 +166,7 @@ namespace GameEngine {
     };
 
     // ブルーム
-    class Bloom : public IPostEffect {
+    class Bloom : public PostEffectBase {
         struct BloomData {
             uint32_t blurTextureHandle;
             uint32_t gameTextureHandle;
@@ -208,7 +208,7 @@ namespace GameEngine {
     };
 
     // Khronos PBR Neutralのトーンマッピング
-    class ToneMapping : public IPostEffect {
+    class ToneMapping : public PostEffectBase {
         struct ToneMappingData {
             uint32_t textureHandle;
             float exposure;
@@ -241,7 +241,7 @@ namespace GameEngine {
     };
 
     // ディゾルブ
-    class Dissolve : public IPostEffect {
+    class Dissolve : public PostEffectBase {
         struct DissolveData {
             uint32_t gameTextureHandle;
             uint32_t noiseTextureHandle;
@@ -279,7 +279,7 @@ namespace GameEngine {
     };
 
     // UIの合成。UIの画像をシーンの上に重ねる
-    class UIComposite : public IPostEffect {
+    class UIComposite : public PostEffectBase {
         struct UICompositeData {
             uint32_t gameTextureHandle;
             uint32_t uiTextureHandle;
@@ -307,7 +307,7 @@ namespace GameEngine {
     };
 
     // 距離フォグ
-    class Fog : public IPostEffect {
+    class Fog : public PostEffectBase {
         struct alignas(16) FogData {
             uint32_t textureHandle;
             uint32_t depthTextureHandle;
@@ -350,7 +350,7 @@ namespace GameEngine {
     };
 
     // アウトライン
-    class OutLine : public IPostEffect {
+    class OutLine : public PostEffectBase {
         struct OutLineData {
             uint32_t textureHandle;
             float sd; // 標準偏差

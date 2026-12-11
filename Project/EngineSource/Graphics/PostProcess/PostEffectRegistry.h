@@ -28,7 +28,7 @@ namespace GameEngine {
             psoList_[typeName] = psoManager->GetDrawPsoData(typeName);
             factories_[typeName] = [typeName]() {
                 auto e = std::make_unique<T>();
-                e->Register(0, typeName);
+                e->Register(typeName);
                 return e;
                 };
         }

@@ -1555,6 +1555,9 @@
     <ClInclude Include="EngineSource\Graphics\PostProcess\IPostEffect.h">
       <Filter>EngineSource\Graphics\PostProcess</Filter>
     </ClInclude>
+    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectBase.h">
+      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    </ClInclude>
     <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectData.h">
       <Filter>EngineSource\Graphics\PostProcess</Filter>
     </ClInclude>

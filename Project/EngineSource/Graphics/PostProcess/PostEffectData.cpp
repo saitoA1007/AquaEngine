@@ -20,7 +20,7 @@ ColorGrading::ColorGrading() {
     data->randomIntensity = 0.02f;
     data->randomTime = 1.0f;
 
-    isActive_ = true;
+    SetIsActive(true);
 }
 
 void ColorGrading::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
@@ -94,7 +94,7 @@ HighLumMask::HighLumMask() {
     buffer_.GetData()->highLumMask = 1.0f;
     buffer_.GetData()->softKnee = 0.5f;
 
-    isActive_ = true;
+    SetIsActive(true);
 }
 
 void HighLumMask::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
@@ -128,7 +128,7 @@ GaussVertical::GaussVertical() {
     // 標準偏差
     buffer_.GetData()->sd = 2.0f;
 
-    isActive_ = true;
+    SetIsActive(true);
 }
 
 void GaussVertical::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
@@ -156,7 +156,7 @@ GaussHorizontal::GaussHorizontal() {
     // 標準偏差
     buffer_.GetData()->sd = 2.0f;
 
-    isActive_ = true;
+    SetIsActive(true);
 }
 
 void GaussHorizontal::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
@@ -185,7 +185,7 @@ Bloom::Bloom() {
     // 標準偏差
     buffer_.GetData()->intensity = 1.0f;
 
-    isActive_ = true;
+    SetIsActive(true);
 }
 
 void Bloom::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
@@ -212,7 +212,7 @@ ToneMapping::ToneMapping() {
     buffer_.Create();
     buffer_.GetData()->exposure = 0.0f;
 
-    isActive_ = true;
+    SetIsActive(true);
 }
 
 void ToneMapping::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
@@ -240,7 +240,7 @@ Dissolve::Dissolve() {
     // 標準偏差
     buffer_.GetData()->threshold = 0.0f;
 
-    isActive_ = true;
+    SetIsActive(true);
 }
 
 void Dissolve::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
@@ -266,7 +266,7 @@ UIComposite::UIComposite() {
     // 作成
     buffer_.Create();
 
-    isActive_ = true;
+    SetIsActive(true);
 }
 
 void UIComposite::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
@@ -288,7 +288,7 @@ Fog::Fog() {
     d->maxOpacity = 0.85f;
     d->skyOpacity = 0.3f;
 
-    isActive_ = true;
+    SetIsActive(true);
 }
 
 void Fog::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
