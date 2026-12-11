@@ -7,7 +7,7 @@ InputSubsystem::InputSubsystem() = default;
 InputSubsystem::~InputSubsystem() = default;
 
 void InputSubsystem::Initialize() {
-    auto* windowsApp = context_.core->GetWindowsApp();
+    auto* windowsApp = GetContext().core->GetWindowsApp();
 
     // 入力処理を初期化
     input_ = std::make_unique<Input>();

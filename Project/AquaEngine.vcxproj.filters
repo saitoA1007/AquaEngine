@@ -1297,6 +1297,9 @@
     <ClInclude Include="EngineSource\Core\FPSCounter.h">
       <Filter>EngineSource\Core</Filter>
     </ClInclude>
+    <ClInclude Include="EngineSource\Core\EngineSubsystemBase.h">
+      <Filter>EngineSource\Core</Filter>
+    </ClInclude>
     <ClInclude Include="EngineSource\Core\IEngineSubsystem.h">
       <Filter>EngineSource\Core</Filter>
     </ClInclude>

@@ -1,6 +1,6 @@
 #pragma once
 #ifdef USE_IMGUI
-#include "IEngineSubsystem.h"
+#include "EngineSubsystemBase.h"
 
 namespace GameEngine {
 
@@ -17,7 +17,7 @@ namespace GameEngine {
     /// <summary>
     /// エディタシステム
     /// </summary>
-    class EditorSubsystem : public IEngineSubsystem {
+    class EditorSubsystem : public EngineSubsystemBase {
     public:
         EditorSubsystem();
         ~EditorSubsystem();
@@ -26,7 +26,6 @@ namespace GameEngine {
         void Update()     override;
         void Finalize()   override;
 
-        void SetContext(const EngineContext& ctx) { context_ = ctx; }
 
         bool IsActiveUpdate() const;
         bool IsPause() const;

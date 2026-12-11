@@ -22,7 +22,7 @@ GraphicsSubsystem::~GraphicsSubsystem() = default;
 void GraphicsSubsystem::Initialize() {
     ScopedTimer total("LoadAllGraphics (Total)");
 
-    auto* windowsApp = context_.core->GetWindowsApp();
+    auto* windowsApp = GetContext().core->GetWindowsApp();
 
     // PIXのGPUキャプチャ機能を準備する。
     PixCapture::GetInstance().Initialize();

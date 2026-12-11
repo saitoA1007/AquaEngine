@@ -1,20 +1,21 @@
 #pragma once
-#include "EngineContext.h"
 
 namespace GameEngine {
 
     /// <summary>
-    /// エンジンサブシステムの基底クラス
+    /// エンジンサブシステムのインターフェース
     /// </summary>
     class IEngineSubsystem {
     public:
         virtual ~IEngineSubsystem() = default;
 
         virtual void Initialize() = 0;
-        virtual void Update() {}
-        virtual void Finalize() {}
+        virtual void Update() = 0;
+        virtual void Finalize() = 0;
 
     protected:
-        EngineContext context_;
+        IEngineSubsystem() = default;
+        IEngineSubsystem(const IEngineSubsystem&) = delete;
+        IEngineSubsystem& operator=(const IEngineSubsystem&) = delete;
     };
 }

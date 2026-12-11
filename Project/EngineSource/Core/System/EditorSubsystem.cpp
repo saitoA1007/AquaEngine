@@ -34,9 +34,9 @@ EditorSubsystem::EditorSubsystem() = default;
 EditorSubsystem::~EditorSubsystem() = default;
 
 void EditorSubsystem::Initialize() {
-    auto* graphics = context_.graphics;
-    auto* resource = context_.resource;
-    auto* scene = context_.scene;
+    auto* graphics = GetContext().graphics;
+    auto* resource = GetContext().resource;
+    auto* scene = GetContext().scene;
 
     auto gridModel = resource->GetModelManager()->GetNameByModel("Grid");
 
@@ -46,7 +46,7 @@ void EditorSubsystem::Initialize() {
     editorLayout_ = std::make_unique<EditorLayout>();
     editorToolBar_ = std::make_unique<EditorToolBar>(resource->GetTextureManager());
     sceneMenuBar_ = std::make_unique<SceneMenuBar>(scene->GetSceneChangeRequest());
-    viewOptionsBar_ = std::make_unique<ViewOptionsBar>(context_.input->GetInput(), graphics->GetRenderQueue(), graphics->GetDebugRenderer(), gridModel);
+    viewOptionsBar_ = std::make_unique<ViewOptionsBar>(GetContext().input->GetInput(), graphics->GetRenderQueue(), graphics->GetDebugRenderer(), gridModel);
     addObjectBar_ = std::make_unique<AddObjectBar>(scene->GetStaticObjectManager(),
         graphics->GetRenderQueue(), viewOptionsBar_->GetDebugCamera(), resource->GetGameParamEditor());
 

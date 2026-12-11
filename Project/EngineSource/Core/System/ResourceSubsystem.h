@@ -1,5 +1,5 @@
 #pragma once
-#include "IEngineSubsystem.h"
+#include "EngineSubsystemBase.h"
 
 #include "TextureManager.h"
 #include "FontManager.h"
@@ -14,7 +14,7 @@ namespace GameEngine {
     /// <summary>
     /// リソース管理機能
     /// </summary>
-    class ResourceSubsystem : public IEngineSubsystem {
+    class ResourceSubsystem : public EngineSubsystemBase {
     public:
         ResourceSubsystem();
         ~ResourceSubsystem();
@@ -22,7 +22,6 @@ namespace GameEngine {
         void Initialize() override;
         void Finalize()   override;
 
-        void SetContext(const EngineContext& ctx) { context_ = ctx; }
 
         /// リソースの一括ロード
         void LoadAllResources();

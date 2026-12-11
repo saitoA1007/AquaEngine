@@ -1,5 +1,5 @@
 #pragma once
-#include "IEngineSubsystem.h"
+#include "EngineSubsystemBase.h"
 
 #include "ImGuiManager.h"
 
@@ -22,7 +22,7 @@ namespace GameEngine {
     /// <summary>
     /// 描画機能
     /// </summary>
-    class GraphicsSubsystem : public IEngineSubsystem {
+    class GraphicsSubsystem : public EngineSubsystemBase {
     public:
         GraphicsSubsystem();
         ~GraphicsSubsystem();
@@ -30,8 +30,6 @@ namespace GameEngine {
         void Initialize() override;
         void Finalize()   override;
 
-        // コンテキストを設定（Initialize 前に呼ぶ）
-        void SetContext(const EngineContext& ctx) { context_ = ctx; }
 
         /// フレーム制御
         void BeginFrame();

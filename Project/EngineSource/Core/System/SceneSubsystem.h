@@ -1,5 +1,5 @@
 #pragma once
-#include "IEngineSubsystem.h"
+#include "EngineSubsystemBase.h"
 
 #include "SceneManager.h"
 #include "SceneRegistry.h"
@@ -14,7 +14,7 @@ namespace GameEngine {
     /// シーンサブシステム
     /// シーン遷移・ゲームオブジェクト・当たり判定を統括する
     /// </summary>
-    class SceneSubsystem : public IEngineSubsystem {
+    class SceneSubsystem : public EngineSubsystemBase {
     public:
         SceneSubsystem();
         ~SceneSubsystem();
@@ -22,7 +22,6 @@ namespace GameEngine {
         void Initialize() override;
         void Finalize() override;
 
-        void SetContext(const EngineContext& ctx) { context_ = ctx; }
 
         /// ゲームプレイ更新
         void UpdateGameplay();

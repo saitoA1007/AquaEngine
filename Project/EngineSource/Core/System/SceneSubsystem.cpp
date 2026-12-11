@@ -10,8 +10,8 @@ SceneSubsystem::SceneSubsystem() = default;
 SceneSubsystem::~SceneSubsystem() = default;
 
 void SceneSubsystem::Initialize() {
-    auto* renderQueue = context_.graphics->GetRenderQueue();
-    auto* modelManager = context_.resource->GetModelManager();
+    auto* renderQueue = GetContext().graphics->GetRenderQueue();
+    auto* modelManager = GetContext().resource->GetModelManager();
 
     // 当たり判定
     collisionManager_ = std::make_unique<CollisionManager>();
@@ -37,9 +37,9 @@ void SceneSubsystem::Initialize() {
 }
 
 void SceneSubsystem::SceneInitialize() {
-    sceneManager_->Initialize(sceneRegistry_.get(), context_.resource->GetGameParamEditor(), gameObjectManager_.get(), staticObjectManager_.get());
+    sceneManager_->Initialize(sceneRegistry_.get(), GetContext().resource->GetGameParamEditor(), gameObjectManager_.get(), staticObjectManager_.get());
     // 現在のシーンのオブジェクトを読み込む
-    staticObjectManager_->LoadSceneObject(context_.resource->GetGameParamEditor()->GetActiveScene());
+    staticObjectManager_->LoadSceneObject(GetContext().resource->GetGameParamEditor()->GetActiveScene());
 }
 
 void SceneSubsystem::UpdateGameplay() {

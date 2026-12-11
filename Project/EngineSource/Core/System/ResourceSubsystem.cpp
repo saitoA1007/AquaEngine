@@ -9,8 +9,8 @@ ResourceSubsystem::ResourceSubsystem() = default;
 ResourceSubsystem::~ResourceSubsystem() = default;
 
 void ResourceSubsystem::Initialize() {
-	auto* cmdList = context_.graphics->GetGraphicsDevice()->GetCommandList();
-	auto* srvManager = context_.graphics->GetGraphicsDevice()->GetSrvManager();
+	auto* cmdList = GetContext().graphics->GetGraphicsDevice()->GetCommandList();
+	auto* srvManager = GetContext().graphics->GetGraphicsDevice()->GetSrvManager();
 
 	// テクスチャの初期化
 	textureManager_ = std::make_unique<TextureManager>();

@@ -1,6 +1,6 @@
 #pragma once
 #include <memory>
-#include "IEngineSubsystem.h"
+#include "EngineSubsystemBase.h"
 
 #include "InPut.h"
 #include "InputCommand.h"
@@ -10,7 +10,7 @@ namespace GameEngine {
     /// <summary>
     /// 入力システム機能
     /// </summary>
-    class InputSubsystem : public IEngineSubsystem {
+    class InputSubsystem : public EngineSubsystemBase {
     public:
         InputSubsystem();
         ~InputSubsystem();
@@ -18,7 +18,6 @@ namespace GameEngine {
         void Initialize() override;
         void Update()     override;
 
-        void SetContext(const EngineContext& ctx) { context_ = ctx; }
 
         Input* GetInput()        const { return input_.get(); }
         InputCommand* GetInputCommand() const { return inputCommand_.get(); }
