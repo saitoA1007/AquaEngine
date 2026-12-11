@@ -5,6 +5,7 @@
 #include <vector>
 #include <string>
 #include <unordered_map>
+#include <filesystem>
 
 #include <mfapi.h>
 #include <mfidl.h>
@@ -21,6 +22,9 @@ namespace GameEngine {
 		// コピーコンストラクタと代入演算子を無効化
 		AudioManager(const AudioManager&) = delete;
 		AudioManager& operator=(const AudioManager&) = delete;
+
+		// 見つからない音声を表すハンドル
+		static constexpr uint32_t kInvalidHandle = UINT32_MAX;
 
 		// 拡張子の種類
 		enum Type {
@@ -93,6 +97,7 @@ namespace GameEngine {
 
 		/// <summary>
 		/// 音声をロード
+		/// 読み込めない場合は理由を持った std::runtime_error を投げる
 		/// </summary>
 		/// <param name="fileName"></param>
 		/// <returns></returns>
@@ -100,6 +105,7 @@ namespace GameEngine {
 
 		/// <summary>
 		/// 名前からハンドルを取得
+		/// 登録されていない場合は kInvalidHandle を返す
 		/// </summary>
 		/// <param name="name"></param>
 		/// <returns></returns>
@@ -173,6 +179,11 @@ namespace GameEngine {
 		/// </summary>
 		/// <returns>音量</returns>
 		float GetMasterVolume() const { return masterVolume_; }
+
+		/// <summary>
+		/// 音を出せる状態か（音声デバイスが無いなどで初期化に失敗した場合は false で、再生は何もしない）
+		/// </summary>
+		bool IsAvailable() const { return masterVoice_ != nullptr; }
 
 	private:
 		AudioManager() = default;
@@ -249,5 +260,10 @@ namespace GameEngine {
 		/// <param name="fullPath"></param>
 		/// <returns></returns>
 		std::string GetFileName(const std::string& fullPath);
+
+		/// <summary>
+		/// 対応している音声ファイルか（.wav / .mp3）
+		/// </summary>
+		static bool IsAudioFile(const std::filesystem::path& path);
 	};
 }

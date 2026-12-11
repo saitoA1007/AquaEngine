@@ -3,6 +3,10 @@
 #include <cassert>
 #include <filesystem>
 #include <algorithm>
+#include <cctype>
+#include <cstring>
+#include <memory>
+#include <stdexcept>
 #include "ConvertString.h"
 #include "LogManager.h"
 
@@ -14,6 +18,22 @@
 #pragma comment(lib, "mfuuid.lib")
 
 using namespace GameEngine;
+
+namespace {
+	// HRESULT が失敗なら、どの処理で失敗したかを付けて例外を投げる
+	void ThrowIfFailed(HRESULT hr, const char* what) {
+		if (FAILED(hr)) {
+			char code[16];
+			std::snprintf(code, sizeof(code), "0x%08X", static_cast<unsigned int>(hr));
+			throw std::runtime_error(std::string(what) + " failed (hr=" + code + ")");
+		}
+	}
+
+	// MFCreateWaveFormatExFromMFMediaType が確保したメモリを解放する
+	struct CoTaskMemDeleter {
+		void operator()(void* p) const { CoTaskMemFree(p); }
+	};
+}
 
 AudioManager& AudioManager::GetInstance() {
 	static AudioManager instance;
@@ -48,87 +68,131 @@ void AudioManager::Finalize() {
 void AudioManager::Initialize() {
 
 	// MediaFoundationの初期化
-	MFStartup(MF_VERSION, MFSTARTUP_NOSOCKET);
+	HRESULT result = MFStartup(MF_VERSION, MFSTARTUP_NOSOCKET);
+	if (FAILED(result)) {
+		LogManager::GetInstance().Log("[Error] MFStartup failed hr=" + std::to_string(result));
+	}
 
 	// XAudioエンジンのインスタンスを生成
-	HRESULT result = XAudio2Create(&xAudio2_, 0, XAUDIO2_DEFAULT_PROCESSOR);
-	assert(SUCCEEDED(result));
+	result = XAudio2Create(&xAudio2_, 0, XAUDIO2_DEFAULT_PROCESSOR);
+	if (FAILED(result)) {
+		LogManager::GetInstance().Log("[Error] XAudio2Create failed, audio is disabled. hr=" + std::to_string(result));
+		xAudio2_.Reset();
+		return;
+	}
 
 	// マスターボイスを生成
 	result = xAudio2_->CreateMasteringVoice(&masterVoice_);
-	assert(SUCCEEDED(result));
+	if (FAILED(result)) {
+		LogManager::GetInstance().Log("[Error] CreateMasteringVoice failed, audio is disabled. hr=" + std::to_string(result));
+		masterVoice_ = nullptr;
+		xAudio2_.Reset();
+		return;
+	}
 	masterVoice_->SetVolume(masterVolume_);
 }
 
 AudioManager::SoundData AudioManager::SoundLoadWave(const std::string& filename) {
 
-	// ファイル入力ストリームのインスタンス
-	std::ifstream file;
 	// .wavファイルをバイナリモードで開く
-	file.open(filename, std::ios_base::binary);
-	// ファイルオープン失敗を検出する
-	assert(file.is_open());
+	std::ifstream file(filename, std::ios_base::binary);
+	if (!file.is_open()) {
+		throw std::runtime_error("cannot open file");
+	}
 
 	// RIFFヘッダーの読み込み
-	RiffHeader riff;
-	file.read((char*)&riff, sizeof(riff));
+	RiffHeader riff = {};
+	if (!file.read(reinterpret_cast<char*>(&riff), sizeof(riff))) {
+		throw std::runtime_error("file is too small");
+	}
 	// ファイルがRIFFかチェック
-	if (strncmp(riff.chunk.id, "RIFF", 4) != 0) {
-		assert(0);
+	if (std::strncmp(riff.chunk.id, "RIFF", 4) != 0) {
+		throw std::runtime_error("not a RIFF file");
 	}
-	// タイプがWAVRかチェック
-	if (strncmp(riff.type, "WAVE", 4) != 0) {
-		assert(0);
+	// タイプがWAVEかチェック
+	if (std::strncmp(riff.type, "WAVE", 4) != 0) {
+		throw std::runtime_error("not a WAVE file");
 	}
 
-	FormatChunk format = {};
+	WAVEFORMATEX wfex = {};
+	bool hasFormat = false;
+	std::vector<BYTE> waveData;
+	bool hasData = false;
+
+	// チャンクを順に読み、fmt と data 以外（JUNK、LIST など）は読み飛ばす
 	ChunkHeader chunk = {};
+	while (!hasData && file.read(reinterpret_cast<char*>(&chunk), sizeof(chunk))) {
+		if (chunk.size < 0) {
+			throw std::runtime_error("invalid chunk size");
+		}
+		const uint32_t size = static_cast<uint32_t>(chunk.size);
 
-	// チャンクを順に読みながらfmtチャンクを探す
-	while (file.read((char*)&chunk, sizeof(chunk))) {
-		if (strncmp(chunk.id, "fmt ", 4) == 0) {
-			// サイズが適正か確認
-			assert(chunk.size <= sizeof(format.fmt));
-			format.chunk = chunk;
-			file.read((char*)&format.fmt, chunk.size);
-			break;
+		if (std::strncmp(chunk.id, "fmt ", 4) == 0) {
+			// WAVEFORMATEXTENSIBLEなどでWAVEFORMATEXより大きい場合があるので、まず全体を読む
+			std::vector<BYTE> fmtData(size);
+			if (!file.read(reinterpret_cast<char*>(fmtData.data()), size)) {
+				throw std::runtime_error("fmt chunk is truncated");
+			}
+			if (size < sizeof(PCMWAVEFORMAT)) {
+				throw std::runtime_error("fmt chunk is too small");
+			}
+			std::memcpy(&wfex, fmtData.data(), (std::min)(static_cast<size_t>(size), sizeof(wfex)));
+
+			if (wfex.wFormatTag == WAVE_FORMAT_EXTENSIBLE) {
+				// 拡張形式はSubFormatを見て通常の形式に置き換える
+				if (size < sizeof(WAVEFORMATEXTENSIBLE)) {
+					throw std::runtime_error("WAVE_FORMAT_EXTENSIBLE chunk is too small");
+				}
+				WAVEFORMATEXTENSIBLE ext = {};
+				std::memcpy(&ext, fmtData.data(), sizeof(ext));
+				// SubFormatのGUIDは先頭2バイトが形式タグで、残りは共通の値になっている
+				static const GUID kSubFormatPcm = { WAVE_FORMAT_PCM, 0x0000, 0x0010, { 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71 } };
+				static const GUID kSubFormatFloat = { WAVE_FORMAT_IEEE_FLOAT, 0x0000, 0x0010, { 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71 } };
+				if (ext.SubFormat == kSubFormatPcm) {
+					wfex.wFormatTag = WAVE_FORMAT_PCM;
+				} else if (ext.SubFormat == kSubFormatFloat) {
+					wfex.wFormatTag = WAVE_FORMAT_IEEE_FLOAT;
+				} else {
+					throw std::runtime_error("unsupported WAVE_FORMAT_EXTENSIBLE sub format");
+				}
+			}
+			if (wfex.wFormatTag != WAVE_FORMAT_PCM && wfex.wFormatTag != WAVE_FORMAT_IEEE_FLOAT) {
+				throw std::runtime_error("unsupported wave format tag " + std::to_string(wfex.wFormatTag));
+			}
+			// PCMとIEEE floatは追加情報を持たない
+			wfex.cbSize = 0;
+			hasFormat = true;
+		} else if (std::strncmp(chunk.id, "data", 4) == 0) {
+			// Dataチャンクのデータ部の読み込み
+			waveData.resize(size);
+			if (!file.read(reinterpret_cast<char*>(waveData.data()), size)) {
+				throw std::runtime_error("data chunk is truncated");
+			}
+			hasData = true;
+			continue;
 		} else {
 			// 必要のないチャンクは読み飛ばす
-			file.seekg(chunk.size, std::ios_base::cur);
+			file.seekg(size, std::ios_base::cur);
+		}
+
+		// チャンクは2バイト境界に揃えられるので、奇数サイズなら1バイト詰め物を飛ばす
+		if (size & 1) {
+			file.seekg(1, std::ios_base::cur);
 		}
 	}
 
-	// fmtチャンクが見つからなければエラー
-	if (strncmp(format.chunk.id, "fmt ", 4) != 0) {
-		assert(0);
+	if (!hasFormat) {
+		throw std::runtime_error("fmt chunk not found");
 	}
-
-	// Dataチャンクの読み込み
-	ChunkHeader data;
-	file.read((char*)&data, sizeof(data));
-	// JUNKチャンクを検出した場合
-	if (strncmp(data.id, "JUNK", 4) == 0) {
-		// 読み取り位置をJUNKチャンクの終わりまで進める
-		file.seekg(data.size, std::ios_base::cur);
-		// 再読み込み
-		file.read((char*)&data, sizeof(data));
-
+	if (!hasData) {
+		throw std::runtime_error("data chunk not found");
 	}
-
-	if (strncmp(data.id, "data", 4) != 0) {
-		assert(0);
-	}
-	// Dataチャンクのデータ部（波形データ）の読み込み
-	std::vector<BYTE> pBuffer(data.size);
-	file.read(reinterpret_cast<char*>(pBuffer.data()), data.size);
-	// Waveファイルを閉じる
-	file.close();
 
 	// returnする為の音声データ
 	SoundData soundData = {};
-	soundData.wfex = format.fmt;
-	soundData.pBuffer = std::move(pBuffer);
-	soundData.bufferSize = data.size;
+	soundData.wfex = wfex;
+	soundData.bufferSize = static_cast<unsigned int>(waveData.size());
+	soundData.pBuffer = std::move(waveData);
 	soundData.name = filename;
 	soundData.type = WAV;
 
@@ -153,6 +217,8 @@ uint32_t AudioManager::Load(const std::string& fileName) {
 	// 拡張子からファイルタイプを判別
 	std::filesystem::path path(fileName);
 	std::string extension = path.extension().string();
+	std::transform(extension.begin(), extension.end(), extension.begin(),
+		[](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
 
 	// 各拡張子をロード
 	if (extension == ".wav") {
@@ -169,6 +235,7 @@ uint32_t AudioManager::Load(const std::string& fileName) {
 }
 
 AudioManager::SoundData AudioManager::SoundLoadMp3(const std::wstring path) {
+	using Microsoft::WRL::ComPtr;
 
 	SoundData soundData = {};
 
@@ -176,62 +243,56 @@ AudioManager::SoundData AudioManager::SoundLoadMp3(const std::wstring path) {
 	soundData.type = MP3;
 	soundData.name = ConvertString(path);
 
-	HRESULT hr;
-
 	// ソースリーダーの作成
-	IMFSourceReader* pMFSourceReader{ nullptr };
-	hr = MFCreateSourceReaderFromURL(path.c_str(), NULL, &pMFSourceReader);
-	if (FAILED(hr)) {
-		LogManager::GetInstance().Log("MFCreateSourceReaderFromURL failed: " + soundData.name + " hr=" + std::to_string(hr));
-		assert(SUCCEEDED(hr));
-		return soundData;
-	}
+	ComPtr<IMFSourceReader> sourceReader;
+	ThrowIfFailed(MFCreateSourceReaderFromURL(path.c_str(), nullptr, &sourceReader), "MFCreateSourceReaderFromURL");
 
-	// メディアタイプを取得
-	IMFMediaType* pMFMediaType{ nullptr };
-	MFCreateMediaType(&pMFMediaType);
-	pMFMediaType->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Audio);
-	pMFMediaType->SetGUID(MF_MT_SUBTYPE, MFAudioFormat_PCM);
-	hr = pMFSourceReader->SetCurrentMediaType(static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), nullptr, pMFMediaType);
-	assert(SUCCEEDED(hr));
+	// PCMで出力するようにメディアタイプを設定する
+	ComPtr<IMFMediaType> requestType;
+	ThrowIfFailed(MFCreateMediaType(&requestType), "MFCreateMediaType");
+	ThrowIfFailed(requestType->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Audio), "SetGUID(MAJOR_TYPE)");
+	ThrowIfFailed(requestType->SetGUID(MF_MT_SUBTYPE, MFAudioFormat_PCM), "SetGUID(SUBTYPE)");
+	ThrowIfFailed(sourceReader->SetCurrentMediaType(static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), nullptr, requestType.Get()), "SetCurrentMediaType");
 
-	pMFMediaType->Release();
-	pMFMediaType = nullptr;
-	hr = pMFSourceReader->GetCurrentMediaType(static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), &pMFMediaType);
-	assert(SUCCEEDED(hr));
+	// 実際に決まったメディアタイプからWAVEFORMATEXを作る
+	ComPtr<IMFMediaType> currentType;
+	ThrowIfFailed(sourceReader->GetCurrentMediaType(static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), &currentType), "GetCurrentMediaType");
 
-	WAVEFORMATEX* waveFormat{ nullptr };
-	hr = MFCreateWaveFormatExFromMFMediaType(pMFMediaType, &waveFormat, nullptr);
-	assert(SUCCEEDED(hr));
+	WAVEFORMATEX* rawWaveFormat = nullptr;
+	ThrowIfFailed(MFCreateWaveFormatExFromMFMediaType(currentType.Get(), &rawWaveFormat, nullptr), "MFCreateWaveFormatExFromMFMediaType");
+	std::unique_ptr<WAVEFORMATEX, CoTaskMemDeleter> waveFormat(rawWaveFormat);
 
 	// データ読み込み
 	std::vector<BYTE> bufferData;
 	while (true) {
-		IMFSample* pMFSample{ nullptr };
-		DWORD dwStreamFlags = 0;
-		hr = pMFSourceReader->ReadSample(static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), 0, nullptr, &dwStreamFlags, nullptr, &pMFSample);
-		assert(SUCCEEDED(hr));
+		ComPtr<IMFSample> sample;
+		DWORD streamFlags = 0;
+		ThrowIfFailed(sourceReader->ReadSample(static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), 0, nullptr, &streamFlags, nullptr, &sample), "ReadSample");
 
-		if (dwStreamFlags & MF_SOURCE_READERF_ENDOFSTREAM) {
+		if (streamFlags & MF_SOURCE_READERF_ERROR) {
+			throw std::runtime_error("ReadSample reported a stream error");
+		}
+		if (streamFlags & MF_SOURCE_READERF_ENDOFSTREAM) {
 			break;
 		}
+		// ストリームの途切れ目などでは、成功してもサンプルが無いことがある
+		if (!sample) {
+			continue;
+		}
 
-		IMFMediaBuffer* pMFMediaBuffer{ nullptr };
-		hr = pMFSample->ConvertToContiguousBuffer(&pMFMediaBuffer);
-		assert(SUCCEEDED(hr));
+		ComPtr<IMFMediaBuffer> mediaBuffer;
+		ThrowIfFailed(sample->ConvertToContiguousBuffer(&mediaBuffer), "ConvertToContiguousBuffer");
 
 		BYTE* pBuffer = nullptr;
 		DWORD cbCurrentLength = 0;
-		hr = pMFMediaBuffer->Lock(&pBuffer, nullptr, &cbCurrentLength);
-		assert(SUCCEEDED(hr));
+		ThrowIfFailed(mediaBuffer->Lock(&pBuffer, nullptr, &cbCurrentLength), "Lock");
 		// データを一時バッファに追加
 		bufferData.insert(bufferData.end(), pBuffer, pBuffer + cbCurrentLength);
+		mediaBuffer->Unlock();
+	}
 
-		// 解放処理
-		pMFMediaBuffer->Unlock();
-		pMFMediaBuffer->Release();
-		pMFSample->Release();
-
+	if (bufferData.empty()) {
+		throw std::runtime_error("no audio data");
 	}
 
 	LogManager::GetInstance().Log("Loaded MP3: " + soundData.name + " bytes=" + std::to_string(bufferData.size())
@@ -240,11 +301,6 @@ AudioManager::SoundData AudioManager::SoundLoadMp3(const std::wstring path) {
 	soundData.wfex = *waveFormat;
 	soundData.pBuffer = std::move(bufferData);
 	soundData.bufferSize = static_cast<UINT32>(soundData.pBuffer.size());
-
-	// 解放処理
-	CoTaskMemFree(waveFormat);
-	pMFMediaType->Release();
-	pMFSourceReader->Release();
 
 	return soundData;
 }
@@ -288,7 +344,11 @@ void AudioManager::Play(uint32_t soundHandle, float volume, bool isloop, const s
 
 	// 再生する
 	result = pSourceVoice->Start();
-	assert(SUCCEEDED(result));
+	if (FAILED(result)) {
+		LogManager::GetInstance().Log("Start failed: " + soundData.name + " hr=" + std::to_string(result));
+		pSourceVoice->DestroyVoice();
+		return;
+	}
 
 	// 管理テーブルに登録
 	activeVoices_[soundHandle].push_back(pSourceVoice);
@@ -346,6 +406,14 @@ void AudioManager::RegisterGroup(const std::string& groupName, float volume) {
 		return;
 	}
 
+	// 音を出せない状態でも、音量の設定と取得はできるようにグループだけ登録しておく
+	if (!IsAvailable()) {
+		VoiceGroup group;
+		group.volume = std::clamp(volume, 0.0f, 1.0f);
+		groups_[groupName] = group;
+		return;
+	}
+
 	// マスターボイスと同じチャンネル数・サンプルレートでサブミックスを作成
 	XAUDIO2_VOICE_DETAILS details{};
 	masterVoice_->GetVoiceDetails(&details);
@@ -372,7 +440,9 @@ void AudioManager::SetGroupVolume(const std::string& groupName, float volume) {
 		return;
 	}
 	it->second.volume = std::clamp(volume, 0.0f, 1.0f);
-	it->second.submixVoice->SetVolume(it->second.volume);
+	if (it->second.submixVoice) {
+		it->second.submixVoice->SetVolume(it->second.volume);
+	}
 }
 
 float AudioManager::GetGroupVolume(const std::string& groupName) const {
@@ -392,6 +462,11 @@ void AudioManager::SetMasterVolume(float volume) {
 }
 
 IXAudio2SourceVoice* AudioManager::CreateSourceVoice(const SoundData& soundData, const std::string& groupName) {
+	// 音を出せない状態では何もしない
+	if (!IsAvailable()) {
+		return nullptr;
+	}
+
 	IXAudio2SourceVoice* pSourceVoice = nullptr;
 	HRESULT result = S_OK;
 
@@ -472,8 +547,15 @@ void AudioManager::RegisterAudio(const std::string& fileName) {
 		return;
 	}
 
-	// ロードする
-	uint32_t handle = Load(fileName);
+	// ロードする。1つ読めなくてもゲームは続けられるので、ログを残して登録しない
+	uint32_t handle = kInvalidHandle;
+	try {
+		handle = Load(fileName);
+	}
+	catch (const std::exception& e) {
+		LogManager::GetInstance().Log("[Error] Failed to load audio : " + fileName + " (" + e.what() + ")");
+		return;
+	}
 
 	// 登録する
 	nameToHandles_[audioName] = handle;
@@ -495,7 +577,7 @@ void AudioManager::LoadAllAudio() {
 	for (const auto& entry : fs::recursive_directory_iterator(kDirectoryPath)) {
 
 		// 音声を登録、ロードする
-		if (entry.is_regular_file()) {
+		if (entry.is_regular_file() && IsAudioFile(entry.path())) {
 			// ファイルパスを取得する
 			std::string filePath = entry.path().string();
 			// 登録
@@ -513,7 +595,16 @@ std::string AudioManager::GetFileName(const std::string& fullPath) {
 uint32_t AudioManager::GetHandleByName(const std::string& name) const {
 	auto getHandle = nameToHandles_.find(name);
 	if (getHandle == nameToHandles_.end()) {
-		return 0;
+		// 0 を返すと別の音が鳴ってしまうので、無効なハンドルを返す
+		LogManager::GetInstance().Log("[Warning] Audio not found : " + name);
+		return kInvalidHandle;
 	}
 	return getHandle->second;
+}
+
+bool AudioManager::IsAudioFile(const std::filesystem::path& path) {
+	std::string ext = path.extension().string();
+	std::transform(ext.begin(), ext.end(), ext.begin(),
+		[](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+	return ext == ".wav" || ext == ".mp3";
 }
