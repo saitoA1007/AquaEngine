@@ -5,7 +5,8 @@
 #include "FPSCounter.h"
 using namespace GameEngine;
 
-AODemoScene::AODemoScene() {
+AODemoScene::AODemoScene(const SceneContext& context)
+	: SceneBase(context) {
 
 	// メインカメラ。部屋の角を斜め上から見下ろす
 	mainCamera_ = std::make_unique<Camera>();
@@ -13,17 +14,17 @@ AODemoScene::AODemoScene() {
 	mainCamera_->Update();
 
 	// 背景。明るい空のほうが環境光とAOの差が分かりやすい
-	uint32_t skyboxGH = textureManager_->GetHandleByName("grasslands_sunset_1k.dds");
-	renderQueue_->SetSkyboxTexture(skyboxGH);
+	uint32_t skyboxGH = GetTextureManager()->GetHandleByName("grasslands_sunset_1k.dds");
+	GetRenderQueue()->SetSkyboxTexture(skyboxGH);
 
 	// モデル。映り込みでAOが見えにくくならないよう、粗い非金属にする
-	cubeModel_ = modelManager_->GetNameByModel("cube.obj");
+	cubeModel_ = GetModelManager()->GetNameByModel("cube.obj");
 	cubeModel_->SetDefaultIsEnableLight(true);
 	cubeModel_->SetDefaultColor({ 0.85f,0.85f,0.85f,1.0f });
 	cubeModel_->SetDefaultMetallic(0.0f);
 	cubeModel_->SetRoughness(0.9f);
 
-	sphereModel_ = modelManager_->GetNameByModel("sphereShade.obj");
+	sphereModel_ = GetModelManager()->GetNameByModel("sphereShade.obj");
 	sphereModel_->SetDefaultIsEnableLight(true);
 	sphereModel_->SetDefaultColor({ 0.9f,0.6f,0.4f,1.0f });
 	sphereModel_->SetDefaultMetallic(0.0f);
@@ -88,7 +89,7 @@ void AODemoScene::DebugUpdate() {
 	movingSphere_.UpdateTransformMatrix();
 
 	// 平行光源
-	auto* light = renderQueue_->GetLightManager();
+	auto* light = GetRenderQueue()->GetLightManager();
 	Vector3 dir = lightDir_;
 	dir.Normalize();
 	light->SetDirectionalDirction(dir);
@@ -110,14 +111,14 @@ void AODemoScene::DebugUpdate() {
 void AODemoScene::Draw() {
 
 	// 描画に使用するカメラを設定
-	renderQueue_->SetCamera(mainCamera_.get());
+	GetRenderQueue()->SetCamera(mainCamera_.get());
 
 	// 全てレイトレーシングで描画する
 	for (auto& box : boxes_) {
-		renderQueue_->SubmitRaytracingModel(cubeModel_, *box);
+		GetRenderQueue()->SubmitRaytracingModel(cubeModel_, *box);
 	}
 	for (auto& sphere : spheres_) {
-		renderQueue_->SubmitRaytracingModel(sphereModel_, *sphere);
+		GetRenderQueue()->SubmitRaytracingModel(sphereModel_, *sphere);
 	}
-	renderQueue_->SubmitRaytracingModel(sphereModel_, movingSphere_);
+	GetRenderQueue()->SubmitRaytracingModel(sphereModel_, movingSphere_);
 }

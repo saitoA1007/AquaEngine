@@ -476,7 +476,6 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="EngineSource\Math\MyMath.cpp" />
-    <ClCompile Include="EngineSource\Scene\IScene.cpp" />
     <ClCompile Include="EngineSource\Scene\SceneManager.cpp" />
     <ClCompile Include="EngineSource\Scene\SceneTransition.cpp" />
     <ClCompile Include="Externals\imgui\crude_json.cpp">
@@ -1001,6 +1000,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="EngineSource\Math\Vector3.h" />
     <ClInclude Include="EngineSource\Math\Vector4.h" />
     <ClInclude Include="EngineSource\Scene\IScene.h" />
+    <ClInclude Include="EngineSource\Scene\SceneBase.h" />
+    <ClInclude Include="EngineSource\Scene\SceneContext.h" />
     <ClInclude Include="EngineSource\Scene\ITransitionEffect.h" />
     <ClInclude Include="EngineSource\Scene\SceneChangeRequest.h" />
     <ClInclude Include="EngineSource\Scene\SceneManager.h" />

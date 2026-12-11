@@ -855,9 +855,6 @@
     <ClCompile Include="EngineSource\Math\RandomGenerator.cpp">
       <Filter>EngineSource\Math</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Scene\IScene.cpp">
-      <Filter>EngineSource\Scene</Filter>
-    </ClCompile>
     <ClCompile Include="EngineSource\Scene\SceneManager.cpp">
       <Filter>EngineSource\Scene</Filter>
     </ClCompile>
@@ -1715,6 +1712,12 @@
       <Filter>EngineSource\Math</Filter>
     </ClInclude>
     <ClInclude Include="EngineSource\Scene\IScene.h">
+      <Filter>EngineSource\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="EngineSource\Scene\SceneBase.h">
+      <Filter>EngineSource\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="EngineSource\Scene\SceneContext.h">
       <Filter>EngineSource\Scene</Filter>
     </ClInclude>
     <ClInclude Include="EngineSource\Scene\ITransitionEffect.h">

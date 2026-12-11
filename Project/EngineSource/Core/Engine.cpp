@@ -94,15 +94,26 @@ void Engine::BuildEngineContext() {
 }
 
 void Engine::BuildSceneServices() {
-    // シーンに入力機能を設定
-    IScene::SetInput(input_->GetInput(), input_->GetInputCommand());
-    // シーンにリソース管理機能を設定
-    IScene::SetResourceManager(resource_->GetTextureManager(), resource_->GetModelManager(), resource_->GetAnimationManager(), 
-        scene_->GetGameObjectManager(), resource_->GetEffectsManager(), resource_->GetFontManager());
-    // シーンに描画機能を設定
-    IScene::SetRender(graphics_->GetRenderPassCtrl(), graphics_->GetRenderQueue(),graphics_->GetPostEffectManager());
-    // デバック描画機能を設定
-    IScene::SetDebug(graphics_->GetDebugRenderer());
+    SceneContext sceneContext;
+    // 入力機能
+    sceneContext.input = input_->GetInput();
+    sceneContext.inputCommand = input_->GetInputCommand();
+    // リソース管理機能
+    sceneContext.textureManager = resource_->GetTextureManager();
+    sceneContext.fontManager = resource_->GetFontManager();
+    sceneContext.modelManager = resource_->GetModelManager();
+    sceneContext.animationManager = resource_->GetAnimationManager();
+    sceneContext.gameObjectManager = scene_->GetGameObjectManager();
+    sceneContext.effectsManager = resource_->GetEffectsManager();
+    // 描画機能
+    sceneContext.renderPassController = graphics_->GetRenderPassCtrl();
+    sceneContext.renderQueue = graphics_->GetRenderQueue();
+    sceneContext.postEffectManager = graphics_->GetPostEffectManager();
+    // デバック描画機能
+    sceneContext.debugRenderer = graphics_->GetDebugRenderer();
+
+    // 生成するシーンに渡す
+    scene_->GetSceneRegistry()->SetContext(sceneContext);
 }
 
 void Engine::MainLoop() {

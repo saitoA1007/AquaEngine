@@ -19,25 +19,26 @@ namespace {
 	}
 }
 
-LightingDemoScene::LightingDemoScene() {
+LightingDemoScene::LightingDemoScene(const SceneContext& context)
+	: SceneBase(context) {
 
 	// 操作方法を登録
-	inputCommand_->RegisterCommand("LightingDemoPrev", { KeyBinding{ DIK_A, PressType::kTrigger }, KeyBinding{ DIK_LEFT, PressType::kTrigger }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_LEFT, PressType::kTrigger } });
-	inputCommand_->RegisterCommand("LightingDemoNext", { KeyBinding{ DIK_D, PressType::kTrigger }, KeyBinding{ DIK_RIGHT, PressType::kTrigger }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_RIGHT, PressType::kTrigger } });
-	inputCommand_->RegisterCommand("LightingDemoZoomIn", { KeyBinding{ DIK_W }, KeyBinding{ DIK_UP }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_UP } });
-	inputCommand_->RegisterCommand("LightingDemoZoomOut", { KeyBinding{ DIK_S }, KeyBinding{ DIK_DOWN }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_DOWN } });
+	GetInputCommand()->RegisterCommand("LightingDemoPrev", { KeyBinding{ DIK_A, PressType::kTrigger }, KeyBinding{ DIK_LEFT, PressType::kTrigger }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_LEFT, PressType::kTrigger } });
+	GetInputCommand()->RegisterCommand("LightingDemoNext", { KeyBinding{ DIK_D, PressType::kTrigger }, KeyBinding{ DIK_RIGHT, PressType::kTrigger }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_RIGHT, PressType::kTrigger } });
+	GetInputCommand()->RegisterCommand("LightingDemoZoomIn", { KeyBinding{ DIK_W }, KeyBinding{ DIK_UP }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_UP } });
+	GetInputCommand()->RegisterCommand("LightingDemoZoomOut", { KeyBinding{ DIK_S }, KeyBinding{ DIK_DOWN }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_DOWN } });
 
 	mainCamera_ = std::make_unique<Camera>();
 	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,std::numbers::pi_v<float>,0.0f},{0.0f,1.0f,cameraDistance_} }, 1280, 720);
 	mainCamera_->Update();
 
 	// 背景
-	uint32_t skyboxGH = textureManager_->GetHandleByName("grasslands_sunset_1k.dds");
-	renderQueue_->SetSkyboxTexture(skyboxGH);
+	uint32_t skyboxGH = GetTextureManager()->GetHandleByName("grasslands_sunset_1k.dds");
+	GetRenderQueue()->SetSkyboxTexture(skyboxGH);
 
 	// 部屋に置く球
-	sphereModel_ = modelManager_->GetNameByModel("sphereShade.obj");
-	cubeModel_ = modelManager_->GetNameByModel("cube.obj");
+	sphereModel_ = GetModelManager()->GetNameByModel("sphereShade.obj");
+	cubeModel_ = GetModelManager()->GetNameByModel("cube.obj");
 
 	// よく使うマテリアル
 	const MaterialParam mirror = { {0.95f,0.95f,0.95f,1.0f}, 1.0f, 0.02f, 1.0f };
@@ -143,13 +144,13 @@ LightingDemoScene::LightingDemoScene() {
 	}
 
 	// 中ポリゴン氷
-	auto* iceMiddleModel = modelManager_->GetNameByModel("ice_middlePolygon.gltf");
+	auto* iceMiddleModel = GetModelManager()->GetNameByModel("ice_middlePolygon.gltf");
 	iceMiddleModel->SetDefaultIsEnableLight(true);
 	iceMiddleModel->SetDefaultColor({ 1.0f,1.0f,1.0f,0.9f });
 	iceMiddleModel->SetDefaultIOR(1.309f);
 
 	// 氷のデモ
-	gameObjectManager_->AddObject<IceDemo>("IceD", iceMiddleModel);
+	GetGameObjectManager()->AddObject<IceDemo>("IceD", iceMiddleModel);
 
 	cameraX_ = GetRoomX(currentRoom_);
 }
@@ -158,7 +159,7 @@ LightingDemoScene::Room& LightingDemoScene::AddRoom(const std::string& modelName
 	auto room = std::make_unique<Room>();
 	room->name = name;
 	room->description = description;
-	room->model = modelManager_->GetNameByModel(modelName);
+	room->model = GetModelManager()->GetNameByModel(modelName);
 	room->world.Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{GetRoomX(rooms_.size()),0.0f,0.0f} });
 
 	// 映り込みが分かりやすいよう、まず全体を粗い非金属にする
@@ -257,19 +258,19 @@ void LightingDemoScene::Update() {
 	const size_t roomCount = rooms_.size();
 
 	// A,Dで隣の部屋へ移動する。端まで行ったら反対側へ戻る
-	if (inputCommand_->IsCommandActive("LightingDemoPrev")) {
+	if (GetInputCommand()->IsCommandActive("LightingDemoPrev")) {
 		currentRoom_ = (currentRoom_ + roomCount - 1) % roomCount;
 	}
-	if (inputCommand_->IsCommandActive("LightingDemoNext")) {
+	if (GetInputCommand()->IsCommandActive("LightingDemoNext")) {
 		currentRoom_ = (currentRoom_ + 1) % roomCount;
 	}
 
 	// W,Sで拡大、縮小
 	const float kZoomSpeed = 1.2f;
-	if (inputCommand_->IsCommandActive("LightingDemoZoomIn")) {
+	if (GetInputCommand()->IsCommandActive("LightingDemoZoomIn")) {
 		targetCameraDistance_ *= std::exp(-kZoomSpeed * deltaTime);
 	}
-	if (inputCommand_->IsCommandActive("LightingDemoZoomOut")) {
+	if (GetInputCommand()->IsCommandActive("LightingDemoZoomOut")) {
 		targetCameraDistance_ *= std::exp(kZoomSpeed * deltaTime);
 	}
 	targetCameraDistance_ = std::clamp(targetCameraDistance_, kMinCameraDistance_, kMaxCameraDistance_);
@@ -283,7 +284,7 @@ void LightingDemoScene::Update() {
 	mainCamera_->Update();
 
 	// 平行光源
-	auto* light = renderQueue_->GetLightManager();
+	auto* light = GetRenderQueue()->GetLightManager();
 	Vector3 dir = lightDir_;
 	dir.Normalize();
 	light->SetDirectionalDirction(dir);
@@ -312,13 +313,13 @@ void LightingDemoScene::DebugUpdate() {
 void LightingDemoScene::Draw() {
 
 	// 描画に使用するカメラを設定
-	renderQueue_->SetCamera(mainCamera_.get());
+	GetRenderQueue()->SetCamera(mainCamera_.get());
 
 	// 部屋同士の映り込みも見えるよう、全ての部屋をレイトレーシングで描画する
 	for (auto& room : rooms_) {
-		renderQueue_->SubmitRaytracingModel(room->model, room->world);
+		GetRenderQueue()->SubmitRaytracingModel(room->model, room->world);
 		for (auto& object : room->objects) {
-			object->DrawRaytracing(renderQueue_);
+			object->DrawRaytracing(GetRenderQueue());
 		}
 	}
 }

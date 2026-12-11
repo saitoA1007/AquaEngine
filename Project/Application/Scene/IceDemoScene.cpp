@@ -116,14 +116,15 @@ namespace {
 
 IceDemoScene::~IceDemoScene() {}
 
-IceDemoScene::IceDemoScene() {
+IceDemoScene::IceDemoScene(const SceneContext& context)
+	: SceneBase(context) {
 
 	// 操作方法を登録
-	inputCommand_->RegisterCommand("MoveLeft", { KeyBinding{ DIK_A },PadStickBinding{ PadSide::kLeft, {-1.0f,0.0f} }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_LEFT } });
-	inputCommand_->RegisterCommand("MoveRight", { KeyBinding{ DIK_D },PadStickBinding{ PadSide::kLeft, {1.0f,0.0f} }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_RIGHT } });
-	inputCommand_->RegisterCommand("MoveForward", { KeyBinding{ DIK_W },PadStickBinding{ PadSide::kLeft, {0.0f,1.0f} }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_UP } });
-	inputCommand_->RegisterCommand("MoveBack", { KeyBinding{ DIK_S },PadStickBinding{ PadSide::kLeft, {0.0f,-1.0f} }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_DOWN } });
-	inputCommand_->RegisterCommand("Reassemble", { KeyBinding{ DIK_R, PressType::kTrigger } });
+	GetInputCommand()->RegisterCommand("MoveLeft", { KeyBinding{ DIK_A },PadStickBinding{ PadSide::kLeft, {-1.0f,0.0f} }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_LEFT } });
+	GetInputCommand()->RegisterCommand("MoveRight", { KeyBinding{ DIK_D },PadStickBinding{ PadSide::kLeft, {1.0f,0.0f} }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_RIGHT } });
+	GetInputCommand()->RegisterCommand("MoveForward", { KeyBinding{ DIK_W },PadStickBinding{ PadSide::kLeft, {0.0f,1.0f} }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_UP } });
+	GetInputCommand()->RegisterCommand("MoveBack", { KeyBinding{ DIK_S },PadStickBinding{ PadSide::kLeft, {0.0f,-1.0f} }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_DOWN } });
+	GetInputCommand()->RegisterCommand("Reassemble", { KeyBinding{ DIK_R, PressType::kTrigger } });
 
 	// メインカメラの初期化
 	mainCamera_ = std::make_unique<Camera>();
@@ -134,23 +135,23 @@ IceDemoScene::IceDemoScene() {
 	for (size_t i = 0; i < orbitCameras_.size(); ++i) {
 		orbitCameras_[i] = GetDefaultOrbitCamera(static_cast<DemoView>(i));
 	}
-	preMousePosition_ = input_->GetMousePosition();
+	preMousePosition_ = GetInput()->GetMousePosition();
 
 	debugParame_.Register("EaseCurve", easeCurve_);
 	debugParame_.Register("MaxTime", maxTime_, 1);
 	debugParame_.Apply();
 
 	// 背景画像を設定
-	uint32_t skyboxGH = textureManager_->GetHandleByName("grasslands_sunset_1k.dds");
-	renderQueue_->SetSkyboxTexture(skyboxGH);
+	uint32_t skyboxGH = GetTextureManager()->GetHandleByName("grasslands_sunset_1k.dds");
+	GetRenderQueue()->SetSkyboxTexture(skyboxGH);
 
 	// 破片のテスト
-	auto* testModel_ = modelManager_->GetNameByModel("test.gltf");
+	auto* testModel_ = GetModelManager()->GetNameByModel("test.gltf");
 	// 破片のデモ
-	fractureDemo_ = gameObjectManager_->AddObject<FructureDemo>("FructureDemo", inputCommand_, testModel_);
+	fractureDemo_ = GetGameObjectManager()->AddObject<FructureDemo>("FructureDemo", GetInputCommand(), testModel_);
 
 	// 当たり判定の球は見えないので、同じ位置に球を描く
-	fractureBall_ = std::make_unique<ModelComponent>(modelManager_->GetNameByModel("sphereShade.obj"));
+	fractureBall_ = std::make_unique<ModelComponent>(GetModelManager()->GetNameByModel("sphereShade.obj"));
 	fractureBall_->materialData_->color = { 1.0f,0.45f,0.2f,1.0f };
 	UpdateFractureBall();
 
@@ -173,9 +174,9 @@ IceDemoScene::IceDemoScene() {
 	BuildMeltSample();
 
 	// 操作説明
-	guidePanel_.textureHandle_ = textureManager_->GetHandleByName("white2x2.png");
+	guidePanel_.textureHandle_ = GetTextureManager()->GetHandleByName("white2x2.png");
 	guidePanel_.color_ = kGuidePanelColor;
-	const Font* font = fontManager_->GetFont("IBMPlexSansJP-Medium");
+	const Font* font = GetFontManager()->GetFont("IBMPlexSansJP-Medium");
 	guideTitle_ = std::make_unique<Text>(font, "", 48);
 	guideTitle_->color_ = kGuideTitleColor;
 	guideBody_ = std::make_unique<Text>(font, "", 512);
@@ -186,7 +187,7 @@ IceDemoScene::IceDemoScene() {
 }
 
 void IceDemoScene::BuildAbsorptionSample() {
-	Model* cubeModel = modelManager_->GetNameByModel("cube.obj");
+	Model* cubeModel = GetModelManager()->GetNameByModel("cube.obj");
 
 	// 奥の壁。ライティングせず一様な白にして、氷を通った光の色だけが分かるようにする
 	{
@@ -212,7 +213,7 @@ void IceDemoScene::BuildAbsorptionSample() {
 }
 
 void IceDemoScene::AddSampleSlab(const Vector3& frontCenter, size_t thicknessIndex, bool legacyRgb) {
-	Model* cubeModel = modelManager_->GetNameByModel("cube.obj");
+	Model* cubeModel = GetModelManager()->GetNameByModel("cube.obj");
 	const float thickness = kSampleThicknesses_[thicknessIndex];
 
 	// 色を付けず、吸収による色だけが見えるようにする。
@@ -272,8 +273,8 @@ Vector3 IceDemoScene::GetSampleCameraPosition() const {
 }
 
 void IceDemoScene::BuildCausticLoadSample() {
-	Model* cubeModel = modelManager_->GetNameByModel("cube.obj");
-	Model* sphereModel = modelManager_->GetNameByModel("sphereShade.obj");
+	Model* cubeModel = GetModelManager()->GetNameByModel("cube.obj");
+	Model* sphereModel = GetModelManager()->GetNameByModel("sphereShade.obj");
 
 	// 光が集まる先の白い床
 	causticFloor_ = std::make_unique<ModelComponent>(cubeModel);
@@ -319,7 +320,7 @@ void IceDemoScene::BuildCausticLoadSample() {
 }
 
 void IceDemoScene::BuildMeltSample() {
-	Model* cubeModel = modelManager_->GetNameByModel("cube.obj");
+	Model* cubeModel = GetModelManager()->GetNameByModel("cube.obj");
 
 	// 溶けて広がる様子が分かるよう、落ち着いた色の床に置く
 	meltFloor_ = std::make_unique<ModelComponent>(cubeModel);
@@ -332,7 +333,7 @@ void IceDemoScene::BuildMeltSample() {
 	// SDFで溶ける氷。角が丸くなる様子が分かる立方体と、細長いつららを用意する
 	for (int i = 0; i < kMeltModelCount; ++i) {
 		const MeltModelInfo& info = kMeltModels[i];
-		Model* iceModel = modelManager_->GetNameByModel(info.modelName);
+		Model* iceModel = GetModelManager()->GetNameByModel(info.modelName);
 		auto ice = std::make_unique<MeltingIceObject>(info.modelName, iceModel, kMeltSdfResolution);
 
 		// モデルの大きさに関係なく決めた高さにそろえ、底面を床の上に置く
@@ -424,7 +425,7 @@ IceDemoScene::OrbitCamera IceDemoScene::GetDefaultOrbitCamera(DemoView view) con
 
 void IceDemoScene::UpdateMouseCamera() {
 	// マウスの移動量。GetMouseDeltaは向きだけに正規化されるため、位置の差から求める
-	const Vector2 mousePosition = input_->GetMousePosition();
+	const Vector2 mousePosition = GetInput()->GetMousePosition();
 	const float dx = mousePosition.x - preMousePosition_.x;
 	const float dy = mousePosition.y - preMousePosition_.y;
 	preMousePosition_ = mousePosition;
@@ -432,12 +433,12 @@ void IceDemoScene::UpdateMouseCamera() {
 	OrbitCamera& orbit = orbitCameras_[static_cast<size_t>(view_)];
 
 	// 0キーで初期位置に戻す
-	if (input_->TriggerKey(DIK_0)) {
+	if (GetInput()->TriggerKey(DIK_0)) {
 		orbit = GetDefaultOrbitCamera(view_);
 		return;
 	}
 
-	if (input_->PushMouse(kMouseMiddle)) {
+	if (GetInput()->PushMouse(kMouseMiddle)) {
 		// 中ドラッグで注視点を画面に沿って動かす。遠いほど大きく動かす
 		const Vector3 right = { std::cos(orbit.yaw), 0.0f, -std::sin(orbit.yaw) };
 		const Vector3 up = {
@@ -447,7 +448,7 @@ void IceDemoScene::UpdateMouseCamera() {
 		const float speed = kMousePanSpeed * orbit.distance;
 		orbit.target -= right * (dx * speed);
 		orbit.target += up * (dy * speed);
-	} else if (input_->PushMouse(kMouseRight)) {
+	} else if (GetInput()->PushMouse(kMouseRight)) {
 		// 右ドラッグで注視点の周りを回る
 		orbit.yaw += dx * kMouseRotateSpeed;
 		orbit.pitch += dy * kMouseRotateSpeed;
@@ -455,7 +456,7 @@ void IceDemoScene::UpdateMouseCamera() {
 	}
 
 	// ホイールで近づく、離れる。距離に比例させて、近くでも遠くでも同じ感覚にする
-	const int32_t wheel = input_->GetWheel();
+	const int32_t wheel = GetInput()->GetWheel();
 	if (wheel != 0) {
 		orbit.distance *= 1.0f - static_cast<float>(wheel) * kWheelZoomSpeed;
 		orbit.distance = std::clamp(orbit.distance, kMinCameraDistance, kMaxCameraDistance);
@@ -469,7 +470,7 @@ void IceDemoScene::ApplyViewCameraAndLight() {
 	mainCamera_->transform_.translate = orbit.target - forward * orbit.distance;
 	mainCamera_->transform_.rotate = { orbit.pitch, orbit.yaw, 0.0f };
 
-	auto* light = renderQueue_->GetLightManager();
+	auto* light = GetRenderQueue()->GetLightManager();
 	switch (view_) {
 	case DemoView::kAbsorption:
 		// 光が板の正面と平行になって影がちらつかないよう、カメラ側から照らす
@@ -514,9 +515,9 @@ void IceDemoScene::Update() {
 		timer_ = 0.0f;
 	}
 
-	if (inputCommand_->IsCommandActive("Decision")) {
-		//isFinished_ = true;
-		//auto* colorGrading = postEffectManager_->GetPostEffect<ColorGrading>("ColorGradingPass");
+	if (GetInputCommand()->IsCommandActive("Decision")) {
+		//Finish();
+		//auto* colorGrading = GetPostEffectManager()->GetPostEffect<ColorGrading>("ColorGradingPass");
 		//colorGrading->SetEnableGrayscale(false);
 	}
 
@@ -558,13 +559,13 @@ void IceDemoScene::Update() {
 
 void IceDemoScene::UpdateKeyboard() {
 	// デモの切り替え
-	if (input_->TriggerKey(DIK_1)) { ChangeView(DemoView::kFracture); }
-	if (input_->TriggerKey(DIK_2)) { ChangeView(DemoView::kAbsorption); }
-	if (input_->TriggerKey(DIK_3)) { ChangeView(DemoView::kCausticLoad); }
-	if (input_->TriggerKey(DIK_4)) { ChangeView(DemoView::kMelt); }
+	if (GetInput()->TriggerKey(DIK_1)) { ChangeView(DemoView::kFracture); }
+	if (GetInput()->TriggerKey(DIK_2)) { ChangeView(DemoView::kAbsorption); }
+	if (GetInput()->TriggerKey(DIK_3)) { ChangeView(DemoView::kCausticLoad); }
+	if (GetInput()->TriggerKey(DIK_4)) { ChangeView(DemoView::kMelt); }
 
 	// 説明の表示
-	if (input_->TriggerKey(DIK_H)) {
+	if (GetInput()->TriggerKey(DIK_H)) {
 		isGuideVisible_ = !isGuideVisible_;
 		BuildGuide();
 	}
@@ -580,7 +581,7 @@ void IceDemoScene::UpdateKeyboard() {
 
 void IceDemoScene::UpdateMeltKeyboard() {
 	// 溶かす／止める
-	if (input_->TriggerKey(DIK_SPACE)) {
+	if (GetInput()->TriggerKey(DIK_SPACE)) {
 		if (meltObject_->IsMelting()) {
 			meltObject_->StopMelt();
 		} else if (meltObject_->IsMelted()) {
@@ -591,18 +592,18 @@ void IceDemoScene::UpdateMeltKeyboard() {
 	}
 
 	// 最初から溶かし直す
-	if (input_->TriggerKey(DIK_R)) { RestartMelt(); }
+	if (GetInput()->TriggerKey(DIK_R)) { RestartMelt(); }
 
 	// 溶ける氷のモデルを切り替える
-	if (input_->TriggerKey(DIK_C)) { ChangeMeltModel((meltModelIndex_ + 1) % kMeltModelCount); }
+	if (GetInput()->TriggerKey(DIK_C)) { ChangeMeltModel((meltModelIndex_ + 1) % kMeltModelCount); }
 
 	// 溶けきったら繰り返すか
-	if (input_->TriggerKey(DIK_L)) { meltLoop_ = !meltLoop_; }
+	if (GetInput()->TriggerKey(DIK_L)) { meltLoop_ = !meltLoop_; }
 
 	// 溶けた割合を手で動かす。動かしたら止めて、その状態をじっくり見られるようにする
 	float amount = meltObject_->GetMeltAmount();
-	if (input_->TriggerKey(DIK_RIGHT)) { amount += kMeltAmountStep; }
-	if (input_->TriggerKey(DIK_LEFT)) { amount -= kMeltAmountStep; }
+	if (GetInput()->TriggerKey(DIK_RIGHT)) { amount += kMeltAmountStep; }
+	if (GetInput()->TriggerKey(DIK_LEFT)) { amount -= kMeltAmountStep; }
 	if (amount != meltObject_->GetMeltAmount()) {
 		meltObject_->StopMelt();
 		meltObject_->SetMeltAmount(amount);
@@ -611,8 +612,8 @@ void IceDemoScene::UpdateMeltKeyboard() {
 
 	// 溶けきるまでの時間
 	float duration = meltDuration_;
-	if (input_->TriggerKey(DIK_UP)) { duration += kMeltDurationStep; }
-	if (input_->TriggerKey(DIK_DOWN)) { duration -= kMeltDurationStep; }
+	if (GetInput()->TriggerKey(DIK_UP)) { duration += kMeltDurationStep; }
+	if (GetInput()->TriggerKey(DIK_DOWN)) { duration -= kMeltDurationStep; }
 	duration = std::clamp(duration, kMinMeltDuration, kMaxMeltDuration);
 	if (duration != meltDuration_) {
 		meltDuration_ = duration;
@@ -625,26 +626,26 @@ void IceDemoScene::UpdateMeltKeyboard() {
 
 void IceDemoScene::UpdateFractureKeyboard() {
 	// 球の移動と元に戻す操作は破片のデモ側で行う
-	if (input_->TriggerKey(DIK_B)) {
+	if (GetInput()->TriggerKey(DIK_B)) {
 		fractureBubble_ = !fractureBubble_;
 		ApplyFractureMaterial();
 	}
-	if (input_->TriggerKey(DIK_F)) {
+	if (GetInput()->TriggerKey(DIK_F)) {
 		fractureSurface_ = !fractureSurface_;
 		ApplyFractureMaterial();
 	}
 }
 
 void IceDemoScene::UpdateAbsorptionKeyboard() {
-	if (input_->TriggerKey(DIK_T)) {
+	if (GetInput()->TriggerKey(DIK_T)) {
 		compareLegacy_ = !compareLegacy_;
 		ApplySampleAbsorptionMode();
 	}
 
 	// 粗さ。全ての板を同じ値にそろえる
 	float roughness = sampleRoughness_.front();
-	if (input_->TriggerKey(DIK_UP)) { roughness += kRoughnessStep; }
-	if (input_->TriggerKey(DIK_DOWN)) { roughness -= kRoughnessStep; }
+	if (GetInput()->TriggerKey(DIK_UP)) { roughness += kRoughnessStep; }
+	if (GetInput()->TriggerKey(DIK_DOWN)) { roughness -= kRoughnessStep; }
 	roughness = std::clamp(roughness, 0.0f, 1.0f);
 	if (roughness != sampleRoughness_.front()) {
 		std::fill(sampleRoughness_.begin(), sampleRoughness_.end(), roughness);
@@ -652,46 +653,46 @@ void IceDemoScene::UpdateAbsorptionKeyboard() {
 	}
 
 	// 吸収の強さ
-	float& strength = postEffectManager_->GetGraph().sceneIceAbsorption.strength;
-	if (input_->TriggerKey(DIK_RIGHT)) { strength += kAbsorptionStep; }
-	if (input_->TriggerKey(DIK_LEFT)) { strength -= kAbsorptionStep; }
+	float& strength = GetPostEffectManager()->GetGraph().sceneIceAbsorption.strength;
+	if (GetInput()->TriggerKey(DIK_RIGHT)) { strength += kAbsorptionStep; }
+	if (GetInput()->TriggerKey(DIK_LEFT)) { strength -= kAbsorptionStep; }
 	strength = std::clamp(strength, 0.0f, kMaxAbsorptionStrength);
 }
 
 void IceDemoScene::UpdateCausticKeyboard() {
 	// 氷の数。左右で1つ、上下で格子の1列ずつ
-	if (input_->TriggerKey(DIK_RIGHT)) { iceCount_ += 1; }
-	if (input_->TriggerKey(DIK_LEFT)) { iceCount_ -= 1; }
-	if (input_->TriggerKey(DIK_UP)) { iceCount_ += kCausticGridSize; }
-	if (input_->TriggerKey(DIK_DOWN)) { iceCount_ -= kCausticGridSize; }
+	if (GetInput()->TriggerKey(DIK_RIGHT)) { iceCount_ += 1; }
+	if (GetInput()->TriggerKey(DIK_LEFT)) { iceCount_ -= 1; }
+	if (GetInput()->TriggerKey(DIK_UP)) { iceCount_ += kCausticGridSize; }
+	if (GetInput()->TriggerKey(DIK_DOWN)) { iceCount_ -= kCausticGridSize; }
 	iceCount_ = std::clamp(iceCount_, 0, kMaxCausticIce);
 
-	if (input_->TriggerKey(DIK_C)) { useSphereIce_ = !useSphereIce_; }
+	if (GetInput()->TriggerKey(DIK_C)) { useSphereIce_ = !useSphereIce_; }
 
-	CausticSettings& caustic = postEffectManager_->GetGraph().sceneCaustic;
-	if (input_->TriggerKey(DIK_E)) { caustic.enabled = !caustic.enabled; }
-	if (input_->TriggerKey(DIK_P)) { caustic.spectral = !caustic.spectral; }
-	if (input_->TriggerKey(DIK_V)) { caustic.debugView = !caustic.debugView; }
+	CausticSettings& caustic = GetPostEffectManager()->GetGraph().sceneCaustic;
+	if (GetInput()->TriggerKey(DIK_E)) { caustic.enabled = !caustic.enabled; }
+	if (GetInput()->TriggerKey(DIK_P)) { caustic.spectral = !caustic.spectral; }
+	if (GetInput()->TriggerKey(DIK_V)) { caustic.debugView = !caustic.debugView; }
 
 	// フォトンの本数は縦横を半分か倍にする
-	if (input_->TriggerKey(DIK_Z)) { caustic.photonResolution /= 2; }
-	if (input_->TriggerKey(DIK_X)) { caustic.photonResolution *= 2; }
+	if (GetInput()->TriggerKey(DIK_Z)) { caustic.photonResolution /= 2; }
+	if (GetInput()->TriggerKey(DIK_X)) { caustic.photonResolution *= 2; }
 	caustic.photonResolution = std::clamp(caustic.photonResolution, kMinPhotonResolution, kMaxPhotonResolution);
 
 	// 光を集める半径
-	if (input_->TriggerKey(DIK_N) && caustic.gatherRadius > 1) { caustic.gatherRadius -= 1; }
-	if (input_->TriggerKey(DIK_M) && caustic.gatherRadius < kMaxGatherRadius) { caustic.gatherRadius += 1; }
+	if (GetInput()->TriggerKey(DIK_N) && caustic.gatherRadius > 1) { caustic.gatherRadius -= 1; }
+	if (GetInput()->TriggerKey(DIK_M) && caustic.gatherRadius < kMaxGatherRadius) { caustic.gatherRadius += 1; }
 
 	// 床の色。候補を順に切り替える
-	if (input_->TriggerKey(DIK_L)) {
+	if (GetInput()->TriggerKey(DIK_L)) {
 		floorColorIndex_ = (floorColorIndex_ + 1) % kFloorColorPresetCount;
 		causticFloor_->materialData_->color = kFloorColorPresets[floorColorIndex_].color;
 	}
 
 	// 床の粗さ
 	float& floorRoughness = causticFloor_->materialData_->roughness;
-	if (input_->TriggerKey(DIK_J)) { floorRoughness -= kFloorRoughnessStep; }
-	if (input_->TriggerKey(DIK_K)) { floorRoughness += kFloorRoughnessStep; }
+	if (GetInput()->TriggerKey(DIK_J)) { floorRoughness -= kFloorRoughnessStep; }
+	if (GetInput()->TriggerKey(DIK_K)) { floorRoughness += kFloorRoughnessStep; }
 	floorRoughness = std::clamp(floorRoughness, 0.0f, 1.0f);
 }
 
@@ -799,11 +800,11 @@ void IceDemoScene::UpdateGuideStatus() {
 	case DemoView::kAbsorption:
 		snprintf(buffer, sizeof(buffer), "右の板：%s　粗さ：%.2f　吸収の強さ：%.2f",
 			compareLegacy_ ? "RGB" : "スペクトル", sampleRoughness_.front(),
-			postEffectManager_->GetGraph().sceneIceAbsorption.strength);
+			GetPostEffectManager()->GetGraph().sceneIceAbsorption.strength);
 		break;
 	case DemoView::kCausticLoad:
 	{
-		const CausticSettings& caustic = postEffectManager_->GetGraph().sceneCaustic;
+		const CausticSettings& caustic = GetPostEffectManager()->GetGraph().sceneCaustic;
 		const float photons = static_cast<float>(caustic.photonResolution) * static_cast<float>(caustic.photonResolution) / 1.0e6f;
 		// ImGuiで自由に色を変えた時は候補の名前が合わないので「調整」と出す
 		const Vector4& floorColor = causticFloor_->materialData_->color;
@@ -945,7 +946,7 @@ void IceDemoScene::DebugUpdate() {
 
 void IceDemoScene::DrawCausticLoadGui() {
 #ifdef USE_IMGUI
-	CausticSettings& caustic = postEffectManager_->GetGraph().sceneCaustic;
+	CausticSettings& caustic = GetPostEffectManager()->GetGraph().sceneCaustic;
 
 	ImGui::Begin("Caustics load");
 
@@ -1064,47 +1065,47 @@ void IceDemoScene::DrawMeltGui() {
 void IceDemoScene::Draw() {
 
 	// 描画に使用するカメラを設定
-	renderQueue_->SetCamera(mainCamera_.get());
+	GetRenderQueue()->SetCamera(mainCamera_.get());
 
 	// 吸収の比較サンプル
 	if (view_ == DemoView::kAbsorption) {
 		for (auto& object : sampleObjects_) {
-			object->DrawRaytracing(renderQueue_);
+			object->DrawRaytracing(GetRenderQueue());
 		}
 	}
 
 	// コースティクスの負荷の計測
 	if (view_ == DemoView::kCausticLoad) {
-		causticFloor_->DrawRaytracing(renderQueue_);
+		causticFloor_->DrawRaytracing(GetRenderQueue());
 		auto& ices = useSphereIce_ ? causticSpheres_ : causticCubes_;
 		const size_t count = (std::min)(static_cast<size_t>(iceCount_), ices.size());
 		for (size_t i = 0; i < count; ++i) {
-			ices[i]->DrawRaytracing(renderQueue_);
+			ices[i]->DrawRaytracing(GetRenderQueue());
 		}
 	}
 
 	// 溶ける氷
 	if (view_ == DemoView::kMelt) {
-		meltFloor_->DrawRaytracing(renderQueue_);
+		meltFloor_->DrawRaytracing(GetRenderQueue());
 		meltObject_->Draw();
 	}
 
 	// 破片のデモで動かす球
 	if (view_ == DemoView::kFracture) {
-		fractureBall_->DrawRaytracing(renderQueue_);
+		fractureBall_->DrawRaytracing(GetRenderQueue());
 	}
 
 	// 操作説明
-	renderQueue_->SubmitSprite(&guidePanel_);
-	renderQueue_->SubmitText(guideTitle_.get());
+	GetRenderQueue()->SubmitSprite(&guidePanel_);
+	GetRenderQueue()->SubmitText(guideTitle_.get());
 	if (isGuideVisible_) {
-		renderQueue_->SubmitText(guideBody_.get());
-		renderQueue_->SubmitText(guideStatus_.get());
+		GetRenderQueue()->SubmitText(guideBody_.get());
+		GetRenderQueue()->SubmitText(guideStatus_.get());
 	}
 
 	// 破片を1つに集約していない
-	//renderQueue_->SubmitModel(noFractureModel_, noFractureWorld_);
+	//GetRenderQueue()->SubmitModel(noFractureModel_, noFractureWorld_);
 
 	// アニメーションモデル
-	//renderQueue_->SubmitRaytracingModel(model_, world_);
+	//GetRenderQueue()->SubmitRaytracingModel(model_, world_);
 }

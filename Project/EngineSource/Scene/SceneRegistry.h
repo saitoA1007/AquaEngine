@@ -5,6 +5,7 @@
 #include <vector>
 #include <type_traits>
 #include "IScene.h"
+#include "SceneContext.h"
 
 namespace GameEngine {
 
@@ -19,13 +20,21 @@ namespace GameEngine {
 		/// <summary>
 		/// シーンを登録する
 		/// </summary>
-		/// <typeparam name="T">ISceneを継承したクラス</typeparam>
+		/// <typeparam name="T">ISceneを継承し、SceneContextを受け取るコンストラクタを持つクラス</typeparam>
 		/// <param name="sceneName"></param>
 		template<typename T>
 		void RegisterScene(const std::string& sceneName) {
 			static_assert(std::is_base_of<IScene, T>::value, "T must derive from IScene");
-			creators_[sceneName] = []() { return std::make_unique<T>(); };
+			static_assert(std::is_constructible<T, const SceneContext&>::value, "T must be constructible from SceneContext");
+			creators_[sceneName] = [this]() { return std::make_unique<T>(context_); };
 			sceneNames_.push_back(sceneName);
+		}
+
+		/// <summary>
+		/// 生成するシーンに渡すエンジン機能を設定する
+		/// </summary>
+		void SetContext(const SceneContext& context) {
+			context_ = context;
 		}
 
 		/// <summary>
@@ -78,6 +87,8 @@ namespace GameEngine {
 		SceneRegistry(const SceneRegistry&) = delete;
 		SceneRegistry& operator=(const SceneRegistry&) = delete;
 
+		// 生成するシーンに渡すエンジン機能
+		SceneContext context_;
 		// シーン生成マップ
 		std::unordered_map<std::string, std::function<std::unique_ptr<IScene>()>> creators_;
 		// シーン名リスト

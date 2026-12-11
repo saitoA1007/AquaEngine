@@ -2,7 +2,7 @@
 #include <array>
 #include <memory>
 #include <vector>
-#include"IScene.h"
+#include "SceneBase.h"
 
 // エンジン機能をインクルード
 #include "Camera.h"
@@ -24,9 +24,9 @@
 
 class FructureDemo;
 
-class IceDemoScene : public GameEngine::IScene {
+class IceDemoScene : public GameEngine::SceneBase {
 public:
-	IceDemoScene();
+	explicit IceDemoScene(const GameEngine::SceneContext& context);
 	~IceDemoScene();
 
 	/// <summary>

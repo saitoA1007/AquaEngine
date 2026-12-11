@@ -2,7 +2,7 @@
 #include <memory>
 #include <string>
 #include <vector>
-#include "IScene.h"
+#include "SceneBase.h"
 
 // エンジン機能をインクルード
 #include "Camera.h"
@@ -16,9 +16,9 @@
 /// <summary>
 /// イティングを確認するためのデモシーン。
 /// </summary>
-class LightingDemoScene : public GameEngine::IScene {
+class LightingDemoScene : public GameEngine::SceneBase {
 public:
-	LightingDemoScene();
+	explicit LightingDemoScene(const GameEngine::SceneContext& context);
 	~LightingDemoScene() = default;
 
 	void Initialize() override;
