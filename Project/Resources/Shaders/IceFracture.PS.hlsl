@@ -39,7 +39,21 @@ struct IceMaterial
     float bubbleJitter;
     
     float bubbleHighlight;
-    float3 padding1;
+    float rimIntensity;
+    float rimPower;
+    uint legacyRgbAbsorption;
+
+    float4 rimColor;
+
+    float meltAmount; // 溶けた割合
+    float meltTime;
+    float meltFlowScale;
+    float meltFlowSpeed;
+
+    float meltFlowStrength;
+    float meltDropScale;
+    float meltDropDensity;
+    float meltWetSpecular;
 };
 ConstantBuffer<IceMaterial> gMaterial : register(b0);
  
@@ -131,18 +145,25 @@ PixelShaderOutput main(VertexShaderOutput input)
         worldNormal = normalize(mul(tangentNormal, tbn));
     }
  
-    // 削り出しの氷らしいディテール法線
-    if (gMaterial.dissolveThreshold > 0.0f)
+    // 削り出しの氷らしいディテール法線。溶けるほど水で丸くなって消えていく
+    float meltSmooth = 1.0f - saturate(gMaterial.meltAmount);
+    if (gMaterial.dissolveThreshold > 0.0f && meltSmooth > 0.001f)
     {
         float mask = FBMNoise(worldPosition * 2.0f, 1);
         if (mask <= gMaterial.dissolveThreshold)
         {
             worldNormal = ChiseledIceNormal(worldNormal, worldPosition,
-                                            gMaterial.chipScale, gMaterial.chipStrength,
-                                            gMaterial.edgeWidth, gMaterial.edgeStrength,
-                                            gMaterial.microScale, gMaterial.microStrength);
+                                            gMaterial.chipScale, gMaterial.chipStrength * meltSmooth,
+                                            gMaterial.edgeWidth, gMaterial.edgeStrength * meltSmooth,
+                                            gMaterial.microScale, gMaterial.microStrength * meltSmooth);
         }
     }
+
+    // 溶けて表面を流れ落ちる水膜と水滴
+    worldNormal = MeltingIceNormal(worldNormal, worldPosition,
+        gMaterial.meltAmount, gMaterial.meltTime,
+        gMaterial.meltFlowScale, gMaterial.meltFlowSpeed, gMaterial.meltFlowStrength,
+        gMaterial.meltDropScale, gMaterial.meltDropDensity);
  
     worldNormal = normalize(worldNormal);
     if (dot(worldNormal, viewDir) < 0.0f)
@@ -228,6 +249,14 @@ PixelShaderOutput main(VertexShaderOutput input)
                                            lightColor, gMaterial.roughness, gMaterial.metallic);
         // 全部足すと氷が濁るので控えめに。見た目に合わせて係数を調整する
         color += directLight * 0.35f;
+
+        // 濡れた表面の鋭いハイライト
+        float wet = saturate(gMaterial.meltAmount) * gMaterial.meltWetSpecular;
+        if (wet > 0.0f)
+        {
+            color += CalcSpecular(worldNormal, lightDir, viewDir,
+                lightColor, float3(1.0f, 1.0f, 1.0f), gMaterial.shininess * 2.0f) * wet;
+        }
     }
  
     // 疑似SSS

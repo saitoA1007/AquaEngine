@@ -8,6 +8,7 @@
 #include "WorldTransforms.h"
 #include "FractureInstance.h"
 #include "FractureStaticMesh.h"
+#include "MeltingIceMesh.h"
 #include "DrawRequest.h"
 #include "Animator.h"
 #include "MyMath.h"
@@ -446,6 +447,21 @@ void RenderQueue::SubmitRaytracingFractureStaticMesh(const FractureStaticMesh& s
     std::memcpy(&data.transform, &matrix, sizeof(float) * 12);
 
     // データを登録
+    raytracingDrawQueueList_.push_back(std::move(data));
+}
+
+void RenderQueue::SubmitRaytracingMeltingIce(const MeltingIceMesh& mesh, WorldTransform& worldTransform) {
+    if (!mesh.HasGeometry()) { return; }
+
+    TLASInstanceData data;
+    data.blas = mesh.GetBLAS();
+    // 氷のヒットグループを使い、影レイでも氷として扱う
+    data.hitGroupIndexOffset = 1;
+    data.instanceMask = mesh.GetInstanceMask();
+    data.instanceID = mesh.GetRefIndex();
+    Matrix4x4 matrix = Matrix4x4::Transpose(worldTransform.GetWorldMatrix());
+    std::memcpy(&data.transform, &matrix, sizeof(float) * 12);
+
     raytracingDrawQueueList_.push_back(std::move(data));
 }
 

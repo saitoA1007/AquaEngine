@@ -262,6 +262,16 @@ struct IceMaterialData
     uint legacyRgbAbsorption; // 1なら吸収を以前のRGBで計算する(比較用)
 
     float4 rimColor;
+
+    float meltAmount; // 溶けた割合
+    float meltTime;
+    float meltFlowScale;
+    float meltFlowSpeed;
+
+    float meltFlowStrength;
+    float meltDropScale;
+    float meltDropDensity;
+    float meltWetSpecular;
 };
 
 // ルート引数

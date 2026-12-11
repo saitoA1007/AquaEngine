@@ -8,6 +8,7 @@
 #include "Application/Demo/FructureDemo.h"
 #include "Application/Demo/Test.h"
 #include "Application/Demo/TestFructure.h"
+#include "Application/CollisionConfig.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -32,10 +33,34 @@ namespace {
 	constexpr float kCausticCameraPitch = 0.7f; // カメラの見下ろす角度
 
 	// 表示するデモの名前。DemoViewの順
-	const char* const kViewNames[] = { "Fracture demo", "Absorption sample", "Caustics load" };
+	const char* const kViewNames[] = { "Fracture demo", "Absorption sample", "Caustics load", "Melting ice" };
 
 	// 操作説明に出すデモの名前。DemoViewの順
-	const char* const kViewTitles[] = { "破壊表現", "吸光（光の吸収）", "コースティクス（集光）" };
+	const char* const kViewTitles[] = { "破壊表現", "吸光（光の吸収）", "コースティクス（集光）", "溶ける氷" };
+
+	// 溶けるデモ
+	constexpr float kMeltIceHeight = 2.5f;      // 氷の高さ
+	constexpr float kMeltFloorHalf = 8.0f;      // 床の半分の大きさ
+	constexpr float kMeltAmountStep = 0.1f;     // 左右キーで溶けた割合を変える量
+	constexpr float kMeltDurationStep = 1.0f;   // 上下キーで溶ける時間を変える量
+	constexpr float kMinMeltDuration = 1.0f;
+	constexpr float kMaxMeltDuration = 60.0f;
+	constexpr float kMeltLoopWait = 1.5f;       // 溶けきってから繰り返すまでの秒数
+	const Vector4 kMeltFloorColor = { 0.35f,0.33f,0.3f,1.0f };
+	constexpr uint32_t kMeltSdfResolution = 48; // SDFの格子の細かさ。一番長い辺を何セルに分けるか
+
+	// 溶ける氷のモデル
+	struct MeltModelInfo {
+		const char* modelName;
+		const char* displayName;
+		float height; // 置く高さ
+		float yaw;    // 角が見えるよう少し回す
+	};
+	const MeltModelInfo kMeltModels[] = {
+		{ "cube.obj",    "立方体", 1.6f, 0.6f },
+		{ "iceFall.obj", "つらら", 2.5f, 0.0f },
+	};
+	constexpr int kMeltModelCount = static_cast<int>(std::size(kMeltModels));
 
 	// 操作説明の配置
 	constexpr float kGuideMargin = 12.0f;      // 画面の端から背景まで
@@ -143,6 +168,9 @@ IceDemoScene::IceDemoScene() {
 
 	// コースティクスの負荷を測るサンプル
 	BuildCausticLoadSample();
+
+	// 氷が溶けるサンプル
+	BuildMeltSample();
 
 	// 操作説明
 	guidePanel_.textureHandle_ = textureManager_->GetHandleByName("white2x2.png");
@@ -290,6 +318,66 @@ void IceDemoScene::BuildCausticLoadSample() {
 	}
 }
 
+void IceDemoScene::BuildMeltSample() {
+	Model* cubeModel = modelManager_->GetNameByModel("cube.obj");
+
+	// 溶けて広がる様子が分かるよう、落ち着いた色の床に置く
+	meltFloor_ = std::make_unique<ModelComponent>(cubeModel);
+	meltFloor_->worldTransform_.Initialize({ {kMeltFloorHalf,0.1f,kMeltFloorHalf},{0.0f,0.0f,0.0f},
+		{kMeltOrigin_.x, kMeltOrigin_.y - 0.1f, kMeltOrigin_.z} });
+	meltFloor_->materialData_->color = kMeltFloorColor;
+	meltFloor_->materialData_->roughness = 0.6f;
+	meltFloor_->Update();
+
+	// SDFで溶ける氷。角が丸くなる様子が分かる立方体と、細長いつららを用意する
+	for (int i = 0; i < kMeltModelCount; ++i) {
+		const MeltModelInfo& info = kMeltModels[i];
+		Model* iceModel = modelManager_->GetNameByModel(info.modelName);
+		auto ice = std::make_unique<MeltingIceObject>(info.modelName, iceModel, kMeltSdfResolution);
+
+		// モデルの大きさに関係なく決めた高さにそろえ、底面を床の上に置く
+		const auto& aabb = iceModel->GetLocalAABB();
+		const float height = (std::max)(aabb.max.y - aabb.min.y, 0.001f);
+		const float scale = info.height / height;
+		const float centerX = (aabb.min.x + aabb.max.x) * 0.5f;
+		const float centerZ = (aabb.min.z + aabb.max.z) * 0.5f;
+		Transform& transform = ice->worldTransform_.transform_;
+		transform.scale = { scale,scale,scale };
+		transform.rotate = { 0.0f,info.yaw,0.0f };
+		transform.translate = {
+			kMeltOrigin_.x - centerX * scale,
+			kMeltOrigin_.y - aabb.min.y * scale,
+			kMeltOrigin_.z - centerZ * scale };
+		ice->Initialize();
+		meltObjects_[i] = std::move(ice);
+	}
+
+	ChangeMeltModel(0);
+}
+
+void IceDemoScene::ChangeMeltModel(int index) {
+	meltModelIndex_ = std::clamp(index, 0, kMeltModelCount - 1);
+	meltObject_ = meltObjects_[meltModelIndex_].get();
+	RestartMelt();
+}
+
+void IceDemoScene::RestartMelt() {
+	meltObject_->ResetMelt();
+	meltObject_->StartMelt(meltDuration_);
+	meltLoopTimer_ = 0.0f;
+}
+
+void IceDemoScene::UpdateMelt() {
+	// 溶けきったら少し待って、最初から溶かし直す
+	if (meltLoop_ && meltObject_->IsMelted()) {
+		meltLoopTimer_ += FpsCounter::GetGameDeltaTime();
+		if (meltLoopTimer_ >= kMeltLoopWait) {
+			RestartMelt();
+		}
+	}
+	meltObject_->Update();
+}
+
 Vector3 IceDemoScene::GetCausticIcePosition(size_t index) const {
 	// 格子の中心に近い順に並べた番号
 	static const std::vector<int> order = [] {
@@ -326,6 +414,9 @@ IceDemoScene::OrbitCamera IceDemoScene::GetDefaultOrbitCamera(DemoView view) con
 		const Vector3 forward = GetOrbitForward(0.0f, kCausticCameraPitch);
 		return { eye + forward * distance, 0.0f, kCausticCameraPitch, distance };
 	}
+	case DemoView::kMelt:
+		// 少し見下ろして、氷の側面を流れる水と上面のハイライトが両方見えるようにする
+		return { { kMeltOrigin_.x, kMeltOrigin_.y + kMeltIceHeight * 0.45f, kMeltOrigin_.z }, 0.0f, 0.3f, 7.0f };
 	default:
 		return { { 0.0f,1.0f,0.0f }, 0.0f, 0.0f, 15.0f };
 	}
@@ -392,6 +483,14 @@ void IceDemoScene::ApplyViewCameraAndLight() {
 			light->SetDirectionalDirction(causticLightDir);
 		}
 		break;
+	case DemoView::kMelt:
+		{
+			// 斜め前から照らし、濡れた表面のハイライトがカメラから見えるようにする
+			Vector3 meltLightDir = { -0.4f,-0.6f,0.7f };
+			meltLightDir.Normalize();
+			light->SetDirectionalDirction(meltLightDir);
+		}
+		break;
 	default:
 		light->SetDirectionalDirction(dir_);
 		break;
@@ -428,6 +527,11 @@ void IceDemoScene::Update() {
 	fractureDemo_->SetInputEnabled(view_ == DemoView::kFracture);
 	UpdateFractureBall();
 
+	// 溶ける氷は表示している間だけ進める
+	if (view_ == DemoView::kMelt) {
+		UpdateMelt();
+	}
+
 	// マウスでカメラを操作する
 	UpdateMouseCamera();
 
@@ -457,6 +561,7 @@ void IceDemoScene::UpdateKeyboard() {
 	if (input_->TriggerKey(DIK_1)) { ChangeView(DemoView::kFracture); }
 	if (input_->TriggerKey(DIK_2)) { ChangeView(DemoView::kAbsorption); }
 	if (input_->TriggerKey(DIK_3)) { ChangeView(DemoView::kCausticLoad); }
+	if (input_->TriggerKey(DIK_4)) { ChangeView(DemoView::kMelt); }
 
 	// 説明の表示
 	if (input_->TriggerKey(DIK_H)) {
@@ -468,7 +573,53 @@ void IceDemoScene::UpdateKeyboard() {
 	case DemoView::kFracture: UpdateFractureKeyboard(); break;
 	case DemoView::kAbsorption: UpdateAbsorptionKeyboard(); break;
 	case DemoView::kCausticLoad: UpdateCausticKeyboard(); break;
+	case DemoView::kMelt: UpdateMeltKeyboard(); break;
 	default: break;
+	}
+}
+
+void IceDemoScene::UpdateMeltKeyboard() {
+	// 溶かす／止める
+	if (input_->TriggerKey(DIK_SPACE)) {
+		if (meltObject_->IsMelting()) {
+			meltObject_->StopMelt();
+		} else if (meltObject_->IsMelted()) {
+			RestartMelt();
+		} else {
+			meltObject_->StartMelt(meltDuration_);
+		}
+	}
+
+	// 最初から溶かし直す
+	if (input_->TriggerKey(DIK_R)) { RestartMelt(); }
+
+	// 溶ける氷のモデルを切り替える
+	if (input_->TriggerKey(DIK_C)) { ChangeMeltModel((meltModelIndex_ + 1) % kMeltModelCount); }
+
+	// 溶けきったら繰り返すか
+	if (input_->TriggerKey(DIK_L)) { meltLoop_ = !meltLoop_; }
+
+	// 溶けた割合を手で動かす。動かしたら止めて、その状態をじっくり見られるようにする
+	float amount = meltObject_->GetMeltAmount();
+	if (input_->TriggerKey(DIK_RIGHT)) { amount += kMeltAmountStep; }
+	if (input_->TriggerKey(DIK_LEFT)) { amount -= kMeltAmountStep; }
+	if (amount != meltObject_->GetMeltAmount()) {
+		meltObject_->StopMelt();
+		meltObject_->SetMeltAmount(amount);
+		meltLoopTimer_ = 0.0f;
+	}
+
+	// 溶けきるまでの時間
+	float duration = meltDuration_;
+	if (input_->TriggerKey(DIK_UP)) { duration += kMeltDurationStep; }
+	if (input_->TriggerKey(DIK_DOWN)) { duration -= kMeltDurationStep; }
+	duration = std::clamp(duration, kMinMeltDuration, kMaxMeltDuration);
+	if (duration != meltDuration_) {
+		meltDuration_ = duration;
+		// 溶けている途中なら新しい速さで続ける
+		if (meltObject_->IsMelting()) {
+			meltObject_->StartMelt(meltDuration_);
+		}
 	}
 }
 
@@ -567,14 +718,14 @@ void IceDemoScene::ApplyFractureMaterial() {
 
 void IceDemoScene::BuildGuide() {
 	const int viewIndex = static_cast<int>(view_);
-	std::string title = "【" + std::to_string(viewIndex + 1) + "／3】" + kViewTitles[viewIndex];
+	std::string title = "【" + std::to_string(viewIndex + 1) + "／" + std::to_string(static_cast<int>(DemoView::kCount)) + "】" + kViewTitles[viewIndex];
 	if (!isGuideVisible_) {
 		title += "　　H：説明を表示";
 	}
 	guideTitle_->SetText(title);
 
 	std::string body =
-		"1 2 3：デモの切り替え　　H：説明を隠す\n"
+		"1 2 3 4：デモの切り替え　　H：説明を隠す\n"
 		"右ドラッグ：カメラを回す　中ドラッグ：カメラを動かす\n"
 		"ホイール：近づく／離れる　0：カメラを元に戻す\n\n";
 	switch (view_) {
@@ -618,6 +769,19 @@ void IceDemoScene::BuildGuide() {
 			"L：床の色を切り替える\n"
 			"J K：床の粗さを下げる／上げる";
 		break;
+	case DemoView::kMelt:
+		body +=
+			"SDF（符号付き距離場）で氷の形を持ち、溶けた形を作り直します。\n"
+			"角から丸くなり、上の方ほど速く溶けて、床の上で小さくなります。\n"
+			"表面には水の筋と水滴が付き、濡れたハイライトが出ます。\n"
+			"\n"
+			"Space：溶かす／止める\n"
+			"R：最初から溶かし直す\n"
+			"C：立方体／つららを切り替える\n"
+			"左右キー：溶けた割合を変える（止めて見る）\n"
+			"上下キー：溶けきるまでの時間を変える\n"
+			"L：溶けきったら繰り返すかを切り替える";
+		break;
 	default:
 		break;
 	}
@@ -654,6 +818,19 @@ void IceDemoScene::UpdateGuideStatus() {
 			caustic.photonResolution, caustic.photonResolution, photons, caustic.gatherRadius,
 			isPresetColor ? kFloorColorPresets[floorColorIndex_].name : "調整", causticFloor_->materialData_->roughness,
 			cpuFrameAverage_, cpuFrameAverage_ > 0.0f ? 1000.0f / cpuFrameAverage_ : 0.0f);
+		break;
+	}
+	case DemoView::kMelt:
+	{
+		const char* state = meltObject_->IsMelted() ? "溶けきった"
+			: meltObject_->IsMelting() ? "溶けている" : "止まっている";
+		snprintf(buffer, sizeof(buffer),
+			"%s　溶けた割合：%.0f％（%s）\n"
+			"溶けきるまで：%.0f秒　繰り返し：%s\n"
+			"三角形：%u　形の作り直し：%.2f ms",
+			kMeltModels[meltModelIndex_].displayName, meltObject_->GetMeltAmount() * 100.0f, state,
+			meltDuration_, OnOff(meltLoop_),
+			meltObject_->GetTriangleCount(), meltObject_->GetExtractMilliseconds());
 		break;
 	}
 	default:
@@ -717,6 +894,9 @@ void IceDemoScene::DebugUpdate() {
 
 	if (view_ == DemoView::kCausticLoad) {
 		DrawCausticLoadGui();
+	}
+	if (view_ == DemoView::kMelt) {
+		DrawMeltGui();
 	}
 	if (view_ != DemoView::kAbsorption) {
 		return;
@@ -810,6 +990,77 @@ void IceDemoScene::DrawCausticLoadGui() {
 #endif
 }
 
+void IceDemoScene::DrawMeltGui() {
+#ifdef USE_IMGUI
+	ImGui::Begin("Ice melt");
+
+	// 溶けた割合。動かしたら止めて、その状態を見られるようにする
+	float amount = meltObject_->GetMeltAmount();
+	if (ImGui::SliderFloat("Melt amount", &amount, 0.0f, 1.0f)) {
+		meltObject_->StopMelt();
+		meltObject_->SetMeltAmount(amount);
+		meltLoopTimer_ = 0.0f;
+	}
+	if (ImGui::SliderFloat("Duration (s)", &meltDuration_, kMinMeltDuration, kMaxMeltDuration) && meltObject_->IsMelting()) {
+		meltObject_->StartMelt(meltDuration_);
+	}
+	ImGui::Checkbox("Loop", &meltLoop_);
+
+	if (ImGui::Button(meltObject_->IsMelting() ? "Stop" : "Melt")) {
+		if (meltObject_->IsMelting()) {
+			meltObject_->StopMelt();
+		} else if (meltObject_->IsMelted()) {
+			RestartMelt();
+		} else {
+			meltObject_->StartMelt(meltDuration_);
+		}
+	}
+	ImGui::SameLine();
+	if (ImGui::Button("Restart")) {
+		RestartMelt();
+	}
+
+	// モデルの切り替え
+	int modelIndex = meltModelIndex_;
+	for (int i = 0; i < kMeltModelCount; ++i) {
+		ImGui::SameLine();
+		ImGui::RadioButton(kMeltModels[i].modelName, &modelIndex, i);
+	}
+	if (modelIndex != meltModelIndex_) {
+		ChangeMeltModel(modelIndex);
+	}
+
+	// SDFの溶け方。変えたら点ごとの溶ける速さを作り直す
+	ImGui::SeparatorText("Shape (SDF)");
+	IceSdfVolume::MeltShape& shape = meltObject_->meltShape_;
+	bool shapeChanged = false;
+	shapeChanged |= ImGui::SliderFloat("Top bias", &shape.topBias, 0.0f, 5.0f);
+	shapeChanged |= ImGui::SliderFloat("Height bias", &shape.heightBias, 0.0f, 5.0f);
+	shapeChanged |= ImGui::SliderFloat("Noise amount", &shape.noiseAmount, 0.0f, 0.9f);
+	shapeChanged |= ImGui::SliderFloat("Noise scale", &shape.noiseScale, 0.05f, 3.0f);
+	shapeChanged |= ImGui::SliderFloat("Round ratio", &shape.roundRatio, 0.0f, 0.4f);
+	shapeChanged |= ImGui::SliderFloat("Round until", &shape.roundUntil, 0.01f, 1.0f);
+	if (shapeChanged) {
+		meltObject_->ApplyMeltShape();
+	}
+	ImGui::Checkbox("Keep on ground", &meltObject_->keepOnGround_);
+	ImGui::Text("SDF cells: %u  bake: %.1f ms", meltObject_->GetSdfCellCount(), meltObject_->GetBakeMilliseconds());
+	ImGui::Text("Triangles: %u  extract: %.2f ms", meltObject_->GetTriangleCount(), meltObject_->GetExtractMilliseconds());
+
+	// 表面の見た目
+	ImGui::SeparatorText("Surface");
+	auto* data = meltObject_->iceMaterial_.GetMaterialData();
+	ImGui::DragFloat("Flow scale", &data->meltFlowScale, 0.01f, 0.01f, 5.0f);
+	ImGui::DragFloat("Flow speed", &data->meltFlowSpeed, 0.01f, 0.0f, 5.0f);
+	ImGui::DragFloat("Flow strength", &data->meltFlowStrength, 0.005f, 0.0f, 1.0f);
+	ImGui::DragFloat("Drop scale", &data->meltDropScale, 0.005f, 0.01f, 1.0f);
+	ImGui::SliderFloat("Drop density", &data->meltDropDensity, 0.0f, 1.0f);
+	ImGui::DragFloat("Wet specular", &data->meltWetSpecular, 0.05f, 0.0f, 10.0f);
+
+	ImGui::End();
+#endif
+}
+
 void IceDemoScene::Draw() {
 
 	// 描画に使用するカメラを設定
@@ -830,6 +1081,12 @@ void IceDemoScene::Draw() {
 		for (size_t i = 0; i < count; ++i) {
 			ices[i]->DrawRaytracing(renderQueue_);
 		}
+	}
+
+	// 溶ける氷
+	if (view_ == DemoView::kMelt) {
+		meltFloor_->DrawRaytracing(renderQueue_);
+		meltObject_->Draw();
 	}
 
 	// 破片のデモで動かす球

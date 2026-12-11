@@ -52,6 +52,16 @@ namespace GameEngine {
 			uint32_t legacyRgbAbsorption; // 1なら吸収を以前のRGBで計算する(比較用)。0ならスペクトル
 
 			Vector4 rimColor; // リムライトの色
+
+			float meltAmount; // 溶けた割合。0で溶けていない、1で溶けきった
+			float meltTime; // 水の流れを動かすための経過時間
+			float meltFlowScale; // 流れ落ちる水の筋の大きさ
+			float meltFlowSpeed; // 水が流れ落ちる速さ
+
+			float meltFlowStrength; // 水の筋による法線の揺らぎの強さ
+			float meltDropScale; // 水滴の大きさ
+			float meltDropDensity; // 水滴の出現確率
+			float meltWetSpecular; // 濡れた表面の鋭いハイライトの強さ
 		};
 
 	public:

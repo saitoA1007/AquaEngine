@@ -15,6 +15,7 @@
 #include "IceMaterial.h"
 #include "Collider.h"
 #include "DestructibleObject.h"
+#include "MeltingIceObject.h"
 #include "ModelComponent.h"
 #include "Text.h"
 #include "Sprite.h"
@@ -67,6 +68,7 @@ private: // 表示するデモの切り替え
 		kFracture,   // 破片のデモ
 		kAbsorption, // 吸収の比較サンプル
 		kCausticLoad,// コースティクスの負荷の計測
+		kMelt,       // 氷が溶ける様子
 
 		kCount
 	};
@@ -175,6 +177,23 @@ private: // シーン機能
 	float fractureEdgeStrength_ = 0.0f;
 	float fractureMicroStrength_ = 0.0f;
 
+	// 溶けるデモの原点。他のデモと重ならないよう離して置く
+	const Vector3 kMeltOrigin_ = { 0.0f, 0.0f, 60.0f };
+	// SDFで溶ける氷。立方体とつららを用意して切り替える
+	std::array<std::unique_ptr<GameEngine::MeltingIceObject>, 2> meltObjects_;
+	// 表示している溶ける氷
+	GameEngine::MeltingIceObject* meltObject_ = nullptr;
+	// 表示している溶ける氷の番号
+	int meltModelIndex_ = 0;
+	// 溶ける氷を置く床
+	std::unique_ptr<GameEngine::ModelComponent> meltFloor_;
+	// 溶け始めから溶けきるまでの秒数
+	float meltDuration_ = 8.0f;
+	// 溶けきったら少し待って最初から繰り返すか
+	bool meltLoop_ = true;
+	// 溶けきってからの待ち時間
+	float meltLoopTimer_ = 0.0f;
+
 private: // 操作説明
 
 	// 説明の背景
@@ -197,6 +216,7 @@ private:
 	void UpdateFractureKeyboard();
 	void UpdateAbsorptionKeyboard();
 	void UpdateCausticKeyboard();
+	void UpdateMeltKeyboard();
 
 	// 表示するデモを切り替える
 	void ChangeView(DemoView view);
@@ -239,6 +259,21 @@ private:
 
 	// 比較用の氷の板を置く。frontCenterは手前の面の中心で、そこからカメラと反対向きへthicknessIndex番目の厚さだけ伸ばす
 	void AddSampleSlab(const Vector3& frontCenter, size_t thicknessIndex, bool legacyRgb);
+
+	// 床と溶ける氷を置く
+	void BuildMeltSample();
+
+	// 溶ける氷を最初の状態に戻して、溶け始める
+	void RestartMelt();
+
+	// 表示する溶ける氷を切り替える
+	void ChangeMeltModel(int index);
+
+	// 溶ける氷の更新。溶けきったら繰り返す
+	void UpdateMelt();
+
+	// 溶けるデモの設定を操作する
+	void DrawMeltGui();
 
 	// 比較サンプルの吸収の計算方法を反映する
 	void ApplySampleAbsorptionMode();

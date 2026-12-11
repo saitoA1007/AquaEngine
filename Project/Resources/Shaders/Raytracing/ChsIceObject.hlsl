@@ -50,8 +50,18 @@ struct IceMaterialData
     float rimIntensity;
     float rimPower;
     float1 padding1;
-    
+
     float4 rimColor;
+
+    float meltAmount; // 溶けた割合
+    float meltTime;
+    float meltFlowScale;
+    float meltFlowSpeed;
+
+    float meltFlowStrength;
+    float meltDropScale;
+    float meltDropDensity;
+    float meltWetSpecular;
 };
 
 static const uint VERTEX_STRIDE = 52;
@@ -191,18 +201,28 @@ void MainIceObjectCHS(inout Payload payload, MyAttribute attrib)
         localNormal = GetNormalFromMap(normalMapColor, vtx.normal, vtx.tangent);
     }
 
-    // 粗い表面
-    if (!lowQuality && material.dissolveThreshold > 0.0f)
+    // 粗い表面。溶けるほど削り跡が水で丸くなって消えていく
+    float meltSmooth = 1.0f - saturate(material.meltAmount);
+    if (!lowQuality && material.dissolveThreshold > 0.0f && meltSmooth > 0.001f)
     {
         float mask = FBMNoise(vtx.position.xyz * 2.0f, 1);
         if (mask <= material.dissolveThreshold)
         {
              // 法線を取得
             localNormal = ChiseledIceNormal(localNormal, vtx.position.xyz,
-                                    material.chipScale, material.chipStrength,
-                                    material.edgeWidth, material.edgeStrength,
-                                    material.microScale, material.microStrength);
+                                    material.chipScale, material.chipStrength * meltSmooth,
+                                    material.edgeWidth, material.edgeStrength * meltSmooth,
+                                    material.microScale, material.microStrength * meltSmooth);
         }
+    }
+
+    // 溶けて表面を流れ落ちる水膜と水滴
+    if (!lowQuality)
+    {
+        localNormal = MeltingIceNormal(localNormal, vtx.position.xyz,
+            material.meltAmount, material.meltTime,
+            material.meltFlowScale, material.meltFlowSpeed, material.meltFlowStrength,
+            material.meltDropScale, material.meltDropDensity);
     }
 
     float3 worldNormal = mul(localNormal, (float3x3) ObjectToWorld4x3());
@@ -244,6 +264,15 @@ void MainIceObjectCHS(inout Payload payload, MyAttribute attrib)
         float3 iceSpecular = CalcSpecular(worldNormal, lightDir, viewDir,
             lightColor, material.specularColor.rgb, material.shininess);
         payload.color += iceSpecular * shadowFactor;
+
+        // 濡れた表面の鋭いハイライト
+        float wet = saturate(material.meltAmount) * material.meltWetSpecular;
+        if (wet > 0.0f)
+        {
+            float3 wetSpecular = CalcSpecular(worldNormal, lightDir, viewDir,
+                lightColor, float3(1.0f, 1.0f, 1.0f), material.shininess * 2.0f);
+            payload.color += wetSpecular * wet * shadowFactor;
+        }
     }
 
     // 視線と法線の内積を取る

@@ -152,18 +152,25 @@ void main(uint3 id : SV_DispatchThreadID)
         localNormal = GetNormalFromMap(normalMapColor, vtx.normal, vtx.tangent);
     }
 
-    // 粗い表面
-    if (material.dissolveThreshold > 0.0f)
+    // 粗い表面。溶けるほど削り跡が水で丸くなって消えていく
+    float meltSmooth = 1.0f - saturate(material.meltAmount);
+    if (material.dissolveThreshold > 0.0f && meltSmooth > 0.001f)
     {
         float mask = FBMNoise(vtx.position.xyz * 2.0f, 1);
         if (mask <= material.dissolveThreshold)
         {
             localNormal = ChiseledIceNormal(localNormal, vtx.position.xyz,
-                material.chipScale, material.chipStrength,
-                material.edgeWidth, material.edgeStrength,
-                material.microScale, material.microStrength);
+                material.chipScale, material.chipStrength * meltSmooth,
+                material.edgeWidth, material.edgeStrength * meltSmooth,
+                material.microScale, material.microStrength * meltSmooth);
         }
     }
+
+    // 溶けて表面を流れ落ちる水膜と水滴
+    localNormal = MeltingIceNormal(localNormal, vtx.position.xyz,
+        material.meltAmount, material.meltTime,
+        material.meltFlowScale, material.meltFlowSpeed, material.meltFlowStrength,
+        material.meltDropScale, material.meltDropDensity);
 
     float3 worldNormal = normalize(mul(objectToWorldRot, localNormal));
     // 裏面の法線を視線側に向け直す
@@ -193,6 +200,15 @@ void main(uint3 id : SV_DispatchThreadID)
         float3 iceSpecular = CalcSpecular(worldNormal, lightDir, viewDir,
             lightColor, material.specularColor.rgb, material.shininess);
         color += iceSpecular * shadowFactor;
+
+        // 濡れた表面の鋭いハイライト
+        float wet = saturate(material.meltAmount) * material.meltWetSpecular;
+        if (wet > 0.0f)
+        {
+            float3 wetSpecular = CalcSpecular(worldNormal, lightDir, viewDir,
+                lightColor, float3(1.0f, 1.0f, 1.0f), material.shininess * 2.0f);
+            color += wetSpecular * wet * shadowFactor;
+        }
     }
 
     // リムライト

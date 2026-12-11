@@ -10,6 +10,7 @@
 #include "Animator.h"
 #include "ParticleBehaviorGPU.h"
 #include "FractureStaticMesh.h"
+#include "MeltingIceMesh.h"
 #include "Debug/PixCapture.h"
 #include "Debug/GpuProfiler.h"
 #include "ScopedTimer.h"
@@ -120,6 +121,8 @@ void GraphicsSubsystem::Initialize() {
     ParticleBehaviorGPU::StaticInitialize(graphicsDevice_->GetCommandList(), psoManager_.get());
     // 破壊オブジェクトの静的なメッシュのBLAS構築用
     FractureStaticMesh::StaticInitialize(graphicsDevice_->GetCommandList());
+    // 溶ける氷のメッシュのBLAS構築用
+    MeltingIceMesh::StaticInitialize(graphicsDevice_->GetCommandList());
 }
 
 void GraphicsSubsystem::InitializePSO() {

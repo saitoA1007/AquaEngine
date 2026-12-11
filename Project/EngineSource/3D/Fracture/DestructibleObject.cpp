@@ -75,6 +75,17 @@ DestructibleObject::DestructibleObject(std::string name, Model* model, uint32_t 
 	debugParameter_->Register("GroundDrag", damageController_.kGroundDrag_, 0, subGroup);
 	debugParameter_->Register("SleepSpeed", damageController_.kSleepSpeed_, 0, subGroup);
 	debugParameter_->Register("MinUpSpeed", damageController_.kDebrisMinUpSpeed_, 0, subGroup);
+	// 溶ける表現
+	subGroup = "Melt";
+	IceMaterial::IceMaterialData* iceData = iceMaterial_.GetMaterialData();
+	debugParameter_->Register("MeltMinScaleXZ", meltMinScaleXZ_, 0, subGroup);
+	debugParameter_->Register("MeltMinScaleY", meltMinScaleY_, 0, subGroup);
+	debugParameter_->Register("FlowScale", iceData->meltFlowScale, 0, subGroup);
+	debugParameter_->Register("FlowSpeed", iceData->meltFlowSpeed, 0, subGroup);
+	debugParameter_->Register("FlowStrength", iceData->meltFlowStrength, 0, subGroup);
+	debugParameter_->Register("DropScale", iceData->meltDropScale, 0, subGroup);
+	debugParameter_->Register("DropDensity", iceData->meltDropDensity, 0, subGroup);
+	debugParameter_->Register("WetSpecular", iceData->meltWetSpecular, 0, subGroup);
 
 	debugParameter_->Apply();
 
@@ -89,17 +100,104 @@ void DestructibleObject::Update() {
 
 	debugParameter_->ApplyIfDirty();
 
+	float deltaTime = FpsCounter::GetGameDeltaTime();
+
+	// 溶ける進行
+	UpdateMelt(deltaTime);
+
 	// 更新
-	worldTransform_.UpdateTransformMatrix();
+	if (meltAmount_ > 0.0f) {
+		// 溶けて縮んだ形をSRTの前に掛ける
+		const Transform& transform = worldTransform_.transform_;
+		Matrix4x4 srt = Math::MakeWorldMatrixFromEulerRotation(transform.translate, transform.rotate, transform.scale);
+		worldTransform_.UpdateWorldMatrix(MakeMeltMatrix() * srt);
+	} else {
+		worldTransform_.UpdateTransformMatrix();
+	}
 	collider_.SetWorldPosition(worldTransform_.GetWorldPosition());
 	collider_.SetSize(colliderSize_);
 
 	// マイクロ破片・凹んだチャンクのラスタライズ描画で使うワールド行列を渡す
 	damageController_.SetWorldMatrix(worldTransform_.GetWorldMatrix());
-	damageController_.Update(FpsCounter::GetGameDeltaTime());
+	damageController_.Update(deltaTime);
+}
+
+void DestructibleObject::StartMelt(float duration) {
+	meltDuration_ = std::max(duration, 0.001f);
+	isMelting_ = meltAmount_ < 1.0f;
+}
+
+void DestructibleObject::ResetMelt() {
+	isMelting_ = false;
+	meltTime_ = 0.0f;
+	SetMeltAmount(0.0f);
+}
+
+void DestructibleObject::SetMeltAmount(float amount) {
+	meltAmount_ = std::clamp(amount, 0.0f, 1.0f);
+
+	IceMaterial::IceMaterialData* iceData = iceMaterial_.GetMaterialData();
+	iceData->meltAmount = meltAmount_;
+	iceData->meltTime = meltTime_;
+
+	// 溶けきったら当たり判定を切り、溶ける前に戻ったら自分で切った分だけ戻す
+	if (meltAmount_ >= 1.0f && !isMeltColliderDisabled_) {
+		// 元から切られていた当たり判定は、戻すときに勝手に入れないようにする
+		isMeltColliderDisabled_ = collider_.IsActive();
+		collider_.SetActive(false);
+	} else if (meltAmount_ < 1.0f && isMeltColliderDisabled_) {
+		collider_.SetActive(true);
+		isMeltColliderDisabled_ = false;
+	}
+}
+
+void DestructibleObject::UpdateMelt(float deltaTime) {
+	if (meltAmount_ <= 0.0f && !isMelting_) {
+		return;
+	}
+
+	// 水の流れは溶けている間ずっと動かす
+	meltTime_ += deltaTime;
+
+	float amount = meltAmount_;
+	if (isMelting_) {
+		amount += deltaTime / meltDuration_;
+		if (amount >= 1.0f) {
+			amount = 1.0f;
+			isMelting_ = false;
+		}
+	}
+	SetMeltAmount(amount);
+}
+
+Matrix4x4 DestructibleObject::MakeMeltMatrix() const {
+	// 氷は表面から少しずつ溶けるので、残りが少なくなるほど縮む速さが上がって見えるようにする
+	float t = meltAmount_ * meltAmount_;
+	float scaleXZ = 1.0f + (meltMinScaleXZ_ - 1.0f) * t;
+	float scaleY = 1.0f + (meltMinScaleY_ - 1.0f) * t;
+	// 高さが0になると行列が潰れて逆行列が取れなくなるので、少しだけ残す
+	scaleY = std::max(scaleY, 0.001f);
+	scaleXZ = std::max(scaleXZ, 0.001f);
+
+	// 地面に接している底面の中心を基準に縮め、浮かないようにする
+	const AABB& aabb = model_->GetLocalAABB();
+	Vector3 pivot = {
+		(aabb.min.x + aabb.max.x) * 0.5f,
+		aabb.min.y,
+		(aabb.min.z + aabb.max.z) * 0.5f,
+	};
+
+	return Matrix4x4::MakeTranslateMatrix(Vector3(-pivot.x, -pivot.y, -pivot.z))
+		* Matrix4x4::MakeScaleMatrix(Vector3(scaleXZ, scaleY, scaleXZ))
+		* Matrix4x4::MakeTranslateMatrix(pivot);
 }
 
 void DestructibleObject::Draw() {
+
+	// 溶けきったら何も描かない
+	if (IsMelted()) {
+		return;
+	}
 
 	FractureBreakState& breakState = damageController_.GetBreakState();
 

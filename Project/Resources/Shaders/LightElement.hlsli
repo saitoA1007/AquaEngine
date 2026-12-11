@@ -319,6 +319,79 @@ float3 ChiseledIceNormal(
     return chiseledN;
 }
 
+// 溶けている氷の表面を流れ落ちる水膜と、表面に付いた水滴の法線を計算
+// meltAmount : 溶けた割合。0なら何もしない
+// time : 水を流すための経過時間
+// flowScale : 流れ落ちる水の筋の大きさ
+// flowSpeed : 水が流れ落ちる速さ
+// flowStrength : 水の筋による法線の揺らぎの強さ
+// dropScale : 水滴の大きさ
+// dropDensity : 水滴の出現確率
+float3 MeltingIceNormal(
+    float3 baseNormal,
+    float3 pos,
+    float meltAmount,
+    float time,
+    float flowScale,
+    float flowSpeed,
+    float flowStrength,
+    float dropScale,
+    float dropDensity
+)
+{
+    if (meltAmount <= 0.001f)
+    {
+        return baseNormal;
+    }
+
+    // 上を向いた面には水が溜まって平らになり、側面ほど水が筋になって流れ落ちる
+    float side = 1.0f - abs(baseNormal.y);
+    float flowWeight = lerp(0.25f, 1.0f, side);
+
+    // 横方向に細かく縦方向に伸ばしたノイズを下へスクロールし、流れ落ちる水の筋を作る
+    float3 p = pos / max(flowScale, 0.001f);
+    float3 flowP = float3(p.x * 4.0f, p.y + time * flowSpeed, p.z * 4.0f);
+    const float e = 0.02f;
+    float h0 = FBMNoise(flowP, 2);
+    float3 grad = float3(
+        FBMNoise(flowP + float3(e, 0.0f, 0.0f), 2) - h0,
+        FBMNoise(flowP + float3(0.0f, e, 0.0f), 2) - h0,
+        FBMNoise(flowP + float3(0.0f, 0.0f, e), 2) - h0) / e;
+    // ノイズ空間の引き伸ばし分を戻す
+    grad *= float3(4.0f, 1.0f, 4.0f);
+    grad -= dot(grad, baseNormal) * baseNormal;
+
+    float3 n = normalize(baseNormal - grad * flowStrength * meltAmount * flowWeight);
+
+    // 水滴。溶けるほど数が増え、ゆっくり下へ滑り落ちる
+    if (dropDensity > 0.0f)
+    {
+        float3 dp = pos / max(dropScale, 0.001f);
+        dp.y += time * flowSpeed * 0.5f;
+
+        const float jitter = 0.9f;
+        float3 cellID;
+        float d1, d2;
+        Voronoi3D(dp, jitter, cellID, d1, d2);
+
+        bool exists = Hash1D(cellID * 1.73f + 3.0f) < dropDensity * meltAmount;
+        float radius = lerp(0.15f, 0.35f, Hash1D(cellID * 2.31f + 1.0f));
+        if (exists && d1 < radius)
+        {
+            // 水滴の中心からのずれで、半球状に盛り上がった法線にする
+            float3 center = cellID + 0.5f + Hash3D(cellID) * 0.5f * jitter;
+            float3 offset = (dp - center) / radius;
+            offset -= dot(offset, baseNormal) * baseNormal;
+            float dome = saturate(length(offset));
+            float3 dropN = normalize(n + offset * (1.5f * dome));
+            // 縁だけ少しなだらかにつなぐ
+            n = normalize(lerp(dropN, n, smoothstep(0.85f, 1.0f, d1 / radius)));
+        }
+    }
+
+    return n;
+}
+
 // 視差遮蔽マッピングを応用した氷内部の気泡表現
 // localRayOrigin : オブジェクト空間でのレイ開始位置
 // localViewDir : オブジェクト空間の視線ベクトル
