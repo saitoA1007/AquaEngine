@@ -1,10 +1,7 @@
 #pragma once
-#include <unordered_map>
-#include "Model.h"
-#include "Animator.h"
-#include "AnimationManager.h"
+#include "Application/Utils/AnimationPlayer.h"
 
-// プレイヤーのアニメーションタイプ
+// ボスのアニメーションタイプ
 enum class BossAnimationType {
 	kMove,   // 移動
 	kRush,   // 突進
@@ -38,23 +35,12 @@ public:
 	void Start();
 
 	// 現在のアニメーションタイプ
-	BossAnimationType GetCurrentType() const { return currentType_; }
+	BossAnimationType GetCurrentType() const { return player_.GetCurrentType(); }
 
 	// 描画で個体の姿勢を参照するためのアニメーターを取得
-	GameEngine::Animator* GetAnimator() { return &animator_; }
+	GameEngine::Animator* GetAnimator() { return player_.GetAnimator(); }
 
 private:
-	// アニメーション再生クラス
-	GameEngine::Animator animator_;
-
-	// アニメーションのデータ
-	std::unordered_map<BossAnimationType, std::map<std::string, AnimationData>> animationData_;
-
-	// 現在のタイプ
-	BossAnimationType currentType_;
-
-	bool isStop_ = false;
-	bool isLoop_ = false;
-	float maxTime_ = 1.0f;
-	float timer_ = 0.0f;
+	// アニメーションの再生
+	AnimationPlayer<BossAnimationType> player_;
 };

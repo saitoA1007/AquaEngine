@@ -3,6 +3,7 @@
 
 #include "ModelLoader.h"
 #include "JsonSerializer.h"
+#include "FatalError.h"
 using namespace GameEngine;
 
 AnimationManager::~AnimationManager() {
@@ -54,7 +55,9 @@ const AnimationData& AnimationManager::GetNameByAnimation(const std::string& nam
 const std::map<std::string, AnimationData>& AnimationManager::GetNameByAnimations(const std::string& name) const {
 	auto getAnimations = animations_.find(name);
 	if (getAnimations == animations_.end()) {
-		assert(0);
+		// Release では assert が消えて end() を参照してしまうので、名前を出して終了する
+		FatalError("アニメーション \"" + name + "\" が見つからないため続行できません。\n"
+			"AnimationsRegister.json に登録されているか確認してください。");
 	}
 
 	// アニメーションデータ達を返す

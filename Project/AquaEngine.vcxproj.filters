@@ -1270,6 +1270,9 @@
     <ClInclude Include="EngineSource\Common\FatalError.h">
       <Filter>EngineSource\Common</Filter>
     </ClInclude>
+    <ClInclude Include="Application\Utils\AnimationPlayer.h">
+      <Filter>Application\Utils</Filter>
+    </ClInclude>
     <ClInclude Include="Application\Utils\IState.h">
       <Filter>Application\Utils</Filter>
     </ClInclude>

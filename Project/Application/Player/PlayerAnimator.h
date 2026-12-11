@@ -1,8 +1,5 @@
 #pragma once
-#include <unordered_map>
-#include "Model.h"
-#include "Animator.h"
-#include "AnimationManager.h"
+#include "Application/Utils/AnimationPlayer.h"
 
 // プレイヤーのアニメーションタイプ
 enum class PlayerAnimationType {
@@ -49,10 +46,10 @@ public:
 	void Start();
 
 	// 現在のアニメーションタイプ
-	PlayerAnimationType GetCurrentType() const { return currentType_; }
+	PlayerAnimationType GetCurrentType() const { return player_.GetCurrentType(); }
 
 	// 描画で個体の姿勢を参照するためのアニメーターを取得
-	GameEngine::Animator* GetAnimator() { return &animator_; }
+	GameEngine::Animator* GetAnimator() { return player_.GetAnimator(); }
 
 	// パラメータを登録する
 	void RegisterParameter(GameEngine::DebugParameter* param);
@@ -74,25 +71,9 @@ public:
 	const Vector3& GetScale() const { return scale_; }
 
 private:
-	// 拡縮アニメーションの更新
-	void UpdateScaleAnimation();
 
-private:
-	// アニメーション再生クラス
-	GameEngine::Animator animator_;
-
-	// アニメーションのデータ
-	std::unordered_map<PlayerAnimationType, std::map<std::string, AnimationData>> animationData_;
-
-	// 現在のタイプ
-	PlayerAnimationType currentType_;
-
-	bool isStop_ = false;
-	bool isLoop_ = false;
-	float maxTime_ = 1.0f;
-	float timer_ = 0.0f;
-
-private:
+	// アニメーションの再生
+	AnimationPlayer<PlayerAnimationType> player_;
 
 	// 現在の拡縮アニメーション
 	PlayerScaleAnimationType scaleAnimType_ = PlayerScaleAnimationType::kNone;
@@ -126,4 +107,8 @@ private:
 	float landSquashAmount_ = 0.45f;
 	// 落下攻撃の着地時の拡縮アニメーションの時間
 	float landSquashDuration_ = 0.45f;
+
+private:
+	// 拡縮アニメーションの更新
+	void UpdateScaleAnimation();
 };
