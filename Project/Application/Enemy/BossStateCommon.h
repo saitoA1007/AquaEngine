@@ -4,6 +4,7 @@
 #include "DebugParameter.h"
 #include "BossAnimator.h"
 #include "Application/Utils/IState.h"
+#include "Application/Utils/Health.h"
 
 // ボスの基本的な状態
 enum class BossState {
@@ -31,8 +32,8 @@ struct BossStateCommonData {
 	// 撃破ムービーが終わったか
 	bool isDefeatMovieEnd = false;
 
-	// hp
-	int32_t hp_ = 1;
+	// 体力
+	Health health;
 
 	// 状態の切り替えを管理
 	std::optional<BossState> bossStateRequest = std::nullopt;

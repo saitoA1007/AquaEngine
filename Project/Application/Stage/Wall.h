@@ -35,9 +35,6 @@ public:
 
 private:
 
-	// 最大hp
-	int32_t maxHp_ = 3;
-
 	// 復活するまでの時間
 	float respawnTime_ = 3.0f;
 
@@ -80,9 +77,6 @@ private:
 
 	// タイマー
 	float respawnTimer_ = 0.0f;
-
-	// 現在のhp
-	int32_t currentHp_ = 1;
 
 	// obbの当たり判定
 	GameEngine::OBBCollider collider_;

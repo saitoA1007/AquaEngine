@@ -1,6 +1,7 @@
 #pragma once
 #include <algorithm>
 #include "PlayerActionBase.h"
+#include "Application/Utils/Health.h"
 
 // プレイヤーの状態
 class PlayerStatus : public PlayerActionBase {
@@ -15,35 +16,26 @@ public:
 
 public:
 
-	// ダメージを受ける
-	bool TakeDamage(int32_t damage) {
-		if (isCoolActive_) { return false; }
-		currentHp_ -= damage;
-		isCoolActive_ = true;
-		return true;
-	}
+	// ダメージを受ける。クールタイム中は受けずに false を返す
+	bool TakeDamage(int32_t damage) { return health_.TakeDamage(damage, coolTime_); }
 
 	// 回復する
-	bool Heal(int32_t amount) {
-		if (currentHp_ <= 0 || currentHp_ >= maxHp_) { return false; }
-		currentHp_ = std::min(currentHp_ + amount, maxHp_);
-		return true;
-	}
+	bool Heal(int32_t amount) { return health_.Heal(amount); }
 
 	// 現在Hp
-	int32_t GetCurrentHp()const { return currentHp_; }
+	int32_t GetCurrentHp()const { return health_.GetCurrentHp(); }
 
 	// 最大Hp
-	int32_t GetMaxHp()const { return maxHp_; }
+	int32_t GetMaxHp()const { return health_.GetMaxHp(); }
 
 	// ダメージ後のクールタイム中か
-	bool IsCoolActive() const { return isCoolActive_; }
+	bool IsCoolActive() const { return health_.IsInvincible(); }
 
 	// クールタイム中の点滅で非表示にするか
 	bool IsBlinkHidden() const;
 
 	// 体力をリセット
-	void ResetHp() { currentHp_ = maxHp_; }
+	void ResetHp() { health_.Reset(maxHp_); }
 
 protected:
 	void OnInitialize() override;
@@ -58,12 +50,8 @@ private:
 	float blinkInterval_ = 0.08f;
 
 private:
-	// クール状態
-	bool isCoolActive_ = false;
-
-	int32_t currentHp_ = 1;
-
-	float timer_ = 0.0f;
+	// 体力とダメージ後のクールタイム
+	Health health_;
 };
 
 // プレイヤーが常に受ける物理

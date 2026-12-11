@@ -25,26 +25,17 @@ namespace {
 //=====================================================
 
 void PlayerStatus::OnInitialize() {
-	currentHp_ = maxHp_;
+	ResetHp();
 }
 
 void PlayerStatus::Reset() {
+	// 体力を全快にし、クールタイムを解除
 	ResetHp();
-
-	// クールタイムを解除
-	isCoolActive_ = false;
-	timer_ = 0.0f;
 }
 
 void PlayerStatus::Update() {
-	if (!isCoolActive_) { return; }
-
-	timer_ += FpsCounter::GetGameDeltaTime() / coolTime_;
-
-	if (timer_ >= 1.0f) {
-		timer_ = 0.0f;
-		isCoolActive_ = false;
-	}
+	// クールタイムを進める
+	health_.Update(FpsCounter::GetGameDeltaTime());
 }
 
 void PlayerStatus::RegisterParameter(GameEngine::DebugParameter* param) {
@@ -57,10 +48,10 @@ void PlayerStatus::RegisterParameter(GameEngine::DebugParameter* param) {
 }
 
 bool PlayerStatus::IsBlinkHidden() const {
-	if (!isCoolActive_ || blinkInterval_ <= 0.0f) { return false; }
+	if (!health_.IsInvincible() || blinkInterval_ <= 0.0f) { return false; }
 
 	// クールタイム開始からの経過時間
-	float elapsed = timer_ * coolTime_;
+	float elapsed = coolTime_ - health_.GetInvincibleTimer();
 	return static_cast<int32_t>(elapsed / blinkInterval_) % 2 == 1;
 }
 

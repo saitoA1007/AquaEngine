@@ -80,13 +80,8 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 	// 当たり判定の設定
 	collider_.SetRadius(1.0f);
 	collider_.SetWorldPosition(worldTransform_.transform_.translate);
-	collider_.SetCollisionAttribute(kCollisionAttributePlayer);
-	collider_.SetCollisionMask(~kCollisionAttributePlayer);
-	// データを登録
-	UserData userData;
-	userData.typeID = static_cast<uint32_t>(CollisionTypeID::kPlayer);
-	userData.object = this;
-	collider_.SetUserData(userData);
+	// 陣営、当たる相手、種類、持ち主を設定
+	SetupCollider(collider_, kCollisionAttributePlayer, ~kCollisionAttributePlayer, CollisionTypeID::kPlayer, this);
 	// コールバック登録
 	collider_.SetOnCollisionStayCallback([this](const CollisionResult& result) {
 		this->OnCollisionStay(result);

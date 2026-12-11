@@ -40,7 +40,7 @@ public:
 	// 中に入れるハートを設定
 	void SetHeart(HealingHeart* heart) { heart_ = heart; }
 
-	// ハートを入れられるか(前のハートが残っていないか)
+	// ハートを入れられるか
 	bool CanPutHeart() const;
 
 	// 出現中の氷柱を消して待機状態に戻す
@@ -58,9 +58,6 @@ private:
 
 	// 現在の氷柱の数
 	int32_t& iceFallCurrentNum_;
-
-	// 現在のhp
-	int32_t currentHp_ = 1;
 
 	// 球の当たり判定
 	GameEngine::SphereCollider collider_;

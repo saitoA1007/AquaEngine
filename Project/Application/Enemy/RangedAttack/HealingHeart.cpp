@@ -28,14 +28,10 @@ HealingHeart::HealingHeart(GameEngine::Model* model) : modelComponent_(model) {
 	// モデルは寝た状態なので縦向きに起こす
 	modelComponent_.worldTransform_.transform_.rotate.x = baseRotateX_;
 
-	// 当たり判定(プレイヤーとだけ当たる)
+	// 当たり判定
 	collider_.SetRadius(colliderRadius_);
-	collider_.SetCollisionAttribute(kCollisionAttributeEnemy);
-	collider_.SetCollisionMask(kCollisionAttributePlayer);
-	UserData userData;
-	userData.typeID = static_cast<uint32_t>(CollisionTypeID::kHeart);
-	userData.object = this;
-	collider_.SetUserData(userData);
+	// 陣営、当たる相手、種類、持ち主を設定
+	SetupCollider(collider_, kCollisionAttributeEnemy, kCollisionAttributePlayer, CollisionTypeID::kHeart, this);
 	// 氷柱が壊れるまでは当たり判定を無効
 	collider_.SetActive(false);
 }

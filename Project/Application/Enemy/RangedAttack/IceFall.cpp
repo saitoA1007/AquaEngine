@@ -34,15 +34,10 @@ IceFall::IceFall(GameEngine::Model* model, GameEngine::Model* fractureModel, Vec
 	// 当たり判定
 	collider_.SetWorldPosition(destructibleObject_.worldTransform_.transform_.translate);
 	collider_.SetRadius(colliderRadius_);
-	collider_.SetCollisionAttribute(kCollisionAttributeEnemy);
-	collider_.SetCollisionMask(~kCollisionAttributeEnemy);
+	// 陣営、当たる相手、種類、持ち主を設定
+	SetupCollider(collider_, kCollisionAttributeEnemy, ~kCollisionAttributeEnemy, CollisionTypeID::kIceFall, this);
 	// 出現するまでは当たり判定を無効にしておく
 	collider_.SetActive(false);
-	// データを登録
-	UserData userData;
-	userData.typeID = static_cast<uint32_t>(CollisionTypeID::kIceFall);
-	userData.object = this;
-	collider_.SetUserData(userData);
 	// コールバック関数に登録する
 	collider_.SetOnCollisionStayCallback([this](const CollisionResult& result) {
 		this->OnCollisionEnter(result);

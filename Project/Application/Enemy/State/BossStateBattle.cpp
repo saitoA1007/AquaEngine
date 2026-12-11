@@ -98,7 +98,7 @@ void BossStateBattle::UpdateMoveSound() {
 void BossStateBattle::Update() {
 
 	// hpが0になれば撃破状態に遷移
-	if (stateCommonData_.hp_ <= 0) {
+	if (stateCommonData_.health.IsDead()) {
 		stateCommonData_.bossStateRequest = BossState::kOut;
 	}
 

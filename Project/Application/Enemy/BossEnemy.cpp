@@ -68,13 +68,8 @@ BossEnemy::BossEnemy(GameEngine::Model* model, GameEngine::Model* eggModel, Game
 	// 当たり判定を設定
 	collider_.SetRadius(colliderRadius_);
 	collider_.SetWorldPosition(modelComponent_.worldTransform_.transform_.translate + Vector3(0.0f, colliderOffsetPosY_, 0.0f));
-	collider_.SetCollisionAttribute(kCollisionAttributeEnemy);
-	collider_.SetCollisionMask(~kCollisionAttributeEnemy);
-	// データを登録
-	UserData userData;
-	userData.typeID = static_cast<uint32_t>(CollisionTypeID::kBoss);
-	userData.object = this;
-	collider_.SetUserData(userData);
+	// 陣営、当たる相手、種類、持ち主を設定
+	SetupCollider(collider_, kCollisionAttributeEnemy, ~kCollisionAttributeEnemy, CollisionTypeID::kBoss, this);
 	// コールバック登録
 	collider_.SetOnCollisionEnterCallback([this](const CollisionResult& result) {
 		this->OnCollisionEnter(result);
@@ -96,7 +91,7 @@ void BossEnemy::Initialize() {
 	// アニメーション初期化
 	animator_->Initialize();
 
-	stateCommonData_.hp_ = maxHp_;
+	stateCommonData_.health.Reset(maxHp_);
 
 	stateCommonData_.isBreakEgg = false;
 	stateCommonData_.isDrawEgg = true;
@@ -197,7 +192,7 @@ void BossEnemy::OnCollisionEnter([[maybe_unused]] const GameEngine::CollisionRes
 			// プレイヤーが攻撃状態の時にダメージを受ける
 			if (player->GetCurrentState() == PlayerState::kAttackDown) {
 				float damage = player->GetDamage();
-				stateCommonData_.hp_ -= static_cast<int32_t>(damage);
+				stateCommonData_.health.TakeDamage(static_cast<int32_t>(damage));
 				// ヒット時の演出
 				player->StartHitEffect(stateCommonData_.worldTransform->transform_.translate + Vector3(0.0f,10.0f,0.0f));
 				// 戦闘中にダメージを受けた音

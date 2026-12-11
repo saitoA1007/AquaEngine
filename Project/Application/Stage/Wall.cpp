@@ -20,7 +20,6 @@ Wall::Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, GameEngin
 	int index = 0;
 	parame_->Register("ModelScale", destructObject_.worldTransform_.transform_.scale, index++, subGroup);
 	parame_->Register("ColliderSize", colliderSize_, index++, subGroup);
-	parame_->Register("MaxHp", maxHp_, index++, subGroup);
 	parame_->Register("RespawnTime", respawnTime_, index++, subGroup);
 	parame_->Register("ReassembleDestroyedRatio", reassembleDestroyedRatio_, index++, subGroup);
 	parame_->Register("FloorPosY", floorPosY_, index++, subGroup);
@@ -37,13 +36,8 @@ Wall::Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, GameEngin
 	collider_.SetWorldPosition(destructObject_.worldTransform_.transform_.translate);
 	collider_.SetSize(colliderSize_);
 	collider_.UpdateOrientationsFromRotate(destructObject_.worldTransform_.transform_.rotate);
-	collider_.SetCollisionAttribute(kCollisionAttributeTerrain);
-	collider_.SetCollisionMask(~kCollisionAttributeTerrain);
-	// データを登録
-	UserData userData;
-	userData.typeID = static_cast<uint32_t>(CollisionTypeID::kWall);
-	userData.object = this;
-	collider_.SetUserData(userData);
+	// 陣営、当たる相手、種類、持ち主を設定
+	SetupCollider(collider_, kCollisionAttributeTerrain, ~kCollisionAttributeTerrain, CollisionTypeID::kWall, this);
 	// コールバック関数に登録する
 	collider_.SetOnCollisionStayCallback([this](const CollisionResult& result) {
 		this->OnCollisionEnter(result);
@@ -106,7 +100,6 @@ void Wall::Update() {
 		isBreakIce_ = false;
 		respawnTimer_ = 0.0f;
 		//destructObject_.worldTransform_.transform_.scale.z = 1.5f;
-		currentHp_ = maxHp_;
 
 		// 破片を元に戻す
 		destructObject_.Reassemble();
@@ -143,7 +136,7 @@ void Wall::OnCollisionEnter([[maybe_unused]] const GameEngine::CollisionResult& 
 		boss = result.userData.As<BossEnemy>();
 	}
 
-	// Hpを削る
+	// 攻撃を受けた位置から壁を壊す
 	if (player != nullptr) {
 
 		// 突進攻撃で壁にヒットした瞬間のみ
@@ -151,14 +144,6 @@ void Wall::OnCollisionEnter([[maybe_unused]] const GameEngine::CollisionResult& 
 			player->SetIsHitWall(false);
 			// 衝突した瞬間の速さの割合を取得
 			float ratio = player->GetWallHitSpeedRatio();
-
-			if (ratio <= 0.3f) {
-				currentHp_ -= 1;
-			} else if (ratio <= 0.7f) {
-				currentHp_ -= 2;
-			} else {
-				currentHp_ -= 3;
-			}
 
 			// 攻撃を受けた位置に破片を飛び散らせる
 			destructObject_.OnCollisionEnter(result);
@@ -177,9 +162,6 @@ void Wall::OnCollisionEnter([[maybe_unused]] const GameEngine::CollisionResult& 
 
 		// ボスが突進状態であれば
 		if (battleState == BossBattleState::kRushAttack) {
-			// ボスの場合、固定ダメージ
-			currentHp_ -= 2;
-
 			// 攻撃を受けた位置に破片を飛び散らせる
 			destructObject_.OnCollisionEnter(result);
 		}

@@ -41,7 +41,7 @@ public:
 	GameEngine::WorldTransform& GetWorldTransform() { return modelComponent_.worldTransform_; }
 
 	// 現在のHpを取得
-	int32_t GetCurrentHp() const { return stateCommonData_.hp_; }
+	int32_t GetCurrentHp() const { return stateCommonData_.health.GetCurrentHp(); }
 
 	// 最大Hpを取得
 	int32_t GetMaxHp() const { return maxHp_; }
