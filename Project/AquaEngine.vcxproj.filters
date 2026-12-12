@@ -1,5 +1,14 @@
 ﻿<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="Engine\Effects">
+      <UniqueIdentifier>{08c42513-3a2c-4f87-813a-6d9db0df5d76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Effects\ParticleSystem">
+      <UniqueIdentifier>{50d2ed79-aa1a-4306-a11b-8fdf69fa0436}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Objects">
+      <UniqueIdentifier>{c58141bc-aa46-4b52-b4d9-979c3699e59f}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Engine\Graphics\ImGui">
       <UniqueIdentifier>{f290c163-f4d4-4718-bef1-f05c287aa214}</UniqueIdentifier>
     </Filter>
@@ -99,9 +108,6 @@
     <Filter Include="Engine\3D\Camera">
       <UniqueIdentifier>{7c986285-eab1-4002-a60b-14e1cc257985}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\3D\Effects">
-      <UniqueIdentifier>{12ddb10a-7758-4e17-aadb-0574e9676c33}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\3D\Melt">
       <UniqueIdentifier>{a5126958-c3b3-4b75-8800-60578e1a6d65}</UniqueIdentifier>
     </Filter>
@@ -117,9 +123,6 @@
     <Filter Include="Engine\3D\Model">
       <UniqueIdentifier>{ddfb5eeb-1d66-485e-8cdf-fb3feee15194}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\3D\ParticleSystem">
-      <UniqueIdentifier>{53274fd5-24a7-4166-878e-ca0365052c52}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\3D\Transform">
       <UniqueIdentifier>{2e997ba7-17f0-4677-ad84-9657bc594710}</UniqueIdentifier>
     </Filter>
@@ -131,12 +134,6 @@
     </Filter>
     <Filter Include="Engine\Common">
       <UniqueIdentifier>{0bb6c8d5-3ad4-4dae-a006-df826b2b8f7a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\Core">
-      <UniqueIdentifier>{dab34cef-0088-4082-ad58-d8b2c98a3cfa}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\Core\Objects">
-      <UniqueIdentifier>{5e8e0679-32f7-4505-b7d3-3d3e6e8fb8d3}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Editor">
       <UniqueIdentifier>{87b98001-37be-491d-a504-638ea5f1a6be}</UniqueIdentifier>
@@ -423,20 +420,20 @@
     <ClCompile Include="Engine\Editor\DebugCamera.cpp">
       <Filter>Engine\Editor</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\Effects\EffectAsset.cpp">
-      <Filter>Engine\3D\Effects</Filter>
+    <ClCompile Include="Engine\Effects\EffectAsset.cpp">
+      <Filter>Engine\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\Effects\EffectModule.cpp">
-      <Filter>Engine\3D\Effects</Filter>
+    <ClCompile Include="Engine\Effects\EffectModule.cpp">
+      <Filter>Engine\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\Effects\EffectObject.cpp">
-      <Filter>Engine\3D\Effects</Filter>
+    <ClCompile Include="Engine\Effects\EffectObject.cpp">
+      <Filter>Engine\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\Effects\EffectsManager.cpp">
-      <Filter>Engine\3D\Effects</Filter>
+    <ClCompile Include="Engine\Effects\EffectsManager.cpp">
+      <Filter>Engine\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\Fracture\DestructibleObject.cpp">
-      <Filter>Engine\3D\Fracture</Filter>
+    <ClCompile Include="Engine\Objects\DestructibleObject.cpp">
+      <Filter>Engine\Objects</Filter>
     </ClCompile>
     <ClCompile Include="Engine\3D\Fracture\FractureDamageController.cpp">
       <Filter>Engine\3D\Fracture</Filter>
@@ -450,8 +447,8 @@
     <ClCompile Include="Engine\3D\Melt\MeltingIceMesh.cpp">
       <Filter>Engine\3D\Melt</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\Melt\MeltingIceObject.cpp">
-      <Filter>Engine\3D\Melt</Filter>
+    <ClCompile Include="Engine\Objects\MeltingIceObject.cpp">
+      <Filter>Engine\Objects</Filter>
     </ClCompile>
     <ClCompile Include="Engine\3D\Fracture\FractureStaticMesh.cpp">
       <Filter>Engine\3D\Fracture</Filter>
@@ -483,8 +480,8 @@
     <ClCompile Include="Engine\3D\Model\Model.cpp">
       <Filter>Engine\3D\Model</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\Model\ModelComponent.cpp">
-      <Filter>Engine\3D\Model</Filter>
+    <ClCompile Include="Engine\Objects\ModelComponent.cpp">
+      <Filter>Engine\Objects</Filter>
     </ClCompile>
     <ClCompile Include="Engine\3D\Model\ModelLoader.cpp">
       <Filter>Engine\3D\Model</Filter>
@@ -495,20 +492,20 @@
     <ClCompile Include="Engine\3D\Model\Skeleton.cpp">
       <Filter>Engine\3D\Model</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\ParticleSystem\ModulesControl.cpp">
-      <Filter>Engine\3D\ParticleSystem</Filter>
+    <ClCompile Include="Engine\Effects\ParticleSystem\ModulesControl.cpp">
+      <Filter>Engine\Effects\ParticleSystem</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\ParticleSystem\ParticleBehavior.cpp">
-      <Filter>Engine\3D\ParticleSystem</Filter>
+    <ClCompile Include="Engine\Effects\ParticleSystem\ParticleBehavior.cpp">
+      <Filter>Engine\Effects\ParticleSystem</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\ParticleSystem\ParticleBehaviorGPU.cpp">
-      <Filter>Engine\3D\ParticleSystem</Filter>
+    <ClCompile Include="Engine\Effects\ParticleSystem\ParticleBehaviorGPU.cpp">
+      <Filter>Engine\Effects\ParticleSystem</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\ParticleSystem\ParticleEmitModules.cpp">
-      <Filter>Engine\3D\ParticleSystem</Filter>
+    <ClCompile Include="Engine\Effects\ParticleSystem\ParticleEmitModules.cpp">
+      <Filter>Engine\Effects\ParticleSystem</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\ParticleSystem\ParticleUpdateModules.cpp">
-      <Filter>Engine\3D\ParticleSystem</Filter>
+    <ClCompile Include="Engine\Effects\ParticleSystem\ParticleUpdateModules.cpp">
+      <Filter>Engine\Effects\ParticleSystem</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Graphics\Debug\DebugRenderer.cpp">
       <Filter>Engine\Graphics\Debug</Filter>
@@ -558,17 +555,17 @@
     <ClCompile Include="Engine\Window\WindowsApp.cpp">
       <Filter>Engine\Window</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\Objects\GameObjectManager.cpp">
-      <Filter>Engine\Core\Objects</Filter>
+    <ClCompile Include="Engine\Objects\GameObjectManager.cpp">
+      <Filter>Engine\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\Objects\GameObject.cpp">
-      <Filter>Engine\Core\Objects</Filter>
+    <ClCompile Include="Engine\Objects\GameObject.cpp">
+      <Filter>Engine\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\Objects\StaticGameObject.cpp">
-      <Filter>Engine\Core\Objects</Filter>
+    <ClCompile Include="Engine\Objects\StaticGameObject.cpp">
+      <Filter>Engine\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\Objects\StaticGameObjectManager.cpp">
-      <Filter>Engine\Core\Objects</Filter>
+    <ClCompile Include="Engine\Objects\StaticGameObjectManager.cpp">
+      <Filter>Engine\Objects</Filter>
     </ClCompile>
     <ClCompile Include="Engine\System\CoreSubsystem.cpp">
       <Filter>Engine\System</Filter>
@@ -1123,20 +1120,20 @@
     <ClInclude Include="Engine\Editor\DebugCamera.h">
       <Filter>Engine\Editor</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\Effects\EffectAsset.h">
-      <Filter>Engine\3D\Effects</Filter>
+    <ClInclude Include="Engine\Effects\EffectAsset.h">
+      <Filter>Engine\Effects</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\Effects\EffectModule.h">
-      <Filter>Engine\3D\Effects</Filter>
+    <ClInclude Include="Engine\Effects\EffectModule.h">
+      <Filter>Engine\Effects</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\Effects\EffectObject.h">
-      <Filter>Engine\3D\Effects</Filter>
+    <ClInclude Include="Engine\Effects\EffectObject.h">
+      <Filter>Engine\Effects</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\Effects\EffectsManager.h">
-      <Filter>Engine\3D\Effects</Filter>
+    <ClInclude Include="Engine\Effects\EffectsManager.h">
+      <Filter>Engine\Effects</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\Fracture\DestructibleObject.h">
-      <Filter>Engine\3D\Fracture</Filter>
+    <ClInclude Include="Engine\Objects\DestructibleObject.h">
+      <Filter>Engine\Objects</Filter>
     </ClInclude>
     <ClInclude Include="Engine\3D\Fracture\FractureBreakState.h">
       <Filter>Engine\3D\Fracture</Filter>
@@ -1156,8 +1153,8 @@
     <ClInclude Include="Engine\3D\Melt\MeltingIceMesh.h">
       <Filter>Engine\3D\Melt</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\Melt\MeltingIceObject.h">
-      <Filter>Engine\3D\Melt</Filter>
+    <ClInclude Include="Engine\Objects\MeltingIceObject.h">
+      <Filter>Engine\Objects</Filter>
     </ClInclude>
     <ClInclude Include="Engine\3D\Fracture\FractureStaticMesh.h">
       <Filter>Engine\3D\Fracture</Filter>
@@ -1189,8 +1186,8 @@
     <ClInclude Include="Engine\3D\Model\Model.h">
       <Filter>Engine\3D\Model</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\Model\ModelComponent.h">
-      <Filter>Engine\3D\Model</Filter>
+    <ClInclude Include="Engine\Objects\ModelComponent.h">
+      <Filter>Engine\Objects</Filter>
     </ClInclude>
     <ClInclude Include="Engine\3D\Model\ModelLoader.h">
       <Filter>Engine\3D\Model</Filter>
@@ -1204,26 +1201,26 @@
     <ClInclude Include="Engine\3D\Model\VertexData.h">
       <Filter>Engine\3D\Model</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\ParticleSystem\ModulesControl.h">
-      <Filter>Engine\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\Effects\ParticleSystem\ModulesControl.h">
+      <Filter>Engine\Effects\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\ParticleSystem\ParticleBehavior.h">
-      <Filter>Engine\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\Effects\ParticleSystem\ParticleBehavior.h">
+      <Filter>Engine\Effects\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\ParticleSystem\ParticleBehaviorGPU.h">
-      <Filter>Engine\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\Effects\ParticleSystem\ParticleBehaviorGPU.h">
+      <Filter>Engine\Effects\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\ParticleSystem\ParticleData.h">
-      <Filter>Engine\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\Effects\ParticleSystem\ParticleData.h">
+      <Filter>Engine\Effects\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\ParticleSystem\ParticleEmitModules.h">
-      <Filter>Engine\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\Effects\ParticleSystem\ParticleEmitModules.h">
+      <Filter>Engine\Effects\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\ParticleSystem\ParticleModules.h">
-      <Filter>Engine\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\Effects\ParticleSystem\ParticleModules.h">
+      <Filter>Engine\Effects\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\ParticleSystem\ParticleUpdateModules.h">
-      <Filter>Engine\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\Effects\ParticleSystem\ParticleUpdateModules.h">
+      <Filter>Engine\Effects\ParticleSystem</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\Debug\DebugRenderer.h">
       <Filter>Engine\Graphics\Debug</Filter>
@@ -1330,20 +1327,20 @@
     <ClInclude Include="Engine\Window\WindowsApp.h">
       <Filter>Engine\Window</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\Objects\GameObjectManager.h">
-      <Filter>Engine\Core\Objects</Filter>
+    <ClInclude Include="Engine\Objects\GameObjectManager.h">
+      <Filter>Engine\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\Objects\IGameObject.h">
-      <Filter>Engine\Core\Objects</Filter>
+    <ClInclude Include="Engine\Objects\IGameObject.h">
+      <Filter>Engine\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\Objects\GameObject.h">
-      <Filter>Engine\Core\Objects</Filter>
+    <ClInclude Include="Engine\Objects\GameObject.h">
+      <Filter>Engine\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\Objects\StaticGameObject.h">
-      <Filter>Engine\Core\Objects</Filter>
+    <ClInclude Include="Engine\Objects\StaticGameObject.h">
+      <Filter>Engine\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\Objects\StaticGameObjectManager.h">
-      <Filter>Engine\Core\Objects</Filter>
+    <ClInclude Include="Engine\Objects\StaticGameObjectManager.h">
+      <Filter>Engine\Objects</Filter>
     </ClInclude>
     <ClInclude Include="Engine\System\CoreSubsystem.h">
       <Filter>Engine\System</Filter>

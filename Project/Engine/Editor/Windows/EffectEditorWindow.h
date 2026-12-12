@@ -4,7 +4,7 @@
 #include <memory>
 #include "IEditorWindow.h"
 #include "ImGuiManager.h"
-#include "Effects/EffectObject.h"
+#include "EffectObject.h"
 #include "Command/EditorCommandHistory.h"
 
 namespace GameEngine {

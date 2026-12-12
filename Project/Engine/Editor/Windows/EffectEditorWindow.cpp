@@ -7,7 +7,7 @@
 #include "ModelManager.h"
 #include "GameParamEditor.h"
 #include "JsonSerializer.h"
-#include "Effects/EffectsManager.h"
+#include "EffectsManager.h"
 
 using namespace GameEngine;
 
