@@ -53,24 +53,28 @@ CATEGORY_INFO = {
         "guide": "guide/scene",
         "main": ["GameEngine::IScene", "GameEngine::SceneRegistry", "ITransitionEffect"],
     },
-    "Core": {
+    "Objects": {
         "group": "user",
-        "summary": "エンジン本体と、ゲームオブジェクトの基底クラス・管理クラスです。",
+        "summary": "ゲームオブジェクトの基底クラス・管理クラスと、モデルなどを持つオブジェクトです。",
         "guide": "guide/game_object",
-        "main": ["GameEngine::IGameObject", "GameEngine::GameObjectManager"],
+        "main": ["GameEngine::IGameObject", "GameEngine::GameObjectManager", "GameEngine::ModelComponent"],
     },
     "3D": {
         "group": "user",
-        "summary": "3D モデル・カメラ・アニメーション・ライト・エフェクトなど、3D の表示に使う機能です。",
+        "summary": "3D モデル・カメラ・アニメーション・ライトなど、3D の表示に使う機能です。",
         "guide": "guide/rendering",
         "main": [
             "GameEngine::Camera",
             "GameEngine::WorldTransform",
-            "GameEngine::ModelComponent",
             "GameEngine::ModelManager",
             "GameEngine::Animator",
             "GameEngine::LightManager",
         ],
+    },
+    "Effects": {
+        "group": "user",
+        "summary": "パーティクルと、それを組み合わせたエフェクトの機能です。",
+        "main": ["GameEngine::EffectsManager", "GameEngine::ParticleBehavior"],
     },
     "2D": {
         "group": "user",
@@ -107,21 +111,39 @@ CATEGORY_INFO = {
         "summary": "ベクトル・行列などの計算に使う型と関数です。",
         "main": ["Vector3", "Matrix4x4", "Transform"],
     },
-    "Editor": {
-        "group": "internal",
-        "summary": "デバッグ用のエディタ(ImGui)です。ゲーム側からは主に DebugParameter を使います。",
+    "Parameter": {
+        "group": "user",
+        "summary": "調整項目を登録して、JSON に保存・読み込みする機能です。ゲーム側からは主に DebugParameter を使います。",
         "guide": "guide/debug_parameter",
         "main": ["GameEngine::DebugParameter"],
     },
+    "System": {
+        "group": "internal",
+        "summary": "エンジンの起動と、各サブシステムの組み立てを行う機能です。",
+    },
+    "Editor": {
+        "group": "internal",
+        "summary": "デバッグ用のエディタ(ImGui)です。Release には含まれません。",
+    },
+    "Renderer": {
+        "group": "internal",
+        "summary": "シーン全体の描画の流れとポストエフェクトです。ゲーム側からは主に RenderQueue を使います。",
+        "guide": "guide/rendering",
+        "main": ["GameEngine::RenderQueue"],
+    },
     "Graphics": {
         "group": "internal",
-        "summary": "DirectX 12 を使った描画の内部実装です。ゲーム側からは主に RenderQueue と TextureManager を使います。",
+        "summary": "DirectX 12 を使った描画の内部実装です。ゲーム側からは主に TextureManager を使います。",
         "guide": "guide/rendering",
-        "main": ["GameEngine::RenderQueue", "GameEngine::TextureManager"],
+        "main": ["GameEngine::TextureManager"],
+    },
+    "Window": {
+        "group": "internal",
+        "summary": "ウィンドウの作成と、ロード中の画面を表示する機能です。",
     },
     "Common": {
         "group": "internal",
-        "summary": "ログ出力や GPU リソース作成など、エンジン全体で使う補助機能です。",
+        "summary": "ログ出力や時間の計測など、エンジン全体で使う補助機能です。",
     },
 }
 

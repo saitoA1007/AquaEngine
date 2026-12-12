@@ -79,7 +79,7 @@ renderQueue_->SubmitModel(terrainModel_, terrainWorld_);           // ラスタ�
 | `SubmitInstancing` | 同じモデルを大量に描画する |
 | `SubmitSprite` / `SubmitText` | 2D の画像・文字 |
 
-すべての関数は [RenderQueue の API](../api/Graphics.rst) を見てください。
+すべての関数は [RenderQueue の API](../api/Renderer.rst) を見てください。
 
 ## 2D の画像（Sprite）
 
