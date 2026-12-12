@@ -8,7 +8,7 @@
 #include "IPostEffect.h"
 #include "PostEffectData.h"
 #include "PostEffectRegistry.h"
-#include "NodeSystem/PostEffectGraph.h"
+#include "PostProcess/PostEffectGraph.h"
 #include "JsonSerializer.h"
 
 namespace GameEngine {

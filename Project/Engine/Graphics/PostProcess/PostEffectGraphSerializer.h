@@ -5,7 +5,7 @@
 #include <unordered_map>
 #include <vector>
 #include "JsonSerializer.h"
-#include "NodeSystem/PostEffectGraph.h"
+#include "PostProcess/PostEffectGraph.h"
 #include "PostEffectRegistry.h"
 
 namespace GameEngine {

@@ -245,7 +245,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\2D\SpriteRenderer.cpp" />
     <ClCompile Include="Engine\2D\Text.cpp" />
     <ClCompile Include="Engine\3D\Camera\Camera.cpp" />
-    <ClCompile Include="Engine\3D\Camera\DebugCamera.cpp" />
+    <ClCompile Include="Engine\Editor\DebugCamera.cpp" />
     <ClCompile Include="Engine\3D\Effects\EffectAsset.cpp" />
     <ClCompile Include="Engine\3D\Effects\EffectModule.cpp" />
     <ClCompile Include="Engine\3D\Effects\EffectObject.cpp" />
@@ -302,11 +302,11 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\System\ResourceSubsystem.cpp" />
     <ClCompile Include="Engine\System\SceneSubsystem.cpp" />
     <ClCompile Include="Engine\Editor\Command\EditorCommand.cpp" />
-    <ClCompile Include="Engine\Editor\DebugParameter.cpp" />
+    <ClCompile Include="Engine\Parameter\DebugParameter.cpp" />
     <ClCompile Include="Engine\Editor\EditorMenu\AddObjectBar.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Engine\Editor\JsonSerializer.cpp" />
+    <ClCompile Include="Engine\Common\JsonSerializer.cpp" />
     <ClCompile Include="Engine\Editor\NodeSystem\MaterialGraph.cpp" />
     <ClCompile Include="Engine\Editor\NodeSystem\MaterialNode.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
@@ -328,7 +328,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Engine\Editor\NodeSystem\PostEffectGraph.cpp">
+    <ClCompile Include="Engine\Renderer\PostProcess\PostEffectGraph.cpp">
       <SubType>
       </SubType>
     </ClCompile>
@@ -417,7 +417,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Engine\Editor\GameParamEditor.cpp" />
+    <ClCompile Include="Engine\Parameter\GameParamEditor.cpp" />
     <ClCompile Include="Engine\Editor\Windows\AssetWindow.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
@@ -438,7 +438,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="Engine\Editor\Windows\SceneWIndow.cpp">
+    <ClCompile Include="Engine\Editor\Windows\SceneWindow.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
@@ -734,7 +734,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\2D\SpriteRenderer.h" />
     <ClInclude Include="Engine\2D\Text.h" />
     <ClInclude Include="Engine\3D\Camera\Camera.h" />
-    <ClInclude Include="Engine\3D\Camera\DebugCamera.h" />
+    <ClInclude Include="Engine\Editor\DebugCamera.h" />
     <ClInclude Include="Engine\3D\Effects\EffectAsset.h" />
     <ClInclude Include="Engine\3D\Effects\EffectModule.h" />
     <ClInclude Include="Engine\3D\Effects\EffectObject.h" />
@@ -794,12 +794,12 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\System\SceneSubsystem.h" />
     <ClInclude Include="Engine\Editor\Command\EditorCommand.h" />
     <ClInclude Include="Engine\Editor\Command\EditorCommandHistory.h" />
-    <ClInclude Include="Engine\Editor\DebugParameter.h" />
+    <ClInclude Include="Engine\Parameter\DebugParameter.h" />
     <ClInclude Include="Engine\Editor\EditorMenu\AddObjectBar.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="Engine\Editor\IEditorCommand.h" />
-    <ClInclude Include="Engine\Editor\JsonSerializer.h" />
+    <ClInclude Include="Engine\Editor\Command\IEditorCommand.h" />
+    <ClInclude Include="Engine\Common\JsonSerializer.h" />
     <ClInclude Include="Engine\Editor\NodeSystem\MaterialGraph.h" />
     <ClInclude Include="Engine\Editor\NodeSystem\MaterialNode.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
@@ -817,7 +817,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="Engine\Editor\NodeSystem\PostEffectGraph.h" />
+    <ClInclude Include="Engine\Renderer\PostProcess\PostEffectGraph.h" />
     <ClInclude Include="Engine\Editor\Windows\EffectEditorWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
@@ -925,7 +925,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="Engine\Editor\GameParamEditor.h" />
+    <ClInclude Include="Engine\Parameter\GameParamEditor.h" />
     <ClInclude Include="Engine\Editor\Windows\AssetWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
@@ -950,7 +950,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="Engine\Editor\Windows\SceneWIndow.h">
+    <ClInclude Include="Engine\Editor\Windows\SceneWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>

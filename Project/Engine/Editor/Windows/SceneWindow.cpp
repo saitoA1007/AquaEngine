@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "SceneWIndow.h"
+#include "SceneWindow.h"
 #include "ImGuiManager.h"
 #include "EditorMenu/AddObjectBar.h"
 #include "DebugCamera.h"

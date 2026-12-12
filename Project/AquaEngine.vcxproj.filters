@@ -1,5 +1,14 @@
 ﻿<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="Engine\Parameter">
+      <UniqueIdentifier>{950a3d8e-5472-4e44-aa54-8ba5dd50d2a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Renderer">
+      <UniqueIdentifier>{e5bd88e3-f000-4ed0-8253-49ce17eacc64}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Renderer\PostProcess">
+      <UniqueIdentifier>{c857a9ae-3526-4132-b6bf-9cc9d4aaf01d}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Engine\System">
       <UniqueIdentifier>{f6a79c16-6286-4e5d-864c-f43b53e3653b}</UniqueIdentifier>
     </Filter>
@@ -426,8 +435,8 @@
     <ClCompile Include="Engine\3D\Camera\Camera.cpp">
       <Filter>Engine\3D\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\Camera\DebugCamera.cpp">
-      <Filter>Engine\3D\Camera</Filter>
+    <ClCompile Include="Engine\Editor\DebugCamera.cpp">
+      <Filter>Engine\Editor</Filter>
     </ClCompile>
     <ClCompile Include="Engine\3D\Effects\EffectAsset.cpp">
       <Filter>Engine\3D\Effects</Filter>
@@ -597,14 +606,14 @@
     <ClCompile Include="Engine\Editor\CurveEditor.cpp">
       <Filter>Engine\Editor</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Editor\DebugParameter.cpp">
-      <Filter>Engine\Editor</Filter>
+    <ClCompile Include="Engine\Parameter\DebugParameter.cpp">
+      <Filter>Engine\Parameter</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Editor\GameParamEditor.cpp">
-      <Filter>Engine\Editor</Filter>
+    <ClCompile Include="Engine\Parameter\GameParamEditor.cpp">
+      <Filter>Engine\Parameter</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Editor\JsonSerializer.cpp">
-      <Filter>Engine\Editor</Filter>
+    <ClCompile Include="Engine\Common\JsonSerializer.cpp">
+      <Filter>Engine\Common</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Editor\Command\EditorCommand.cpp">
       <Filter>Engine\Editor\Command</Filter>
@@ -645,8 +654,8 @@
     <ClCompile Include="Engine\Editor\NodeSystem\NodePinIcon.cpp">
       <Filter>Engine\Editor\NodeSystem</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Editor\NodeSystem\PostEffectGraph.cpp">
-      <Filter>Engine\Editor\NodeSystem</Filter>
+    <ClCompile Include="Engine\Renderer\PostProcess\PostEffectGraph.cpp">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Editor\Windows\AssetWindow.cpp">
       <Filter>Engine\Editor\Windows</Filter>
@@ -675,7 +684,7 @@
     <ClCompile Include="Engine\Editor\Windows\PostEffectWindow.cpp">
       <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Editor\Windows\SceneWIndow.cpp">
+    <ClCompile Include="Engine\Editor\Windows\SceneWindow.cpp">
       <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Graphics\FrameRateController.cpp">
@@ -1126,8 +1135,8 @@
     <ClInclude Include="Engine\3D\Camera\Camera.h">
       <Filter>Engine\3D\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\Camera\DebugCamera.h">
-      <Filter>Engine\3D\Camera</Filter>
+    <ClInclude Include="Engine\Editor\DebugCamera.h">
+      <Filter>Engine\Editor</Filter>
     </ClInclude>
     <ClInclude Include="Engine\3D\Effects\EffectAsset.h">
       <Filter>Engine\3D\Effects</Filter>
@@ -1372,17 +1381,17 @@
     <ClInclude Include="Engine\Editor\CurveEditor.h">
       <Filter>Engine\Editor</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Editor\DebugParameter.h">
-      <Filter>Engine\Editor</Filter>
+    <ClInclude Include="Engine\Parameter\DebugParameter.h">
+      <Filter>Engine\Parameter</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Editor\GameParamEditor.h">
-      <Filter>Engine\Editor</Filter>
+    <ClInclude Include="Engine\Parameter\GameParamEditor.h">
+      <Filter>Engine\Parameter</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Editor\IEditorCommand.h">
-      <Filter>Engine\Editor</Filter>
+    <ClInclude Include="Engine\Editor\Command\IEditorCommand.h">
+      <Filter>Engine\Editor\Command</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Editor\JsonSerializer.h">
-      <Filter>Engine\Editor</Filter>
+    <ClInclude Include="Engine\Common\JsonSerializer.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Editor\Command\EditorCommand.h">
       <Filter>Engine\Editor\Command</Filter>
@@ -1426,8 +1435,8 @@
     <ClInclude Include="Engine\Editor\NodeSystem\NodePinIcon.h">
       <Filter>Engine\Editor\NodeSystem</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Editor\NodeSystem\PostEffectGraph.h">
-      <Filter>Engine\Editor\NodeSystem</Filter>
+    <ClInclude Include="Engine\Renderer\PostProcess\PostEffectGraph.h">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Editor\Windows\AssetWindow.h">
       <Filter>Engine\Editor\Windows</Filter>
@@ -1459,7 +1468,7 @@
     <ClInclude Include="Engine\Editor\Windows\PostEffectWindow.h">
       <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Editor\Windows\SceneWIndow.h">
+    <ClInclude Include="Engine\Editor\Windows\SceneWindow.h">
       <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\FrameRateController.h">

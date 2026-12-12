@@ -17,7 +17,7 @@
 #include "EditorMenu/AddObjectBar.h"
 
 // デバックウィンドウ
-#include "Windows/SceneWIndow.h"
+#include "Windows/SceneWindow.h"
 #include "Windows/AssetWindow.h"
 #include "Windows/ConsoleWindow.h"
 #include "Windows/HierarchyWindow.h"
