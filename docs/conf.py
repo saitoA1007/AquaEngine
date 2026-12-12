@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 DOCS_DIR = Path(__file__).parent.resolve()
-ENGINE_SOURCE_DIR = DOCS_DIR.parent / "Project" / "EngineSource"
+ENGINE_SOURCE_DIR = DOCS_DIR.parent / "Project" / "Engine"
 API_DIR = DOCS_DIR / "api"
 
 # -- プロジェクト情報 ---------------------------------------------------------
@@ -41,7 +41,7 @@ def run_doxygen():
     subprocess.run(["doxygen", "Doxyfile"], cwd=DOCS_DIR, check=True)
 
 
-# EngineSource のフォルダごとの説明(API ページの先頭に表示する)
+# Engine のフォルダごとの説明(API ページの先頭に表示する)
 #   group : "user" はゲーム制作でよく使うもの、"internal" はエンジン内部の実装
 #   guide : 使い方を説明しているガイドページ
 #   main  : よく使うクラス
@@ -183,7 +183,7 @@ def _collect_file_entities(xml_dir):
 
 
 def generate_api_pages():
-    """EngineSource のフォルダごとにAPIページを自動生成する"""
+    """Engine のフォルダごとにAPIページを自動生成する"""
     API_DIR.mkdir(exist_ok=True)
     entities = _collect_file_entities(DOCS_DIR / "_doxygen" / "xml")
 

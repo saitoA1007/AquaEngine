@@ -5,7 +5,7 @@ on:
       - master
     paths:
       - docs/**
-      - Project/EngineSource/**
+      - Project/Engine/**
       - .github/workflows/Docs.yml
   workflow_dispatch:
 

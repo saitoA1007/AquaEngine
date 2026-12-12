@@ -29,7 +29,7 @@ python -m sphinx_autobuild docs docs/_build/html
 ## 公開（GitHub Pages）
 
 `master` ブランチに push すると、`.github/workflows/Docs.yml` がドキュメントをビルドして GitHub Pages に公開します。
-`docs/` か `Project/EngineSource/` が変わったときだけ動きます。
+`docs/` か `Project/Engine/` が変わったときだけ動きます。
 GitHub の Actions タブから「Docs」を選ぶと、手動でも実行できます。
 
 ## 何をどこに書くか
@@ -37,7 +37,7 @@ GitHub の Actions タブから「Docs」を選ぶと、手動でも実行でき
 | 書きたいもの | 書く場所 |
 |---|---|
 | 使い方の説明 | `docs/guide/` の `.md` ファイル。新しいページは `docs/index.rst` の toctree に追加する |
-| クラスや関数の説明 | `EngineSource` のヘッダーに `/// <summary>` 形式のコメントを書く |
+| クラスや関数の説明 | `Engine` のヘッダーに `/// <summary>` 形式のコメントを書く |
 | API のカテゴリの説明文や、よく使うかどうかの分類 | `docs/conf.py` の `CATEGORY_INFO` |
 
 ```{warning}
@@ -45,5 +45,5 @@ GitHub の Actions タブから「Docs」を選ぶと、手動でも実行でき
 ```
 
 ```{note}
-Doxygen はヘッダーをファイル名で区別するため、`EngineSource` の中で同じ名前のヘッダーを作らないでください。
+Doxygen はヘッダーをファイル名で区別するため、`Engine` の中で同じ名前のヘッダーを作らないでください。
 ```

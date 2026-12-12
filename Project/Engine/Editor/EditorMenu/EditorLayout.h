@@ -29,7 +29,7 @@ namespace GameEngine {
 	private:
 
 		// ウィンドウレイアウトが保存してあるファイルパス名
-		inline static const std::filesystem::path kFilePath = "EngineSource/Resources/Json/windowLayout.json";
+		inline static const std::filesystem::path kFilePath = "Engine/Resources/Json/windowLayout.json";
 
 	private:
 

@@ -82,7 +82,7 @@
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Externals\assimp\include;$(ProjectDir)EngineSource\2D;$(ProjectDir)EngineSource\3D;$(ProjectDir)EngineSource\Core;$(ProjectDir)EngineSource\Audio;$(ProjectDir)EngineSource\Collision;$(ProjectDir)EngineSource\Common;$(ProjectDir)EngineSource\Input;$(ProjectDir)EngineSource\Math;$(ProjectDir)EngineSource\Graphics\PSO;$(ProjectDir)EngineSource\3D\Camera;$(ProjectDir)EngineSource\3D\Light;$(ProjectDir)EngineSource\Scene;$(ProjectDir)EngineSource\3D\Model;$(ProjectDir)EngineSource\Graphics\DirectX;$(ProjectDir)EngineSource\Editor;$(ProjectDir)EngineSource\Graphics;$(ProjectDir)EngineSource\Graphics\DirectX\Memory;$(ProjectDir)EngineSource\3D\Transform;$(ProjectDir)EngineSource\3D\Renderer;$(ProjectDir)EngineSource\3D\Material;$(ProjectDir)EngineSource\3D\Animation;$(ProjectDir)EngineSource\Graphics\Core;$(ProjectDir)EngineSource\Graphics\Buffers;$(ProjectDir)EngineSource\Graphics\Resources;$(ProjectDir)EngineSource\Graphics\Texture;$(ProjectDir)EngineSource\Graphics\RenderPass;$(ProjectDir)EngineSource\Core\System;$(ProjectDir)EngineSource\Graphics\PSO\Raytracing;$(ProjectDir)EngineSource\Graphics\PSO\Rasterize;$(ProjectDir)EngineSource\Graphics\PSO\Core;$(ProjectDir)EngineSource\3D\ParticleSystem;$(ProjectDir)EngineSource\3D\Effects;$(ProjectDir)EngineSource\3D\Fracture;$(ProjectDir)EngineSource\3D\Melt;$(ProjectDir)EngineSource\Core\Objects;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Externals\assimp\include;$(ProjectDir)Engine\2D;$(ProjectDir)Engine\3D;$(ProjectDir)Engine\Core;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Common;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\Graphics\PSO;$(ProjectDir)Engine\3D\Camera;$(ProjectDir)Engine\3D\Light;$(ProjectDir)Engine\Scene;$(ProjectDir)Engine\3D\Model;$(ProjectDir)Engine\Graphics\DirectX;$(ProjectDir)Engine\Editor;$(ProjectDir)Engine\Graphics;$(ProjectDir)Engine\Graphics\DirectX\Memory;$(ProjectDir)Engine\3D\Transform;$(ProjectDir)Engine\3D\Renderer;$(ProjectDir)Engine\3D\Material;$(ProjectDir)Engine\3D\Animation;$(ProjectDir)Engine\Graphics\Core;$(ProjectDir)Engine\Graphics\Buffers;$(ProjectDir)Engine\Graphics\Resources;$(ProjectDir)Engine\Graphics\Texture;$(ProjectDir)Engine\Graphics\RenderPass;$(ProjectDir)Engine\Core\System;$(ProjectDir)Engine\Graphics\PSO\Raytracing;$(ProjectDir)Engine\Graphics\PSO\Rasterize;$(ProjectDir)Engine\Graphics\PSO\Core;$(ProjectDir)Engine\3D\ParticleSystem;$(ProjectDir)Engine\3D\Effects;$(ProjectDir)Engine\3D\Fracture;$(ProjectDir)Engine\3D\Melt;$(ProjectDir)Engine\Core\Objects;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <ForcedIncludeFiles>
@@ -116,7 +116,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Externals\assimp\include;$(ProjectDir)EngineSource\2D;$(ProjectDir)EngineSource\3D;$(ProjectDir)EngineSource\Core;$(ProjectDir)EngineSource\Audio;$(ProjectDir)EngineSource\Collision;$(ProjectDir)EngineSource\Common;$(ProjectDir)EngineSource\Input;$(ProjectDir)EngineSource\Math;$(ProjectDir)EngineSource\Graphics\PSO;$(ProjectDir)EngineSource\3D\Camera;$(ProjectDir)EngineSource\3D\Light;$(ProjectDir)EngineSource\Scene;$(ProjectDir)EngineSource\3D\Model;$(ProjectDir)EngineSource\Graphics\DirectX;$(ProjectDir)EngineSource\Editor;$(ProjectDir)EngineSource\Graphics;$(ProjectDir)EngineSource\Graphics\DirectX\Memory;$(ProjectDir)EngineSource\3D\Transform;$(ProjectDir)EngineSource\3D\Renderer;$(ProjectDir)EngineSource\3D\Material;$(ProjectDir)EngineSource\3D\Animation;$(ProjectDir)EngineSource\Graphics\Core;$(ProjectDir)EngineSource\Graphics\Buffers;$(ProjectDir)EngineSource\Graphics\Resources;$(ProjectDir)EngineSource\Graphics\Texture;$(ProjectDir)EngineSource\Graphics\RenderPass;$(ProjectDir)EngineSource\Core\System;$(ProjectDir)EngineSource\Graphics\PSO\Raytracing;$(ProjectDir)EngineSource\Graphics\PSO\Rasterize;$(ProjectDir)EngineSource\Graphics\PSO\Core;$(ProjectDir)EngineSource\3D\ParticleSystem;$(ProjectDir)EngineSource\3D\Effects;$(ProjectDir)EngineSource\3D\Fracture;$(ProjectDir)EngineSource\3D\Melt;$(ProjectDir)EngineSource\Core\Objects;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Externals\assimp\include;$(ProjectDir)Engine\2D;$(ProjectDir)Engine\3D;$(ProjectDir)Engine\Core;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Common;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\Graphics\PSO;$(ProjectDir)Engine\3D\Camera;$(ProjectDir)Engine\3D\Light;$(ProjectDir)Engine\Scene;$(ProjectDir)Engine\3D\Model;$(ProjectDir)Engine\Graphics\DirectX;$(ProjectDir)Engine\Editor;$(ProjectDir)Engine\Graphics;$(ProjectDir)Engine\Graphics\DirectX\Memory;$(ProjectDir)Engine\3D\Transform;$(ProjectDir)Engine\3D\Renderer;$(ProjectDir)Engine\3D\Material;$(ProjectDir)Engine\3D\Animation;$(ProjectDir)Engine\Graphics\Core;$(ProjectDir)Engine\Graphics\Buffers;$(ProjectDir)Engine\Graphics\Resources;$(ProjectDir)Engine\Graphics\Texture;$(ProjectDir)Engine\Graphics\RenderPass;$(ProjectDir)Engine\Core\System;$(ProjectDir)Engine\Graphics\PSO\Raytracing;$(ProjectDir)Engine\Graphics\PSO\Rasterize;$(ProjectDir)Engine\Graphics\PSO\Core;$(ProjectDir)Engine\3D\ParticleSystem;$(ProjectDir)Engine\3D\Effects;$(ProjectDir)Engine\3D\Fracture;$(ProjectDir)Engine\3D\Melt;$(ProjectDir)Engine\Core\Objects;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <ForcedIncludeFiles>
@@ -148,7 +148,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Externals\assimp\include;$(ProjectDir)EngineSource\2D;$(ProjectDir)EngineSource\3D;$(ProjectDir)EngineSource\Core;$(ProjectDir)EngineSource\Audio;$(ProjectDir)EngineSource\Collision;$(ProjectDir)EngineSource\Common;$(ProjectDir)EngineSource\Input;$(ProjectDir)EngineSource\Math;$(ProjectDir)EngineSource\Graphics\PSO;$(ProjectDir)EngineSource\3D\Camera;$(ProjectDir)EngineSource\3D\Light;$(ProjectDir)EngineSource\Scene;$(ProjectDir)EngineSource\3D\Model;$(ProjectDir)EngineSource\Graphics\DirectX;$(ProjectDir)EngineSource\Editor;$(ProjectDir)EngineSource\Graphics;$(ProjectDir)EngineSource\Graphics\DirectX\Memory;$(ProjectDir)EngineSource\3D\Transform;$(ProjectDir)EngineSource\3D\Renderer;$(ProjectDir)EngineSource\3D\Material;$(ProjectDir)EngineSource\3D\Animation;$(ProjectDir)EngineSource\Graphics\Core;$(ProjectDir)EngineSource\Graphics\Buffers;$(ProjectDir)EngineSource\Graphics\Resources;$(ProjectDir)EngineSource\Graphics\Texture;$(ProjectDir)EngineSource\Graphics\RenderPass;$(ProjectDir)EngineSource\Core\System;$(ProjectDir)EngineSource\Graphics\PSO\Raytracing;$(ProjectDir)EngineSource\Graphics\PSO\Rasterize;$(ProjectDir)EngineSource\Graphics\PSO\Core;$(ProjectDir)EngineSource\3D\ParticleSystem;$(ProjectDir)EngineSource\3D\Effects;$(ProjectDir)EngineSource\3D\Fracture;$(ProjectDir)EngineSource\3D\Melt;$(ProjectDir)EngineSource\Core\Objects;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Externals\assimp\include;$(ProjectDir)Engine\2D;$(ProjectDir)Engine\3D;$(ProjectDir)Engine\Core;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Common;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\Graphics\PSO;$(ProjectDir)Engine\3D\Camera;$(ProjectDir)Engine\3D\Light;$(ProjectDir)Engine\Scene;$(ProjectDir)Engine\3D\Model;$(ProjectDir)Engine\Graphics\DirectX;$(ProjectDir)Engine\Editor;$(ProjectDir)Engine\Graphics;$(ProjectDir)Engine\Graphics\DirectX\Memory;$(ProjectDir)Engine\3D\Transform;$(ProjectDir)Engine\3D\Renderer;$(ProjectDir)Engine\3D\Material;$(ProjectDir)Engine\3D\Animation;$(ProjectDir)Engine\Graphics\Core;$(ProjectDir)Engine\Graphics\Buffers;$(ProjectDir)Engine\Graphics\Resources;$(ProjectDir)Engine\Graphics\Texture;$(ProjectDir)Engine\Graphics\RenderPass;$(ProjectDir)Engine\Core\System;$(ProjectDir)Engine\Graphics\PSO\Raytracing;$(ProjectDir)Engine\Graphics\PSO\Rasterize;$(ProjectDir)Engine\Graphics\PSO\Core;$(ProjectDir)Engine\3D\ParticleSystem;$(ProjectDir)Engine\3D\Effects;$(ProjectDir)Engine\3D\Fracture;$(ProjectDir)Engine\3D\Melt;$(ProjectDir)Engine\Core\Objects;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>Disabled</Optimization>
       <WholeProgramOptimization>false</WholeProgramOptimization>
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -238,247 +238,247 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Application\UI\Managers\TitleUIManager.cpp" />
     <ClCompile Include="Application\Utils\TimeController.cpp" />
     <ClCompile Include="Application\Utils\Timer.cpp" />
-    <ClCompile Include="EngineSource\2D\Font.cpp" />
-    <ClCompile Include="EngineSource\2D\FontManager.cpp" />
-    <ClCompile Include="EngineSource\2D\ImGuiManager.cpp" />
-    <ClCompile Include="EngineSource\2D\Sprite.cpp" />
-    <ClCompile Include="EngineSource\2D\SpriteRenderer.cpp" />
-    <ClCompile Include="EngineSource\2D\Text.cpp" />
-    <ClCompile Include="EngineSource\3D\Camera\Camera.cpp" />
-    <ClCompile Include="EngineSource\3D\Camera\DebugCamera.cpp" />
-    <ClCompile Include="EngineSource\3D\Effects\EffectAsset.cpp" />
-    <ClCompile Include="EngineSource\3D\Effects\EffectModule.cpp" />
-    <ClCompile Include="EngineSource\3D\Effects\EffectObject.cpp" />
-    <ClCompile Include="EngineSource\3D\Effects\EffectsManager.cpp" />
-    <ClCompile Include="EngineSource\3D\Fracture\DestructibleObject.cpp" />
-    <ClCompile Include="EngineSource\3D\Light\DirectionalLight.cpp" />
-    <ClCompile Include="EngineSource\3D\Light\LightManager.cpp" />
-    <ClCompile Include="EngineSource\3D\Light\PointLight.cpp" />
-    <ClCompile Include="EngineSource\3D\Light\SpotLight.cpp" />
-    <ClCompile Include="EngineSource\3D\Animation\AnimationManager.cpp" />
-    <ClCompile Include="EngineSource\3D\Animation\Animator.cpp" />
-    <ClCompile Include="EngineSource\3D\Material\IceMaterial.cpp" />
-    <ClCompile Include="EngineSource\3D\Model\ModelComponent.cpp" />
-    <ClCompile Include="EngineSource\3D\Model\Skeleton.cpp" />
-    <ClCompile Include="EngineSource\3D\ParticleSystem\ModulesControl.cpp" />
-    <ClCompile Include="EngineSource\3D\ParticleSystem\ParticleBehavior.cpp" />
-    <ClCompile Include="EngineSource\3D\ParticleSystem\ParticleBehaviorGPU.cpp" />
-    <ClCompile Include="EngineSource\3D\ParticleSystem\ParticleEmitModules.cpp" />
-    <ClCompile Include="EngineSource\3D\ParticleSystem\ParticleUpdateModules.cpp" />
-    <ClCompile Include="EngineSource\3D\Renderer\DebugRenderer.cpp" />
-    <ClCompile Include="EngineSource\3D\Material\Material.cpp" />
-    <ClCompile Include="EngineSource\3D\Model\Mesh.cpp" />
-    <ClCompile Include="EngineSource\3D\Model\Model.cpp" />
-    <ClCompile Include="EngineSource\3D\Model\ModelLoader.cpp" />
-    <ClCompile Include="EngineSource\3D\Model\ModelManager.cpp" />
-    <ClCompile Include="EngineSource\3D\Renderer\ModelRenderer.cpp" />
-    <ClCompile Include="EngineSource\3D\Fracture\FractureInstance.cpp" />
-    <ClCompile Include="EngineSource\3D\Fracture\FractureStaticMesh.cpp" />
-    <ClCompile Include="EngineSource\3D\Melt\IceSdfVolume.cpp" />
-    <ClCompile Include="EngineSource\3D\Melt\MeltingIceMesh.cpp" />
-    <ClCompile Include="EngineSource\3D\Melt\MeltingIceObject.cpp" />
-    <ClCompile Include="EngineSource\3D\Fracture\RuntimeMeshFracturer.cpp" />
-    <ClCompile Include="EngineSource\3D\Fracture\FractureDamageController.cpp" />
-    <ClCompile Include="EngineSource\Common\CreateBufferResource.cpp" />
-    <ClCompile Include="EngineSource\Common\ParallelFor.cpp">
+    <ClCompile Include="Engine\2D\Font.cpp" />
+    <ClCompile Include="Engine\2D\FontManager.cpp" />
+    <ClCompile Include="Engine\2D\ImGuiManager.cpp" />
+    <ClCompile Include="Engine\2D\Sprite.cpp" />
+    <ClCompile Include="Engine\2D\SpriteRenderer.cpp" />
+    <ClCompile Include="Engine\2D\Text.cpp" />
+    <ClCompile Include="Engine\3D\Camera\Camera.cpp" />
+    <ClCompile Include="Engine\3D\Camera\DebugCamera.cpp" />
+    <ClCompile Include="Engine\3D\Effects\EffectAsset.cpp" />
+    <ClCompile Include="Engine\3D\Effects\EffectModule.cpp" />
+    <ClCompile Include="Engine\3D\Effects\EffectObject.cpp" />
+    <ClCompile Include="Engine\3D\Effects\EffectsManager.cpp" />
+    <ClCompile Include="Engine\3D\Fracture\DestructibleObject.cpp" />
+    <ClCompile Include="Engine\3D\Light\DirectionalLight.cpp" />
+    <ClCompile Include="Engine\3D\Light\LightManager.cpp" />
+    <ClCompile Include="Engine\3D\Light\PointLight.cpp" />
+    <ClCompile Include="Engine\3D\Light\SpotLight.cpp" />
+    <ClCompile Include="Engine\3D\Animation\AnimationManager.cpp" />
+    <ClCompile Include="Engine\3D\Animation\Animator.cpp" />
+    <ClCompile Include="Engine\3D\Material\IceMaterial.cpp" />
+    <ClCompile Include="Engine\3D\Model\ModelComponent.cpp" />
+    <ClCompile Include="Engine\3D\Model\Skeleton.cpp" />
+    <ClCompile Include="Engine\3D\ParticleSystem\ModulesControl.cpp" />
+    <ClCompile Include="Engine\3D\ParticleSystem\ParticleBehavior.cpp" />
+    <ClCompile Include="Engine\3D\ParticleSystem\ParticleBehaviorGPU.cpp" />
+    <ClCompile Include="Engine\3D\ParticleSystem\ParticleEmitModules.cpp" />
+    <ClCompile Include="Engine\3D\ParticleSystem\ParticleUpdateModules.cpp" />
+    <ClCompile Include="Engine\3D\Renderer\DebugRenderer.cpp" />
+    <ClCompile Include="Engine\3D\Material\Material.cpp" />
+    <ClCompile Include="Engine\3D\Model\Mesh.cpp" />
+    <ClCompile Include="Engine\3D\Model\Model.cpp" />
+    <ClCompile Include="Engine\3D\Model\ModelLoader.cpp" />
+    <ClCompile Include="Engine\3D\Model\ModelManager.cpp" />
+    <ClCompile Include="Engine\3D\Renderer\ModelRenderer.cpp" />
+    <ClCompile Include="Engine\3D\Fracture\FractureInstance.cpp" />
+    <ClCompile Include="Engine\3D\Fracture\FractureStaticMesh.cpp" />
+    <ClCompile Include="Engine\3D\Melt\IceSdfVolume.cpp" />
+    <ClCompile Include="Engine\3D\Melt\MeltingIceMesh.cpp" />
+    <ClCompile Include="Engine\3D\Melt\MeltingIceObject.cpp" />
+    <ClCompile Include="Engine\3D\Fracture\RuntimeMeshFracturer.cpp" />
+    <ClCompile Include="Engine\3D\Fracture\FractureDamageController.cpp" />
+    <ClCompile Include="Engine\Common\CreateBufferResource.cpp" />
+    <ClCompile Include="Engine\Common\ParallelFor.cpp">
       <SubType>
       </SubType>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\Engine.cpp" />
-    <ClCompile Include="EngineSource\Core\LoadingWIndow.cpp" />
-    <ClCompile Include="EngineSource\Core\Objects\GameObjectManager.cpp" />
-    <ClCompile Include="EngineSource\Core\Objects\GameObject.cpp" />
-    <ClCompile Include="EngineSource\Core\Objects\StaticGameObject.cpp" />
-    <ClCompile Include="EngineSource\Core\Objects\StaticGameObjectManager.cpp" />
-    <ClCompile Include="EngineSource\Core\pch.cpp">
+    <ClCompile Include="Engine\Core\Engine.cpp" />
+    <ClCompile Include="Engine\Core\LoadingWIndow.cpp" />
+    <ClCompile Include="Engine\Core\Objects\GameObjectManager.cpp" />
+    <ClCompile Include="Engine\Core\Objects\GameObject.cpp" />
+    <ClCompile Include="Engine\Core\Objects\StaticGameObject.cpp" />
+    <ClCompile Include="Engine\Core\Objects\StaticGameObjectManager.cpp" />
+    <ClCompile Include="Engine\Core\pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Development|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\System\CoreSubsystem.cpp" />
-    <ClCompile Include="EngineSource\Core\System\EditorSubsystem.cpp" />
-    <ClCompile Include="EngineSource\Core\System\GraphicsSubsystem.cpp" />
-    <ClCompile Include="EngineSource\Core\System\InputSubsystem.cpp" />
-    <ClCompile Include="EngineSource\Core\System\ResourceSubsystem.cpp" />
-    <ClCompile Include="EngineSource\Core\System\SceneSubsystem.cpp" />
-    <ClCompile Include="EngineSource\Editor\Command\EditorCommand.cpp" />
-    <ClCompile Include="EngineSource\Editor\DebugParameter.cpp" />
-    <ClCompile Include="EngineSource\Editor\EditorMenu\AddObjectBar.cpp">
+    <ClCompile Include="Engine\Core\System\CoreSubsystem.cpp" />
+    <ClCompile Include="Engine\Core\System\EditorSubsystem.cpp" />
+    <ClCompile Include="Engine\Core\System\GraphicsSubsystem.cpp" />
+    <ClCompile Include="Engine\Core\System\InputSubsystem.cpp" />
+    <ClCompile Include="Engine\Core\System\ResourceSubsystem.cpp" />
+    <ClCompile Include="Engine\Core\System\SceneSubsystem.cpp" />
+    <ClCompile Include="Engine\Editor\Command\EditorCommand.cpp" />
+    <ClCompile Include="Engine\Editor\DebugParameter.cpp" />
+    <ClCompile Include="Engine\Editor\EditorMenu\AddObjectBar.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\JsonSerializer.cpp" />
-    <ClCompile Include="EngineSource\Editor\NodeSystem\MaterialGraph.cpp" />
-    <ClCompile Include="EngineSource\Editor\NodeSystem\MaterialNode.cpp">
+    <ClCompile Include="Engine\Editor\JsonSerializer.cpp" />
+    <ClCompile Include="Engine\Editor\NodeSystem\MaterialGraph.cpp" />
+    <ClCompile Include="Engine\Editor\NodeSystem\MaterialNode.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\NodeSystem\MaterialShaderGenerator.cpp">
+    <ClCompile Include="Engine\Editor\NodeSystem\MaterialShaderGenerator.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\NodeSystem\NodeBuilder.cpp">
+    <ClCompile Include="Engine\Editor\NodeSystem\NodeBuilder.cpp">
       <SubType>
       </SubType>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\NodeSystem\NodePinIcon.cpp">
+    <ClCompile Include="Engine\Editor\NodeSystem\NodePinIcon.cpp">
       <SubType>
       </SubType>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\NodeSystem\PostEffectGraph.cpp">
+    <ClCompile Include="Engine\Editor\NodeSystem\PostEffectGraph.cpp">
       <SubType>
       </SubType>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\EffectEditorWindow.cpp">
+    <ClCompile Include="Engine\Editor\Windows\EffectEditorWindow.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\MaterialNodeWindow.cpp">
+    <ClCompile Include="Engine\Editor\Windows\MaterialNodeWindow.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\PixWindow.cpp">
+    <ClCompile Include="Engine\Editor\Windows\PixWindow.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\PostEffectWindow.cpp">
+    <ClCompile Include="Engine\Editor\Windows\PostEffectWindow.cpp">
       <SubType>
       </SubType>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Buffers\BLAS.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Core\BufferRefManager.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Core\SceneRenderManager.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Core\TLAS.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Core\FrameUploader.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Core\DynamicBufferRegistry.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Buffers\DynamicBuffer.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Core\RenderQueue.cpp" />
-    <ClCompile Include="EngineSource\3D\Transform\WorldTransform.cpp" />
-    <ClCompile Include="EngineSource\3D\Transform\WorldTransforms.cpp" />
-    <ClCompile Include="EngineSource\Audio\AudioManager.cpp" />
-    <ClCompile Include="EngineSource\Collision\Collider.cpp" />
-    <ClCompile Include="EngineSource\Collision\CollisionManager.cpp" />
-    <ClCompile Include="EngineSource\Collision\CollisionUtils.cpp" />
-    <ClCompile Include="EngineSource\Common\FatalError.cpp" />
-    <ClCompile Include="EngineSource\Common\LogManager.cpp" />
-    <ClCompile Include="EngineSource\Editor\EditorMenu\ViewOptionsBar.cpp">
+    <ClCompile Include="Engine\Graphics\Buffers\BLAS.cpp" />
+    <ClCompile Include="Engine\Graphics\Core\BufferRefManager.cpp" />
+    <ClCompile Include="Engine\Graphics\Core\SceneRenderManager.cpp" />
+    <ClCompile Include="Engine\Graphics\Core\TLAS.cpp" />
+    <ClCompile Include="Engine\Graphics\Core\FrameUploader.cpp" />
+    <ClCompile Include="Engine\Graphics\Core\DynamicBufferRegistry.cpp" />
+    <ClCompile Include="Engine\Graphics\Buffers\DynamicBuffer.cpp" />
+    <ClCompile Include="Engine\Graphics\Core\RenderQueue.cpp" />
+    <ClCompile Include="Engine\3D\Transform\WorldTransform.cpp" />
+    <ClCompile Include="Engine\3D\Transform\WorldTransforms.cpp" />
+    <ClCompile Include="Engine\Audio\AudioManager.cpp" />
+    <ClCompile Include="Engine\Collision\Collider.cpp" />
+    <ClCompile Include="Engine\Collision\CollisionManager.cpp" />
+    <ClCompile Include="Engine\Collision\CollisionUtils.cpp" />
+    <ClCompile Include="Engine\Common\FatalError.cpp" />
+    <ClCompile Include="Engine\Common\LogManager.cpp" />
+    <ClCompile Include="Engine\Editor\EditorMenu\ViewOptionsBar.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Core\DXC.cpp" />
-    <ClCompile Include="EngineSource\Core\FPSCounter.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Core\ResourceGarbageCollector.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Debug\PixCapture.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Debug\GpuProfiler.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectData.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectGraphLoader.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectGraphSerializer.cpp">
+    <ClCompile Include="Engine\Graphics\Core\DXC.cpp" />
+    <ClCompile Include="Engine\Core\FPSCounter.cpp" />
+    <ClCompile Include="Engine\Graphics\Core\ResourceGarbageCollector.cpp" />
+    <ClCompile Include="Engine\Graphics\Debug\PixCapture.cpp" />
+    <ClCompile Include="Engine\Graphics\Debug\GpuProfiler.cpp" />
+    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectData.cpp" />
+    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectGraphLoader.cpp" />
+    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectGraphSerializer.cpp">
       <SubType>
       </SubType>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectRegistry.cpp">
+    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectRegistry.cpp">
       <SubType>
       </SubType>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\Core\RootSignatureBuilder.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PSO\Raytracing\RayLibShaderCompiler.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PSO\Core\RaytracingPipeline.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PSO\Core\RayQueryPipeline.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PSO\Raytracing\ShaderTableBuilder.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PSO\Raytracing\StateObjectBuilder.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Resources\BufferRefResource.cpp" />
-    <ClCompile Include="EngineSource\Math\Matrix4x4.cpp" />
-    <ClCompile Include="EngineSource\Math\Quaternion.cpp" />
-    <ClCompile Include="EngineSource\Math\RandomGenerator.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Texture\Texture.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Texture\TextureLoader.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Texture\TextureManager.cpp" />
-    <ClCompile Include="EngineSource\Core\WindowsApp.cpp" />
-    <ClCompile Include="EngineSource\Editor\EditorMenu\EditorLayout.cpp">
+    <ClCompile Include="Engine\Graphics\PSO\Core\RootSignatureBuilder.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\Raytracing\RayLibShaderCompiler.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\Core\RaytracingPipeline.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\Core\RayQueryPipeline.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\Raytracing\ShaderTableBuilder.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\Raytracing\StateObjectBuilder.cpp" />
+    <ClCompile Include="Engine\Graphics\Resources\BufferRefResource.cpp" />
+    <ClCompile Include="Engine\Math\Matrix4x4.cpp" />
+    <ClCompile Include="Engine\Math\Quaternion.cpp" />
+    <ClCompile Include="Engine\Math\RandomGenerator.cpp" />
+    <ClCompile Include="Engine\Graphics\Texture\Texture.cpp" />
+    <ClCompile Include="Engine\Graphics\Texture\TextureLoader.cpp" />
+    <ClCompile Include="Engine\Graphics\Texture\TextureManager.cpp" />
+    <ClCompile Include="Engine\Core\WindowsApp.cpp" />
+    <ClCompile Include="Engine\Editor\EditorMenu\EditorLayout.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\EditorMenu\EditorMenuBar.cpp">
+    <ClCompile Include="Engine\Editor\EditorMenu\EditorMenuBar.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\EditorMenu\EditorToolBar.cpp">
+    <ClCompile Include="Engine\Editor\EditorMenu\EditorToolBar.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\EditorMenu\EditorWindowManager.cpp">
+    <ClCompile Include="Engine\Editor\EditorMenu\EditorWindowManager.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\EditorMenu\SceneMenuBar.cpp">
+    <ClCompile Include="Engine\Editor\EditorMenu\SceneMenuBar.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\GameParamEditor.cpp" />
-    <ClCompile Include="EngineSource\Editor\Windows\AssetWindow.cpp">
+    <ClCompile Include="Engine\Editor\GameParamEditor.cpp" />
+    <ClCompile Include="Engine\Editor\Windows\AssetWindow.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\ConsoleWindow.cpp">
+    <ClCompile Include="Engine\Editor\Windows\ConsoleWindow.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\HierarchyWindow.cpp">
+    <ClCompile Include="Engine\Editor\Windows\HierarchyWindow.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\InspectorWindow.cpp">
+    <ClCompile Include="Engine\Editor\Windows\InspectorWindow.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\PerformanceWindow.cpp">
+    <ClCompile Include="Engine\Editor\Windows\PerformanceWindow.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\SceneWIndow.cpp">
+    <ClCompile Include="Engine\Editor\Windows\SceneWIndow.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXCommand.cpp" />
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXDebugger.cpp" />
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXDepthStencil.cpp" />
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXDevice.cpp" />
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXFence.cpp" />
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXRenderTarget.cpp" />
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXSwapChain.cpp" />
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXViewportState.cpp" />
-    <ClCompile Include="EngineSource\Graphics\DirectX\Memory\DsvManager.cpp" />
-    <ClCompile Include="EngineSource\Graphics\RenderPass\RenderTexture.cpp" />
-    <ClCompile Include="EngineSource\Graphics\RenderPass\RenderTextureManager.cpp" />
-    <ClCompile Include="EngineSource\Graphics\DirectX\Memory\RtvManager.cpp" />
-    <ClCompile Include="EngineSource\Graphics\DirectX\Memory\SrvManager.cpp" />
-    <ClCompile Include="EngineSource\Graphics\FrameRateController.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Resources\GpuResource.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Core\GraphicsDevice.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectManager.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PSO\Rasterize\BlendBuilder.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PSO\Rasterize\InputLayoutBuilder.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PSO\Core\PSOManager.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PSO\Rasterize\RasterizerBuilder.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PSO\Rasterize\ShaderCompiler.cpp" />
-    <ClCompile Include="EngineSource\Graphics\PSO\PostProcess\CopyPSO.cpp" />
-    <ClCompile Include="EngineSource\Graphics\RenderPass\RenderPass.cpp" />
-    <ClCompile Include="EngineSource\Graphics\RenderPass\RenderPassController.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Core\RenderPipeline.cpp" />
-    <ClCompile Include="EngineSource\Graphics\Resources\SrvResource.cpp" />
-    <ClCompile Include="EngineSource\Input\InPut.cpp" />
-    <ClCompile Include="EngineSource\Input\InputCommand.cpp" />
-    <ClCompile Include="EngineSource\Math\EasingManager.cpp" />
-    <ClCompile Include="EngineSource\Math\EaseCurve.cpp" />
-    <ClCompile Include="EngineSource\Editor\CurveEditor.cpp">
+    <ClCompile Include="Engine\Graphics\DirectX\DXCommand.cpp" />
+    <ClCompile Include="Engine\Graphics\DirectX\DXDebugger.cpp" />
+    <ClCompile Include="Engine\Graphics\DirectX\DXDepthStencil.cpp" />
+    <ClCompile Include="Engine\Graphics\DirectX\DXDevice.cpp" />
+    <ClCompile Include="Engine\Graphics\DirectX\DXFence.cpp" />
+    <ClCompile Include="Engine\Graphics\DirectX\DXRenderTarget.cpp" />
+    <ClCompile Include="Engine\Graphics\DirectX\DXSwapChain.cpp" />
+    <ClCompile Include="Engine\Graphics\DirectX\DXViewportState.cpp" />
+    <ClCompile Include="Engine\Graphics\DirectX\Memory\DsvManager.cpp" />
+    <ClCompile Include="Engine\Graphics\RenderPass\RenderTexture.cpp" />
+    <ClCompile Include="Engine\Graphics\RenderPass\RenderTextureManager.cpp" />
+    <ClCompile Include="Engine\Graphics\DirectX\Memory\RtvManager.cpp" />
+    <ClCompile Include="Engine\Graphics\DirectX\Memory\SrvManager.cpp" />
+    <ClCompile Include="Engine\Graphics\FrameRateController.cpp" />
+    <ClCompile Include="Engine\Graphics\Resources\GpuResource.cpp" />
+    <ClCompile Include="Engine\Graphics\Core\GraphicsDevice.cpp" />
+    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectManager.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\Rasterize\BlendBuilder.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\Rasterize\InputLayoutBuilder.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\Core\PSOManager.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\Rasterize\RasterizerBuilder.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\Rasterize\ShaderCompiler.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\PostProcess\CopyPSO.cpp" />
+    <ClCompile Include="Engine\Graphics\RenderPass\RenderPass.cpp" />
+    <ClCompile Include="Engine\Graphics\RenderPass\RenderPassController.cpp" />
+    <ClCompile Include="Engine\Graphics\Core\RenderPipeline.cpp" />
+    <ClCompile Include="Engine\Graphics\Resources\SrvResource.cpp" />
+    <ClCompile Include="Engine\Input\InPut.cpp" />
+    <ClCompile Include="Engine\Input\InputCommand.cpp" />
+    <ClCompile Include="Engine\Math\EasingManager.cpp" />
+    <ClCompile Include="Engine\Math\EaseCurve.cpp" />
+    <ClCompile Include="Engine\Editor\CurveEditor.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="EngineSource\Math\MyMath.cpp" />
-    <ClCompile Include="EngineSource\Scene\SceneManager.cpp" />
-    <ClCompile Include="EngineSource\Scene\SceneTransition.cpp" />
+    <ClCompile Include="Engine\Math\MyMath.cpp" />
+    <ClCompile Include="Engine\Scene\SceneManager.cpp" />
+    <ClCompile Include="Engine\Scene\SceneTransition.cpp" />
     <ClCompile Include="Externals\imgui\crude_json.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
@@ -727,294 +727,294 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Application\UI\Managers\TitleUIManager.h" />
     <ClInclude Include="Application\Utils\TimeController.h" />
     <ClInclude Include="Application\Utils\Timer.h" />
-    <ClInclude Include="EngineSource\2D\Font.h" />
-    <ClInclude Include="EngineSource\2D\FontManager.h" />
-    <ClInclude Include="EngineSource\2D\ImGuiManager.h" />
-    <ClInclude Include="EngineSource\2D\Sprite.h" />
-    <ClInclude Include="EngineSource\2D\SpriteRenderer.h" />
-    <ClInclude Include="EngineSource\2D\Text.h" />
-    <ClInclude Include="EngineSource\3D\Camera\Camera.h" />
-    <ClInclude Include="EngineSource\3D\Camera\DebugCamera.h" />
-    <ClInclude Include="EngineSource\3D\Effects\EffectAsset.h" />
-    <ClInclude Include="EngineSource\3D\Effects\EffectModule.h" />
-    <ClInclude Include="EngineSource\3D\Effects\EffectObject.h" />
-    <ClInclude Include="EngineSource\3D\Effects\EffectsManager.h" />
-    <ClInclude Include="EngineSource\3D\Fracture\DestructibleObject.h" />
-    <ClInclude Include="EngineSource\3D\Fracture\RuntimeMeshFracturer.h" />
-    <ClInclude Include="EngineSource\3D\Fracture\FractureBreakState.h" />
-    <ClInclude Include="EngineSource\3D\Fracture\FractureDamageController.h" />
-    <ClInclude Include="EngineSource\3D\Light\DirectionalLight.h" />
-    <ClInclude Include="EngineSource\3D\Light\LightManager.h" />
-    <ClInclude Include="EngineSource\3D\Light\PointLight.h" />
-    <ClInclude Include="EngineSource\3D\Light\SpotLight.h" />
-    <ClInclude Include="EngineSource\3D\Animation\AnimationData.h" />
-    <ClInclude Include="EngineSource\3D\Animation\AnimationManager.h" />
-    <ClInclude Include="EngineSource\3D\Animation\Animator.h" />
-    <ClInclude Include="EngineSource\3D\Material\IceMaterial.h" />
-    <ClInclude Include="EngineSource\3D\Fracture\FractureData.h" />
-    <ClInclude Include="EngineSource\3D\Model\ModelComponent.h" />
-    <ClInclude Include="EngineSource\3D\Model\Skeleton.h" />
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ModulesControl.h" />
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ParticleBehavior.h" />
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ParticleBehaviorGPU.h" />
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ParticleData.h" />
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ParticleEmitModules.h" />
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ParticleModules.h" />
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ParticleUpdateModules.h" />
-    <ClInclude Include="EngineSource\3D\Renderer\DebugRenderer.h" />
-    <ClInclude Include="EngineSource\3D\Material\Material.h" />
-    <ClInclude Include="EngineSource\3D\Model\Mesh.h" />
-    <ClInclude Include="EngineSource\3D\Model\Model.h" />
-    <ClInclude Include="EngineSource\3D\Model\ModelLoader.h" />
-    <ClInclude Include="EngineSource\3D\Model\ModelManager.h" />
-    <ClInclude Include="EngineSource\3D\Fracture\FractureInstance.h" />
-    <ClInclude Include="EngineSource\3D\Fracture\FractureStaticMesh.h" />
-    <ClInclude Include="EngineSource\3D\Melt\IceSdfVolume.h" />
-    <ClInclude Include="EngineSource\3D\Melt\MeltingIceMesh.h" />
-    <ClInclude Include="EngineSource\3D\Melt\MeltingIceObject.h" />
-    <ClInclude Include="EngineSource\Common\ParallelFor.h" />
-    <ClInclude Include="EngineSource\Common\ScopedTimer.h" />
-    <ClInclude Include="EngineSource\Core\Engine.h" />
-    <ClInclude Include="EngineSource\Core\EngineContext.h" />
-    <ClInclude Include="EngineSource\Core\EngineSubsystemBase.h" />
-    <ClInclude Include="EngineSource\Core\IEngineSubsystem.h" />
-    <ClInclude Include="EngineSource\Core\LoadingWIndow.h" />
-    <ClInclude Include="EngineSource\Core\Objects\GameObjectManager.h" />
-    <ClInclude Include="EngineSource\Core\Objects\IGameObject.h" />
-    <ClInclude Include="EngineSource\Core\Objects\GameObject.h" />
-    <ClInclude Include="EngineSource\Core\Objects\StaticGameObject.h" />
-    <ClInclude Include="EngineSource\Core\Objects\StaticGameObjectManager.h" />
-    <ClInclude Include="EngineSource\Core\pch.h" />
-    <ClInclude Include="EngineSource\Core\SubsystemRegistry.h" />
-    <ClInclude Include="EngineSource\Core\System\CoreSubsystem.h" />
-    <ClInclude Include="EngineSource\Core\System\EditorSubsystem.h" />
-    <ClInclude Include="EngineSource\Core\System\GraphicsSubsystem.h" />
-    <ClInclude Include="EngineSource\Core\System\InputSubsystem.h" />
-    <ClInclude Include="EngineSource\Core\System\ResourceSubsystem.h" />
-    <ClInclude Include="EngineSource\Core\System\SceneSubsystem.h" />
-    <ClInclude Include="EngineSource\Editor\Command\EditorCommand.h" />
-    <ClInclude Include="EngineSource\Editor\Command\EditorCommandHistory.h" />
-    <ClInclude Include="EngineSource\Editor\DebugParameter.h" />
-    <ClInclude Include="EngineSource\Editor\EditorMenu\AddObjectBar.h">
+    <ClInclude Include="Engine\2D\Font.h" />
+    <ClInclude Include="Engine\2D\FontManager.h" />
+    <ClInclude Include="Engine\2D\ImGuiManager.h" />
+    <ClInclude Include="Engine\2D\Sprite.h" />
+    <ClInclude Include="Engine\2D\SpriteRenderer.h" />
+    <ClInclude Include="Engine\2D\Text.h" />
+    <ClInclude Include="Engine\3D\Camera\Camera.h" />
+    <ClInclude Include="Engine\3D\Camera\DebugCamera.h" />
+    <ClInclude Include="Engine\3D\Effects\EffectAsset.h" />
+    <ClInclude Include="Engine\3D\Effects\EffectModule.h" />
+    <ClInclude Include="Engine\3D\Effects\EffectObject.h" />
+    <ClInclude Include="Engine\3D\Effects\EffectsManager.h" />
+    <ClInclude Include="Engine\3D\Fracture\DestructibleObject.h" />
+    <ClInclude Include="Engine\3D\Fracture\RuntimeMeshFracturer.h" />
+    <ClInclude Include="Engine\3D\Fracture\FractureBreakState.h" />
+    <ClInclude Include="Engine\3D\Fracture\FractureDamageController.h" />
+    <ClInclude Include="Engine\3D\Light\DirectionalLight.h" />
+    <ClInclude Include="Engine\3D\Light\LightManager.h" />
+    <ClInclude Include="Engine\3D\Light\PointLight.h" />
+    <ClInclude Include="Engine\3D\Light\SpotLight.h" />
+    <ClInclude Include="Engine\3D\Animation\AnimationData.h" />
+    <ClInclude Include="Engine\3D\Animation\AnimationManager.h" />
+    <ClInclude Include="Engine\3D\Animation\Animator.h" />
+    <ClInclude Include="Engine\3D\Material\IceMaterial.h" />
+    <ClInclude Include="Engine\3D\Fracture\FractureData.h" />
+    <ClInclude Include="Engine\3D\Model\ModelComponent.h" />
+    <ClInclude Include="Engine\3D\Model\Skeleton.h" />
+    <ClInclude Include="Engine\3D\ParticleSystem\ModulesControl.h" />
+    <ClInclude Include="Engine\3D\ParticleSystem\ParticleBehavior.h" />
+    <ClInclude Include="Engine\3D\ParticleSystem\ParticleBehaviorGPU.h" />
+    <ClInclude Include="Engine\3D\ParticleSystem\ParticleData.h" />
+    <ClInclude Include="Engine\3D\ParticleSystem\ParticleEmitModules.h" />
+    <ClInclude Include="Engine\3D\ParticleSystem\ParticleModules.h" />
+    <ClInclude Include="Engine\3D\ParticleSystem\ParticleUpdateModules.h" />
+    <ClInclude Include="Engine\3D\Renderer\DebugRenderer.h" />
+    <ClInclude Include="Engine\3D\Material\Material.h" />
+    <ClInclude Include="Engine\3D\Model\Mesh.h" />
+    <ClInclude Include="Engine\3D\Model\Model.h" />
+    <ClInclude Include="Engine\3D\Model\ModelLoader.h" />
+    <ClInclude Include="Engine\3D\Model\ModelManager.h" />
+    <ClInclude Include="Engine\3D\Fracture\FractureInstance.h" />
+    <ClInclude Include="Engine\3D\Fracture\FractureStaticMesh.h" />
+    <ClInclude Include="Engine\3D\Melt\IceSdfVolume.h" />
+    <ClInclude Include="Engine\3D\Melt\MeltingIceMesh.h" />
+    <ClInclude Include="Engine\3D\Melt\MeltingIceObject.h" />
+    <ClInclude Include="Engine\Common\ParallelFor.h" />
+    <ClInclude Include="Engine\Common\ScopedTimer.h" />
+    <ClInclude Include="Engine\Core\Engine.h" />
+    <ClInclude Include="Engine\Core\EngineContext.h" />
+    <ClInclude Include="Engine\Core\EngineSubsystemBase.h" />
+    <ClInclude Include="Engine\Core\IEngineSubsystem.h" />
+    <ClInclude Include="Engine\Core\LoadingWIndow.h" />
+    <ClInclude Include="Engine\Core\Objects\GameObjectManager.h" />
+    <ClInclude Include="Engine\Core\Objects\IGameObject.h" />
+    <ClInclude Include="Engine\Core\Objects\GameObject.h" />
+    <ClInclude Include="Engine\Core\Objects\StaticGameObject.h" />
+    <ClInclude Include="Engine\Core\Objects\StaticGameObjectManager.h" />
+    <ClInclude Include="Engine\Core\pch.h" />
+    <ClInclude Include="Engine\Core\SubsystemRegistry.h" />
+    <ClInclude Include="Engine\Core\System\CoreSubsystem.h" />
+    <ClInclude Include="Engine\Core\System\EditorSubsystem.h" />
+    <ClInclude Include="Engine\Core\System\GraphicsSubsystem.h" />
+    <ClInclude Include="Engine\Core\System\InputSubsystem.h" />
+    <ClInclude Include="Engine\Core\System\ResourceSubsystem.h" />
+    <ClInclude Include="Engine\Core\System\SceneSubsystem.h" />
+    <ClInclude Include="Engine\Editor\Command\EditorCommand.h" />
+    <ClInclude Include="Engine\Editor\Command\EditorCommandHistory.h" />
+    <ClInclude Include="Engine\Editor\DebugParameter.h" />
+    <ClInclude Include="Engine\Editor\EditorMenu\AddObjectBar.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\IEditorCommand.h" />
-    <ClInclude Include="EngineSource\Editor\JsonSerializer.h" />
-    <ClInclude Include="EngineSource\Editor\NodeSystem\MaterialGraph.h" />
-    <ClInclude Include="EngineSource\Editor\NodeSystem\MaterialNode.h">
+    <ClInclude Include="Engine\Editor\IEditorCommand.h" />
+    <ClInclude Include="Engine\Editor\JsonSerializer.h" />
+    <ClInclude Include="Engine\Editor\NodeSystem\MaterialGraph.h" />
+    <ClInclude Include="Engine\Editor\NodeSystem\MaterialNode.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\NodeSystem\MaterialShaderGenerator.h">
+    <ClInclude Include="Engine\Editor\NodeSystem\MaterialShaderGenerator.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\NodeSystem\NodeBuilder.h">
+    <ClInclude Include="Engine\Editor\NodeSystem\NodeBuilder.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\NodeSystem\NodePinIcon.h">
+    <ClInclude Include="Engine\Editor\NodeSystem\NodePinIcon.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\NodeSystem\PostEffectGraph.h" />
-    <ClInclude Include="EngineSource\Editor\Windows\EffectEditorWindow.h">
+    <ClInclude Include="Engine\Editor\NodeSystem\PostEffectGraph.h" />
+    <ClInclude Include="Engine\Editor\Windows\EffectEditorWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\MaterialNodeWindow.h">
+    <ClInclude Include="Engine\Editor\Windows\MaterialNodeWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\PixWindow.h">
+    <ClInclude Include="Engine\Editor\Windows\PixWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\PostEffectWindow.h">
+    <ClInclude Include="Engine\Editor\Windows\PostEffectWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Buffers\BLAS.h" />
-    <ClInclude Include="EngineSource\Graphics\Buffers\PackedGeometryBuffer.h" />
-    <ClInclude Include="EngineSource\Graphics\Buffers\RefBuffer.h" />
-    <ClInclude Include="EngineSource\Graphics\Buffers\RuntimeFractureBuffer.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\BufferRefManager.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\SceneRenderManager.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\TLAS.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\DrawRequest.h" />
-    <ClInclude Include="EngineSource\3D\Renderer\ModelRenderer.h" />
-    <ClInclude Include="EngineSource\3D\Model\VertexData.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\RenderQueue.h" />
-    <ClInclude Include="EngineSource\3D\Transform\WorldTransform.h" />
-    <ClInclude Include="EngineSource\3D\Transform\WorldTransforms.h" />
-    <ClInclude Include="EngineSource\Audio\AudioManager.h" />
-    <ClInclude Include="EngineSource\Collision\Collider.h" />
-    <ClInclude Include="EngineSource\Collision\ColliderInfo.h" />
+    <ClInclude Include="Engine\Graphics\Buffers\BLAS.h" />
+    <ClInclude Include="Engine\Graphics\Buffers\PackedGeometryBuffer.h" />
+    <ClInclude Include="Engine\Graphics\Buffers\RefBuffer.h" />
+    <ClInclude Include="Engine\Graphics\Buffers\RuntimeFractureBuffer.h" />
+    <ClInclude Include="Engine\Graphics\Core\BufferRefManager.h" />
+    <ClInclude Include="Engine\Graphics\Core\SceneRenderManager.h" />
+    <ClInclude Include="Engine\Graphics\Core\TLAS.h" />
+    <ClInclude Include="Engine\Graphics\Core\DrawRequest.h" />
+    <ClInclude Include="Engine\3D\Renderer\ModelRenderer.h" />
+    <ClInclude Include="Engine\3D\Model\VertexData.h" />
+    <ClInclude Include="Engine\Graphics\Core\RenderQueue.h" />
+    <ClInclude Include="Engine\3D\Transform\WorldTransform.h" />
+    <ClInclude Include="Engine\3D\Transform\WorldTransforms.h" />
+    <ClInclude Include="Engine\Audio\AudioManager.h" />
+    <ClInclude Include="Engine\Collision\Collider.h" />
+    <ClInclude Include="Engine\Collision\ColliderInfo.h" />
     <ClInclude Include="Application\CollisionConfig.h" />
-    <ClInclude Include="EngineSource\Collision\CollisionManager.h" />
-    <ClInclude Include="EngineSource\Collision\CollisionResult.h" />
-    <ClInclude Include="EngineSource\Collision\CollisionUtils.h" />
-    <ClInclude Include="EngineSource\Collision\CollisionVisitor.h" />
-    <ClInclude Include="EngineSource\Collision\UserData.h" />
-    <ClInclude Include="EngineSource\Common\ConvertString.h" />
-    <ClInclude Include="EngineSource\Common\FatalError.h" />
+    <ClInclude Include="Engine\Collision\CollisionManager.h" />
+    <ClInclude Include="Engine\Collision\CollisionResult.h" />
+    <ClInclude Include="Engine\Collision\CollisionUtils.h" />
+    <ClInclude Include="Engine\Collision\CollisionVisitor.h" />
+    <ClInclude Include="Engine\Collision\UserData.h" />
+    <ClInclude Include="Engine\Common\ConvertString.h" />
+    <ClInclude Include="Engine\Common\FatalError.h" />
     <ClInclude Include="Application\Utils\AnimationPlayer.h" />
     <ClInclude Include="Application\Utils\Health.h" />
     <ClInclude Include="Application\Utils\IState.h" />
     <ClInclude Include="Application\Utils\StateMachine.h" />
-    <ClInclude Include="EngineSource\Common\CrashHandle.h" />
-    <ClInclude Include="EngineSource\Common\CreateBufferResource.h" />
-    <ClInclude Include="EngineSource\Common\DepthStencilTexture.h" />
-    <ClInclude Include="EngineSource\Common\DescriptorHandle.h" />
-    <ClInclude Include="EngineSource\Common\DescriptorHeap.h" />
-    <ClInclude Include="EngineSource\Common\LogManager.h" />
-    <ClInclude Include="EngineSource\Common\ResourceLeakChecker.h" />
-    <ClInclude Include="EngineSource\Editor\EditorMenu\ViewOptionsBar.h">
+    <ClInclude Include="Engine\Common\CrashHandle.h" />
+    <ClInclude Include="Engine\Common\CreateBufferResource.h" />
+    <ClInclude Include="Engine\Common\DepthStencilTexture.h" />
+    <ClInclude Include="Engine\Common\DescriptorHandle.h" />
+    <ClInclude Include="Engine\Common\DescriptorHeap.h" />
+    <ClInclude Include="Engine\Common\LogManager.h" />
+    <ClInclude Include="Engine\Common\ResourceLeakChecker.h" />
+    <ClInclude Include="Engine\Editor\EditorMenu\ViewOptionsBar.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\DXC.h" />
-    <ClInclude Include="EngineSource\Core\FPSCounter.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\ResourceGarbageCollector.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\FrameUploader.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\DynamicBufferRegistry.h" />
-    <ClInclude Include="EngineSource\Graphics\Buffers\DynamicBuffer.h" />
-    <ClInclude Include="EngineSource\Graphics\DirectX\FrameContext.h" />
-    <ClInclude Include="EngineSource\Graphics\Debug\DebugName.h" />
-    <ClInclude Include="EngineSource\Graphics\Debug\PixCapture.h" />
-    <ClInclude Include="EngineSource\Graphics\Debug\GpuProfiler.h" />
-    <ClInclude Include="EngineSource\Graphics\Debug\PixMarker.h" />
-    <ClInclude Include="EngineSource\Graphics\PostProcess\IPostEffect.h" />
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectBase.h" />
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectGraphFormat.h" />
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectGraphLoader.h" />
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectGraphSerializer.h" />
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectRegistry.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Core\RootSignatureBuilder.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\RayLibShaderCompiler.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Core\RaytracingPipeline.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Core\RayQueryPipeline.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\RtaoSettings.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\TextureLodSettings.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\CausticSettings.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\IceAbsorptionSettings.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\ShaderRecord.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\ShaderTable.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\ShaderTableBuilder.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\StateObjectBuilder.h" />
-    <ClInclude Include="EngineSource\Graphics\Resources\BufferRefResource.h" />
-    <ClInclude Include="EngineSource\Math\RandomGenerator.h" />
-    <ClInclude Include="EngineSource\Graphics\Texture\Texture.h" />
-    <ClInclude Include="EngineSource\Graphics\Texture\TextureLoader.h" />
-    <ClInclude Include="EngineSource\Graphics\Texture\TextureManager.h" />
-    <ClInclude Include="EngineSource\Core\WindowsApp.h" />
-    <ClInclude Include="EngineSource\Editor\EditorMenu\EditorLayout.h">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
-    </ClInclude>
-    <ClInclude Include="EngineSource\Editor\EditorMenu\EditorMenuBar.h">
+    <ClInclude Include="Engine\Graphics\Core\DXC.h" />
+    <ClInclude Include="Engine\Core\FPSCounter.h" />
+    <ClInclude Include="Engine\Graphics\Core\ResourceGarbageCollector.h" />
+    <ClInclude Include="Engine\Graphics\Core\FrameUploader.h" />
+    <ClInclude Include="Engine\Graphics\Core\DynamicBufferRegistry.h" />
+    <ClInclude Include="Engine\Graphics\Buffers\DynamicBuffer.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\FrameContext.h" />
+    <ClInclude Include="Engine\Graphics\Debug\DebugName.h" />
+    <ClInclude Include="Engine\Graphics\Debug\PixCapture.h" />
+    <ClInclude Include="Engine\Graphics\Debug\GpuProfiler.h" />
+    <ClInclude Include="Engine\Graphics\Debug\PixMarker.h" />
+    <ClInclude Include="Engine\Graphics\PostProcess\IPostEffect.h" />
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectBase.h" />
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectGraphFormat.h" />
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectGraphLoader.h" />
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectGraphSerializer.h" />
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectRegistry.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Core\RootSignatureBuilder.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Raytracing\RayLibShaderCompiler.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Core\RaytracingPipeline.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Core\RayQueryPipeline.h" />
+    <ClInclude Include="Engine\Graphics\Core\RtaoSettings.h" />
+    <ClInclude Include="Engine\Graphics\Core\TextureLodSettings.h" />
+    <ClInclude Include="Engine\Graphics\Core\CausticSettings.h" />
+    <ClInclude Include="Engine\Graphics\Core\IceAbsorptionSettings.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Raytracing\ShaderRecord.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Raytracing\ShaderTable.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Raytracing\ShaderTableBuilder.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Raytracing\StateObjectBuilder.h" />
+    <ClInclude Include="Engine\Graphics\Resources\BufferRefResource.h" />
+    <ClInclude Include="Engine\Math\RandomGenerator.h" />
+    <ClInclude Include="Engine\Graphics\Texture\Texture.h" />
+    <ClInclude Include="Engine\Graphics\Texture\TextureLoader.h" />
+    <ClInclude Include="Engine\Graphics\Texture\TextureManager.h" />
+    <ClInclude Include="Engine\Core\WindowsApp.h" />
+    <ClInclude Include="Engine\Editor\EditorMenu\EditorLayout.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\EditorMenu\EditorToolBar.h">
+    <ClInclude Include="Engine\Editor\EditorMenu\EditorMenuBar.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\EditorMenu\EditorWindowManager.h">
+    <ClInclude Include="Engine\Editor\EditorMenu\EditorToolBar.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\EditorMenu\SceneMenuBar.h">
+    <ClInclude Include="Engine\Editor\EditorMenu\EditorWindowManager.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\GameParamEditor.h" />
-    <ClInclude Include="EngineSource\Editor\Windows\AssetWindow.h">
+    <ClInclude Include="Engine\Editor\EditorMenu\SceneMenuBar.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="Engine\Editor\GameParamEditor.h" />
+    <ClInclude Include="Engine\Editor\Windows\AssetWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\ConsoleWindow.h">
+    <ClInclude Include="Engine\Editor\Windows\ConsoleWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\HierarchyWindow.h">
+    <ClInclude Include="Engine\Editor\Windows\HierarchyWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\IEditorWindow.h">
+    <ClInclude Include="Engine\Editor\Windows\IEditorWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\InspectorWindow.h">
+    <ClInclude Include="Engine\Editor\Windows\InspectorWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\PerformanceWindow.h">
+    <ClInclude Include="Engine\Editor\Windows\PerformanceWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\SceneWIndow.h">
+    <ClInclude Include="Engine\Editor\Windows\SceneWIndow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Buffers\ConstantBuffer.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\DescriptorCounts.h" />
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXCommand.h" />
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXDebugger.h" />
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXDepthStencil.h" />
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXDevice.h" />
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXFence.h" />
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXRenderTarget.h" />
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXSwapChain.h" />
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXViewportState.h" />
-    <ClInclude Include="EngineSource\Graphics\DirectX\Memory\DsvManager.h" />
-    <ClInclude Include="EngineSource\Graphics\RenderPass\RenderTexture.h" />
-    <ClInclude Include="EngineSource\Graphics\RenderPass\RenderFormat.h" />
-    <ClInclude Include="EngineSource\Graphics\RenderPass\RenderTextureManager.h" />
-    <ClInclude Include="EngineSource\Graphics\DirectX\Memory\RtvManager.h" />
-    <ClInclude Include="EngineSource\Graphics\DirectX\Memory\SrvManager.h" />
-    <ClInclude Include="EngineSource\Graphics\FrameRateController.h" />
-    <ClInclude Include="EngineSource\Graphics\Resources\GpuResource.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\GraphicsDevice.h" />
-    <ClInclude Include="EngineSource\Graphics\Buffers\IndexBuffer.h" />
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectData.h" />
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectManager.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Rasterize\BlendBuilder.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Core\BlendMode.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Core\DrawPSOData.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Rasterize\InputLayoutBuilder.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Core\PSOManager.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Rasterize\RasterizerBuilder.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\Rasterize\ShaderCompiler.h" />
-    <ClInclude Include="EngineSource\Graphics\PSO\PostProcess\CopyPSO.h" />
-    <ClInclude Include="EngineSource\Graphics\RenderPass\RenderPass.h" />
-    <ClInclude Include="EngineSource\Graphics\RenderPass\RenderPassController.h" />
-    <ClInclude Include="EngineSource\Graphics\Core\RenderPipeline.h" />
-    <ClInclude Include="EngineSource\Graphics\Resources\SrvResource.h" />
-    <ClInclude Include="EngineSource\Graphics\Buffers\StructuredBuffer.h" />
-    <ClInclude Include="EngineSource\Graphics\Buffers\VertexBuffer.h" />
-    <ClInclude Include="EngineSource\Input\InPut.h" />
-    <ClInclude Include="EngineSource\Input\InputCommand.h" />
-    <ClInclude Include="EngineSource\Math\EasingManager.h" />
-    <ClInclude Include="EngineSource\Math\EaseCurve.h" />
-    <ClInclude Include="EngineSource\Editor\CurveEditor.h">
+    <ClInclude Include="Engine\Graphics\Buffers\ConstantBuffer.h" />
+    <ClInclude Include="Engine\Graphics\Core\DescriptorCounts.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\DXCommand.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\DXDebugger.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\DXDepthStencil.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\DXDevice.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\DXFence.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\DXRenderTarget.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\DXSwapChain.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\DXViewportState.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\Memory\DsvManager.h" />
+    <ClInclude Include="Engine\Graphics\RenderPass\RenderTexture.h" />
+    <ClInclude Include="Engine\Graphics\RenderPass\RenderFormat.h" />
+    <ClInclude Include="Engine\Graphics\RenderPass\RenderTextureManager.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\Memory\RtvManager.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\Memory\SrvManager.h" />
+    <ClInclude Include="Engine\Graphics\FrameRateController.h" />
+    <ClInclude Include="Engine\Graphics\Resources\GpuResource.h" />
+    <ClInclude Include="Engine\Graphics\Core\GraphicsDevice.h" />
+    <ClInclude Include="Engine\Graphics\Buffers\IndexBuffer.h" />
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectData.h" />
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectManager.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Rasterize\BlendBuilder.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Core\BlendMode.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Core\DrawPSOData.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Rasterize\InputLayoutBuilder.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Core\PSOManager.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Rasterize\RasterizerBuilder.h" />
+    <ClInclude Include="Engine\Graphics\PSO\Rasterize\ShaderCompiler.h" />
+    <ClInclude Include="Engine\Graphics\PSO\PostProcess\CopyPSO.h" />
+    <ClInclude Include="Engine\Graphics\RenderPass\RenderPass.h" />
+    <ClInclude Include="Engine\Graphics\RenderPass\RenderPassController.h" />
+    <ClInclude Include="Engine\Graphics\Core\RenderPipeline.h" />
+    <ClInclude Include="Engine\Graphics\Resources\SrvResource.h" />
+    <ClInclude Include="Engine\Graphics\Buffers\StructuredBuffer.h" />
+    <ClInclude Include="Engine\Graphics\Buffers\VertexBuffer.h" />
+    <ClInclude Include="Engine\Input\InPut.h" />
+    <ClInclude Include="Engine\Input\InputCommand.h" />
+    <ClInclude Include="Engine\Math\EasingManager.h" />
+    <ClInclude Include="Engine\Math\EaseCurve.h" />
+    <ClInclude Include="Engine\Editor\CurveEditor.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\Geometry.h" />
-    <ClInclude Include="EngineSource\Math\Matrix4x4.h" />
-    <ClInclude Include="EngineSource\Math\MyMath.h" />
-    <ClInclude Include="EngineSource\Math\Quaternion.h" />
-    <ClInclude Include="EngineSource\Math\Range.h" />
-    <ClInclude Include="EngineSource\Math\Transform.h" />
-    <ClInclude Include="EngineSource\Math\TransformationMatrix.h" />
-    <ClInclude Include="EngineSource\Math\Vector2.h" />
-    <ClInclude Include="EngineSource\Math\Vector3.h" />
-    <ClInclude Include="EngineSource\Math\Vector4.h" />
-    <ClInclude Include="EngineSource\Scene\IScene.h" />
-    <ClInclude Include="EngineSource\Scene\SceneBase.h" />
-    <ClInclude Include="EngineSource\Scene\SceneContext.h" />
-    <ClInclude Include="EngineSource\Scene\ITransitionEffect.h" />
-    <ClInclude Include="EngineSource\Scene\SceneChangeRequest.h" />
-    <ClInclude Include="EngineSource\Scene\SceneManager.h" />
-    <ClInclude Include="EngineSource\Scene\SceneRegistry.h" />
-    <ClInclude Include="EngineSource\Scene\SceneTransition.h" />
+    <ClInclude Include="Engine\Math\Geometry.h" />
+    <ClInclude Include="Engine\Math\Matrix4x4.h" />
+    <ClInclude Include="Engine\Math\MyMath.h" />
+    <ClInclude Include="Engine\Math\Quaternion.h" />
+    <ClInclude Include="Engine\Math\Range.h" />
+    <ClInclude Include="Engine\Math\Transform.h" />
+    <ClInclude Include="Engine\Math\TransformationMatrix.h" />
+    <ClInclude Include="Engine\Math\Vector2.h" />
+    <ClInclude Include="Engine\Math\Vector3.h" />
+    <ClInclude Include="Engine\Math\Vector4.h" />
+    <ClInclude Include="Engine\Scene\IScene.h" />
+    <ClInclude Include="Engine\Scene\SceneBase.h" />
+    <ClInclude Include="Engine\Scene\SceneContext.h" />
+    <ClInclude Include="Engine\Scene\ITransitionEffect.h" />
+    <ClInclude Include="Engine\Scene\SceneChangeRequest.h" />
+    <ClInclude Include="Engine\Scene\SceneManager.h" />
+    <ClInclude Include="Engine\Scene\SceneRegistry.h" />
+    <ClInclude Include="Engine\Scene\SceneTransition.h" />
     <ClInclude Include="Externals\imgui\crude_json.h" />
     <ClInclude Include="Externals\imgui\imconfig.h" />
     <ClInclude Include="Externals\imgui\imgui.h" />

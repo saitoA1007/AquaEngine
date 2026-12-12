@@ -1,7 +1,7 @@
 #include "pch.h"
 #include"LightManager.h"
-#include"EngineSource/Common/CreateBufferResource.h"
-#include"EngineSource/Math/MyMath.h"
+#include"Engine/Common/CreateBufferResource.h"
+#include"Engine/Math/MyMath.h"
 using namespace GameEngine;
 
 LightManager::~LightManager() {

@@ -63,133 +63,133 @@
     <Filter Include="Application\Utils">
       <UniqueIdentifier>{332eaf8d-d4c3-46cc-a24c-35511c077a09}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource">
+    <Filter Include="Engine">
       <UniqueIdentifier>{89060390-1743-4701-a35e-41c9e31af740}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\2D">
+    <Filter Include="Engine\2D">
       <UniqueIdentifier>{036afd7c-118a-44c5-92ce-13ce48818d28}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\3D">
+    <Filter Include="Engine\3D">
       <UniqueIdentifier>{c502d707-be77-4c2e-b220-d735b2ebd8c9}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\3D\Animation">
+    <Filter Include="Engine\3D\Animation">
       <UniqueIdentifier>{53188b6d-2e5b-439e-b8a9-d5ba346078ae}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\3D\Camera">
+    <Filter Include="Engine\3D\Camera">
       <UniqueIdentifier>{7c986285-eab1-4002-a60b-14e1cc257985}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\3D\Effects">
+    <Filter Include="Engine\3D\Effects">
       <UniqueIdentifier>{12ddb10a-7758-4e17-aadb-0574e9676c33}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\3D\Melt">
+    <Filter Include="Engine\3D\Melt">
       <UniqueIdentifier>{a5126958-c3b3-4b75-8800-60578e1a6d65}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\3D\Fracture">
+    <Filter Include="Engine\3D\Fracture">
       <UniqueIdentifier>{0f8674aa-d80f-409d-b69f-4447df2d65c4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\3D\Light">
+    <Filter Include="Engine\3D\Light">
       <UniqueIdentifier>{dbc320a4-b6e7-4a9e-a6ae-b465d54a8f7a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\3D\Material">
+    <Filter Include="Engine\3D\Material">
       <UniqueIdentifier>{49697735-ba78-49a3-95e2-2ab9c840f774}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\3D\Model">
+    <Filter Include="Engine\3D\Model">
       <UniqueIdentifier>{ddfb5eeb-1d66-485e-8cdf-fb3feee15194}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\3D\ParticleSystem">
+    <Filter Include="Engine\3D\ParticleSystem">
       <UniqueIdentifier>{53274fd5-24a7-4166-878e-ca0365052c52}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\3D\Renderer">
+    <Filter Include="Engine\3D\Renderer">
       <UniqueIdentifier>{eb02257c-3515-4497-8b96-5bc9cda978ae}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\3D\Transform">
+    <Filter Include="Engine\3D\Transform">
       <UniqueIdentifier>{2e997ba7-17f0-4677-ad84-9657bc594710}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Audio">
+    <Filter Include="Engine\Audio">
       <UniqueIdentifier>{7c6ae628-8597-48fb-9c02-dc423b07abd0}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Collision">
+    <Filter Include="Engine\Collision">
       <UniqueIdentifier>{67056ff1-d55c-453d-bf2b-02f06d6b0d60}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Common">
+    <Filter Include="Engine\Common">
       <UniqueIdentifier>{0bb6c8d5-3ad4-4dae-a006-df826b2b8f7a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Core">
+    <Filter Include="Engine\Core">
       <UniqueIdentifier>{dab34cef-0088-4082-ad58-d8b2c98a3cfa}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Core\Objects">
+    <Filter Include="Engine\Core\Objects">
       <UniqueIdentifier>{5e8e0679-32f7-4505-b7d3-3d3e6e8fb8d3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Core\System">
+    <Filter Include="Engine\Core\System">
       <UniqueIdentifier>{d49aa01c-9012-4a2b-bfec-5ed21e0821b0}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Editor">
+    <Filter Include="Engine\Editor">
       <UniqueIdentifier>{87b98001-37be-491d-a504-638ea5f1a6be}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Editor\Command">
+    <Filter Include="Engine\Editor\Command">
       <UniqueIdentifier>{36e6a756-86a6-4102-8d42-c173e984f5d4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Editor\EditorMenu">
+    <Filter Include="Engine\Editor\EditorMenu">
       <UniqueIdentifier>{b9ffdf17-26dd-444c-853b-2d5c76d80ba6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Editor\NodeSystem">
+    <Filter Include="Engine\Editor\NodeSystem">
       <UniqueIdentifier>{1d41ea17-abb0-4de7-9243-7aa95a41a262}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Editor\Windows">
+    <Filter Include="Engine\Editor\Windows">
       <UniqueIdentifier>{484bacf7-442f-4e2a-8998-84ca05a3dddb}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics">
+    <Filter Include="Engine\Graphics">
       <UniqueIdentifier>{db956d35-a414-4a67-804b-73765f375e9f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\Buffers">
+    <Filter Include="Engine\Graphics\Buffers">
       <UniqueIdentifier>{8edb4174-9070-4be1-9958-fc541d73ab6f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\Core">
+    <Filter Include="Engine\Graphics\Core">
       <UniqueIdentifier>{d4ad8094-ab12-4b07-852e-7de3a45f40f1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\Debug">
+    <Filter Include="Engine\Graphics\Debug">
       <UniqueIdentifier>{3747bb15-6bc1-4783-843e-3e6360732c9b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\DirectX">
+    <Filter Include="Engine\Graphics\DirectX">
       <UniqueIdentifier>{d8b9dc20-75a2-47f4-9f85-859fe549b752}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\DirectX\Memory">
+    <Filter Include="Engine\Graphics\DirectX\Memory">
       <UniqueIdentifier>{ac9a7460-ad2a-4bdf-adf3-17aeaf751018}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\PostProcess">
+    <Filter Include="Engine\Graphics\PostProcess">
       <UniqueIdentifier>{c41428c0-d2f1-495d-a7fa-15bbe1107a0b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\PSO">
+    <Filter Include="Engine\Graphics\PSO">
       <UniqueIdentifier>{f9fed01c-523c-4701-898c-d86ae66a9e5c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\PSO\Core">
+    <Filter Include="Engine\Graphics\PSO\Core">
       <UniqueIdentifier>{54f7f0bb-abe6-4f08-b44b-1ed96ae85881}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\PSO\PostProcess">
+    <Filter Include="Engine\Graphics\PSO\PostProcess">
       <UniqueIdentifier>{da049406-6cff-480b-8d29-ac09df2027fe}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\PSO\Rasterize">
+    <Filter Include="Engine\Graphics\PSO\Rasterize">
       <UniqueIdentifier>{11923b32-d179-4699-9cb5-4e49a9a23923}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\PSO\Raytracing">
+    <Filter Include="Engine\Graphics\PSO\Raytracing">
       <UniqueIdentifier>{3155f3c8-6c0e-454a-8026-ee715ff26ded}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\RenderPass">
+    <Filter Include="Engine\Graphics\RenderPass">
       <UniqueIdentifier>{09be8a17-ffe4-4100-9d9f-6057ce391dfc}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\Resources">
+    <Filter Include="Engine\Graphics\Resources">
       <UniqueIdentifier>{8b5ec56b-538c-40e6-b247-cd0a20968cc6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Graphics\Texture">
+    <Filter Include="Engine\Graphics\Texture">
       <UniqueIdentifier>{d03faca4-57a3-4bf4-9490-06c51c080492}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Input">
+    <Filter Include="Engine\Input">
       <UniqueIdentifier>{c63fb717-2dcd-47f1-8326-439283b47a6f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Math">
+    <Filter Include="Engine\Math">
       <UniqueIdentifier>{cb7d059c-3b77-43ce-bf19-774413536fea}</UniqueIdentifier>
     </Filter>
-    <Filter Include="EngineSource\Scene">
+    <Filter Include="Engine\Scene">
       <UniqueIdentifier>{8247508f-ae10-49ed-a8ac-513f837e131f}</UniqueIdentifier>
     </Filter>
     <Filter Include="Externals">
@@ -396,473 +396,473 @@
     <ClCompile Include="Application\Utils\Timer.cpp">
       <Filter>Application\Utils</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\2D\Font.cpp">
-      <Filter>EngineSource\2D</Filter>
+    <ClCompile Include="Engine\2D\Font.cpp">
+      <Filter>Engine\2D</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\2D\FontManager.cpp">
-      <Filter>EngineSource\2D</Filter>
+    <ClCompile Include="Engine\2D\FontManager.cpp">
+      <Filter>Engine\2D</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\2D\ImGuiManager.cpp">
-      <Filter>EngineSource\2D</Filter>
+    <ClCompile Include="Engine\2D\ImGuiManager.cpp">
+      <Filter>Engine\2D</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\2D\Sprite.cpp">
-      <Filter>EngineSource\2D</Filter>
+    <ClCompile Include="Engine\2D\Sprite.cpp">
+      <Filter>Engine\2D</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\2D\SpriteRenderer.cpp">
-      <Filter>EngineSource\2D</Filter>
+    <ClCompile Include="Engine\2D\SpriteRenderer.cpp">
+      <Filter>Engine\2D</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\2D\Text.cpp">
-      <Filter>EngineSource\2D</Filter>
+    <ClCompile Include="Engine\2D\Text.cpp">
+      <Filter>Engine\2D</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Animation\AnimationManager.cpp">
-      <Filter>EngineSource\3D\Animation</Filter>
+    <ClCompile Include="Engine\3D\Animation\AnimationManager.cpp">
+      <Filter>Engine\3D\Animation</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Animation\Animator.cpp">
-      <Filter>EngineSource\3D\Animation</Filter>
+    <ClCompile Include="Engine\3D\Animation\Animator.cpp">
+      <Filter>Engine\3D\Animation</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Camera\Camera.cpp">
-      <Filter>EngineSource\3D\Camera</Filter>
+    <ClCompile Include="Engine\3D\Camera\Camera.cpp">
+      <Filter>Engine\3D\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Camera\DebugCamera.cpp">
-      <Filter>EngineSource\3D\Camera</Filter>
+    <ClCompile Include="Engine\3D\Camera\DebugCamera.cpp">
+      <Filter>Engine\3D\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Effects\EffectAsset.cpp">
-      <Filter>EngineSource\3D\Effects</Filter>
+    <ClCompile Include="Engine\3D\Effects\EffectAsset.cpp">
+      <Filter>Engine\3D\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Effects\EffectModule.cpp">
-      <Filter>EngineSource\3D\Effects</Filter>
+    <ClCompile Include="Engine\3D\Effects\EffectModule.cpp">
+      <Filter>Engine\3D\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Effects\EffectObject.cpp">
-      <Filter>EngineSource\3D\Effects</Filter>
+    <ClCompile Include="Engine\3D\Effects\EffectObject.cpp">
+      <Filter>Engine\3D\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Effects\EffectsManager.cpp">
-      <Filter>EngineSource\3D\Effects</Filter>
+    <ClCompile Include="Engine\3D\Effects\EffectsManager.cpp">
+      <Filter>Engine\3D\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Fracture\DestructibleObject.cpp">
-      <Filter>EngineSource\3D\Fracture</Filter>
+    <ClCompile Include="Engine\3D\Fracture\DestructibleObject.cpp">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Fracture\FractureDamageController.cpp">
-      <Filter>EngineSource\3D\Fracture</Filter>
+    <ClCompile Include="Engine\3D\Fracture\FractureDamageController.cpp">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Fracture\FractureInstance.cpp">
-      <Filter>EngineSource\3D\Fracture</Filter>
+    <ClCompile Include="Engine\3D\Fracture\FractureInstance.cpp">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Melt\IceSdfVolume.cpp">
-      <Filter>EngineSource\3D\Melt</Filter>
+    <ClCompile Include="Engine\3D\Melt\IceSdfVolume.cpp">
+      <Filter>Engine\3D\Melt</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Melt\MeltingIceMesh.cpp">
-      <Filter>EngineSource\3D\Melt</Filter>
+    <ClCompile Include="Engine\3D\Melt\MeltingIceMesh.cpp">
+      <Filter>Engine\3D\Melt</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Melt\MeltingIceObject.cpp">
-      <Filter>EngineSource\3D\Melt</Filter>
+    <ClCompile Include="Engine\3D\Melt\MeltingIceObject.cpp">
+      <Filter>Engine\3D\Melt</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Fracture\FractureStaticMesh.cpp">
-      <Filter>EngineSource\3D\Fracture</Filter>
+    <ClCompile Include="Engine\3D\Fracture\FractureStaticMesh.cpp">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Fracture\RuntimeMeshFracturer.cpp">
-      <Filter>EngineSource\3D\Fracture</Filter>
+    <ClCompile Include="Engine\3D\Fracture\RuntimeMeshFracturer.cpp">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Light\DirectionalLight.cpp">
-      <Filter>EngineSource\3D\Light</Filter>
+    <ClCompile Include="Engine\3D\Light\DirectionalLight.cpp">
+      <Filter>Engine\3D\Light</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Light\LightManager.cpp">
-      <Filter>EngineSource\3D\Light</Filter>
+    <ClCompile Include="Engine\3D\Light\LightManager.cpp">
+      <Filter>Engine\3D\Light</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Light\PointLight.cpp">
-      <Filter>EngineSource\3D\Light</Filter>
+    <ClCompile Include="Engine\3D\Light\PointLight.cpp">
+      <Filter>Engine\3D\Light</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Light\SpotLight.cpp">
-      <Filter>EngineSource\3D\Light</Filter>
+    <ClCompile Include="Engine\3D\Light\SpotLight.cpp">
+      <Filter>Engine\3D\Light</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Material\IceMaterial.cpp">
-      <Filter>EngineSource\3D\Material</Filter>
+    <ClCompile Include="Engine\3D\Material\IceMaterial.cpp">
+      <Filter>Engine\3D\Material</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Material\Material.cpp">
-      <Filter>EngineSource\3D\Material</Filter>
+    <ClCompile Include="Engine\3D\Material\Material.cpp">
+      <Filter>Engine\3D\Material</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Model\Mesh.cpp">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClCompile Include="Engine\3D\Model\Mesh.cpp">
+      <Filter>Engine\3D\Model</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Model\Model.cpp">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClCompile Include="Engine\3D\Model\Model.cpp">
+      <Filter>Engine\3D\Model</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Model\ModelComponent.cpp">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClCompile Include="Engine\3D\Model\ModelComponent.cpp">
+      <Filter>Engine\3D\Model</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Model\ModelLoader.cpp">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClCompile Include="Engine\3D\Model\ModelLoader.cpp">
+      <Filter>Engine\3D\Model</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Model\ModelManager.cpp">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClCompile Include="Engine\3D\Model\ModelManager.cpp">
+      <Filter>Engine\3D\Model</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Model\Skeleton.cpp">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClCompile Include="Engine\3D\Model\Skeleton.cpp">
+      <Filter>Engine\3D\Model</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\ParticleSystem\ModulesControl.cpp">
-      <Filter>EngineSource\3D\ParticleSystem</Filter>
+    <ClCompile Include="Engine\3D\ParticleSystem\ModulesControl.cpp">
+      <Filter>Engine\3D\ParticleSystem</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\ParticleSystem\ParticleBehavior.cpp">
-      <Filter>EngineSource\3D\ParticleSystem</Filter>
+    <ClCompile Include="Engine\3D\ParticleSystem\ParticleBehavior.cpp">
+      <Filter>Engine\3D\ParticleSystem</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\ParticleSystem\ParticleBehaviorGPU.cpp">
-      <Filter>EngineSource\3D\ParticleSystem</Filter>
+    <ClCompile Include="Engine\3D\ParticleSystem\ParticleBehaviorGPU.cpp">
+      <Filter>Engine\3D\ParticleSystem</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\ParticleSystem\ParticleEmitModules.cpp">
-      <Filter>EngineSource\3D\ParticleSystem</Filter>
+    <ClCompile Include="Engine\3D\ParticleSystem\ParticleEmitModules.cpp">
+      <Filter>Engine\3D\ParticleSystem</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\ParticleSystem\ParticleUpdateModules.cpp">
-      <Filter>EngineSource\3D\ParticleSystem</Filter>
+    <ClCompile Include="Engine\3D\ParticleSystem\ParticleUpdateModules.cpp">
+      <Filter>Engine\3D\ParticleSystem</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Renderer\DebugRenderer.cpp">
-      <Filter>EngineSource\3D\Renderer</Filter>
+    <ClCompile Include="Engine\3D\Renderer\DebugRenderer.cpp">
+      <Filter>Engine\3D\Renderer</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Renderer\ModelRenderer.cpp">
-      <Filter>EngineSource\3D\Renderer</Filter>
+    <ClCompile Include="Engine\3D\Renderer\ModelRenderer.cpp">
+      <Filter>Engine\3D\Renderer</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Transform\WorldTransform.cpp">
-      <Filter>EngineSource\3D\Transform</Filter>
+    <ClCompile Include="Engine\3D\Transform\WorldTransform.cpp">
+      <Filter>Engine\3D\Transform</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\3D\Transform\WorldTransforms.cpp">
-      <Filter>EngineSource\3D\Transform</Filter>
+    <ClCompile Include="Engine\3D\Transform\WorldTransforms.cpp">
+      <Filter>Engine\3D\Transform</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Audio\AudioManager.cpp">
-      <Filter>EngineSource\Audio</Filter>
+    <ClCompile Include="Engine\Audio\AudioManager.cpp">
+      <Filter>Engine\Audio</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Collision\Collider.cpp">
-      <Filter>EngineSource\Collision</Filter>
+    <ClCompile Include="Engine\Collision\Collider.cpp">
+      <Filter>Engine\Collision</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Collision\CollisionManager.cpp">
-      <Filter>EngineSource\Collision</Filter>
+    <ClCompile Include="Engine\Collision\CollisionManager.cpp">
+      <Filter>Engine\Collision</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Collision\CollisionUtils.cpp">
-      <Filter>EngineSource\Collision</Filter>
+    <ClCompile Include="Engine\Collision\CollisionUtils.cpp">
+      <Filter>Engine\Collision</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Common\CreateBufferResource.cpp">
-      <Filter>EngineSource\Common</Filter>
+    <ClCompile Include="Engine\Common\CreateBufferResource.cpp">
+      <Filter>Engine\Common</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Common\FatalError.cpp">
-      <Filter>EngineSource\Common</Filter>
+    <ClCompile Include="Engine\Common\FatalError.cpp">
+      <Filter>Engine\Common</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Common\LogManager.cpp">
-      <Filter>EngineSource\Common</Filter>
+    <ClCompile Include="Engine\Common\LogManager.cpp">
+      <Filter>Engine\Common</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\Engine.cpp">
-      <Filter>EngineSource\Core</Filter>
+    <ClCompile Include="Engine\Core\Engine.cpp">
+      <Filter>Engine\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\FPSCounter.cpp">
-      <Filter>EngineSource\Core</Filter>
+    <ClCompile Include="Engine\Core\FPSCounter.cpp">
+      <Filter>Engine\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\LoadingWIndow.cpp">
-      <Filter>EngineSource\Core</Filter>
+    <ClCompile Include="Engine\Core\LoadingWIndow.cpp">
+      <Filter>Engine\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\pch.cpp">
-      <Filter>EngineSource\Core</Filter>
+    <ClCompile Include="Engine\Core\pch.cpp">
+      <Filter>Engine\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\WindowsApp.cpp">
-      <Filter>EngineSource\Core</Filter>
+    <ClCompile Include="Engine\Core\WindowsApp.cpp">
+      <Filter>Engine\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\Objects\GameObjectManager.cpp">
-      <Filter>EngineSource\Core\Objects</Filter>
+    <ClCompile Include="Engine\Core\Objects\GameObjectManager.cpp">
+      <Filter>Engine\Core\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\Objects\GameObject.cpp">
-      <Filter>EngineSource\Core\Objects</Filter>
+    <ClCompile Include="Engine\Core\Objects\GameObject.cpp">
+      <Filter>Engine\Core\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\Objects\StaticGameObject.cpp">
-      <Filter>EngineSource\Core\Objects</Filter>
+    <ClCompile Include="Engine\Core\Objects\StaticGameObject.cpp">
+      <Filter>Engine\Core\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\Objects\StaticGameObjectManager.cpp">
-      <Filter>EngineSource\Core\Objects</Filter>
+    <ClCompile Include="Engine\Core\Objects\StaticGameObjectManager.cpp">
+      <Filter>Engine\Core\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\System\CoreSubsystem.cpp">
-      <Filter>EngineSource\Core\System</Filter>
+    <ClCompile Include="Engine\Core\System\CoreSubsystem.cpp">
+      <Filter>Engine\Core\System</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\System\EditorSubsystem.cpp">
-      <Filter>EngineSource\Core\System</Filter>
+    <ClCompile Include="Engine\Core\System\EditorSubsystem.cpp">
+      <Filter>Engine\Core\System</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\System\GraphicsSubsystem.cpp">
-      <Filter>EngineSource\Core\System</Filter>
+    <ClCompile Include="Engine\Core\System\GraphicsSubsystem.cpp">
+      <Filter>Engine\Core\System</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\System\InputSubsystem.cpp">
-      <Filter>EngineSource\Core\System</Filter>
+    <ClCompile Include="Engine\Core\System\InputSubsystem.cpp">
+      <Filter>Engine\Core\System</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\System\ResourceSubsystem.cpp">
-      <Filter>EngineSource\Core\System</Filter>
+    <ClCompile Include="Engine\Core\System\ResourceSubsystem.cpp">
+      <Filter>Engine\Core\System</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Core\System\SceneSubsystem.cpp">
-      <Filter>EngineSource\Core\System</Filter>
+    <ClCompile Include="Engine\Core\System\SceneSubsystem.cpp">
+      <Filter>Engine\Core\System</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\CurveEditor.cpp">
-      <Filter>EngineSource\Editor</Filter>
+    <ClCompile Include="Engine\Editor\CurveEditor.cpp">
+      <Filter>Engine\Editor</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\DebugParameter.cpp">
-      <Filter>EngineSource\Editor</Filter>
+    <ClCompile Include="Engine\Editor\DebugParameter.cpp">
+      <Filter>Engine\Editor</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\GameParamEditor.cpp">
-      <Filter>EngineSource\Editor</Filter>
+    <ClCompile Include="Engine\Editor\GameParamEditor.cpp">
+      <Filter>Engine\Editor</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\JsonSerializer.cpp">
-      <Filter>EngineSource\Editor</Filter>
+    <ClCompile Include="Engine\Editor\JsonSerializer.cpp">
+      <Filter>Engine\Editor</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Command\EditorCommand.cpp">
-      <Filter>EngineSource\Editor\Command</Filter>
+    <ClCompile Include="Engine\Editor\Command\EditorCommand.cpp">
+      <Filter>Engine\Editor\Command</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\EditorMenu\AddObjectBar.cpp">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClCompile Include="Engine\Editor\EditorMenu\AddObjectBar.cpp">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\EditorMenu\EditorLayout.cpp">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClCompile Include="Engine\Editor\EditorMenu\EditorLayout.cpp">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\EditorMenu\EditorMenuBar.cpp">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClCompile Include="Engine\Editor\EditorMenu\EditorMenuBar.cpp">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\EditorMenu\EditorToolBar.cpp">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClCompile Include="Engine\Editor\EditorMenu\EditorToolBar.cpp">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\EditorMenu\EditorWindowManager.cpp">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClCompile Include="Engine\Editor\EditorMenu\EditorWindowManager.cpp">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\EditorMenu\SceneMenuBar.cpp">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClCompile Include="Engine\Editor\EditorMenu\SceneMenuBar.cpp">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\EditorMenu\ViewOptionsBar.cpp">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClCompile Include="Engine\Editor\EditorMenu\ViewOptionsBar.cpp">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\NodeSystem\MaterialGraph.cpp">
-      <Filter>EngineSource\Editor\NodeSystem</Filter>
+    <ClCompile Include="Engine\Editor\NodeSystem\MaterialGraph.cpp">
+      <Filter>Engine\Editor\NodeSystem</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\NodeSystem\MaterialNode.cpp">
-      <Filter>EngineSource\Editor\NodeSystem</Filter>
+    <ClCompile Include="Engine\Editor\NodeSystem\MaterialNode.cpp">
+      <Filter>Engine\Editor\NodeSystem</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\NodeSystem\MaterialShaderGenerator.cpp">
-      <Filter>EngineSource\Editor\NodeSystem</Filter>
+    <ClCompile Include="Engine\Editor\NodeSystem\MaterialShaderGenerator.cpp">
+      <Filter>Engine\Editor\NodeSystem</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\NodeSystem\NodeBuilder.cpp">
-      <Filter>EngineSource\Editor\NodeSystem</Filter>
+    <ClCompile Include="Engine\Editor\NodeSystem\NodeBuilder.cpp">
+      <Filter>Engine\Editor\NodeSystem</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\NodeSystem\NodePinIcon.cpp">
-      <Filter>EngineSource\Editor\NodeSystem</Filter>
+    <ClCompile Include="Engine\Editor\NodeSystem\NodePinIcon.cpp">
+      <Filter>Engine\Editor\NodeSystem</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\NodeSystem\PostEffectGraph.cpp">
-      <Filter>EngineSource\Editor\NodeSystem</Filter>
+    <ClCompile Include="Engine\Editor\NodeSystem\PostEffectGraph.cpp">
+      <Filter>Engine\Editor\NodeSystem</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\AssetWindow.cpp">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClCompile Include="Engine\Editor\Windows\AssetWindow.cpp">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\ConsoleWindow.cpp">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClCompile Include="Engine\Editor\Windows\ConsoleWindow.cpp">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\EffectEditorWindow.cpp">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClCompile Include="Engine\Editor\Windows\EffectEditorWindow.cpp">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\HierarchyWindow.cpp">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClCompile Include="Engine\Editor\Windows\HierarchyWindow.cpp">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\InspectorWindow.cpp">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClCompile Include="Engine\Editor\Windows\InspectorWindow.cpp">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\MaterialNodeWindow.cpp">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClCompile Include="Engine\Editor\Windows\MaterialNodeWindow.cpp">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\PerformanceWindow.cpp">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClCompile Include="Engine\Editor\Windows\PerformanceWindow.cpp">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\PixWindow.cpp">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClCompile Include="Engine\Editor\Windows\PixWindow.cpp">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\PostEffectWindow.cpp">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClCompile Include="Engine\Editor\Windows\PostEffectWindow.cpp">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Editor\Windows\SceneWIndow.cpp">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClCompile Include="Engine\Editor\Windows\SceneWIndow.cpp">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\FrameRateController.cpp">
-      <Filter>EngineSource\Graphics</Filter>
+    <ClCompile Include="Engine\Graphics\FrameRateController.cpp">
+      <Filter>Engine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Buffers\BLAS.cpp">
-      <Filter>EngineSource\Graphics\Buffers</Filter>
+    <ClCompile Include="Engine\Graphics\Buffers\BLAS.cpp">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Core\BufferRefManager.cpp">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Core\BufferRefManager.cpp">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Core\DXC.cpp">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Core\DXC.cpp">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Core\GraphicsDevice.cpp">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Core\GraphicsDevice.cpp">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Core\RenderPipeline.cpp">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Core\RenderPipeline.cpp">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Core\RenderQueue.cpp">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Core\RenderQueue.cpp">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Core\ResourceGarbageCollector.cpp">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Core\ResourceGarbageCollector.cpp">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Core\SceneRenderManager.cpp">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Core\SceneRenderManager.cpp">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Core\FrameUploader.cpp">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Core\FrameUploader.cpp">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Core\DynamicBufferRegistry.cpp">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Core\DynamicBufferRegistry.cpp">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Buffers\DynamicBuffer.cpp">
-      <Filter>EngineSource\Graphics\Buffers</Filter>
+    <ClCompile Include="Engine\Graphics\Buffers\DynamicBuffer.cpp">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Core\TLAS.cpp">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Core\TLAS.cpp">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Debug\PixCapture.cpp">
-      <Filter>EngineSource\Graphics\Debug</Filter>
+    <ClCompile Include="Engine\Graphics\Debug\PixCapture.cpp">
+      <Filter>Engine\Graphics\Debug</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Debug\GpuProfiler.cpp">
-      <Filter>EngineSource\Graphics\Debug</Filter>
+    <ClCompile Include="Engine\Graphics\Debug\GpuProfiler.cpp">
+      <Filter>Engine\Graphics\Debug</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXCommand.cpp">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\DXCommand.cpp">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXDebugger.cpp">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\DXDebugger.cpp">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXDepthStencil.cpp">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\DXDepthStencil.cpp">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXDevice.cpp">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\DXDevice.cpp">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXFence.cpp">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\DXFence.cpp">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXRenderTarget.cpp">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\DXRenderTarget.cpp">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXSwapChain.cpp">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\DXSwapChain.cpp">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\DirectX\DXViewportState.cpp">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\DXViewportState.cpp">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\DirectX\Memory\DsvManager.cpp">
-      <Filter>EngineSource\Graphics\DirectX\Memory</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\Memory\DsvManager.cpp">
+      <Filter>Engine\Graphics\DirectX\Memory</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\DirectX\Memory\RtvManager.cpp">
-      <Filter>EngineSource\Graphics\DirectX\Memory</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\Memory\RtvManager.cpp">
+      <Filter>Engine\Graphics\DirectX\Memory</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\DirectX\Memory\SrvManager.cpp">
-      <Filter>EngineSource\Graphics\DirectX\Memory</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\Memory\SrvManager.cpp">
+      <Filter>Engine\Graphics\DirectX\Memory</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectData.cpp">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectData.cpp">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectGraphLoader.cpp">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectGraphLoader.cpp">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectGraphSerializer.cpp">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectGraphSerializer.cpp">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectManager.cpp">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectManager.cpp">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PostProcess\PostEffectRegistry.cpp">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectRegistry.cpp">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\Core\PSOManager.cpp">
-      <Filter>EngineSource\Graphics\PSO\Core</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\Core\PSOManager.cpp">
+      <Filter>Engine\Graphics\PSO\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\Core\RaytracingPipeline.cpp">
-      <Filter>EngineSource\Graphics\PSO\Core</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\Core\RaytracingPipeline.cpp">
+      <Filter>Engine\Graphics\PSO\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\Core\RayQueryPipeline.cpp">
-      <Filter>EngineSource\Graphics\PSO\Core</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\Core\RayQueryPipeline.cpp">
+      <Filter>Engine\Graphics\PSO\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\Core\RootSignatureBuilder.cpp">
-      <Filter>EngineSource\Graphics\PSO\Core</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\Core\RootSignatureBuilder.cpp">
+      <Filter>Engine\Graphics\PSO\Core</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\PostProcess\CopyPSO.cpp">
-      <Filter>EngineSource\Graphics\PSO\PostProcess</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\PostProcess\CopyPSO.cpp">
+      <Filter>Engine\Graphics\PSO\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\Rasterize\BlendBuilder.cpp">
-      <Filter>EngineSource\Graphics\PSO\Rasterize</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\Rasterize\BlendBuilder.cpp">
+      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\Rasterize\InputLayoutBuilder.cpp">
-      <Filter>EngineSource\Graphics\PSO\Rasterize</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\Rasterize\InputLayoutBuilder.cpp">
+      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\Rasterize\RasterizerBuilder.cpp">
-      <Filter>EngineSource\Graphics\PSO\Rasterize</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\Rasterize\RasterizerBuilder.cpp">
+      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\Rasterize\ShaderCompiler.cpp">
-      <Filter>EngineSource\Graphics\PSO\Rasterize</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\Rasterize\ShaderCompiler.cpp">
+      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\Raytracing\RayLibShaderCompiler.cpp">
-      <Filter>EngineSource\Graphics\PSO\Raytracing</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\Raytracing\RayLibShaderCompiler.cpp">
+      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\Raytracing\ShaderTableBuilder.cpp">
-      <Filter>EngineSource\Graphics\PSO\Raytracing</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\Raytracing\ShaderTableBuilder.cpp">
+      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\PSO\Raytracing\StateObjectBuilder.cpp">
-      <Filter>EngineSource\Graphics\PSO\Raytracing</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\Raytracing\StateObjectBuilder.cpp">
+      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\RenderPass\RenderPass.cpp">
-      <Filter>EngineSource\Graphics\RenderPass</Filter>
+    <ClCompile Include="Engine\Graphics\RenderPass\RenderPass.cpp">
+      <Filter>Engine\Graphics\RenderPass</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\RenderPass\RenderPassController.cpp">
-      <Filter>EngineSource\Graphics\RenderPass</Filter>
+    <ClCompile Include="Engine\Graphics\RenderPass\RenderPassController.cpp">
+      <Filter>Engine\Graphics\RenderPass</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\RenderPass\RenderTexture.cpp">
-      <Filter>EngineSource\Graphics\RenderPass</Filter>
+    <ClCompile Include="Engine\Graphics\RenderPass\RenderTexture.cpp">
+      <Filter>Engine\Graphics\RenderPass</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\RenderPass\RenderTextureManager.cpp">
-      <Filter>EngineSource\Graphics\RenderPass</Filter>
+    <ClCompile Include="Engine\Graphics\RenderPass\RenderTextureManager.cpp">
+      <Filter>Engine\Graphics\RenderPass</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Resources\BufferRefResource.cpp">
-      <Filter>EngineSource\Graphics\Resources</Filter>
+    <ClCompile Include="Engine\Graphics\Resources\BufferRefResource.cpp">
+      <Filter>Engine\Graphics\Resources</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Resources\GpuResource.cpp">
-      <Filter>EngineSource\Graphics\Resources</Filter>
+    <ClCompile Include="Engine\Graphics\Resources\GpuResource.cpp">
+      <Filter>Engine\Graphics\Resources</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Resources\SrvResource.cpp">
-      <Filter>EngineSource\Graphics\Resources</Filter>
+    <ClCompile Include="Engine\Graphics\Resources\SrvResource.cpp">
+      <Filter>Engine\Graphics\Resources</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Texture\Texture.cpp">
-      <Filter>EngineSource\Graphics\Texture</Filter>
+    <ClCompile Include="Engine\Graphics\Texture\Texture.cpp">
+      <Filter>Engine\Graphics\Texture</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Texture\TextureLoader.cpp">
-      <Filter>EngineSource\Graphics\Texture</Filter>
+    <ClCompile Include="Engine\Graphics\Texture\TextureLoader.cpp">
+      <Filter>Engine\Graphics\Texture</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Graphics\Texture\TextureManager.cpp">
-      <Filter>EngineSource\Graphics\Texture</Filter>
+    <ClCompile Include="Engine\Graphics\Texture\TextureManager.cpp">
+      <Filter>Engine\Graphics\Texture</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Input\InPut.cpp">
-      <Filter>EngineSource\Input</Filter>
+    <ClCompile Include="Engine\Input\InPut.cpp">
+      <Filter>Engine\Input</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Input\InputCommand.cpp">
-      <Filter>EngineSource\Input</Filter>
+    <ClCompile Include="Engine\Input\InputCommand.cpp">
+      <Filter>Engine\Input</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Math\EaseCurve.cpp">
-      <Filter>EngineSource\Math</Filter>
+    <ClCompile Include="Engine\Math\EaseCurve.cpp">
+      <Filter>Engine\Math</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Math\EasingManager.cpp">
-      <Filter>EngineSource\Math</Filter>
+    <ClCompile Include="Engine\Math\EasingManager.cpp">
+      <Filter>Engine\Math</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Math\Matrix4x4.cpp">
-      <Filter>EngineSource\Math</Filter>
+    <ClCompile Include="Engine\Math\Matrix4x4.cpp">
+      <Filter>Engine\Math</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Math\MyMath.cpp">
-      <Filter>EngineSource\Math</Filter>
+    <ClCompile Include="Engine\Math\MyMath.cpp">
+      <Filter>Engine\Math</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Math\Quaternion.cpp">
-      <Filter>EngineSource\Math</Filter>
+    <ClCompile Include="Engine\Math\Quaternion.cpp">
+      <Filter>Engine\Math</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Math\RandomGenerator.cpp">
-      <Filter>EngineSource\Math</Filter>
+    <ClCompile Include="Engine\Math\RandomGenerator.cpp">
+      <Filter>Engine\Math</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Scene\SceneManager.cpp">
-      <Filter>EngineSource\Scene</Filter>
+    <ClCompile Include="Engine\Scene\SceneManager.cpp">
+      <Filter>Engine\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Scene\SceneTransition.cpp">
-      <Filter>EngineSource\Scene</Filter>
+    <ClCompile Include="Engine\Scene\SceneTransition.cpp">
+      <Filter>Engine\Scene</Filter>
     </ClCompile>
     <ClCompile Include="Externals\imgui\crude_json.cpp">
       <Filter>Externals\imgui</Filter>
@@ -906,7 +906,7 @@
     <ClCompile Include="Externals\imgui\implot_items.cpp">
       <Filter>Externals\imgui</Filter>
     </ClCompile>
-    <ClCompile Include="EngineSource\Common\ParallelFor.cpp" />
+    <ClCompile Include="Engine\Common\ParallelFor.cpp" />
     <ClCompile Include="Application\Scene\IceDemoScene.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -1093,182 +1093,182 @@
     <ClInclude Include="Application\Utils\Timer.h">
       <Filter>Application\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\2D\Font.h">
-      <Filter>EngineSource\2D</Filter>
+    <ClInclude Include="Engine\2D\Font.h">
+      <Filter>Engine\2D</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\2D\FontManager.h">
-      <Filter>EngineSource\2D</Filter>
+    <ClInclude Include="Engine\2D\FontManager.h">
+      <Filter>Engine\2D</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\2D\ImGuiManager.h">
-      <Filter>EngineSource\2D</Filter>
+    <ClInclude Include="Engine\2D\ImGuiManager.h">
+      <Filter>Engine\2D</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\2D\Sprite.h">
-      <Filter>EngineSource\2D</Filter>
+    <ClInclude Include="Engine\2D\Sprite.h">
+      <Filter>Engine\2D</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\2D\SpriteRenderer.h">
-      <Filter>EngineSource\2D</Filter>
+    <ClInclude Include="Engine\2D\SpriteRenderer.h">
+      <Filter>Engine\2D</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\2D\Text.h">
-      <Filter>EngineSource\2D</Filter>
+    <ClInclude Include="Engine\2D\Text.h">
+      <Filter>Engine\2D</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Animation\AnimationData.h">
-      <Filter>EngineSource\3D\Animation</Filter>
+    <ClInclude Include="Engine\3D\Animation\AnimationData.h">
+      <Filter>Engine\3D\Animation</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Animation\AnimationManager.h">
-      <Filter>EngineSource\3D\Animation</Filter>
+    <ClInclude Include="Engine\3D\Animation\AnimationManager.h">
+      <Filter>Engine\3D\Animation</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Animation\Animator.h">
-      <Filter>EngineSource\3D\Animation</Filter>
+    <ClInclude Include="Engine\3D\Animation\Animator.h">
+      <Filter>Engine\3D\Animation</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Camera\Camera.h">
-      <Filter>EngineSource\3D\Camera</Filter>
+    <ClInclude Include="Engine\3D\Camera\Camera.h">
+      <Filter>Engine\3D\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Camera\DebugCamera.h">
-      <Filter>EngineSource\3D\Camera</Filter>
+    <ClInclude Include="Engine\3D\Camera\DebugCamera.h">
+      <Filter>Engine\3D\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Effects\EffectAsset.h">
-      <Filter>EngineSource\3D\Effects</Filter>
+    <ClInclude Include="Engine\3D\Effects\EffectAsset.h">
+      <Filter>Engine\3D\Effects</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Effects\EffectModule.h">
-      <Filter>EngineSource\3D\Effects</Filter>
+    <ClInclude Include="Engine\3D\Effects\EffectModule.h">
+      <Filter>Engine\3D\Effects</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Effects\EffectObject.h">
-      <Filter>EngineSource\3D\Effects</Filter>
+    <ClInclude Include="Engine\3D\Effects\EffectObject.h">
+      <Filter>Engine\3D\Effects</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Effects\EffectsManager.h">
-      <Filter>EngineSource\3D\Effects</Filter>
+    <ClInclude Include="Engine\3D\Effects\EffectsManager.h">
+      <Filter>Engine\3D\Effects</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Fracture\DestructibleObject.h">
-      <Filter>EngineSource\3D\Fracture</Filter>
+    <ClInclude Include="Engine\3D\Fracture\DestructibleObject.h">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Fracture\FractureBreakState.h">
-      <Filter>EngineSource\3D\Fracture</Filter>
+    <ClInclude Include="Engine\3D\Fracture\FractureBreakState.h">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Fracture\FractureDamageController.h">
-      <Filter>EngineSource\3D\Fracture</Filter>
+    <ClInclude Include="Engine\3D\Fracture\FractureDamageController.h">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Fracture\FractureData.h">
-      <Filter>EngineSource\3D\Fracture</Filter>
+    <ClInclude Include="Engine\3D\Fracture\FractureData.h">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Fracture\FractureInstance.h">
-      <Filter>EngineSource\3D\Fracture</Filter>
+    <ClInclude Include="Engine\3D\Fracture\FractureInstance.h">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Melt\IceSdfVolume.h">
-      <Filter>EngineSource\3D\Melt</Filter>
+    <ClInclude Include="Engine\3D\Melt\IceSdfVolume.h">
+      <Filter>Engine\3D\Melt</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Melt\MeltingIceMesh.h">
-      <Filter>EngineSource\3D\Melt</Filter>
+    <ClInclude Include="Engine\3D\Melt\MeltingIceMesh.h">
+      <Filter>Engine\3D\Melt</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Melt\MeltingIceObject.h">
-      <Filter>EngineSource\3D\Melt</Filter>
+    <ClInclude Include="Engine\3D\Melt\MeltingIceObject.h">
+      <Filter>Engine\3D\Melt</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Fracture\FractureStaticMesh.h">
-      <Filter>EngineSource\3D\Fracture</Filter>
+    <ClInclude Include="Engine\3D\Fracture\FractureStaticMesh.h">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Fracture\RuntimeMeshFracturer.h">
-      <Filter>EngineSource\3D\Fracture</Filter>
+    <ClInclude Include="Engine\3D\Fracture\RuntimeMeshFracturer.h">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Light\DirectionalLight.h">
-      <Filter>EngineSource\3D\Light</Filter>
+    <ClInclude Include="Engine\3D\Light\DirectionalLight.h">
+      <Filter>Engine\3D\Light</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Light\LightManager.h">
-      <Filter>EngineSource\3D\Light</Filter>
+    <ClInclude Include="Engine\3D\Light\LightManager.h">
+      <Filter>Engine\3D\Light</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Light\PointLight.h">
-      <Filter>EngineSource\3D\Light</Filter>
+    <ClInclude Include="Engine\3D\Light\PointLight.h">
+      <Filter>Engine\3D\Light</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Light\SpotLight.h">
-      <Filter>EngineSource\3D\Light</Filter>
+    <ClInclude Include="Engine\3D\Light\SpotLight.h">
+      <Filter>Engine\3D\Light</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Material\IceMaterial.h">
-      <Filter>EngineSource\3D\Material</Filter>
+    <ClInclude Include="Engine\3D\Material\IceMaterial.h">
+      <Filter>Engine\3D\Material</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Material\Material.h">
-      <Filter>EngineSource\3D\Material</Filter>
+    <ClInclude Include="Engine\3D\Material\Material.h">
+      <Filter>Engine\3D\Material</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Model\Mesh.h">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClInclude Include="Engine\3D\Model\Mesh.h">
+      <Filter>Engine\3D\Model</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Model\Model.h">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClInclude Include="Engine\3D\Model\Model.h">
+      <Filter>Engine\3D\Model</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Model\ModelComponent.h">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClInclude Include="Engine\3D\Model\ModelComponent.h">
+      <Filter>Engine\3D\Model</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Model\ModelLoader.h">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClInclude Include="Engine\3D\Model\ModelLoader.h">
+      <Filter>Engine\3D\Model</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Model\ModelManager.h">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClInclude Include="Engine\3D\Model\ModelManager.h">
+      <Filter>Engine\3D\Model</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Model\Skeleton.h">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClInclude Include="Engine\3D\Model\Skeleton.h">
+      <Filter>Engine\3D\Model</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Model\VertexData.h">
-      <Filter>EngineSource\3D\Model</Filter>
+    <ClInclude Include="Engine\3D\Model\VertexData.h">
+      <Filter>Engine\3D\Model</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ModulesControl.h">
-      <Filter>EngineSource\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\3D\ParticleSystem\ModulesControl.h">
+      <Filter>Engine\3D\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ParticleBehavior.h">
-      <Filter>EngineSource\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\3D\ParticleSystem\ParticleBehavior.h">
+      <Filter>Engine\3D\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ParticleBehaviorGPU.h">
-      <Filter>EngineSource\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\3D\ParticleSystem\ParticleBehaviorGPU.h">
+      <Filter>Engine\3D\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ParticleData.h">
-      <Filter>EngineSource\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\3D\ParticleSystem\ParticleData.h">
+      <Filter>Engine\3D\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ParticleEmitModules.h">
-      <Filter>EngineSource\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\3D\ParticleSystem\ParticleEmitModules.h">
+      <Filter>Engine\3D\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ParticleModules.h">
-      <Filter>EngineSource\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\3D\ParticleSystem\ParticleModules.h">
+      <Filter>Engine\3D\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\ParticleSystem\ParticleUpdateModules.h">
-      <Filter>EngineSource\3D\ParticleSystem</Filter>
+    <ClInclude Include="Engine\3D\ParticleSystem\ParticleUpdateModules.h">
+      <Filter>Engine\3D\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Renderer\DebugRenderer.h">
-      <Filter>EngineSource\3D\Renderer</Filter>
+    <ClInclude Include="Engine\3D\Renderer\DebugRenderer.h">
+      <Filter>Engine\3D\Renderer</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Renderer\ModelRenderer.h">
-      <Filter>EngineSource\3D\Renderer</Filter>
+    <ClInclude Include="Engine\3D\Renderer\ModelRenderer.h">
+      <Filter>Engine\3D\Renderer</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Transform\WorldTransform.h">
-      <Filter>EngineSource\3D\Transform</Filter>
+    <ClInclude Include="Engine\3D\Transform\WorldTransform.h">
+      <Filter>Engine\3D\Transform</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\3D\Transform\WorldTransforms.h">
-      <Filter>EngineSource\3D\Transform</Filter>
+    <ClInclude Include="Engine\3D\Transform\WorldTransforms.h">
+      <Filter>Engine\3D\Transform</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Audio\AudioManager.h">
-      <Filter>EngineSource\Audio</Filter>
+    <ClInclude Include="Engine\Audio\AudioManager.h">
+      <Filter>Engine\Audio</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Collision\Collider.h">
-      <Filter>EngineSource\Collision</Filter>
+    <ClInclude Include="Engine\Collision\Collider.h">
+      <Filter>Engine\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Collision\ColliderInfo.h">
-      <Filter>EngineSource\Collision</Filter>
+    <ClInclude Include="Engine\Collision\ColliderInfo.h">
+      <Filter>Engine\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Collision\CollisionManager.h">
-      <Filter>EngineSource\Collision</Filter>
+    <ClInclude Include="Engine\Collision\CollisionManager.h">
+      <Filter>Engine\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Collision\CollisionResult.h">
-      <Filter>EngineSource\Collision</Filter>
+    <ClInclude Include="Engine\Collision\CollisionResult.h">
+      <Filter>Engine\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Collision\CollisionUtils.h">
-      <Filter>EngineSource\Collision</Filter>
+    <ClInclude Include="Engine\Collision\CollisionUtils.h">
+      <Filter>Engine\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Collision\CollisionVisitor.h">
-      <Filter>EngineSource\Collision</Filter>
+    <ClInclude Include="Engine\Collision\CollisionVisitor.h">
+      <Filter>Engine\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Collision\UserData.h">
-      <Filter>EngineSource\Collision</Filter>
+    <ClInclude Include="Engine\Collision\UserData.h">
+      <Filter>Engine\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Common\ConvertString.h">
-      <Filter>EngineSource\Common</Filter>
+    <ClInclude Include="Engine\Common\ConvertString.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Common\FatalError.h">
-      <Filter>EngineSource\Common</Filter>
+    <ClInclude Include="Engine\Common\FatalError.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
     <ClInclude Include="Application\Utils\AnimationPlayer.h">
       <Filter>Application\Utils</Filter>
@@ -1282,482 +1282,482 @@
     <ClInclude Include="Application\Utils\StateMachine.h">
       <Filter>Application\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Common\CrashHandle.h">
-      <Filter>EngineSource\Common</Filter>
+    <ClInclude Include="Engine\Common\CrashHandle.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Common\CreateBufferResource.h">
-      <Filter>EngineSource\Common</Filter>
+    <ClInclude Include="Engine\Common\CreateBufferResource.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Common\DepthStencilTexture.h">
-      <Filter>EngineSource\Common</Filter>
+    <ClInclude Include="Engine\Common\DepthStencilTexture.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Common\DescriptorHandle.h">
-      <Filter>EngineSource\Common</Filter>
+    <ClInclude Include="Engine\Common\DescriptorHandle.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Common\DescriptorHeap.h">
-      <Filter>EngineSource\Common</Filter>
+    <ClInclude Include="Engine\Common\DescriptorHeap.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Common\LogManager.h">
-      <Filter>EngineSource\Common</Filter>
+    <ClInclude Include="Engine\Common\LogManager.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Common\ResourceLeakChecker.h">
-      <Filter>EngineSource\Common</Filter>
+    <ClInclude Include="Engine\Common\ResourceLeakChecker.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Common\ScopedTimer.h">
-      <Filter>EngineSource\Common</Filter>
+    <ClInclude Include="Engine\Common\ScopedTimer.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\Engine.h">
-      <Filter>EngineSource\Core</Filter>
+    <ClInclude Include="Engine\Core\Engine.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\EngineContext.h">
-      <Filter>EngineSource\Core</Filter>
+    <ClInclude Include="Engine\Core\EngineContext.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\FPSCounter.h">
-      <Filter>EngineSource\Core</Filter>
+    <ClInclude Include="Engine\Core\FPSCounter.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\EngineSubsystemBase.h">
-      <Filter>EngineSource\Core</Filter>
+    <ClInclude Include="Engine\Core\EngineSubsystemBase.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\IEngineSubsystem.h">
-      <Filter>EngineSource\Core</Filter>
+    <ClInclude Include="Engine\Core\IEngineSubsystem.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\LoadingWIndow.h">
-      <Filter>EngineSource\Core</Filter>
+    <ClInclude Include="Engine\Core\LoadingWIndow.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\pch.h">
-      <Filter>EngineSource\Core</Filter>
+    <ClInclude Include="Engine\Core\pch.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\SubsystemRegistry.h">
-      <Filter>EngineSource\Core</Filter>
+    <ClInclude Include="Engine\Core\SubsystemRegistry.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\WindowsApp.h">
-      <Filter>EngineSource\Core</Filter>
+    <ClInclude Include="Engine\Core\WindowsApp.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\Objects\GameObjectManager.h">
-      <Filter>EngineSource\Core\Objects</Filter>
+    <ClInclude Include="Engine\Core\Objects\GameObjectManager.h">
+      <Filter>Engine\Core\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\Objects\IGameObject.h">
-      <Filter>EngineSource\Core\Objects</Filter>
+    <ClInclude Include="Engine\Core\Objects\IGameObject.h">
+      <Filter>Engine\Core\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\Objects\GameObject.h">
-      <Filter>EngineSource\Core\Objects</Filter>
+    <ClInclude Include="Engine\Core\Objects\GameObject.h">
+      <Filter>Engine\Core\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\Objects\StaticGameObject.h">
-      <Filter>EngineSource\Core\Objects</Filter>
+    <ClInclude Include="Engine\Core\Objects\StaticGameObject.h">
+      <Filter>Engine\Core\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\Objects\StaticGameObjectManager.h">
-      <Filter>EngineSource\Core\Objects</Filter>
+    <ClInclude Include="Engine\Core\Objects\StaticGameObjectManager.h">
+      <Filter>Engine\Core\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\System\CoreSubsystem.h">
-      <Filter>EngineSource\Core\System</Filter>
+    <ClInclude Include="Engine\Core\System\CoreSubsystem.h">
+      <Filter>Engine\Core\System</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\System\EditorSubsystem.h">
-      <Filter>EngineSource\Core\System</Filter>
+    <ClInclude Include="Engine\Core\System\EditorSubsystem.h">
+      <Filter>Engine\Core\System</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\System\GraphicsSubsystem.h">
-      <Filter>EngineSource\Core\System</Filter>
+    <ClInclude Include="Engine\Core\System\GraphicsSubsystem.h">
+      <Filter>Engine\Core\System</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\System\InputSubsystem.h">
-      <Filter>EngineSource\Core\System</Filter>
+    <ClInclude Include="Engine\Core\System\InputSubsystem.h">
+      <Filter>Engine\Core\System</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\System\ResourceSubsystem.h">
-      <Filter>EngineSource\Core\System</Filter>
+    <ClInclude Include="Engine\Core\System\ResourceSubsystem.h">
+      <Filter>Engine\Core\System</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Core\System\SceneSubsystem.h">
-      <Filter>EngineSource\Core\System</Filter>
+    <ClInclude Include="Engine\Core\System\SceneSubsystem.h">
+      <Filter>Engine\Core\System</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\CurveEditor.h">
-      <Filter>EngineSource\Editor</Filter>
+    <ClInclude Include="Engine\Editor\CurveEditor.h">
+      <Filter>Engine\Editor</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\DebugParameter.h">
-      <Filter>EngineSource\Editor</Filter>
+    <ClInclude Include="Engine\Editor\DebugParameter.h">
+      <Filter>Engine\Editor</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\GameParamEditor.h">
-      <Filter>EngineSource\Editor</Filter>
+    <ClInclude Include="Engine\Editor\GameParamEditor.h">
+      <Filter>Engine\Editor</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\IEditorCommand.h">
-      <Filter>EngineSource\Editor</Filter>
+    <ClInclude Include="Engine\Editor\IEditorCommand.h">
+      <Filter>Engine\Editor</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\JsonSerializer.h">
-      <Filter>EngineSource\Editor</Filter>
+    <ClInclude Include="Engine\Editor\JsonSerializer.h">
+      <Filter>Engine\Editor</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Command\EditorCommand.h">
-      <Filter>EngineSource\Editor\Command</Filter>
+    <ClInclude Include="Engine\Editor\Command\EditorCommand.h">
+      <Filter>Engine\Editor\Command</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Command\EditorCommandHistory.h">
-      <Filter>EngineSource\Editor\Command</Filter>
+    <ClInclude Include="Engine\Editor\Command\EditorCommandHistory.h">
+      <Filter>Engine\Editor\Command</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\EditorMenu\AddObjectBar.h">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClInclude Include="Engine\Editor\EditorMenu\AddObjectBar.h">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\EditorMenu\EditorLayout.h">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClInclude Include="Engine\Editor\EditorMenu\EditorLayout.h">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\EditorMenu\EditorMenuBar.h">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClInclude Include="Engine\Editor\EditorMenu\EditorMenuBar.h">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\EditorMenu\EditorToolBar.h">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClInclude Include="Engine\Editor\EditorMenu\EditorToolBar.h">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\EditorMenu\EditorWindowManager.h">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClInclude Include="Engine\Editor\EditorMenu\EditorWindowManager.h">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\EditorMenu\SceneMenuBar.h">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClInclude Include="Engine\Editor\EditorMenu\SceneMenuBar.h">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\EditorMenu\ViewOptionsBar.h">
-      <Filter>EngineSource\Editor\EditorMenu</Filter>
+    <ClInclude Include="Engine\Editor\EditorMenu\ViewOptionsBar.h">
+      <Filter>Engine\Editor\EditorMenu</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\NodeSystem\MaterialGraph.h">
-      <Filter>EngineSource\Editor\NodeSystem</Filter>
+    <ClInclude Include="Engine\Editor\NodeSystem\MaterialGraph.h">
+      <Filter>Engine\Editor\NodeSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\NodeSystem\MaterialNode.h">
-      <Filter>EngineSource\Editor\NodeSystem</Filter>
+    <ClInclude Include="Engine\Editor\NodeSystem\MaterialNode.h">
+      <Filter>Engine\Editor\NodeSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\NodeSystem\MaterialShaderGenerator.h">
-      <Filter>EngineSource\Editor\NodeSystem</Filter>
+    <ClInclude Include="Engine\Editor\NodeSystem\MaterialShaderGenerator.h">
+      <Filter>Engine\Editor\NodeSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\NodeSystem\NodeBuilder.h">
-      <Filter>EngineSource\Editor\NodeSystem</Filter>
+    <ClInclude Include="Engine\Editor\NodeSystem\NodeBuilder.h">
+      <Filter>Engine\Editor\NodeSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\NodeSystem\NodePinIcon.h">
-      <Filter>EngineSource\Editor\NodeSystem</Filter>
+    <ClInclude Include="Engine\Editor\NodeSystem\NodePinIcon.h">
+      <Filter>Engine\Editor\NodeSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\NodeSystem\PostEffectGraph.h">
-      <Filter>EngineSource\Editor\NodeSystem</Filter>
+    <ClInclude Include="Engine\Editor\NodeSystem\PostEffectGraph.h">
+      <Filter>Engine\Editor\NodeSystem</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\AssetWindow.h">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClInclude Include="Engine\Editor\Windows\AssetWindow.h">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\ConsoleWindow.h">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClInclude Include="Engine\Editor\Windows\ConsoleWindow.h">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\EffectEditorWindow.h">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClInclude Include="Engine\Editor\Windows\EffectEditorWindow.h">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\HierarchyWindow.h">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClInclude Include="Engine\Editor\Windows\HierarchyWindow.h">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\IEditorWindow.h">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClInclude Include="Engine\Editor\Windows\IEditorWindow.h">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\InspectorWindow.h">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClInclude Include="Engine\Editor\Windows\InspectorWindow.h">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\MaterialNodeWindow.h">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClInclude Include="Engine\Editor\Windows\MaterialNodeWindow.h">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\PerformanceWindow.h">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClInclude Include="Engine\Editor\Windows\PerformanceWindow.h">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\PixWindow.h">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClInclude Include="Engine\Editor\Windows\PixWindow.h">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\PostEffectWindow.h">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClInclude Include="Engine\Editor\Windows\PostEffectWindow.h">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Editor\Windows\SceneWIndow.h">
-      <Filter>EngineSource\Editor\Windows</Filter>
+    <ClInclude Include="Engine\Editor\Windows\SceneWIndow.h">
+      <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\FrameRateController.h">
-      <Filter>EngineSource\Graphics</Filter>
+    <ClInclude Include="Engine\Graphics\FrameRateController.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Buffers\BLAS.h">
-      <Filter>EngineSource\Graphics\Buffers</Filter>
+    <ClInclude Include="Engine\Graphics\Buffers\BLAS.h">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Buffers\ConstantBuffer.h">
-      <Filter>EngineSource\Graphics\Buffers</Filter>
+    <ClInclude Include="Engine\Graphics\Buffers\ConstantBuffer.h">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Buffers\IndexBuffer.h">
-      <Filter>EngineSource\Graphics\Buffers</Filter>
+    <ClInclude Include="Engine\Graphics\Buffers\IndexBuffer.h">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Buffers\PackedGeometryBuffer.h">
-      <Filter>EngineSource\Graphics\Buffers</Filter>
+    <ClInclude Include="Engine\Graphics\Buffers\PackedGeometryBuffer.h">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Buffers\RefBuffer.h">
-      <Filter>EngineSource\Graphics\Buffers</Filter>
+    <ClInclude Include="Engine\Graphics\Buffers\RefBuffer.h">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Buffers\RuntimeFractureBuffer.h">
-      <Filter>EngineSource\Graphics\Buffers</Filter>
+    <ClInclude Include="Engine\Graphics\Buffers\RuntimeFractureBuffer.h">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Buffers\StructuredBuffer.h">
-      <Filter>EngineSource\Graphics\Buffers</Filter>
+    <ClInclude Include="Engine\Graphics\Buffers\StructuredBuffer.h">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Buffers\VertexBuffer.h">
-      <Filter>EngineSource\Graphics\Buffers</Filter>
+    <ClInclude Include="Engine\Graphics\Buffers\VertexBuffer.h">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\BufferRefManager.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\BufferRefManager.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\DescriptorCounts.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\DescriptorCounts.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\DrawRequest.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\DrawRequest.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\DXC.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\DXC.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\GraphicsDevice.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\GraphicsDevice.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\RenderPipeline.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\RenderPipeline.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\RenderQueue.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\RenderQueue.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\FrameUploader.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\FrameUploader.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\DynamicBufferRegistry.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\DynamicBufferRegistry.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Buffers\DynamicBuffer.h">
-      <Filter>EngineSource\Graphics\Buffers</Filter>
+    <ClInclude Include="Engine\Graphics\Buffers\DynamicBuffer.h">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\DirectX\FrameContext.h">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\FrameContext.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\ResourceGarbageCollector.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\ResourceGarbageCollector.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\SceneRenderManager.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\SceneRenderManager.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\TLAS.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\TLAS.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Debug\DebugName.h">
-      <Filter>EngineSource\Graphics\Debug</Filter>
+    <ClInclude Include="Engine\Graphics\Debug\DebugName.h">
+      <Filter>Engine\Graphics\Debug</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Debug\PixCapture.h">
-      <Filter>EngineSource\Graphics\Debug</Filter>
+    <ClInclude Include="Engine\Graphics\Debug\PixCapture.h">
+      <Filter>Engine\Graphics\Debug</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Debug\GpuProfiler.h">
-      <Filter>EngineSource\Graphics\Debug</Filter>
+    <ClInclude Include="Engine\Graphics\Debug\GpuProfiler.h">
+      <Filter>Engine\Graphics\Debug</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Debug\PixMarker.h">
-      <Filter>EngineSource\Graphics\Debug</Filter>
+    <ClInclude Include="Engine\Graphics\Debug\PixMarker.h">
+      <Filter>Engine\Graphics\Debug</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXCommand.h">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\DXCommand.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXDebugger.h">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\DXDebugger.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXDepthStencil.h">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\DXDepthStencil.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXDevice.h">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\DXDevice.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXFence.h">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\DXFence.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXRenderTarget.h">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\DXRenderTarget.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXSwapChain.h">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\DXSwapChain.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\DirectX\DXViewportState.h">
-      <Filter>EngineSource\Graphics\DirectX</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\DXViewportState.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\DirectX\Memory\DsvManager.h">
-      <Filter>EngineSource\Graphics\DirectX\Memory</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\Memory\DsvManager.h">
+      <Filter>Engine\Graphics\DirectX\Memory</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\DirectX\Memory\RtvManager.h">
-      <Filter>EngineSource\Graphics\DirectX\Memory</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\Memory\RtvManager.h">
+      <Filter>Engine\Graphics\DirectX\Memory</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\DirectX\Memory\SrvManager.h">
-      <Filter>EngineSource\Graphics\DirectX\Memory</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\Memory\SrvManager.h">
+      <Filter>Engine\Graphics\DirectX\Memory</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PostProcess\IPostEffect.h">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Graphics\PostProcess\IPostEffect.h">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectBase.h">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectBase.h">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectData.h">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectData.h">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectGraphFormat.h">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectGraphFormat.h">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectGraphLoader.h">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectGraphLoader.h">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectGraphSerializer.h">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectGraphSerializer.h">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectManager.h">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectManager.h">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PostProcess\PostEffectRegistry.h">
-      <Filter>EngineSource\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectRegistry.h">
+      <Filter>Engine\Graphics\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Core\BlendMode.h">
-      <Filter>EngineSource\Graphics\PSO\Core</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Core\BlendMode.h">
+      <Filter>Engine\Graphics\PSO\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Core\DrawPSOData.h">
-      <Filter>EngineSource\Graphics\PSO\Core</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Core\DrawPSOData.h">
+      <Filter>Engine\Graphics\PSO\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Core\PSOManager.h">
-      <Filter>EngineSource\Graphics\PSO\Core</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Core\PSOManager.h">
+      <Filter>Engine\Graphics\PSO\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Core\RaytracingPipeline.h">
-      <Filter>EngineSource\Graphics\PSO\Core</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Core\RaytracingPipeline.h">
+      <Filter>Engine\Graphics\PSO\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Core\RayQueryPipeline.h">
-      <Filter>EngineSource\Graphics\PSO\Core</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Core\RayQueryPipeline.h">
+      <Filter>Engine\Graphics\PSO\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\RtaoSettings.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\RtaoSettings.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\TextureLodSettings.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\TextureLodSettings.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\CausticSettings.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\CausticSettings.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Core\IceAbsorptionSettings.h">
-      <Filter>EngineSource\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Core\IceAbsorptionSettings.h">
+      <Filter>Engine\Graphics\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Core\RootSignatureBuilder.h">
-      <Filter>EngineSource\Graphics\PSO\Core</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Core\RootSignatureBuilder.h">
+      <Filter>Engine\Graphics\PSO\Core</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\PostProcess\CopyPSO.h">
-      <Filter>EngineSource\Graphics\PSO\PostProcess</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\PostProcess\CopyPSO.h">
+      <Filter>Engine\Graphics\PSO\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Rasterize\BlendBuilder.h">
-      <Filter>EngineSource\Graphics\PSO\Rasterize</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Rasterize\BlendBuilder.h">
+      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Rasterize\InputLayoutBuilder.h">
-      <Filter>EngineSource\Graphics\PSO\Rasterize</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Rasterize\InputLayoutBuilder.h">
+      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Rasterize\RasterizerBuilder.h">
-      <Filter>EngineSource\Graphics\PSO\Rasterize</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Rasterize\RasterizerBuilder.h">
+      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Rasterize\ShaderCompiler.h">
-      <Filter>EngineSource\Graphics\PSO\Rasterize</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Rasterize\ShaderCompiler.h">
+      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\RayLibShaderCompiler.h">
-      <Filter>EngineSource\Graphics\PSO\Raytracing</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Raytracing\RayLibShaderCompiler.h">
+      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\ShaderRecord.h">
-      <Filter>EngineSource\Graphics\PSO\Raytracing</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Raytracing\ShaderRecord.h">
+      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\ShaderTable.h">
-      <Filter>EngineSource\Graphics\PSO\Raytracing</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Raytracing\ShaderTable.h">
+      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\ShaderTableBuilder.h">
-      <Filter>EngineSource\Graphics\PSO\Raytracing</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Raytracing\ShaderTableBuilder.h">
+      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\PSO\Raytracing\StateObjectBuilder.h">
-      <Filter>EngineSource\Graphics\PSO\Raytracing</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\Raytracing\StateObjectBuilder.h">
+      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\RenderPass\RenderPass.h">
-      <Filter>EngineSource\Graphics\RenderPass</Filter>
+    <ClInclude Include="Engine\Graphics\RenderPass\RenderPass.h">
+      <Filter>Engine\Graphics\RenderPass</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\RenderPass\RenderPassController.h">
-      <Filter>EngineSource\Graphics\RenderPass</Filter>
+    <ClInclude Include="Engine\Graphics\RenderPass\RenderPassController.h">
+      <Filter>Engine\Graphics\RenderPass</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\RenderPass\RenderTexture.h">
-      <Filter>EngineSource\Graphics\RenderPass</Filter>
+    <ClInclude Include="Engine\Graphics\RenderPass\RenderTexture.h">
+      <Filter>Engine\Graphics\RenderPass</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\RenderPass\RenderFormat.h">
-      <Filter>EngineSource\Graphics\RenderPass</Filter>
+    <ClInclude Include="Engine\Graphics\RenderPass\RenderFormat.h">
+      <Filter>Engine\Graphics\RenderPass</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\RenderPass\RenderTextureManager.h">
-      <Filter>EngineSource\Graphics\RenderPass</Filter>
+    <ClInclude Include="Engine\Graphics\RenderPass\RenderTextureManager.h">
+      <Filter>Engine\Graphics\RenderPass</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Resources\BufferRefResource.h">
-      <Filter>EngineSource\Graphics\Resources</Filter>
+    <ClInclude Include="Engine\Graphics\Resources\BufferRefResource.h">
+      <Filter>Engine\Graphics\Resources</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Resources\GpuResource.h">
-      <Filter>EngineSource\Graphics\Resources</Filter>
+    <ClInclude Include="Engine\Graphics\Resources\GpuResource.h">
+      <Filter>Engine\Graphics\Resources</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Resources\SrvResource.h">
-      <Filter>EngineSource\Graphics\Resources</Filter>
+    <ClInclude Include="Engine\Graphics\Resources\SrvResource.h">
+      <Filter>Engine\Graphics\Resources</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Texture\Texture.h">
-      <Filter>EngineSource\Graphics\Texture</Filter>
+    <ClInclude Include="Engine\Graphics\Texture\Texture.h">
+      <Filter>Engine\Graphics\Texture</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Texture\TextureLoader.h">
-      <Filter>EngineSource\Graphics\Texture</Filter>
+    <ClInclude Include="Engine\Graphics\Texture\TextureLoader.h">
+      <Filter>Engine\Graphics\Texture</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Graphics\Texture\TextureManager.h">
-      <Filter>EngineSource\Graphics\Texture</Filter>
+    <ClInclude Include="Engine\Graphics\Texture\TextureManager.h">
+      <Filter>Engine\Graphics\Texture</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Input\InPut.h">
-      <Filter>EngineSource\Input</Filter>
+    <ClInclude Include="Engine\Input\InPut.h">
+      <Filter>Engine\Input</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Input\InputCommand.h">
-      <Filter>EngineSource\Input</Filter>
+    <ClInclude Include="Engine\Input\InputCommand.h">
+      <Filter>Engine\Input</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\EaseCurve.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\EaseCurve.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\EasingManager.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\EasingManager.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\Geometry.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\Geometry.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\Matrix4x4.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\Matrix4x4.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\MyMath.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\MyMath.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\Quaternion.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\Quaternion.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\RandomGenerator.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\RandomGenerator.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\Range.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\Range.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\Transform.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\Transform.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\TransformationMatrix.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\TransformationMatrix.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\Vector2.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\Vector2.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\Vector3.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\Vector3.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Math\Vector4.h">
-      <Filter>EngineSource\Math</Filter>
+    <ClInclude Include="Engine\Math\Vector4.h">
+      <Filter>Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Scene\IScene.h">
-      <Filter>EngineSource\Scene</Filter>
+    <ClInclude Include="Engine\Scene\IScene.h">
+      <Filter>Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Scene\SceneBase.h">
-      <Filter>EngineSource\Scene</Filter>
+    <ClInclude Include="Engine\Scene\SceneBase.h">
+      <Filter>Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Scene\SceneContext.h">
-      <Filter>EngineSource\Scene</Filter>
+    <ClInclude Include="Engine\Scene\SceneContext.h">
+      <Filter>Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Scene\ITransitionEffect.h">
-      <Filter>EngineSource\Scene</Filter>
+    <ClInclude Include="Engine\Scene\ITransitionEffect.h">
+      <Filter>Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Scene\SceneChangeRequest.h">
-      <Filter>EngineSource\Scene</Filter>
+    <ClInclude Include="Engine\Scene\SceneChangeRequest.h">
+      <Filter>Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Scene\SceneManager.h">
-      <Filter>EngineSource\Scene</Filter>
+    <ClInclude Include="Engine\Scene\SceneManager.h">
+      <Filter>Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Scene\SceneRegistry.h">
-      <Filter>EngineSource\Scene</Filter>
+    <ClInclude Include="Engine\Scene\SceneRegistry.h">
+      <Filter>Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Scene\SceneTransition.h">
-      <Filter>EngineSource\Scene</Filter>
+    <ClInclude Include="Engine\Scene\SceneTransition.h">
+      <Filter>Engine\Scene</Filter>
     </ClInclude>
     <ClInclude Include="Externals\imgui\crude_json.h">
       <Filter>Externals\imgui</Filter>
@@ -1810,7 +1810,7 @@
     <ClInclude Include="Externals\imgui\imstb_truetype.h">
       <Filter>Externals\imgui</Filter>
     </ClInclude>
-    <ClInclude Include="EngineSource\Common\ParallelFor.h" />
+    <ClInclude Include="Engine\Common\ParallelFor.h" />
     <ClInclude Include="Application\Scene\IceDemoScene.h" />
   </ItemGroup>
   <ItemGroup>

@@ -82,7 +82,7 @@ namespace GameEngine {
 		// 読み取り先のパス名
 		static inline const std::string kDirectoryPath = "Resources/Textures/";
 		// デバック時に使用する画像の読み取り先のパス名
-		static inline const std::string kDebugDirectoryPath = "EngineSource/Resources/Textures/";
+		static inline const std::string kDebugDirectoryPath = "Engine/Resources/Textures/";
 
 		// テクスチャ情報
 		std::unordered_map<std::string, std::unique_ptr<Texture>> textures_;

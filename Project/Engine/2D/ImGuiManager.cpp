@@ -18,7 +18,7 @@ void ImGuiManager::Initialize([[maybe_unused]]ID3D12Device* device, [[maybe_unus
 	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
 	
 	// 使用するフォントを読み込む
-	ImFont* baseFont = io.Fonts->AddFontFromFileTTF("EngineSource/Resources/Text/JetBrainsMono-Regular.ttf", 16.0f);
+	ImFont* baseFont = io.Fonts->AddFontFromFileTTF("Engine/Resources/Text/JetBrainsMono-Regular.ttf", 16.0f);
 	if (baseFont == nullptr) {
 		assert(false && "Imgui dont load font");
 	}

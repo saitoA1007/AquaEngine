@@ -40,7 +40,7 @@ namespace GameEngine {
 		std::unordered_map<std::string, MaterialGraph> graphData_;
 
 		// マテリアルノードデータが保存されているディレクトリ
-		const std::string kDirectoryPath = "EngineSource/Resources/Json/";
+		const std::string kDirectoryPath = "Engine/Resources/Json/";
 
 		// 接続開始ピン
 		int newLinkPin_ = -1;

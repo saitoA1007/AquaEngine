@@ -1,6 +1,6 @@
 #include "pch.h"
 #include"PointLight.h"
-#include"EngineSource/Math/MyMath.h"
+#include"Engine/Math/MyMath.h"
 using namespace GameEngine;
 
 void PointLight::Initialize(const Vector4& color, const Vector3& position, const float& intensity) {
