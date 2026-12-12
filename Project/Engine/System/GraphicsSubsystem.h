@@ -13,7 +13,7 @@
 #include "SceneRenderManager.h"
 
 // あとで削除するべき処理
-#include "PostProcess/CopyPSO.h"
+#include "PSO/CopyPSO.h"
 #include "RaytracingPipeline.h"
 #include "RayQueryPipeline.h"
 

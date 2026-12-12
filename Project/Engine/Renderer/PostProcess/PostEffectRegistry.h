@@ -6,7 +6,7 @@
 #include <unordered_map>
 #include <vector>
 #include "IPostEffect.h"
-#include "PSO/Core/PSOManager.h"
+#include "PSO/PSOManager.h"
 
 namespace GameEngine {
 

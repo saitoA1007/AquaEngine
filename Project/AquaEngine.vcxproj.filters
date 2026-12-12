@@ -1,5 +1,11 @@
 ﻿<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="Engine\Graphics\ImGui">
+      <UniqueIdentifier>{f290c163-f4d4-4718-bef1-f05c287aa214}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Graphics\Raytracing">
+      <UniqueIdentifier>{488ab663-c86a-4855-8d3a-4b02c901a291}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Engine\Parameter">
       <UniqueIdentifier>{950a3d8e-5472-4e44-aa54-8ba5dd50d2a5}</UniqueIdentifier>
     </Filter>
@@ -114,9 +120,6 @@
     <Filter Include="Engine\3D\ParticleSystem">
       <UniqueIdentifier>{53274fd5-24a7-4166-878e-ca0365052c52}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\3D\Renderer">
-      <UniqueIdentifier>{eb02257c-3515-4497-8b96-5bc9cda978ae}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\3D\Transform">
       <UniqueIdentifier>{2e997ba7-17f0-4677-ad84-9657bc594710}</UniqueIdentifier>
     </Filter>
@@ -156,9 +159,6 @@
     <Filter Include="Engine\Graphics\Buffers">
       <UniqueIdentifier>{8edb4174-9070-4be1-9958-fc541d73ab6f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\Graphics\Core">
-      <UniqueIdentifier>{d4ad8094-ab12-4b07-852e-7de3a45f40f1}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\Graphics\Debug">
       <UniqueIdentifier>{3747bb15-6bc1-4783-843e-3e6360732c9b}</UniqueIdentifier>
     </Filter>
@@ -168,23 +168,8 @@
     <Filter Include="Engine\Graphics\DirectX\Memory">
       <UniqueIdentifier>{ac9a7460-ad2a-4bdf-adf3-17aeaf751018}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\Graphics\PostProcess">
-      <UniqueIdentifier>{c41428c0-d2f1-495d-a7fa-15bbe1107a0b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\Graphics\PSO">
       <UniqueIdentifier>{f9fed01c-523c-4701-898c-d86ae66a9e5c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\Graphics\PSO\Core">
-      <UniqueIdentifier>{54f7f0bb-abe6-4f08-b44b-1ed96ae85881}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\Graphics\PSO\PostProcess">
-      <UniqueIdentifier>{da049406-6cff-480b-8d29-ac09df2027fe}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\Graphics\PSO\Rasterize">
-      <UniqueIdentifier>{11923b32-d179-4699-9cb5-4e49a9a23923}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\Graphics\PSO\Raytracing">
-      <UniqueIdentifier>{3155f3c8-6c0e-454a-8026-ee715ff26ded}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Graphics\RenderPass">
       <UniqueIdentifier>{09be8a17-ffe4-4100-9d9f-6057ce391dfc}</UniqueIdentifier>
@@ -414,14 +399,14 @@
     <ClCompile Include="Engine\2D\FontManager.cpp">
       <Filter>Engine\2D</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\2D\ImGuiManager.cpp">
-      <Filter>Engine\2D</Filter>
+    <ClCompile Include="Engine\Graphics\ImGui\ImGuiManager.cpp">
+      <Filter>Engine\Graphics\ImGui</Filter>
     </ClCompile>
     <ClCompile Include="Engine\2D\Sprite.cpp">
       <Filter>Engine\2D</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\2D\SpriteRenderer.cpp">
-      <Filter>Engine\2D</Filter>
+    <ClCompile Include="Engine\Renderer\SpriteRenderer.cpp">
+      <Filter>Engine\Renderer</Filter>
     </ClCompile>
     <ClCompile Include="Engine\2D\Text.cpp">
       <Filter>Engine\2D</Filter>
@@ -525,11 +510,11 @@
     <ClCompile Include="Engine\3D\ParticleSystem\ParticleUpdateModules.cpp">
       <Filter>Engine\3D\ParticleSystem</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\Renderer\DebugRenderer.cpp">
-      <Filter>Engine\3D\Renderer</Filter>
+    <ClCompile Include="Engine\Graphics\Debug\DebugRenderer.cpp">
+      <Filter>Engine\Graphics\Debug</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\3D\Renderer\ModelRenderer.cpp">
-      <Filter>Engine\3D\Renderer</Filter>
+    <ClCompile Include="Engine\Renderer\ModelRenderer.cpp">
+      <Filter>Engine\Renderer</Filter>
     </ClCompile>
     <ClCompile Include="Engine\3D\Transform\WorldTransform.cpp">
       <Filter>Engine\3D\Transform</Filter>
@@ -687,44 +672,44 @@
     <ClCompile Include="Engine\Editor\Windows\SceneWindow.cpp">
       <Filter>Engine\Editor\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\FrameRateController.cpp">
-      <Filter>Engine\Graphics</Filter>
+    <ClCompile Include="Engine\Renderer\FrameRateController.cpp">
+      <Filter>Engine\Renderer</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\Buffers\BLAS.cpp">
+    <ClCompile Include="Engine\Graphics\Raytracing\BLAS.cpp">
+      <Filter>Engine\Graphics\Raytracing</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Graphics\Buffers\BufferRefManager.cpp">
       <Filter>Engine\Graphics\Buffers</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\Core\BufferRefManager.cpp">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\DXC.cpp">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\Core\DXC.cpp">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\GraphicsDevice.cpp">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\Core\GraphicsDevice.cpp">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Renderer\RenderPipeline.cpp">
+      <Filter>Engine\Renderer</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\Core\RenderPipeline.cpp">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Renderer\RenderQueue.cpp">
+      <Filter>Engine\Renderer</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\Core\RenderQueue.cpp">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Resources\ResourceGarbageCollector.cpp">
+      <Filter>Engine\Graphics\Resources</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\Core\ResourceGarbageCollector.cpp">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Renderer\SceneRenderManager.cpp">
+      <Filter>Engine\Renderer</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\Core\SceneRenderManager.cpp">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Buffers\FrameUploader.cpp">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\Core\FrameUploader.cpp">
-      <Filter>Engine\Graphics\Core</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Graphics\Core\DynamicBufferRegistry.cpp">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Buffers\DynamicBufferRegistry.cpp">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Graphics\Buffers\DynamicBuffer.cpp">
       <Filter>Engine\Graphics\Buffers</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\Core\TLAS.cpp">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Raytracing\TLAS.cpp">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Graphics\Debug\PixCapture.cpp">
       <Filter>Engine\Graphics\Debug</Filter>
@@ -765,56 +750,56 @@
     <ClCompile Include="Engine\Graphics\DirectX\Memory\SrvManager.cpp">
       <Filter>Engine\Graphics\DirectX\Memory</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectData.cpp">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClCompile Include="Engine\Renderer\PostProcess\PostEffectData.cpp">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectGraphLoader.cpp">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClCompile Include="Engine\Renderer\PostProcess\PostEffectGraphLoader.cpp">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectGraphSerializer.cpp">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClCompile Include="Engine\Renderer\PostProcess\PostEffectGraphSerializer.cpp">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectManager.cpp">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClCompile Include="Engine\Renderer\PostProcess\PostEffectManager.cpp">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PostProcess\PostEffectRegistry.cpp">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClCompile Include="Engine\Renderer\PostProcess\PostEffectRegistry.cpp">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PSO\Core\PSOManager.cpp">
-      <Filter>Engine\Graphics\PSO\Core</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\PSOManager.cpp">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PSO\Core\RaytracingPipeline.cpp">
-      <Filter>Engine\Graphics\PSO\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Raytracing\RaytracingPipeline.cpp">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PSO\Core\RayQueryPipeline.cpp">
-      <Filter>Engine\Graphics\PSO\Core</Filter>
+    <ClCompile Include="Engine\Graphics\Raytracing\RayQueryPipeline.cpp">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PSO\Core\RootSignatureBuilder.cpp">
-      <Filter>Engine\Graphics\PSO\Core</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\RootSignatureBuilder.cpp">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PSO\PostProcess\CopyPSO.cpp">
-      <Filter>Engine\Graphics\PSO\PostProcess</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\CopyPSO.cpp">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PSO\Rasterize\BlendBuilder.cpp">
-      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\BlendBuilder.cpp">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PSO\Rasterize\InputLayoutBuilder.cpp">
-      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\InputLayoutBuilder.cpp">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PSO\Rasterize\RasterizerBuilder.cpp">
-      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\RasterizerBuilder.cpp">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PSO\Rasterize\ShaderCompiler.cpp">
-      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
+    <ClCompile Include="Engine\Graphics\PSO\ShaderCompiler.cpp">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PSO\Raytracing\RayLibShaderCompiler.cpp">
-      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
+    <ClCompile Include="Engine\Graphics\Raytracing\RayLibShaderCompiler.cpp">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PSO\Raytracing\ShaderTableBuilder.cpp">
-      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
+    <ClCompile Include="Engine\Graphics\Raytracing\ShaderTableBuilder.cpp">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\PSO\Raytracing\StateObjectBuilder.cpp">
-      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
+    <ClCompile Include="Engine\Graphics\Raytracing\StateObjectBuilder.cpp">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Graphics\RenderPass\RenderPass.cpp">
       <Filter>Engine\Graphics\RenderPass</Filter>
@@ -1111,14 +1096,14 @@
     <ClInclude Include="Engine\2D\FontManager.h">
       <Filter>Engine\2D</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\2D\ImGuiManager.h">
-      <Filter>Engine\2D</Filter>
+    <ClInclude Include="Engine\Graphics\ImGui\ImGuiManager.h">
+      <Filter>Engine\Graphics\ImGui</Filter>
     </ClInclude>
     <ClInclude Include="Engine\2D\Sprite.h">
       <Filter>Engine\2D</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\2D\SpriteRenderer.h">
-      <Filter>Engine\2D</Filter>
+    <ClInclude Include="Engine\Renderer\SpriteRenderer.h">
+      <Filter>Engine\Renderer</Filter>
     </ClInclude>
     <ClInclude Include="Engine\2D\Text.h">
       <Filter>Engine\2D</Filter>
@@ -1240,11 +1225,11 @@
     <ClInclude Include="Engine\3D\ParticleSystem\ParticleUpdateModules.h">
       <Filter>Engine\3D\ParticleSystem</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\Renderer\DebugRenderer.h">
-      <Filter>Engine\3D\Renderer</Filter>
+    <ClInclude Include="Engine\Graphics\Debug\DebugRenderer.h">
+      <Filter>Engine\Graphics\Debug</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\3D\Renderer\ModelRenderer.h">
-      <Filter>Engine\3D\Renderer</Filter>
+    <ClInclude Include="Engine\Renderer\ModelRenderer.h">
+      <Filter>Engine\Renderer</Filter>
     </ClInclude>
     <ClInclude Include="Engine\3D\Transform\WorldTransform.h">
       <Filter>Engine\3D\Transform</Filter>
@@ -1471,11 +1456,11 @@
     <ClInclude Include="Engine\Editor\Windows\SceneWindow.h">
       <Filter>Engine\Editor\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\FrameRateController.h">
-      <Filter>Engine\Graphics</Filter>
+    <ClInclude Include="Engine\Renderer\FrameRateController.h">
+      <Filter>Engine\Renderer</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Buffers\BLAS.h">
-      <Filter>Engine\Graphics\Buffers</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\BLAS.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\Buffers\ConstantBuffer.h">
       <Filter>Engine\Graphics\Buffers</Filter>
@@ -1483,14 +1468,14 @@
     <ClInclude Include="Engine\Graphics\Buffers\IndexBuffer.h">
       <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Buffers\PackedGeometryBuffer.h">
-      <Filter>Engine\Graphics\Buffers</Filter>
+    <ClInclude Include="Engine\3D\Model\PackedGeometryBuffer.h">
+      <Filter>Engine\3D\Model</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\Buffers\RefBuffer.h">
       <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Buffers\RuntimeFractureBuffer.h">
-      <Filter>Engine\Graphics\Buffers</Filter>
+    <ClInclude Include="Engine\3D\Fracture\RuntimeFractureBuffer.h">
+      <Filter>Engine\3D\Fracture</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\Buffers\StructuredBuffer.h">
       <Filter>Engine\Graphics\Buffers</Filter>
@@ -1498,32 +1483,32 @@
     <ClInclude Include="Engine\Graphics\Buffers\VertexBuffer.h">
       <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\BufferRefManager.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Buffers\BufferRefManager.h">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\DescriptorCounts.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\Memory\DescriptorCounts.h">
+      <Filter>Engine\Graphics\DirectX\Memory</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\DrawRequest.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Renderer\DrawRequest.h">
+      <Filter>Engine\Renderer</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\DXC.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\DXC.h">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\GraphicsDevice.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\GraphicsDevice.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\RenderPipeline.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Renderer\RenderPipeline.h">
+      <Filter>Engine\Renderer</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\RenderQueue.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Renderer\RenderQueue.h">
+      <Filter>Engine\Renderer</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\FrameUploader.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Buffers\FrameUploader.h">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\DynamicBufferRegistry.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Buffers\DynamicBufferRegistry.h">
+      <Filter>Engine\Graphics\Buffers</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\Buffers\DynamicBuffer.h">
       <Filter>Engine\Graphics\Buffers</Filter>
@@ -1531,14 +1516,14 @@
     <ClInclude Include="Engine\Graphics\DirectX\FrameContext.h">
       <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\ResourceGarbageCollector.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Resources\ResourceGarbageCollector.h">
+      <Filter>Engine\Graphics\Resources</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\SceneRenderManager.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Renderer\SceneRenderManager.h">
+      <Filter>Engine\Renderer</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\TLAS.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\TLAS.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\Debug\DebugName.h">
       <Filter>Engine\Graphics\Debug</Filter>
@@ -1585,89 +1570,89 @@
     <ClInclude Include="Engine\Graphics\DirectX\Memory\SrvManager.h">
       <Filter>Engine\Graphics\DirectX\Memory</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PostProcess\IPostEffect.h">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Renderer\PostProcess\IPostEffect.h">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectBase.h">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Renderer\PostProcess\PostEffectBase.h">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectData.h">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Renderer\PostProcess\PostEffectData.h">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectGraphFormat.h">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Renderer\PostProcess\PostEffectGraphFormat.h">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectGraphLoader.h">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Renderer\PostProcess\PostEffectGraphLoader.h">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectGraphSerializer.h">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Renderer\PostProcess\PostEffectGraphSerializer.h">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectManager.h">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Renderer\PostProcess\PostEffectManager.h">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PostProcess\PostEffectRegistry.h">
-      <Filter>Engine\Graphics\PostProcess</Filter>
+    <ClInclude Include="Engine\Renderer\PostProcess\PostEffectRegistry.h">
+      <Filter>Engine\Renderer\PostProcess</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Core\BlendMode.h">
-      <Filter>Engine\Graphics\PSO\Core</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\BlendMode.h">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Core\DrawPSOData.h">
-      <Filter>Engine\Graphics\PSO\Core</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\DrawPSOData.h">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Core\PSOManager.h">
-      <Filter>Engine\Graphics\PSO\Core</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\PSOManager.h">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Core\RaytracingPipeline.h">
-      <Filter>Engine\Graphics\PSO\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\RaytracingPipeline.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Core\RayQueryPipeline.h">
-      <Filter>Engine\Graphics\PSO\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\RayQueryPipeline.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\RtaoSettings.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\RtaoSettings.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\TextureLodSettings.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\TextureLodSettings.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\CausticSettings.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\CausticSettings.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\Core\IceAbsorptionSettings.h">
-      <Filter>Engine\Graphics\Core</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\IceAbsorptionSettings.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Core\RootSignatureBuilder.h">
-      <Filter>Engine\Graphics\PSO\Core</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\RootSignatureBuilder.h">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\PostProcess\CopyPSO.h">
-      <Filter>Engine\Graphics\PSO\PostProcess</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\CopyPSO.h">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Rasterize\BlendBuilder.h">
-      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\BlendBuilder.h">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Rasterize\InputLayoutBuilder.h">
-      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\InputLayoutBuilder.h">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Rasterize\RasterizerBuilder.h">
-      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\RasterizerBuilder.h">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Rasterize\ShaderCompiler.h">
-      <Filter>Engine\Graphics\PSO\Rasterize</Filter>
+    <ClInclude Include="Engine\Graphics\PSO\ShaderCompiler.h">
+      <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Raytracing\RayLibShaderCompiler.h">
-      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\RayLibShaderCompiler.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Raytracing\ShaderRecord.h">
-      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\ShaderRecord.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Raytracing\ShaderTable.h">
-      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\ShaderTable.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Raytracing\ShaderTableBuilder.h">
-      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\ShaderTableBuilder.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\Raytracing\StateObjectBuilder.h">
-      <Filter>Engine\Graphics\PSO\Raytracing</Filter>
+    <ClInclude Include="Engine\Graphics\Raytracing\StateObjectBuilder.h">
+      <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\RenderPass\RenderPass.h">
       <Filter>Engine\Graphics\RenderPass</Filter>

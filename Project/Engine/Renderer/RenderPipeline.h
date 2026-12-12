@@ -4,7 +4,7 @@
 #include "FrameRateController.h"
 #include "SrvManager.h"
 #include "RenderPass/RenderPassController.h"
-#include "PostProcess/CopyPSO.h"
+#include "PSO/CopyPSO.h"
 #include "PostProcess/PostEffectManager.h"
 #include "SceneRenderManager.h"
 

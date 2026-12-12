@@ -12,7 +12,7 @@
 #include "DirectionalLight.h"
 #include "TLAS.h"
 
-#include "PSO/Core/BlendMode.h"
+#include "PSO/BlendMode.h"
 
 namespace GameEngine {
 

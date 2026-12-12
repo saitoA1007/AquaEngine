@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "SceneRenderManager.h"
 #include <cassert>
-#include "PSO/Core/PSOManager.h"
+#include "PSO/PSOManager.h"
 #include "raytracingPipeline.h"
 #include "RayQueryPipeline.h"
 #include "Debug/GpuProfiler.h"
