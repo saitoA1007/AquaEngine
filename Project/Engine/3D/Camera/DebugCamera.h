@@ -3,7 +3,7 @@
 #include "Matrix4x4.h"
 #include "TransformationMatrix.h"
 #include <d3d12.h>
-#include "InPut.h"
+#include "Input.h"
 
 namespace GameEngine {
 

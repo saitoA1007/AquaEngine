@@ -1,6 +1,6 @@
 #include "pch.h"
 #define NOMINMAX
-#include "InPut.h"
+#include "Input.h"
 #include <cassert>
 #include <algorithm>
 

@@ -279,28 +279,28 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\3D\Melt\MeltingIceObject.cpp" />
     <ClCompile Include="Engine\3D\Fracture\RuntimeMeshFracturer.cpp" />
     <ClCompile Include="Engine\3D\Fracture\FractureDamageController.cpp" />
-    <ClCompile Include="Engine\Common\CreateBufferResource.cpp" />
+    <ClCompile Include="Engine\Graphics\DirectX\CreateBufferResource.cpp" />
     <ClCompile Include="Engine\Common\ParallelFor.cpp">
       <SubType>
       </SubType>
     </ClCompile>
-    <ClCompile Include="Engine\Core\Engine.cpp" />
-    <ClCompile Include="Engine\Core\LoadingWIndow.cpp" />
+    <ClCompile Include="Engine\System\Engine.cpp" />
+    <ClCompile Include="Engine\Window\LoadingWindow.cpp" />
     <ClCompile Include="Engine\Core\Objects\GameObjectManager.cpp" />
     <ClCompile Include="Engine\Core\Objects\GameObject.cpp" />
     <ClCompile Include="Engine\Core\Objects\StaticGameObject.cpp" />
     <ClCompile Include="Engine\Core\Objects\StaticGameObjectManager.cpp" />
-    <ClCompile Include="Engine\Core\pch.cpp">
+    <ClCompile Include="Engine\Common\pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Development|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="Engine\Core\System\CoreSubsystem.cpp" />
-    <ClCompile Include="Engine\Core\System\EditorSubsystem.cpp" />
-    <ClCompile Include="Engine\Core\System\GraphicsSubsystem.cpp" />
-    <ClCompile Include="Engine\Core\System\InputSubsystem.cpp" />
-    <ClCompile Include="Engine\Core\System\ResourceSubsystem.cpp" />
-    <ClCompile Include="Engine\Core\System\SceneSubsystem.cpp" />
+    <ClCompile Include="Engine\System\CoreSubsystem.cpp" />
+    <ClCompile Include="Engine\System\EditorSubsystem.cpp" />
+    <ClCompile Include="Engine\System\GraphicsSubsystem.cpp" />
+    <ClCompile Include="Engine\System\InputSubsystem.cpp" />
+    <ClCompile Include="Engine\System\ResourceSubsystem.cpp" />
+    <ClCompile Include="Engine\System\SceneSubsystem.cpp" />
     <ClCompile Include="Engine\Editor\Command\EditorCommand.cpp" />
     <ClCompile Include="Engine\Editor\DebugParameter.cpp" />
     <ClCompile Include="Engine\Editor\EditorMenu\AddObjectBar.cpp">
@@ -369,7 +369,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="Engine\Graphics\Core\DXC.cpp" />
-    <ClCompile Include="Engine\Core\FPSCounter.cpp" />
+    <ClCompile Include="Engine\Common\FPSCounter.cpp" />
     <ClCompile Include="Engine\Graphics\Core\ResourceGarbageCollector.cpp" />
     <ClCompile Include="Engine\Graphics\Debug\PixCapture.cpp" />
     <ClCompile Include="Engine\Graphics\Debug\GpuProfiler.cpp" />
@@ -396,7 +396,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\Graphics\Texture\Texture.cpp" />
     <ClCompile Include="Engine\Graphics\Texture\TextureLoader.cpp" />
     <ClCompile Include="Engine\Graphics\Texture\TextureManager.cpp" />
-    <ClCompile Include="Engine\Core\WindowsApp.cpp" />
+    <ClCompile Include="Engine\Window\WindowsApp.cpp" />
     <ClCompile Include="Engine\Editor\EditorMenu\EditorLayout.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
@@ -469,7 +469,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\Graphics\RenderPass\RenderPassController.cpp" />
     <ClCompile Include="Engine\Graphics\Core\RenderPipeline.cpp" />
     <ClCompile Include="Engine\Graphics\Resources\SrvResource.cpp" />
-    <ClCompile Include="Engine\Input\InPut.cpp" />
+    <ClCompile Include="Engine\Input\Input.cpp" />
     <ClCompile Include="Engine\Input\InputCommand.cpp" />
     <ClCompile Include="Engine\Math\EasingManager.cpp" />
     <ClCompile Include="Engine\Math\EaseCurve.cpp" />
@@ -774,24 +774,24 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\3D\Melt\MeltingIceObject.h" />
     <ClInclude Include="Engine\Common\ParallelFor.h" />
     <ClInclude Include="Engine\Common\ScopedTimer.h" />
-    <ClInclude Include="Engine\Core\Engine.h" />
-    <ClInclude Include="Engine\Core\EngineContext.h" />
-    <ClInclude Include="Engine\Core\EngineSubsystemBase.h" />
-    <ClInclude Include="Engine\Core\IEngineSubsystem.h" />
-    <ClInclude Include="Engine\Core\LoadingWIndow.h" />
+    <ClInclude Include="Engine\System\Engine.h" />
+    <ClInclude Include="Engine\System\EngineContext.h" />
+    <ClInclude Include="Engine\System\EngineSubsystemBase.h" />
+    <ClInclude Include="Engine\System\IEngineSubsystem.h" />
+    <ClInclude Include="Engine\Window\LoadingWindow.h" />
     <ClInclude Include="Engine\Core\Objects\GameObjectManager.h" />
     <ClInclude Include="Engine\Core\Objects\IGameObject.h" />
     <ClInclude Include="Engine\Core\Objects\GameObject.h" />
     <ClInclude Include="Engine\Core\Objects\StaticGameObject.h" />
     <ClInclude Include="Engine\Core\Objects\StaticGameObjectManager.h" />
-    <ClInclude Include="Engine\Core\pch.h" />
-    <ClInclude Include="Engine\Core\SubsystemRegistry.h" />
-    <ClInclude Include="Engine\Core\System\CoreSubsystem.h" />
-    <ClInclude Include="Engine\Core\System\EditorSubsystem.h" />
-    <ClInclude Include="Engine\Core\System\GraphicsSubsystem.h" />
-    <ClInclude Include="Engine\Core\System\InputSubsystem.h" />
-    <ClInclude Include="Engine\Core\System\ResourceSubsystem.h" />
-    <ClInclude Include="Engine\Core\System\SceneSubsystem.h" />
+    <ClInclude Include="Engine\Common\pch.h" />
+    <ClInclude Include="Engine\System\SubsystemRegistry.h" />
+    <ClInclude Include="Engine\System\CoreSubsystem.h" />
+    <ClInclude Include="Engine\System\EditorSubsystem.h" />
+    <ClInclude Include="Engine\System\GraphicsSubsystem.h" />
+    <ClInclude Include="Engine\System\InputSubsystem.h" />
+    <ClInclude Include="Engine\System\ResourceSubsystem.h" />
+    <ClInclude Include="Engine\System\SceneSubsystem.h" />
     <ClInclude Include="Engine\Editor\Command\EditorCommand.h" />
     <ClInclude Include="Engine\Editor\Command\EditorCommandHistory.h" />
     <ClInclude Include="Engine\Editor\DebugParameter.h" />
@@ -861,17 +861,17 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Application\Utils\IState.h" />
     <ClInclude Include="Application\Utils\StateMachine.h" />
     <ClInclude Include="Engine\Common\CrashHandle.h" />
-    <ClInclude Include="Engine\Common\CreateBufferResource.h" />
-    <ClInclude Include="Engine\Common\DepthStencilTexture.h" />
-    <ClInclude Include="Engine\Common\DescriptorHandle.h" />
-    <ClInclude Include="Engine\Common\DescriptorHeap.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\CreateBufferResource.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\DepthStencilTexture.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\DescriptorHandle.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\DescriptorHeap.h" />
     <ClInclude Include="Engine\Common\LogManager.h" />
-    <ClInclude Include="Engine\Common\ResourceLeakChecker.h" />
+    <ClInclude Include="Engine\Graphics\DirectX\ResourceLeakChecker.h" />
     <ClInclude Include="Engine\Editor\EditorMenu\ViewOptionsBar.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\Core\DXC.h" />
-    <ClInclude Include="Engine\Core\FPSCounter.h" />
+    <ClInclude Include="Engine\Common\FPSCounter.h" />
     <ClInclude Include="Engine\Graphics\Core\ResourceGarbageCollector.h" />
     <ClInclude Include="Engine\Graphics\Core\FrameUploader.h" />
     <ClInclude Include="Engine\Graphics\Core\DynamicBufferRegistry.h" />
@@ -904,7 +904,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\Graphics\Texture\Texture.h" />
     <ClInclude Include="Engine\Graphics\Texture\TextureLoader.h" />
     <ClInclude Include="Engine\Graphics\Texture\TextureManager.h" />
-    <ClInclude Include="Engine\Core\WindowsApp.h" />
+    <ClInclude Include="Engine\Window\WindowsApp.h" />
     <ClInclude Include="Engine\Editor\EditorMenu\EditorLayout.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
@@ -990,7 +990,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\Graphics\Resources\SrvResource.h" />
     <ClInclude Include="Engine\Graphics\Buffers\StructuredBuffer.h" />
     <ClInclude Include="Engine\Graphics\Buffers\VertexBuffer.h" />
-    <ClInclude Include="Engine\Input\InPut.h" />
+    <ClInclude Include="Engine\Input\Input.h" />
     <ClInclude Include="Engine\Input\InputCommand.h" />
     <ClInclude Include="Engine\Math\EasingManager.h" />
     <ClInclude Include="Engine\Math\EaseCurve.h" />

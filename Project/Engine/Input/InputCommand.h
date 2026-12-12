@@ -5,7 +5,7 @@
 #include <vector>
 #include <variant>
 
-#include"InPut.h"
+#include"Input.h"
 
 namespace GameEngine {
 

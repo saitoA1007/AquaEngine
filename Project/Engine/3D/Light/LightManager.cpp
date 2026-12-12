@@ -1,6 +1,6 @@
 #include "pch.h"
 #include"LightManager.h"
-#include"Engine/Common/CreateBufferResource.h"
+#include"CreateBufferResource.h"
 #include"Engine/Math/MyMath.h"
 using namespace GameEngine;
 

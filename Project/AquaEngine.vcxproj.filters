@@ -1,5 +1,11 @@
 ﻿<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="Engine\System">
+      <UniqueIdentifier>{f6a79c16-6286-4e5d-864c-f43b53e3653b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Window">
+      <UniqueIdentifier>{7dde5dc2-9886-4a5b-b817-451c8a5b2b4d}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Application">
       <UniqueIdentifier>{e63d6771-b510-46f5-8a45-c4cd8a990922}</UniqueIdentifier>
     </Filter>
@@ -119,9 +125,6 @@
     </Filter>
     <Filter Include="Engine\Core\Objects">
       <UniqueIdentifier>{5e8e0679-32f7-4505-b7d3-3d3e6e8fb8d3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\Core\System">
-      <UniqueIdentifier>{d49aa01c-9012-4a2b-bfec-5ed21e0821b0}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Editor">
       <UniqueIdentifier>{87b98001-37be-491d-a504-638ea5f1a6be}</UniqueIdentifier>
@@ -537,8 +540,8 @@
     <ClCompile Include="Engine\Collision\CollisionUtils.cpp">
       <Filter>Engine\Collision</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Common\CreateBufferResource.cpp">
-      <Filter>Engine\Common</Filter>
+    <ClCompile Include="Engine\Graphics\DirectX\CreateBufferResource.cpp">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Common\FatalError.cpp">
       <Filter>Engine\Common</Filter>
@@ -546,20 +549,20 @@
     <ClCompile Include="Engine\Common\LogManager.cpp">
       <Filter>Engine\Common</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\Engine.cpp">
-      <Filter>Engine\Core</Filter>
+    <ClCompile Include="Engine\System\Engine.cpp">
+      <Filter>Engine\System</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\FPSCounter.cpp">
-      <Filter>Engine\Core</Filter>
+    <ClCompile Include="Engine\Common\FPSCounter.cpp">
+      <Filter>Engine\Common</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\LoadingWIndow.cpp">
-      <Filter>Engine\Core</Filter>
+    <ClCompile Include="Engine\Window\LoadingWindow.cpp">
+      <Filter>Engine\Window</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\pch.cpp">
-      <Filter>Engine\Core</Filter>
+    <ClCompile Include="Engine\Common\pch.cpp">
+      <Filter>Engine\Common</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\WindowsApp.cpp">
-      <Filter>Engine\Core</Filter>
+    <ClCompile Include="Engine\Window\WindowsApp.cpp">
+      <Filter>Engine\Window</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Core\Objects\GameObjectManager.cpp">
       <Filter>Engine\Core\Objects</Filter>
@@ -573,23 +576,23 @@
     <ClCompile Include="Engine\Core\Objects\StaticGameObjectManager.cpp">
       <Filter>Engine\Core\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\System\CoreSubsystem.cpp">
-      <Filter>Engine\Core\System</Filter>
+    <ClCompile Include="Engine\System\CoreSubsystem.cpp">
+      <Filter>Engine\System</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\System\EditorSubsystem.cpp">
-      <Filter>Engine\Core\System</Filter>
+    <ClCompile Include="Engine\System\EditorSubsystem.cpp">
+      <Filter>Engine\System</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\System\GraphicsSubsystem.cpp">
-      <Filter>Engine\Core\System</Filter>
+    <ClCompile Include="Engine\System\GraphicsSubsystem.cpp">
+      <Filter>Engine\System</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\System\InputSubsystem.cpp">
-      <Filter>Engine\Core\System</Filter>
+    <ClCompile Include="Engine\System\InputSubsystem.cpp">
+      <Filter>Engine\System</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\System\ResourceSubsystem.cpp">
-      <Filter>Engine\Core\System</Filter>
+    <ClCompile Include="Engine\System\ResourceSubsystem.cpp">
+      <Filter>Engine\System</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Core\System\SceneSubsystem.cpp">
-      <Filter>Engine\Core\System</Filter>
+    <ClCompile Include="Engine\System\SceneSubsystem.cpp">
+      <Filter>Engine\System</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Editor\CurveEditor.cpp">
       <Filter>Engine\Editor</Filter>
@@ -834,7 +837,7 @@
     <ClCompile Include="Engine\Graphics\Texture\TextureManager.cpp">
       <Filter>Engine\Graphics\Texture</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Input\InPut.cpp">
+    <ClCompile Include="Engine\Input\Input.cpp">
       <Filter>Engine\Input</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Input\InputCommand.cpp">
@@ -1285,53 +1288,53 @@
     <ClInclude Include="Engine\Common\CrashHandle.h">
       <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Common\CreateBufferResource.h">
-      <Filter>Engine\Common</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\CreateBufferResource.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Common\DepthStencilTexture.h">
-      <Filter>Engine\Common</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\DepthStencilTexture.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Common\DescriptorHandle.h">
-      <Filter>Engine\Common</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\DescriptorHandle.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Common\DescriptorHeap.h">
-      <Filter>Engine\Common</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\DescriptorHeap.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Common\LogManager.h">
       <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Common\ResourceLeakChecker.h">
-      <Filter>Engine\Common</Filter>
+    <ClInclude Include="Engine\Graphics\DirectX\ResourceLeakChecker.h">
+      <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Common\ScopedTimer.h">
       <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\Engine.h">
-      <Filter>Engine\Core</Filter>
+    <ClInclude Include="Engine\System\Engine.h">
+      <Filter>Engine\System</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\EngineContext.h">
-      <Filter>Engine\Core</Filter>
+    <ClInclude Include="Engine\System\EngineContext.h">
+      <Filter>Engine\System</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\FPSCounter.h">
-      <Filter>Engine\Core</Filter>
+    <ClInclude Include="Engine\Common\FPSCounter.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\EngineSubsystemBase.h">
-      <Filter>Engine\Core</Filter>
+    <ClInclude Include="Engine\System\EngineSubsystemBase.h">
+      <Filter>Engine\System</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\IEngineSubsystem.h">
-      <Filter>Engine\Core</Filter>
+    <ClInclude Include="Engine\System\IEngineSubsystem.h">
+      <Filter>Engine\System</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\LoadingWIndow.h">
-      <Filter>Engine\Core</Filter>
+    <ClInclude Include="Engine\Window\LoadingWindow.h">
+      <Filter>Engine\Window</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\pch.h">
-      <Filter>Engine\Core</Filter>
+    <ClInclude Include="Engine\Common\pch.h">
+      <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\SubsystemRegistry.h">
-      <Filter>Engine\Core</Filter>
+    <ClInclude Include="Engine\System\SubsystemRegistry.h">
+      <Filter>Engine\System</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\WindowsApp.h">
-      <Filter>Engine\Core</Filter>
+    <ClInclude Include="Engine\Window\WindowsApp.h">
+      <Filter>Engine\Window</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Core\Objects\GameObjectManager.h">
       <Filter>Engine\Core\Objects</Filter>
@@ -1348,23 +1351,23 @@
     <ClInclude Include="Engine\Core\Objects\StaticGameObjectManager.h">
       <Filter>Engine\Core\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\System\CoreSubsystem.h">
-      <Filter>Engine\Core\System</Filter>
+    <ClInclude Include="Engine\System\CoreSubsystem.h">
+      <Filter>Engine\System</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\System\EditorSubsystem.h">
-      <Filter>Engine\Core\System</Filter>
+    <ClInclude Include="Engine\System\EditorSubsystem.h">
+      <Filter>Engine\System</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\System\GraphicsSubsystem.h">
-      <Filter>Engine\Core\System</Filter>
+    <ClInclude Include="Engine\System\GraphicsSubsystem.h">
+      <Filter>Engine\System</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\System\InputSubsystem.h">
-      <Filter>Engine\Core\System</Filter>
+    <ClInclude Include="Engine\System\InputSubsystem.h">
+      <Filter>Engine\System</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\System\ResourceSubsystem.h">
-      <Filter>Engine\Core\System</Filter>
+    <ClInclude Include="Engine\System\ResourceSubsystem.h">
+      <Filter>Engine\System</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Core\System\SceneSubsystem.h">
-      <Filter>Engine\Core\System</Filter>
+    <ClInclude Include="Engine\System\SceneSubsystem.h">
+      <Filter>Engine\System</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Editor\CurveEditor.h">
       <Filter>Engine\Editor</Filter>
@@ -1690,7 +1693,7 @@
     <ClInclude Include="Engine\Graphics\Texture\TextureManager.h">
       <Filter>Engine\Graphics\Texture</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Input\InPut.h">
+    <ClInclude Include="Engine\Input\Input.h">
       <Filter>Engine\Input</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Input\InputCommand.h">
