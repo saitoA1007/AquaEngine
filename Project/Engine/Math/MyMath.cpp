@@ -3,7 +3,6 @@
 #include <cassert>
 #include <cmath>
 #include <algorithm>
-#include "WindowsApp.h"
 
 namespace GameEngine {
 	namespace Math {
@@ -63,16 +62,14 @@ namespace GameEngine {
 			return viewPos.z <= 0.0f;
 		}
 
-		Vector2 WorldToScreen(const Vector3& pos, const Matrix4x4& VPMatrix) {
+		Vector2 WorldToScreen(const Vector3& pos, const Matrix4x4& VPMatrix, float screenWidth, float screenHeight) {
 			// ワールド->正規化デバイス座標
 			Vector3 ndc = Matrix4x4::Transform(pos, VPMatrix);
 
 			// 正規化デバイス座標->スクリーン座標
-			const float width = static_cast<float>(WindowsApp::kWindowWidth);
-			const float height = static_cast<float>(WindowsApp::kWindowHeight);
 			return Vector2{
-				(ndc.x + 1.0f) * 0.5f * width,
-				(1.0f - ndc.y) * 0.5f * height
+				(ndc.x + 1.0f) * 0.5f * screenWidth,
+				(1.0f - ndc.y) * 0.5f * screenHeight
 			};
 		}
 

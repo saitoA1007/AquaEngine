@@ -2,7 +2,6 @@
 #include "PSOManager.h"
 #include "LogManager.h"
 #include <cassert>
-#include "FractureInstance.h"
 #include "RayQueryPipeline.h"
 
 using namespace GameEngine;
@@ -104,10 +103,10 @@ void PSOManager::RegisterPSO(const std::string& name, const CreatePSOData& psoDa
     LogManager::GetInstance().Log("PSO registerd name : " + name);
 }
 
-void PSOManager::RegisterPSO(const MaterialGraph& graph, const std::wstring& materialName) {
+void PSOManager::RegisterMaterialPSO(const std::string& hlslSource, const std::wstring& materialName) {
 
     // シェーダーをコンパイル
-    shaderCompiler_.CompileMaterialGraph(graph, materialName);
+    shaderCompiler_.CompileMaterialHlsl(hlslSource, materialName);
 
 }
 
@@ -704,7 +703,7 @@ void PSOManager::DefaultLoadPSO() {
         argumentDescs[0].Type = D3D12_INDIRECT_ARGUMENT_TYPE_DRAW_INDEXED;
 
         D3D12_COMMAND_SIGNATURE_DESC sigDesc = {};
-        sigDesc.ByteStride = sizeof(FractureIndirectCommand);
+        sigDesc.ByteStride = sizeof(D3D12_DRAW_INDEXED_ARGUMENTS);
         sigDesc.NumArgumentDescs = _countof(argumentDescs);
         sigDesc.pArgumentDescs = argumentDescs;
 
@@ -754,7 +753,7 @@ void PSOManager::DefaultLoadPSO() {
         argumentDescs[0].Type = D3D12_INDIRECT_ARGUMENT_TYPE_DRAW_INDEXED;
 
         D3D12_COMMAND_SIGNATURE_DESC sigDesc = {};
-        sigDesc.ByteStride = sizeof(FractureIndirectCommand);
+        sigDesc.ByteStride = sizeof(D3D12_DRAW_INDEXED_ARGUMENTS);
         sigDesc.NumArgumentDescs = _countof(argumentDescs);
         sigDesc.pArgumentDescs = argumentDescs;
 

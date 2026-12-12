@@ -2,6 +2,7 @@
 #include "MaterialNodeWindow.h"
 #include <fstream>
 #include "NodeSystem/MaterialNode.h"
+#include "NodeSystem/MaterialShaderGenerator.h"
 #include "PSOManager.h"
 #include "JsonSerializer.h"
 #include "TextureManager.h"
@@ -369,7 +370,7 @@ void MaterialNodeWindow::DrawMaterialToolbar() {
     if (currentGraph_) {
         if (ImGui::Button("CreateHLSL")) {
             std::wstring wName(currentMaterialName_.begin(), currentMaterialName_.end());
-            psoManager_->RegisterPSO(*currentGraph_, wName.c_str());
+            psoManager_->RegisterMaterialPSO(MaterialShaderGenerator::Generate(*currentGraph_), wName);
         }
     }
 }

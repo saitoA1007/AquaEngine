@@ -3,7 +3,7 @@
 #include <string>
 #include <unordered_set>
 #include <vector>
-#include "MaterialGraph.h"
+#include "NodeGraphTypes.h"
 #include "PostProcess/IPostEffect.h"
 #include "Vector2.h"
 #include "RtaoSettings.h"

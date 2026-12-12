@@ -8,7 +8,7 @@
 #include "Vector3.h"
 #include "Vector2.h"
 #include "Range.h"
-#include "ParticleData.h"
+#include "ParameterTypes.h"
 #include "ColliderInfo.h"
 
 #include <json.hpp>

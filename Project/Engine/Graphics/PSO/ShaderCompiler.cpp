@@ -5,10 +5,6 @@
 #include <filesystem>
 #include <algorithm>
 
-#ifdef USE_IMGUI
-#include "NodeSystem/MaterialShaderGenerator.h"
-#endif
-
 namespace fs = std::filesystem;
 using namespace GameEngine;
 
@@ -48,11 +44,9 @@ Microsoft::WRL::ComPtr<IDxcBlob> ShaderCompiler::CompileShader(Type type, const 
 #endif
 }
 
-Microsoft::WRL::ComPtr<IDxcBlob> ShaderCompiler::CompileMaterialGraph(const MaterialGraph& graph, const std::wstring& materialName) {
+Microsoft::WRL::ComPtr<IDxcBlob> ShaderCompiler::CompileMaterialHlsl(const std::string& hlslSource, const std::wstring& materialName) {
 #ifdef USE_IMGUI
-	// グラフからHLSLソースを生成
-	std::string hlslSource = MaterialShaderGenerator::Generate(graph);
-	assert(!hlslSource.empty() && "MaterialGraph: HLSL生成に失敗しました");
+	assert(!hlslSource.empty() && "マテリアルのHLSLが空です");
 
 	// 生成先のパスを決定し、ファイルを生成
 	std::wstring hlslPath = generatedHlslDirectory_ + materialName + L".PS.hlsl";

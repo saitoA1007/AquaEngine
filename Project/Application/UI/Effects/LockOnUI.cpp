@@ -4,6 +4,7 @@
 #include "EasingManager.h"
 #include "FPSCounter.h"
 #include "MyMath.h"
+#include "WindowsApp.h"
 using namespace GameEngine;
 
 LockOnUI::LockOnUI(std::string name, uint32_t lockOnUIGH) {
@@ -64,7 +65,8 @@ void LockOnUI::Update() {
 	const Camera& camera = GetRenderQueue()->GetMainCamera();
 	// カメラの後ろにいる場合は表示しない
 	if (Math::IsBehindCamera(targetPos, camera.GetViewMatrix())) { return; }
-	const Vector2 screenPos = Math::WorldToScreen(targetPos, camera.GetVPMatrix());
+	const Vector2 screenPos = Math::WorldToScreen(targetPos, camera.GetVPMatrix(),
+		static_cast<float>(WindowsApp::kWindowWidth), static_cast<float>(WindowsApp::kWindowHeight));
 	isVisible_ = true;
 
 	// アニメーション

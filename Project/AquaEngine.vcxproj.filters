@@ -1294,6 +1294,9 @@
     <ClInclude Include="Engine\Common\LogManager.h">
       <Filter>Engine\Common</Filter>
     </ClInclude>
+    <ClInclude Include="Engine\Common\NodeGraphTypes.h">
+      <Filter>Engine\Common</Filter>
+    </ClInclude>
     <ClInclude Include="Engine\Graphics\DirectX\ResourceLeakChecker.h">
       <Filter>Engine\Graphics\DirectX</Filter>
     </ClInclude>
@@ -1367,6 +1370,9 @@
       <Filter>Engine\Parameter</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Parameter\GameParamEditor.h">
+      <Filter>Engine\Parameter</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Parameter\ParameterTypes.h">
       <Filter>Engine\Parameter</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Editor\Command\IEditorCommand.h">

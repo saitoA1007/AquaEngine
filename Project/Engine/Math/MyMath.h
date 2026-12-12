@@ -36,8 +36,10 @@ namespace GameEngine {
 		/// </summary>
 		/// <param name="pos">ワールド座標</param>
 		/// <param name="VPMatrix">ビュープロジェクション行列</param>
+		/// <param name="screenWidth">画面の幅</param>
+		/// <param name="screenHeight">画面の高さ</param>
 		/// <returns>スクリーン座標</returns>
-		Vector2 WorldToScreen(const Vector3& pos, const Matrix4x4& VPMatrix);
+		Vector2 WorldToScreen(const Vector3& pos, const Matrix4x4& VPMatrix, float screenWidth, float screenHeight);
 
 		// ラジアン角度から方向ベクトルを求める
 		Vector3 PitchToDirection(float pitch);

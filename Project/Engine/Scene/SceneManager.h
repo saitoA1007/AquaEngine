@@ -3,7 +3,6 @@
 #include "SceneRegistry.h"
 #include "SceneTransition.h"
 #include "IScene.h"
-#include "Camera.h"
 
 namespace GameEngine {
 

@@ -1,6 +1,9 @@
 #include "pch.h"
 #include"WindowsApp.h"
-#include"ImGuiManager.h"
+
+#ifdef USE_IMGUI
+#include "Externals/imgui/imgui_impl_win32.h"
+#endif
 
 #pragma comment(lib,"winmm.lib")
 

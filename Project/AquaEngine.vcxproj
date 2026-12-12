@@ -245,7 +245,9 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\Renderer\SpriteRenderer.cpp" />
     <ClCompile Include="Engine\2D\Text.cpp" />
     <ClCompile Include="Engine\3D\Camera\Camera.cpp" />
-    <ClCompile Include="Engine\Editor\DebugCamera.cpp" />
+    <ClCompile Include="Engine\Editor\DebugCamera.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="Engine\Effects\EffectAsset.cpp" />
     <ClCompile Include="Engine\Effects\EffectModule.cpp" />
     <ClCompile Include="Engine\Effects\EffectObject.cpp" />
@@ -301,13 +303,17 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\System\InputSubsystem.cpp" />
     <ClCompile Include="Engine\System\ResourceSubsystem.cpp" />
     <ClCompile Include="Engine\System\SceneSubsystem.cpp" />
-    <ClCompile Include="Engine\Editor\Command\EditorCommand.cpp" />
+    <ClCompile Include="Engine\Editor\Command\EditorCommand.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="Engine\Parameter\DebugParameter.cpp" />
     <ClCompile Include="Engine\Editor\EditorMenu\AddObjectBar.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="Engine\Common\JsonSerializer.cpp" />
-    <ClCompile Include="Engine\Editor\NodeSystem\MaterialGraph.cpp" />
+    <ClCompile Include="Engine\Editor\NodeSystem\MaterialGraph.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="Engine\Editor\NodeSystem\MaterialNode.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
@@ -866,6 +872,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\Graphics\DirectX\DescriptorHandle.h" />
     <ClInclude Include="Engine\Graphics\DirectX\DescriptorHeap.h" />
     <ClInclude Include="Engine\Common\LogManager.h" />
+    <ClInclude Include="Engine\Common\NodeGraphTypes.h" />
     <ClInclude Include="Engine\Graphics\DirectX\ResourceLeakChecker.h" />
     <ClInclude Include="Engine\Editor\EditorMenu\ViewOptionsBar.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
@@ -926,6 +933,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
     </ClInclude>
     <ClInclude Include="Engine\Parameter\GameParamEditor.h" />
+    <ClInclude Include="Engine\Parameter\ParameterTypes.h" />
     <ClInclude Include="Engine\Editor\Windows\AssetWindow.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>

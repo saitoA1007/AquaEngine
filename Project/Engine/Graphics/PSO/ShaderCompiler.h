@@ -3,7 +3,6 @@
 #include <string>
 #include <filesystem>
 #include <set>
-#include "NodeSystem/MaterialGraph.h"
 
 namespace GameEngine {
 
@@ -28,8 +27,8 @@ namespace GameEngine {
 		// コンパイルするシェーダー
 		Microsoft::WRL::ComPtr<IDxcBlob> CompileShader(Type type, const std::wstring& path);
 
-		// マテリアルグラフからhlslを生成してコンパイルする
-		Microsoft::WRL::ComPtr<IDxcBlob> CompileMaterialGraph(const MaterialGraph& graph, const std::wstring& materialName);
+		// マテリアル用に生成したhlslをファイルに書き出してコンパイルする
+		Microsoft::WRL::ComPtr<IDxcBlob> CompileMaterialHlsl(const std::string& hlslSource, const std::wstring& materialName);
 
 	private:
 
