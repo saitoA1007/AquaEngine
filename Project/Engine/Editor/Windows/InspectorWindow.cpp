@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "InspectorWindow.h"
+#include "Editor/Windows/InspectorWindow.h"
 
 using namespace GameEngine;
 

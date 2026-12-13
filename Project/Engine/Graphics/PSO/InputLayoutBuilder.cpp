@@ -1,8 +1,8 @@
 #include "pch.h"
-#include"InputLayoutBuilder.h"
+#include"Graphics/PSO/InputLayoutBuilder.h"
 #include <d3d12shader.h>
 #include<cassert>
-#include "LogManager.h"
+#include "Common/LogManager.h"
 using namespace GameEngine;
 
 void InputLayoutBuilder::CreateInputElement(const std::string& name, uint32_t index, uint32_t slotIndex, DXGI_FORMAT format) {

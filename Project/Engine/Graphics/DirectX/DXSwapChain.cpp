@@ -1,8 +1,8 @@
 #include "pch.h"
-#include"DXSwapChain.h"
+#include"Graphics/DirectX/DXSwapChain.h"
 #include<cassert>
-#include"LogManager.h"
-#include"FrameContext.h"
+#include"Common/LogManager.h"
+#include"Graphics/DirectX/FrameContext.h"
 
 using namespace GameEngine;
 

@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include <memory>
-#include "EffectModule.h"
+#include "Effects/EffectModule.h"
 
 namespace GameEngine {
 

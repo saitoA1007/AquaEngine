@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "SpriteRenderer.h"
+#include "Renderer/Draw/SpriteRenderer.h"
 #include <cassert>
 
 using namespace GameEngine;

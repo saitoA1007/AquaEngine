@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "EffectObject.h"
+#include "Effects/EffectObject.h"
 #include <algorithm>
-#include "ModelManager.h"
-#include "FPSCounter.h"
-#include "LogManager.h"
+#include "3D/Model/ModelManager.h"
+#include "Common/FPSCounter.h"
+#include "Common/LogManager.h"
 
 using namespace GameEngine;
 

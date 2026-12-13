@@ -1,9 +1,9 @@
 #pragma once
-#include "Geometry.h"
-#include "GameObject.h"
-#include "ModelComponent.h"
-#include "DebugParameter.h"
-#include "Collider.h"
+#include "Math/Geometry.h"
+#include "Objects/GameObject.h"
+#include "Objects/ModelComponent.h"
+#include "Parameter/DebugParameter.h"
+#include "Collision/Collider.h"
 
 namespace GameEngine {
 

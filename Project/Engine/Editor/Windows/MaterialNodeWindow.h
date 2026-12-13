@@ -1,10 +1,10 @@
 #pragma once
 #include <functional>
 #include <filesystem>
-#include "IEditorWindow.h"
-#include "NodeSystem/MaterialGraph.h"
-#include "NodeSystem/NodeBuilder.h" 
-#include "ImGuiManager.h"
+#include "Editor/Windows/IEditorWindow.h"
+#include "Editor/NodeSystem/MaterialGraph.h"
+#include "Editor/NodeSystem/NodeBuilder.h" 
+#include "Graphics/ImGui/ImGuiManager.h"
 namespace ned = ax::NodeEditor;
 
 namespace GameEngine {

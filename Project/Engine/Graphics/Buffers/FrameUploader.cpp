@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "FrameUploader.h"
+#include "Graphics/Buffers/FrameUploader.h"
 #include <cassert>
 #include <algorithm>
-#include "CreateBufferResource.h"
-#include "Debug/DebugName.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
+#include "Graphics/Debug/DebugName.h"
 using namespace GameEngine;
 
 namespace {

@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "EasingManager.h"
+#include "Math/EasingManager.h"
 #include <cmath>
 #include <algorithm>
 #include <numbers>
-#include "MyMath.h"
+#include "Math/MyMath.h"
 
 namespace GameEngine {
 

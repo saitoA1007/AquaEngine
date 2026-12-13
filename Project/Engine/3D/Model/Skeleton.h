@@ -1,7 +1,7 @@
 #pragma once
-#include "VertexData.h"
-#include "AnimationData.h"
-#include "ConstantBuffer.h"
+#include "3D/Model/VertexData.h"
+#include "3D/Animation/AnimationData.h"
+#include "Graphics/Buffers/ConstantBuffer.h"
 
 namespace GameEngine {
 

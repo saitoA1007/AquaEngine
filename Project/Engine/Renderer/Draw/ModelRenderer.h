@@ -2,12 +2,12 @@
 #include <d3d12.h>
 #include <wrl.h>
 
-#include "SrvManager.h"
+#include "Graphics/DirectX/Memory/SrvManager.h"
 
-#include "Model.h"
-#include "WorldTransform.h"
-#include "WorldTransforms.h"
-#include "FractureInstance.h"
+#include "3D/Model/Model.h"
+#include "3D/Transform/WorldTransform.h"
+#include "3D/Transform/WorldTransforms.h"
+#include "3D/Fracture/FractureInstance.h"
 
 namespace GameEngine {
 

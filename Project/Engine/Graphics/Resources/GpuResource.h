@@ -2,7 +2,7 @@
 #include <wrl.h>
 #include <d3d12.h>
 #include <memory>
-#include "ResourceGarbageCollector.h"
+#include "Graphics/Resources/ResourceGarbageCollector.h"
 
 namespace GameEngine {
 

@@ -1,5 +1,5 @@
 #pragma once
-#include"IEditorWindow.h"
+#include"Editor/Windows/IEditorWindow.h"
 #include<vector>
 #include<unordered_map>
 

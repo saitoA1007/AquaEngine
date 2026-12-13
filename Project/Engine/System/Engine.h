@@ -1,15 +1,15 @@
 #pragma once
-#include "SubsystemRegistry.h"
-#include "EngineContext.h"
-#include "LoadingWindow.h"
+#include "System/Base/SubsystemRegistry.h"
+#include "System/Base/EngineContext.h"
+#include "Window/LoadingWindow.h"
 
-#include "CoreSubsystem.h"
-#include "GraphicsSubsystem.h"
-#include "ResourceSubsystem.h"
-#include "InputSubsystem.h"
-#include "SceneSubsystem.h"
+#include "System/Subsystems/CoreSubsystem.h"
+#include "System/Subsystems/GraphicsSubsystem.h"
+#include "System/Subsystems/ResourceSubsystem.h"
+#include "System/Subsystems/InputSubsystem.h"
+#include "System/Subsystems/SceneSubsystem.h"
 #ifdef USE_IMGUI
-#include "EditorSubsystem.h"
+#include "System/Subsystems/EditorSubsystem.h"
 #endif
 #include <memory>
 #include <chrono>

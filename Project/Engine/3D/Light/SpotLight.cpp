@@ -1,6 +1,6 @@
 #include "pch.h"
-#include"SpotLight.h"
-#include"Engine/Math/MyMath.h"
+#include"3D/Light/SpotLight.h"
+#include"Math/MyMath.h"
 using namespace GameEngine;
 
 void SpotLight::Initialize(const Vector4& color, const Vector3& position, const float& intensity) {

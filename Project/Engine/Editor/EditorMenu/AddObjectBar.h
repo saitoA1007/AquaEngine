@@ -1,7 +1,7 @@
 #pragma once
-#include "StaticGameObjectManager.h"
-#include "ImGuiManager.h"
-#include "Command/EditorCommandHistory.h"
+#include "Objects/StaticGameObjectManager.h"
+#include "Graphics/ImGui/ImGuiManager.h"
+#include "Editor/Command/EditorCommandHistory.h"
 
 namespace GameEngine {
 

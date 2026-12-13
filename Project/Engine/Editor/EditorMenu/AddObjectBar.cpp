@@ -1,11 +1,11 @@
 #include "pch.h"
-#include "AddObjectBar.h"
+#include "Editor/EditorMenu/AddObjectBar.h"
 #include <filesystem>
-#include "MyMath.h"
-#include "DebugCamera.h"
-#include "Command/EditorCommand.h"
-#include "GameParamEditor.h"
-#include "Windows/IEditorWindow.h"
+#include "Math/MyMath.h"
+#include "Editor/DebugCamera.h"
+#include "Editor/Command/EditorCommand.h"
+#include "Parameter/GameParamEditor.h"
+#include "Editor/Windows/IEditorWindow.h"
 using namespace GameEngine;
 
 AddObjectBar::AddObjectBar(StaticGameObjectManager* staticObjectManager, RenderQueue* renderQueue, DebugCamera* debugCamera, GameParamEditor* paramEditor) {

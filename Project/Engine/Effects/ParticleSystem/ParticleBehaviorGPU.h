@@ -1,8 +1,8 @@
 #pragma once
-#include "GameObject.h"
-#include "StructuredBuffer.h"
-#include "ConstantBuffer.h"
-#include "ParticleData.h"
+#include "Objects/GameObject.h"
+#include "Graphics/Buffers/StructuredBuffer.h"
+#include "Graphics/Buffers/ConstantBuffer.h"
+#include "Effects/ParticleSystem/ParticleData.h"
 
 namespace GameEngine {
 

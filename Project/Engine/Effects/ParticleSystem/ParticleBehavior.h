@@ -1,15 +1,15 @@
 #pragma once
 #include <vector>
-#include "ParticleData.h"
-#include "Matrix4x4.h"
-#include "ParticleModules.h"
-#include "DebugParameter.h"
-#include "ModulesControl.h"
-#include "GameObject.h"
-#include "Camera.h"
-#include "WorldTransforms.h"
-#include "ParticleUpdateModules.h"
-#include "ParticleEmitModules.h"
+#include "Effects/ParticleSystem/ParticleData.h"
+#include "Math/Matrix4x4.h"
+#include "Effects/ParticleSystem/ParticleModules.h"
+#include "Parameter/DebugParameter.h"
+#include "Effects/ParticleSystem/ModulesControl.h"
+#include "Objects/GameObject.h"
+#include "3D/Camera/Camera.h"
+#include "3D/Transform/WorldTransforms.h"
+#include "Effects/ParticleSystem/ParticleUpdateModules.h"
+#include "Effects/ParticleSystem/ParticleEmitModules.h"
 
 namespace GameEngine{
 

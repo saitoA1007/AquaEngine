@@ -5,8 +5,8 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
-#include "IPostEffect.h"
-#include "PSO/PSOManager.h"
+#include "Renderer/PostProcess/IPostEffect.h"
+#include "Graphics/PSO/PSOManager.h"
 
 namespace GameEngine {
 

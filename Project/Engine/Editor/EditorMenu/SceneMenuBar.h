@@ -1,5 +1,5 @@
 #pragma once
-#include"SceneChangeRequest.h"
+#include"Scene/SceneChangeRequest.h"
 #include <string>
 
 namespace GameEngine {

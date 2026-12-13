@@ -1,9 +1,9 @@
 #pragma once
 #include <unordered_map>
-#include "GameObjectManager.h"
-#include "ModelManager.h"
-#include "StaticGameObject.h"
-#include "JsonSerializer.h"
+#include "Objects/GameObjectManager.h"
+#include "3D/Model/ModelManager.h"
+#include "Objects/StaticGameObject.h"
+#include "Common/JsonSerializer.h"
 namespace GameEngine {
 
 	class StaticGameObjectManager {

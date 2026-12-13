@@ -1,12 +1,12 @@
 #pragma once
-#include "EngineSubsystemBase.h"
+#include "System/Base/EngineSubsystemBase.h"
 
-#include "SceneManager.h"
-#include "SceneRegistry.h"
-#include "SceneChangeRequest.h"
-#include "GameObjectManager.h"
-#include "CollisionManager.h"
-#include "StaticGameObjectManager.h"
+#include "Scene/SceneManager.h"
+#include "Scene/SceneRegistry.h"
+#include "Scene/SceneChangeRequest.h"
+#include "Objects/GameObjectManager.h"
+#include "Collision/CollisionManager.h"
+#include "Objects/StaticGameObjectManager.h"
 
 namespace GameEngine {
 

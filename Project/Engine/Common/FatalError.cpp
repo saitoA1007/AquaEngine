@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "FatalError.h"
+#include "Common/FatalError.h"
 #include <cstdlib>
-#include "LogManager.h"
-#include "ConvertString.h"
+#include "Common/LogManager.h"
+#include "Common/ConvertString.h"
 
 void GameEngine::FatalError(const std::string& message) {
     // 原因を後から追えるようにログへ残す

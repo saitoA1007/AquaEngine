@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "Sprite.h"
-#include "MyMath.h"
+#include "2D/Sprite.h"
+#include "Math/MyMath.h"
 using namespace GameEngine;
 
 Matrix4x4 Sprite::orthoMatrix_;

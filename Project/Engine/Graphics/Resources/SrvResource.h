@@ -1,6 +1,6 @@
 #pragma once
-#include "GpuResource.h"
-#include "SrvManager.h"
+#include "Graphics/Resources/GpuResource.h"
+#include "Graphics/DirectX/Memory/SrvManager.h"
 #include "Externals/DirectXTex/d3dx12.h"
 
 namespace GameEngine {

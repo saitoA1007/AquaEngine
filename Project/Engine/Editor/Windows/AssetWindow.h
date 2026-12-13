@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include <filesystem>
-#include "IEditorWindow.h"
+#include "Editor/Windows/IEditorWindow.h"
 #include <d3d12.h>
 
 namespace GameEngine {

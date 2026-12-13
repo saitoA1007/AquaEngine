@@ -2,7 +2,7 @@
 #include <string>
 #include <unordered_set>
 #include <vector>
-#include "MaterialNode.h"
+#include "Editor/NodeSystem/MaterialNode.h"
 
 namespace GameEngine {
 

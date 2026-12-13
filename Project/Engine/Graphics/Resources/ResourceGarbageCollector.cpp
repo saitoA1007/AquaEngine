@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "ResourceGarbageCollector.h"
-#include "DXFence.h"
+#include "Graphics/Resources/ResourceGarbageCollector.h"
+#include "Graphics/DirectX/DXFence.h"
 using namespace GameEngine;
 
 void ResourceGarbageCollector::Add(Microsoft::WRL::ComPtr<ID3D12Resource> resource) {

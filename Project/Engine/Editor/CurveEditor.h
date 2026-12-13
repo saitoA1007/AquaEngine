@@ -1,6 +1,6 @@
 #pragma once
-#include "EaseCurve.h"
-#include "ImGuiManager.h"
+#include "Math/EaseCurve.h"
+#include "Graphics/ImGui/ImGuiManager.h"
 
 namespace GameEngine {
 	namespace CurveEditor {

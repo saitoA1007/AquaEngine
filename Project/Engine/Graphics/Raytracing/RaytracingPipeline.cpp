@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "RaytracingPipeline.h"
-#include "RootSignatureBuilder.h"
+#include "Graphics/Raytracing/RaytracingPipeline.h"
+#include "Graphics/PSO/RootSignatureBuilder.h"
 using namespace GameEngine;
 
 void RaytracingPipeline::Initialize(ID3D12Device5* device, SrvManager* srvManager, DXC* dxc) {

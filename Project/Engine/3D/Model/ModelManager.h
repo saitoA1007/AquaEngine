@@ -2,8 +2,8 @@
 #include <vector>
 #include <future>
 #include <unordered_map>
-#include "ModelLoader.h"
-#include "Model.h"
+#include "3D/Model/ModelLoader.h"
+#include "3D/Model/Model.h"
 
 namespace GameEngine {
 

@@ -1,9 +1,9 @@
 #pragma once
 #include <unordered_map>
 #include <vector>
-#include "VertexBuffer.h"
-#include "IndexBuffer.h"
-#include "VertexData.h"
+#include "Graphics/Buffers/VertexBuffer.h"
+#include "Graphics/Buffers/IndexBuffer.h"
+#include "3D/Model/VertexData.h"
 
 namespace GameEngine {
 

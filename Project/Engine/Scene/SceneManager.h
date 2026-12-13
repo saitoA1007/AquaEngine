@@ -1,8 +1,8 @@
 #pragma once
 #include <string>
-#include "SceneRegistry.h"
-#include "SceneTransition.h"
-#include "IScene.h"
+#include "Scene/SceneRegistry.h"
+#include "Scene/SceneTransition.h"
+#include "Scene/IScene.h"
 
 namespace GameEngine {
 

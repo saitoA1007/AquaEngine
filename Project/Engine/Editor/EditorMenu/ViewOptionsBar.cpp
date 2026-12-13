@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "ViewOptionsBar.h"
-#include "ImGuiManager.h"
-#include "RenderQueue.h"
-#include "DebugCamera.h"
-#include "DebugRenderer.h"
+#include "Editor/EditorMenu/ViewOptionsBar.h"
+#include "Graphics/ImGui/ImGuiManager.h"
+#include "Renderer/Queue/RenderQueue.h"
+#include "Editor/DebugCamera.h"
+#include "Graphics/Debug/DebugRenderer.h"
 using namespace GameEngine;
 
 ViewOptionsBar::ViewOptionsBar(Input* input, RenderQueue* renderQueue, DebugRenderer* debugRenderer, Model* gridModel) {

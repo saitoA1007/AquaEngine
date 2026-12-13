@@ -1,9 +1,9 @@
 #pragma once
 #include <cstdint>
-#include "Vector4.h"
-#include "Vector3.h"
-#include "Vector2.h"
-#include "PostEffectBase.h"
+#include "Math/Vector4.h"
+#include "Math/Vector3.h"
+#include "Math/Vector2.h"
+#include "Renderer/PostProcess/PostEffectBase.h"
 
 namespace GameEngine {
 

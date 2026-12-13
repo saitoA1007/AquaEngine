@@ -1,6 +1,6 @@
 #pragma once
 #include <variant>
-#include "Geometry.h"
+#include "Math/Geometry.h"
 
 namespace GameEngine {
 

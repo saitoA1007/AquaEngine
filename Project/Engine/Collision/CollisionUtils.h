@@ -1,6 +1,6 @@
 #pragma once
-#include "Geometry.h"
-#include "CollisionResult.h"
+#include "Math/Geometry.h"
+#include "Collision/CollisionResult.h"
 
 namespace GameEngine {
 

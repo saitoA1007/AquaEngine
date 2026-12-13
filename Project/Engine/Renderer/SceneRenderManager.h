@@ -3,15 +3,15 @@
 #include <map>
 #include <unordered_map>
 
-#include "PSO/DrawPSOData.h"
-#include "DrawRequest.h"
-#include "RenderPass/RenderPassController.h"
-#include "RenderQueue.h"
-#include "TLAS.h"
-#include "RtaoSettings.h"
-#include "TextureLodSettings.h"
-#include "CausticSettings.h"
-#include "IceAbsorptionSettings.h"
+#include "Graphics/PSO/DrawPSOData.h"
+#include "Renderer/Queue/DrawRequest.h"
+#include "Graphics/RenderPass/RenderPassController.h"
+#include "Renderer/Queue/RenderQueue.h"
+#include "Graphics/Raytracing/TLAS.h"
+#include "Graphics/Raytracing/RtaoSettings.h"
+#include "Graphics/Raytracing/TextureLodSettings.h"
+#include "Graphics/Raytracing/CausticSettings.h"
+#include "Graphics/Raytracing/IceAbsorptionSettings.h"
 
 namespace GameEngine {
 

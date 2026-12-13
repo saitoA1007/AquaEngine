@@ -1,6 +1,6 @@
 #pragma once
-#include "Vector3.h"
-#include "UserData.h"
+#include "Math/Vector3.h"
+#include "Collision/UserData.h"
 
 namespace GameEngine {
 

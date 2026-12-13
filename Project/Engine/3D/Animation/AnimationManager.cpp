@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "AnimationManager.h"
+#include "3D/Animation/AnimationManager.h"
 
-#include "ModelLoader.h"
-#include "JsonSerializer.h"
-#include "FatalError.h"
+#include "3D/Model/ModelLoader.h"
+#include "Common/JsonSerializer.h"
+#include "Common/FatalError.h"
 using namespace GameEngine;
 
 AnimationManager::~AnimationManager() {

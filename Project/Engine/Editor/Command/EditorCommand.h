@@ -1,7 +1,7 @@
 #pragma once
-#include "IEditorCommand.h"
-#include "StaticGameObjectManager.h"
-#include "Transform.h"
+#include "Editor/Command/IEditorCommand.h"
+#include "Objects/StaticGameObjectManager.h"
+#include "Math/Transform.h"
 
 namespace GameEngine {
 

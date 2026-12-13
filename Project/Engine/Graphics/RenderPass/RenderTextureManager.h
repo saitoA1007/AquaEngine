@@ -1,9 +1,9 @@
 #pragma once
 #include <unordered_map>
-#include "RtvManager.h"
-#include "SrvManager.h"
-#include "DsvManager.h"
-#include "RenderTexture.h"
+#include "Graphics/DirectX/Memory/RtvManager.h"
+#include "Graphics/DirectX/Memory/SrvManager.h"
+#include "Graphics/DirectX/Memory/DsvManager.h"
+#include "Graphics/RenderPass/RenderTexture.h"
 
 namespace GameEngine {
 

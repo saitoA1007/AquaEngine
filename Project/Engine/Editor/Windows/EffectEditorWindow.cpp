@@ -1,13 +1,13 @@
 #include "pch.h"
-#include "EffectEditorWindow.h"
+#include "Editor/Windows/EffectEditorWindow.h"
 #include <algorithm>
 #include <filesystem>
 #include <cstring>
 #include <cmath>
-#include "ModelManager.h"
-#include "GameParamEditor.h"
-#include "JsonSerializer.h"
-#include "EffectsManager.h"
+#include "3D/Model/ModelManager.h"
+#include "Parameter/GameParamEditor.h"
+#include "Common/JsonSerializer.h"
+#include "Effects/EffectsManager.h"
 
 using namespace GameEngine;
 

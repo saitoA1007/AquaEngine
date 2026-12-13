@@ -1,12 +1,12 @@
 #pragma once
 #include <string>
-#include "Vector2.h"
-#include "Vector4.h"
-#include "Matrix4x4.h"
-#include "ConstantBuffer.h"
-#include "StructuredBuffer.h"
-#include "WorldTransform.h"
-#include "Font.h"
+#include "Math/Vector2.h"
+#include "Math/Vector4.h"
+#include "Math/Matrix4x4.h"
+#include "Graphics/Buffers/ConstantBuffer.h"
+#include "Graphics/Buffers/StructuredBuffer.h"
+#include "3D/Transform/WorldTransform.h"
+#include "2D/Font.h"
 
 namespace GameEngine {
 

@@ -1,10 +1,10 @@
 #pragma once
-#include "Vector4.h"
-#include "Vector3.h"
-#include "Vector2.h"
-#include "Matrix4x4.h"
-#include "Transform.h"
-#include "FractureData.h"
+#include "Math/Vector4.h"
+#include "Math/Vector3.h"
+#include "Math/Vector2.h"
+#include "Math/Matrix4x4.h"
+#include "Math/Transform.h"
+#include "3D/Fracture/FractureData.h"
 
 #include <iostream>
 #include <vector>

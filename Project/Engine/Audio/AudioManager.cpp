@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "AudioManager.h"
+#include "Audio/AudioManager.h"
 #include <cassert>
 #include <filesystem>
 #include <algorithm>
@@ -7,8 +7,8 @@
 #include <cstring>
 #include <memory>
 #include <stdexcept>
-#include "ConvertString.h"
-#include "LogManager.h"
+#include "Common/ConvertString.h"
+#include "Common/LogManager.h"
 
 #pragma comment(lib,"xaudio2.lib")
 

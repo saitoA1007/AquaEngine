@@ -1,13 +1,13 @@
 #pragma once
-#include "EngineSubsystemBase.h"
+#include "System/Base/EngineSubsystemBase.h"
 
-#include "TextureManager.h"
-#include "FontManager.h"
-#include "ModelManager.h"
-#include "AnimationManager.h"
-#include "AudioManager.h"
-#include "GameParamEditor.h"
-#include "EffectsManager.h"
+#include "Graphics/Texture/TextureManager.h"
+#include "2D/FontManager.h"
+#include "3D/Model/ModelManager.h"
+#include "3D/Animation/AnimationManager.h"
+#include "Audio/AudioManager.h"
+#include "Parameter/GameParamEditor.h"
+#include "Effects/EffectsManager.h"
 
 namespace GameEngine {
 

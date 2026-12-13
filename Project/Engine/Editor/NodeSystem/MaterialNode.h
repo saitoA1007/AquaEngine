@@ -1,5 +1,5 @@
 #pragma once
-#include "MaterialGraph.h"
+#include "Editor/NodeSystem/MaterialGraph.h"
 
 namespace GameEngine {
 

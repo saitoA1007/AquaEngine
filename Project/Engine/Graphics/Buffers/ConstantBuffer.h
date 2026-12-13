@@ -1,7 +1,7 @@
 #pragma once
 #include <memory>
-#include "GpuResource.h"
-#include "DynamicBuffer.h"
+#include "Graphics/Resources/GpuResource.h"
+#include "Graphics/Buffers/DynamicBuffer.h"
 
 namespace GameEngine {
 

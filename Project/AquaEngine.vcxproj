@@ -82,7 +82,7 @@
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Externals\assimp\include;$(ProjectDir)Engine\2D;$(ProjectDir)Engine\3D\Animation;$(ProjectDir)Engine\3D\Camera;$(ProjectDir)Engine\3D\Fracture;$(ProjectDir)Engine\3D\Light;$(ProjectDir)Engine\3D\Material;$(ProjectDir)Engine\3D\Melt;$(ProjectDir)Engine\3D\Model;$(ProjectDir)Engine\3D\Transform;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Common;$(ProjectDir)Engine\Editor;$(ProjectDir)Engine\Editor\NodeSystem;$(ProjectDir)Engine\Effects;$(ProjectDir)Engine\Effects\ParticleSystem;$(ProjectDir)Engine\Graphics;$(ProjectDir)Engine\Graphics\Buffers;$(ProjectDir)Engine\Graphics\Debug;$(ProjectDir)Engine\Graphics\DirectX;$(ProjectDir)Engine\Graphics\DirectX\Memory;$(ProjectDir)Engine\Graphics\ImGui;$(ProjectDir)Engine\Graphics\PSO;$(ProjectDir)Engine\Graphics\Raytracing;$(ProjectDir)Engine\Graphics\RenderPass;$(ProjectDir)Engine\Graphics\Resources;$(ProjectDir)Engine\Graphics\Texture;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\Objects;$(ProjectDir)Engine\Parameter;$(ProjectDir)Engine\Renderer;$(ProjectDir)Engine\Scene;$(ProjectDir)Engine\System;$(ProjectDir)Engine\Window;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Externals\assimp\include;$(ProjectDir)Engine;$(ProjectDir)Engine\2D;$(ProjectDir)Engine\3D\Animation;$(ProjectDir)Engine\3D\Camera;$(ProjectDir)Engine\3D\Fracture;$(ProjectDir)Engine\3D\Light;$(ProjectDir)Engine\3D\Material;$(ProjectDir)Engine\3D\Melt;$(ProjectDir)Engine\3D\Model;$(ProjectDir)Engine\3D\Transform;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Common;$(ProjectDir)Engine\Editor;$(ProjectDir)Engine\Editor\NodeSystem;$(ProjectDir)Engine\Effects;$(ProjectDir)Engine\Effects\ParticleSystem;$(ProjectDir)Engine\Graphics;$(ProjectDir)Engine\Graphics\Buffers;$(ProjectDir)Engine\Graphics\Debug;$(ProjectDir)Engine\Graphics\DirectX;$(ProjectDir)Engine\Graphics\DirectX\Memory;$(ProjectDir)Engine\Graphics\ImGui;$(ProjectDir)Engine\Graphics\PSO;$(ProjectDir)Engine\Graphics\Raytracing;$(ProjectDir)Engine\Graphics\RenderPass;$(ProjectDir)Engine\Graphics\Resources;$(ProjectDir)Engine\Graphics\Texture;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\Objects;$(ProjectDir)Engine\Parameter;$(ProjectDir)Engine\Renderer;$(ProjectDir)Engine\Renderer\Draw;$(ProjectDir)Engine\Renderer\Queue;$(ProjectDir)Engine\Scene;$(ProjectDir)Engine\System;$(ProjectDir)Engine\Window;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <ForcedIncludeFiles>
@@ -116,7 +116,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Externals\assimp\include;$(ProjectDir)Engine\2D;$(ProjectDir)Engine\3D\Animation;$(ProjectDir)Engine\3D\Camera;$(ProjectDir)Engine\3D\Fracture;$(ProjectDir)Engine\3D\Light;$(ProjectDir)Engine\3D\Material;$(ProjectDir)Engine\3D\Melt;$(ProjectDir)Engine\3D\Model;$(ProjectDir)Engine\3D\Transform;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Common;$(ProjectDir)Engine\Editor;$(ProjectDir)Engine\Editor\NodeSystem;$(ProjectDir)Engine\Effects;$(ProjectDir)Engine\Effects\ParticleSystem;$(ProjectDir)Engine\Graphics;$(ProjectDir)Engine\Graphics\Buffers;$(ProjectDir)Engine\Graphics\Debug;$(ProjectDir)Engine\Graphics\DirectX;$(ProjectDir)Engine\Graphics\DirectX\Memory;$(ProjectDir)Engine\Graphics\ImGui;$(ProjectDir)Engine\Graphics\PSO;$(ProjectDir)Engine\Graphics\Raytracing;$(ProjectDir)Engine\Graphics\RenderPass;$(ProjectDir)Engine\Graphics\Resources;$(ProjectDir)Engine\Graphics\Texture;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\Objects;$(ProjectDir)Engine\Parameter;$(ProjectDir)Engine\Renderer;$(ProjectDir)Engine\Scene;$(ProjectDir)Engine\System;$(ProjectDir)Engine\Window;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Externals\assimp\include;$(ProjectDir)Engine;$(ProjectDir)Engine\2D;$(ProjectDir)Engine\3D\Animation;$(ProjectDir)Engine\3D\Camera;$(ProjectDir)Engine\3D\Fracture;$(ProjectDir)Engine\3D\Light;$(ProjectDir)Engine\3D\Material;$(ProjectDir)Engine\3D\Melt;$(ProjectDir)Engine\3D\Model;$(ProjectDir)Engine\3D\Transform;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Common;$(ProjectDir)Engine\Editor;$(ProjectDir)Engine\Editor\NodeSystem;$(ProjectDir)Engine\Effects;$(ProjectDir)Engine\Effects\ParticleSystem;$(ProjectDir)Engine\Graphics;$(ProjectDir)Engine\Graphics\Buffers;$(ProjectDir)Engine\Graphics\Debug;$(ProjectDir)Engine\Graphics\DirectX;$(ProjectDir)Engine\Graphics\DirectX\Memory;$(ProjectDir)Engine\Graphics\ImGui;$(ProjectDir)Engine\Graphics\PSO;$(ProjectDir)Engine\Graphics\Raytracing;$(ProjectDir)Engine\Graphics\RenderPass;$(ProjectDir)Engine\Graphics\Resources;$(ProjectDir)Engine\Graphics\Texture;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\Objects;$(ProjectDir)Engine\Parameter;$(ProjectDir)Engine\Renderer;$(ProjectDir)Engine\Renderer\Draw;$(ProjectDir)Engine\Renderer\Queue;$(ProjectDir)Engine\Scene;$(ProjectDir)Engine\System;$(ProjectDir)Engine\Window;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <ForcedIncludeFiles>
@@ -148,7 +148,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Externals\assimp\include;$(ProjectDir)Engine\2D;$(ProjectDir)Engine\3D\Animation;$(ProjectDir)Engine\3D\Camera;$(ProjectDir)Engine\3D\Fracture;$(ProjectDir)Engine\3D\Light;$(ProjectDir)Engine\3D\Material;$(ProjectDir)Engine\3D\Melt;$(ProjectDir)Engine\3D\Model;$(ProjectDir)Engine\3D\Transform;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Common;$(ProjectDir)Engine\Editor;$(ProjectDir)Engine\Editor\NodeSystem;$(ProjectDir)Engine\Effects;$(ProjectDir)Engine\Effects\ParticleSystem;$(ProjectDir)Engine\Graphics;$(ProjectDir)Engine\Graphics\Buffers;$(ProjectDir)Engine\Graphics\Debug;$(ProjectDir)Engine\Graphics\DirectX;$(ProjectDir)Engine\Graphics\DirectX\Memory;$(ProjectDir)Engine\Graphics\ImGui;$(ProjectDir)Engine\Graphics\PSO;$(ProjectDir)Engine\Graphics\Raytracing;$(ProjectDir)Engine\Graphics\RenderPass;$(ProjectDir)Engine\Graphics\Resources;$(ProjectDir)Engine\Graphics\Texture;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\Objects;$(ProjectDir)Engine\Parameter;$(ProjectDir)Engine\Renderer;$(ProjectDir)Engine\Scene;$(ProjectDir)Engine\System;$(ProjectDir)Engine\Window;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)Externals\assimp\include;$(ProjectDir)Engine;$(ProjectDir)Engine\2D;$(ProjectDir)Engine\3D\Animation;$(ProjectDir)Engine\3D\Camera;$(ProjectDir)Engine\3D\Fracture;$(ProjectDir)Engine\3D\Light;$(ProjectDir)Engine\3D\Material;$(ProjectDir)Engine\3D\Melt;$(ProjectDir)Engine\3D\Model;$(ProjectDir)Engine\3D\Transform;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Common;$(ProjectDir)Engine\Editor;$(ProjectDir)Engine\Editor\NodeSystem;$(ProjectDir)Engine\Effects;$(ProjectDir)Engine\Effects\ParticleSystem;$(ProjectDir)Engine\Graphics;$(ProjectDir)Engine\Graphics\Buffers;$(ProjectDir)Engine\Graphics\Debug;$(ProjectDir)Engine\Graphics\DirectX;$(ProjectDir)Engine\Graphics\DirectX\Memory;$(ProjectDir)Engine\Graphics\ImGui;$(ProjectDir)Engine\Graphics\PSO;$(ProjectDir)Engine\Graphics\Raytracing;$(ProjectDir)Engine\Graphics\RenderPass;$(ProjectDir)Engine\Graphics\Resources;$(ProjectDir)Engine\Graphics\Texture;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\Objects;$(ProjectDir)Engine\Parameter;$(ProjectDir)Engine\Renderer;$(ProjectDir)Engine\Renderer\Draw;$(ProjectDir)Engine\Renderer\Queue;$(ProjectDir)Engine\Scene;$(ProjectDir)Engine\System;$(ProjectDir)Engine\Window;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>Disabled</Optimization>
       <WholeProgramOptimization>false</WholeProgramOptimization>
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -242,7 +242,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\2D\FontManager.cpp" />
     <ClCompile Include="Engine\Graphics\ImGui\ImGuiManager.cpp" />
     <ClCompile Include="Engine\2D\Sprite.cpp" />
-    <ClCompile Include="Engine\Renderer\SpriteRenderer.cpp" />
+    <ClCompile Include="Engine\Renderer\Draw\SpriteRenderer.cpp" />
     <ClCompile Include="Engine\2D\Text.cpp" />
     <ClCompile Include="Engine\3D\Camera\Camera.cpp" />
     <ClCompile Include="Engine\Editor\DebugCamera.cpp">
@@ -273,7 +273,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\3D\Model\Model.cpp" />
     <ClCompile Include="Engine\3D\Model\ModelLoader.cpp" />
     <ClCompile Include="Engine\3D\Model\ModelManager.cpp" />
-    <ClCompile Include="Engine\Renderer\ModelRenderer.cpp" />
+    <ClCompile Include="Engine\Renderer\Draw\ModelRenderer.cpp" />
     <ClCompile Include="Engine\3D\Fracture\FractureInstance.cpp" />
     <ClCompile Include="Engine\3D\Fracture\FractureStaticMesh.cpp" />
     <ClCompile Include="Engine\3D\Melt\IceSdfVolume.cpp" />
@@ -297,12 +297,12 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="Engine\System\CoreSubsystem.cpp" />
-    <ClCompile Include="Engine\System\EditorSubsystem.cpp" />
-    <ClCompile Include="Engine\System\GraphicsSubsystem.cpp" />
-    <ClCompile Include="Engine\System\InputSubsystem.cpp" />
-    <ClCompile Include="Engine\System\ResourceSubsystem.cpp" />
-    <ClCompile Include="Engine\System\SceneSubsystem.cpp" />
+    <ClCompile Include="Engine\System\Subsystems\CoreSubsystem.cpp" />
+    <ClCompile Include="Engine\System\Subsystems\EditorSubsystem.cpp" />
+    <ClCompile Include="Engine\System\Subsystems\GraphicsSubsystem.cpp" />
+    <ClCompile Include="Engine\System\Subsystems\InputSubsystem.cpp" />
+    <ClCompile Include="Engine\System\Subsystems\ResourceSubsystem.cpp" />
+    <ClCompile Include="Engine\System\Subsystems\SceneSubsystem.cpp" />
     <ClCompile Include="Engine\Editor\Command\EditorCommand.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
@@ -362,7 +362,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\Graphics\Buffers\FrameUploader.cpp" />
     <ClCompile Include="Engine\Graphics\Buffers\DynamicBufferRegistry.cpp" />
     <ClCompile Include="Engine\Graphics\Buffers\DynamicBuffer.cpp" />
-    <ClCompile Include="Engine\Renderer\RenderQueue.cpp" />
+    <ClCompile Include="Engine\Renderer\Queue\RenderQueue.cpp" />
     <ClCompile Include="Engine\3D\Transform\WorldTransform.cpp" />
     <ClCompile Include="Engine\3D\Transform\WorldTransforms.cpp" />
     <ClCompile Include="Engine\Audio\AudioManager.cpp" />
@@ -737,7 +737,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\2D\FontManager.h" />
     <ClInclude Include="Engine\Graphics\ImGui\ImGuiManager.h" />
     <ClInclude Include="Engine\2D\Sprite.h" />
-    <ClInclude Include="Engine\Renderer\SpriteRenderer.h" />
+    <ClInclude Include="Engine\Renderer\Draw\SpriteRenderer.h" />
     <ClInclude Include="Engine\2D\Text.h" />
     <ClInclude Include="Engine\3D\Camera\Camera.h" />
     <ClInclude Include="Engine\Editor\DebugCamera.h" />
@@ -781,9 +781,9 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\Common\ParallelFor.h" />
     <ClInclude Include="Engine\Common\ScopedTimer.h" />
     <ClInclude Include="Engine\System\Engine.h" />
-    <ClInclude Include="Engine\System\EngineContext.h" />
-    <ClInclude Include="Engine\System\EngineSubsystemBase.h" />
-    <ClInclude Include="Engine\System\IEngineSubsystem.h" />
+    <ClInclude Include="Engine\System\Base\EngineContext.h" />
+    <ClInclude Include="Engine\System\Base\EngineSubsystemBase.h" />
+    <ClInclude Include="Engine\System\Base\IEngineSubsystem.h" />
     <ClInclude Include="Engine\Window\LoadingWindow.h" />
     <ClInclude Include="Engine\Objects\GameObjectManager.h" />
     <ClInclude Include="Engine\Objects\IGameObject.h" />
@@ -791,13 +791,13 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\Objects\StaticGameObject.h" />
     <ClInclude Include="Engine\Objects\StaticGameObjectManager.h" />
     <ClInclude Include="Engine\Common\pch.h" />
-    <ClInclude Include="Engine\System\SubsystemRegistry.h" />
-    <ClInclude Include="Engine\System\CoreSubsystem.h" />
-    <ClInclude Include="Engine\System\EditorSubsystem.h" />
-    <ClInclude Include="Engine\System\GraphicsSubsystem.h" />
-    <ClInclude Include="Engine\System\InputSubsystem.h" />
-    <ClInclude Include="Engine\System\ResourceSubsystem.h" />
-    <ClInclude Include="Engine\System\SceneSubsystem.h" />
+    <ClInclude Include="Engine\System\Base\SubsystemRegistry.h" />
+    <ClInclude Include="Engine\System\Subsystems\CoreSubsystem.h" />
+    <ClInclude Include="Engine\System\Subsystems\EditorSubsystem.h" />
+    <ClInclude Include="Engine\System\Subsystems\GraphicsSubsystem.h" />
+    <ClInclude Include="Engine\System\Subsystems\InputSubsystem.h" />
+    <ClInclude Include="Engine\System\Subsystems\ResourceSubsystem.h" />
+    <ClInclude Include="Engine\System\Subsystems\SceneSubsystem.h" />
     <ClInclude Include="Engine\Editor\Command\EditorCommand.h" />
     <ClInclude Include="Engine\Editor\Command\EditorCommandHistory.h" />
     <ClInclude Include="Engine\Parameter\DebugParameter.h" />
@@ -845,10 +845,10 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\Graphics\Buffers\BufferRefManager.h" />
     <ClInclude Include="Engine\Renderer\SceneRenderManager.h" />
     <ClInclude Include="Engine\Graphics\Raytracing\TLAS.h" />
-    <ClInclude Include="Engine\Renderer\DrawRequest.h" />
-    <ClInclude Include="Engine\Renderer\ModelRenderer.h" />
+    <ClInclude Include="Engine\Renderer\Queue\DrawRequest.h" />
+    <ClInclude Include="Engine\Renderer\Draw\ModelRenderer.h" />
     <ClInclude Include="Engine\3D\Model\VertexData.h" />
-    <ClInclude Include="Engine\Renderer\RenderQueue.h" />
+    <ClInclude Include="Engine\Renderer\Queue\RenderQueue.h" />
     <ClInclude Include="Engine\3D\Transform\WorldTransform.h" />
     <ClInclude Include="Engine\3D\Transform\WorldTransforms.h" />
     <ClInclude Include="Engine\Audio\AudioManager.h" />

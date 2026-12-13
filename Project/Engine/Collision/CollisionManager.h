@@ -1,8 +1,8 @@
 #pragma once
 #include <list>
 #include <unordered_set>
-#include "ColliderInfo.h"
-#include "CollisionResult.h"
+#include "Collision/ColliderInfo.h"
+#include "Collision/CollisionResult.h"
 
 namespace GameEngine {
 

@@ -4,7 +4,7 @@
 #include <queue>
 #include <unordered_map>
 
-#include "DescriptorCounts.h"
+#include "Graphics/DirectX/Memory/DescriptorCounts.h"
 
 namespace GameEngine {
 

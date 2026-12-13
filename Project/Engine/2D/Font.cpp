@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "Font.h"
+#include "2D/Font.h"
 #include <fstream>
 #include <filesystem>
 #include <json.hpp>
-#include "LogManager.h"
+#include "Common/LogManager.h"
 using namespace GameEngine;
 
 namespace {

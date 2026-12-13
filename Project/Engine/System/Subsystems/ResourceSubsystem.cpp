@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "ResourceSubsystem.h"
-#include "DebugParameter.h"
-#include "GraphicsSubsystem.h"
-#include "ScopedTimer.h"
+#include "System/Subsystems/ResourceSubsystem.h"
+#include "Parameter/DebugParameter.h"
+#include "System/Subsystems/GraphicsSubsystem.h"
+#include "Common/ScopedTimer.h"
 using namespace GameEngine;
 
 ResourceSubsystem::ResourceSubsystem() = default;

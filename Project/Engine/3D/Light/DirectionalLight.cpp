@@ -1,6 +1,6 @@
 #include "pch.h"
-#include"DirectionalLight.h"
-#include"Engine/Math/MyMath.h"
+#include"3D/Light/DirectionalLight.h"
+#include"Math/MyMath.h"
 #include<cmath>
 using namespace GameEngine;
 

@@ -4,16 +4,16 @@
 #include <map>
 #include <string>
 
-#include "Vector4.h"
-#include "Vector3.h"
-#include "Vector2.h"
-#include "Range.h"
-#include "ParameterTypes.h"
-#include "ColliderInfo.h"
+#include "Math/Vector4.h"
+#include "Math/Vector3.h"
+#include "Math/Vector2.h"
+#include "Math/Range.h"
+#include "Parameter/ParameterTypes.h"
+#include "Collision/ColliderInfo.h"
 
 #include <json.hpp>
-#include "MyMath.h"
-#include "EasingManager.h"
+#include "Math/MyMath.h"
+#include "Math/EasingManager.h"
 
 namespace GameEngine {
 
@@ -325,7 +325,7 @@ namespace GameEngine {
 			}
 
 			void operator()(const ColliderShapeData& data) const {
-				jsonData["_ColliderShapeType"] = EmitShapeTypeNames[static_cast<int>(data.type)];
+				jsonData["_ColliderShapeType"] = ShapeTypeNames[static_cast<int>(data.type)];
 				jsonData["_radius"] = data.radius;
 				jsonData["_anchorPoint"] = { data.anchorPoint.x, data.anchorPoint.y, data.anchorPoint.z };
 				jsonData["_boxSize"] = { data.boxSize.x, data.boxSize.y, data.boxSize.z };

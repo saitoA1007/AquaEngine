@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "Matrix4x4.h"
+#include "Math/Matrix4x4.h"
 #include <cassert>
-#include "MyMath.h"
+#include "Math/MyMath.h"
 
 using namespace GameEngine;
 

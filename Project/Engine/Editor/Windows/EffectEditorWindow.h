@@ -2,10 +2,10 @@
 #include <string>
 #include <vector>
 #include <memory>
-#include "IEditorWindow.h"
-#include "ImGuiManager.h"
-#include "EffectObject.h"
-#include "Command/EditorCommandHistory.h"
+#include "Editor/Windows/IEditorWindow.h"
+#include "Graphics/ImGui/ImGuiManager.h"
+#include "Effects/EffectObject.h"
+#include "Editor/Command/EditorCommandHistory.h"
 
 namespace GameEngine {
 

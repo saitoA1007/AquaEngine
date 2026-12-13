@@ -1,7 +1,7 @@
 #include "pch.h"
-#include"SceneMenuBar.h"
-#include"SceneRegistry.h"
-#include"ImGuiManager.h"
+#include"Editor/EditorMenu/SceneMenuBar.h"
+#include"Scene/SceneRegistry.h"
+#include"Graphics/ImGui/ImGuiManager.h"
 
 using namespace GameEngine;
 

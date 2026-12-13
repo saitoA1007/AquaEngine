@@ -1,6 +1,6 @@
 #pragma once
-#include"Vector3.h"
-#include"Vector4.h"
+#include"Math/Vector3.h"
+#include"Math/Vector4.h"
 
 struct Range3 {
 	Vector3 min;

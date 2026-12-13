@@ -1,7 +1,7 @@
 #pragma once
 #pragma once
-#include"Engine/Math/Vector4.h"
-#include"Engine/Math/Vector3.h"
+#include"Math/Vector4.h"
+#include"Math/Vector3.h"
 #include<cstdint>
 
 namespace GameEngine {

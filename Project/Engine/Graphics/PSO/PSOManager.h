@@ -5,18 +5,18 @@
 #include <unordered_map>
 #include <string>
 
-#include "DXC.h"
+#include "Graphics/PSO/DXC.h"
 
-#include "ShaderCompiler.h"
-#include "RootSignatureBuilder.h"
-#include "InputLayoutBuilder.h"
-#include "RasterizerBuilder.h"
-#include "BlendBuilder.h"
+#include "Graphics/PSO/ShaderCompiler.h"
+#include "Graphics/PSO/RootSignatureBuilder.h"
+#include "Graphics/PSO/InputLayoutBuilder.h"
+#include "Graphics/PSO/RasterizerBuilder.h"
+#include "Graphics/PSO/BlendBuilder.h"
 
-#include "DescriptorCounts.h"
+#include "Graphics/DirectX/Memory/DescriptorCounts.h"
 
-#include "DrawPSOData.h"
-#include "RenderPass/RenderFormat.h"
+#include "Graphics/PSO/DrawPSOData.h"
+#include "Graphics/RenderPass/RenderFormat.h"
 
 #include <json.hpp>
 

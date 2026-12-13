@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "SceneWindow.h"
-#include "ImGuiManager.h"
-#include "EditorMenu/AddObjectBar.h"
-#include "DebugCamera.h"
+#include "Editor/Windows/SceneWindow.h"
+#include "Graphics/ImGui/ImGuiManager.h"
+#include "Editor/EditorMenu/AddObjectBar.h"
+#include "Editor/DebugCamera.h"
 using namespace GameEngine;
 
 SceneWindow::SceneWindow(RenderPassController* renderPassController, AddObjectBar* addObjectBar, DebugCamera* debugCamera) {

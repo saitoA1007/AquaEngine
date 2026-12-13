@@ -1,9 +1,9 @@
 #pragma once
-#include "IEditorWindow.h"
-#include "GameParamEditor.h"
-#include "ImGuiManager.h"
-#include "TextureManager.h"
-#include "CurveEditor.h"
+#include "Editor/Windows/IEditorWindow.h"
+#include "Parameter/GameParamEditor.h"
+#include "Graphics/ImGui/ImGuiManager.h"
+#include "Graphics/Texture/TextureManager.h"
+#include "Editor/CurveEditor.h"
 
 namespace GameEngine {
 

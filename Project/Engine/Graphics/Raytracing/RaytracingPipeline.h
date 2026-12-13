@@ -1,8 +1,8 @@
 #pragma once
-#include "RayLibShaderCompiler.h"
-#include "StateObjectBuilder.h"
-#include "ShaderTableBuilder.h"
-#include "SrvManager.h"
+#include "Graphics/Raytracing/RayLibShaderCompiler.h"
+#include "Graphics/Raytracing/StateObjectBuilder.h"
+#include "Graphics/Raytracing/ShaderTableBuilder.h"
+#include "Graphics/DirectX/Memory/SrvManager.h"
 
 namespace GameEngine {
 

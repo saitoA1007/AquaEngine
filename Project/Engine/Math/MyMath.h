@@ -1,10 +1,10 @@
 #pragma once
-#include"Vector2.h"
-#include"Vector3.h"
-#include"Vector4.h"
-#include"Matrix4x4.h"
+#include"Math/Vector2.h"
+#include"Math/Vector3.h"
+#include"Math/Vector4.h"
+#include"Math/Matrix4x4.h"
 
-#include"Quaternion.h"
+#include"Math/Quaternion.h"
 
 static const double M_PI = 3.14159265358979323846;
 constexpr float PI = 3.1415926535f;

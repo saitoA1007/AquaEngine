@@ -1,8 +1,8 @@
 #pragma once
-#include "IPostEffect.h"
-#include "SrvManager.h"
-#include "ConstantBuffer.h"
-#include "JsonSerializer.h"
+#include "Renderer/PostProcess/IPostEffect.h"
+#include "Graphics/DirectX/Memory/SrvManager.h"
+#include "Graphics/Buffers/ConstantBuffer.h"
+#include "Common/JsonSerializer.h"
 
 namespace GameEngine {
 

@@ -1,6 +1,6 @@
 #pragma once
-#include"IEditorWindow.h"
-#include"RenderPass/RenderPassController.h"
+#include"Editor/Windows/IEditorWindow.h"
+#include"Graphics/RenderPass/RenderPassController.h"
 
 namespace GameEngine {
 

@@ -1,6 +1,6 @@
 #pragma once
-#include "ParticleModules.h"
-#include "EasingManager.h"
+#include "Effects/ParticleSystem/ParticleModules.h"
+#include "Math/EasingManager.h"
 
 namespace GameEngine {
 

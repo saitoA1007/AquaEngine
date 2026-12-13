@@ -4,9 +4,9 @@
 #include <optional>
 #include <string>
 #include <vector>
-#include "Model.h"
-#include "FractureBreakState.h"
-#include "FractureStaticMesh.h"
+#include "3D/Model/Model.h"
+#include "3D/Fracture/FractureBreakState.h"
+#include "3D/Fracture/FractureStaticMesh.h"
 
 namespace GameEngine {
 

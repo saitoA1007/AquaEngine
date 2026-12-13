@@ -1,11 +1,11 @@
 #include "pch.h"
-#include "RenderPipeline.h"
-#include "ImGuiManager.h"
-#include "LogManager.h"
-#include "ResourceGarbageCollector.h"
-#include "Debug/PixMarker.h"
-#include "Debug/PixCapture.h"
-#include "Debug/GpuProfiler.h"
+#include "Renderer/RenderPipeline.h"
+#include "Graphics/ImGui/ImGuiManager.h"
+#include "Common/LogManager.h"
+#include "Graphics/Resources/ResourceGarbageCollector.h"
+#include "Graphics/Debug/PixMarker.h"
+#include "Graphics/Debug/PixCapture.h"
+#include "Graphics/Debug/GpuProfiler.h"
 using namespace GameEngine;
 
 void RenderPipeline::Initialize(GraphicsDevice* graphicsDevice, SceneRenderManager* sceneRenderManager, PostEffectManager* postEffectManager, RenderPassController* renderPassController) {

@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "PixCapture.h"
-#include "PixMarker.h"
-#include "ConvertString.h"
-#include "LogManager.h"
+#include "Graphics/Debug/PixCapture.h"
+#include "Graphics/Debug/PixMarker.h"
+#include "Common/ConvertString.h"
+#include "Common/LogManager.h"
 
 #include <shellapi.h>
 #include <cstdio>

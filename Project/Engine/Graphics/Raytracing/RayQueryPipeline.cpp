@@ -1,12 +1,12 @@
 #include "pch.h"
-#include "RayQueryPipeline.h"
+#include "Graphics/Raytracing/RayQueryPipeline.h"
 #include <algorithm>
 #include <cassert>
 #include <cstddef>
-#include "LogManager.h"
-#include "PSOManager.h"
-#include "TLAS.h"
-#include "Debug/GpuProfiler.h"
+#include "Common/LogManager.h"
+#include "Graphics/PSO/PSOManager.h"
+#include "Graphics/Raytracing/TLAS.h"
+#include "Graphics/Debug/GpuProfiler.h"
 using namespace GameEngine;
 
 namespace {

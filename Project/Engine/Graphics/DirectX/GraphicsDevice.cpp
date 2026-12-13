@@ -1,10 +1,10 @@
 #include "pch.h"
-#include "FatalError.h"
-#include "GraphicsDevice.h"
+#include "Common/FatalError.h"
+#include "Graphics/DirectX/GraphicsDevice.h"
 #include <cassert>
 #include <format>
-#include "LogManager.h"
-#include "ResourceGarbageCollector.h"
+#include "Common/LogManager.h"
+#include "Graphics/Resources/ResourceGarbageCollector.h"
 using namespace GameEngine;
 
 #ifdef _DEBUG

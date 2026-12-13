@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "PostEffectGraphLoader.h"
-#include "PostEffectGraphFormat.h"
+#include "Renderer/PostProcess/PostEffectGraphLoader.h"
+#include "Renderer/PostProcess/PostEffectGraphFormat.h"
 #include <algorithm>
 
 using namespace GameEngine;

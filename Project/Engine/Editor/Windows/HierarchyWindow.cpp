@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "HierarchyWindow.h"
-#include "GameParamEditor.h"
-#include "ImGuiManager.h"
+#include "Editor/Windows/HierarchyWindow.h"
+#include "Parameter/GameParamEditor.h"
+#include "Graphics/ImGui/ImGuiManager.h"
 #include <format>
 
 using namespace GameEngine;

@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "GpuProfiler.h"
-#include "LogManager.h"
+#include "Graphics/Debug/GpuProfiler.h"
+#include "Common/LogManager.h"
 using namespace GameEngine;
 
 GpuProfiler& GpuProfiler::GetInstance() {

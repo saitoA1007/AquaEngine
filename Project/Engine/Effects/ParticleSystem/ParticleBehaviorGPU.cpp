@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "ParticleBehaviorGPU.h"
-#include "PSOManager.h"
-#include "FPSCounter.h"
+#include "Effects/ParticleSystem/ParticleBehaviorGPU.h"
+#include "Graphics/PSO/PSOManager.h"
+#include "Common/FPSCounter.h"
 using namespace GameEngine;
 
 ID3D12GraphicsCommandList4* ParticleBehaviorGPU::commandList_ = nullptr;

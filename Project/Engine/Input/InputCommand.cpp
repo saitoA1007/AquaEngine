@@ -1,5 +1,5 @@
 #include "pch.h"
-#include"InputCommand.h"
+#include"Input/InputCommand.h"
 
 using namespace GameEngine;
 

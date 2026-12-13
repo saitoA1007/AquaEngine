@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
-#include "IGameObject.h"
-#include "RenderQueue.h"
+#include "Objects/IGameObject.h"
+#include "Renderer/Queue/RenderQueue.h"
 
 namespace GameEngine {
 

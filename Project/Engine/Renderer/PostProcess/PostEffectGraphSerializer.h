@@ -4,9 +4,9 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
-#include "JsonSerializer.h"
-#include "PostProcess/PostEffectGraph.h"
-#include "PostEffectRegistry.h"
+#include "Common/JsonSerializer.h"
+#include "Renderer/PostProcess/PostEffectGraph.h"
+#include "Renderer/PostProcess/PostEffectRegistry.h"
 
 namespace GameEngine {
 

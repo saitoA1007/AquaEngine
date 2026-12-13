@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "CollisionUtils.h"
+#include "Collision/CollisionUtils.h"
 
-#include "MyMath.h"
+#include "Math/MyMath.h"
 #include <cmath>
 #include <algorithm>
 

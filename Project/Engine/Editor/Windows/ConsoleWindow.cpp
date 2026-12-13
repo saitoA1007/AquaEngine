@@ -1,7 +1,7 @@
 #include "pch.h"
-#include"ConsoleWindow.h"
-#include"ImGuiManager.h"
-#include"LogManager.h"
+#include"Editor/Windows/ConsoleWindow.h"
+#include"Graphics/ImGui/ImGuiManager.h"
+#include"Common/LogManager.h"
 
 using namespace GameEngine;
 

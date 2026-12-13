@@ -1,6 +1,6 @@
 #pragma once
-#include "ImGuiManager.h"
-#include "NodePinIcon.h"
+#include "Graphics/ImGui/ImGuiManager.h"
+#include "Editor/NodeSystem/NodePinIcon.h"
 namespace ned = ax::NodeEditor;
 
 namespace GameEngine::NodeUI {

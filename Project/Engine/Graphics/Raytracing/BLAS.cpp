@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "BLAS.h"
-#include "CreateBufferResource.h"
+#include "Graphics/Raytracing/BLAS.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
 #include <algorithm>
 using namespace GameEngine;
 

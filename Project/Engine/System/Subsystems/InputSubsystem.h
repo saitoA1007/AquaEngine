@@ -1,9 +1,9 @@
 #pragma once
 #include <memory>
-#include "EngineSubsystemBase.h"
+#include "System/Base/EngineSubsystemBase.h"
 
-#include "Input.h"
-#include "InputCommand.h"
+#include "Input/Input.h"
+#include "Input/InputCommand.h"
 
 namespace GameEngine {
 

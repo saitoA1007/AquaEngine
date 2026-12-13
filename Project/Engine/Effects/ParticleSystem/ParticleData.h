@@ -1,8 +1,8 @@
 #pragma once
-#include "Vector3.h"
-#include "Vector4.h"
-#include "Transform.h"
-#include "ParameterTypes.h"
+#include "Math/Vector3.h"
+#include "Math/Vector4.h"
+#include "Math/Transform.h"
+#include "Parameter/ParameterTypes.h"
 #include <array>
 #include <cstdint>
 

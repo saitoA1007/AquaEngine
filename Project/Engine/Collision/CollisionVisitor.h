@@ -1,7 +1,7 @@
 #pragma once
 #include <variant>
-#include "Geometry.h"
-#include "CollisionUtils.h"
+#include "Math/Geometry.h"
+#include "Collision/CollisionUtils.h"
 
 namespace GameEngine {
 

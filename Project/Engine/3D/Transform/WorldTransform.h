@@ -1,7 +1,7 @@
 #pragma once
-#include "Matrix4x4.h"
-#include "Transform.h"
-#include "TransformationMatrix.h"
+#include "Math/Matrix4x4.h"
+#include "Math/Transform.h"
+#include "Math/TransformationMatrix.h"
 
 namespace GameEngine {
 

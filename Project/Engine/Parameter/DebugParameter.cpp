@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "DebugParameter.h"
-#include "WorldTransform.h"
-#include "Sprite.h"
-#include "Text.h"
+#include "Parameter/DebugParameter.h"
+#include "3D/Transform/WorldTransform.h"
+#include "2D/Sprite.h"
+#include "2D/Text.h"
 using namespace GameEngine;
 
 GameParamEditor* DebugParameter::gameParamEditor_ = nullptr;
@@ -64,6 +64,22 @@ void DebugParameter::Apply() {
     for (auto& binding : bindings_) {
         binding->Apply();
         binding->ClearDirty();
+    }
+}
+
+void DebugParameter::ApplyGroup(const std::string& subGroupName) {
+    std::string path;
+    if (subGroupName.empty()) {
+        path = rootGroupName_;
+    } else {
+        path = rootGroupName_ + "/" + subGroupName;
+    }
+
+    for (auto& binding : bindings_) {
+        if (binding->GetGroupName() == path) {
+            binding->Apply();
+            binding->ClearDirty();
+        }
     }
 }
 

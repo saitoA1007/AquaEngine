@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "CollisionManager.h"
-#include "CollisionVisitor.h"
-#include "Collider.h"
-#include "DebugRenderer.h"
+#include "Collision/CollisionManager.h"
+#include "Collision/CollisionVisitor.h"
+#include "Collision/Collider.h"
+#include "Graphics/Debug/DebugRenderer.h"
 using namespace GameEngine;
 
 CollisionManager::~CollisionManager() {

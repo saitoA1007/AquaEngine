@@ -1,6 +1,6 @@
 #pragma once
-#include "DebugParameter.h"
-#include "ParticleData.h"
+#include "Parameter/DebugParameter.h"
+#include "Effects/ParticleSystem/ParticleData.h"
 
 namespace GameEngine {
 

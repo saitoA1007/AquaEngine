@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "RenderTexture.h"
+#include "Graphics/RenderPass/RenderTexture.h"
 #include <cassert>
-#include "DepthStencilTexture.h"
-#include "CreateBufferResource.h"
+#include "Graphics/DirectX/DepthStencilTexture.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
 using namespace GameEngine;
 
 RtvManager* RenderTexture::rtvManager_ = nullptr;

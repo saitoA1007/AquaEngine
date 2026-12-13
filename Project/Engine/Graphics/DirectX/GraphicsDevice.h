@@ -1,19 +1,19 @@
 #pragma once
-#include "DXDevice.h"
-#include "DXCommand.h"
-#include "DXSwapChain.h"
-#include "DXRenderTarget.h"
-#include "DXDepthStencil.h"
-#include "DXFence.h"
-#include "DXDebugger.h"
-#include "DXViewportState.h"
-#include "FrameContext.h"
-#include "FrameUploader.h"
-#include "DynamicBufferRegistry.h"
+#include "Graphics/DirectX/DXDevice.h"
+#include "Graphics/DirectX/DXCommand.h"
+#include "Graphics/DirectX/DXSwapChain.h"
+#include "Graphics/DirectX/DXRenderTarget.h"
+#include "Graphics/DirectX/DXDepthStencil.h"
+#include "Graphics/DirectX/DXFence.h"
+#include "Graphics/DirectX/DXDebugger.h"
+#include "Graphics/DirectX/DXViewportState.h"
+#include "Graphics/DirectX/FrameContext.h"
+#include "Graphics/Buffers/FrameUploader.h"
+#include "Graphics/Buffers/DynamicBufferRegistry.h"
 
-#include "RtvManager.h"
-#include "SrvManager.h"
-#include "DsvManager.h"
+#include "Graphics/DirectX/Memory/RtvManager.h"
+#include "Graphics/DirectX/Memory/SrvManager.h"
+#include "Graphics/DirectX/Memory/DsvManager.h"
 
 namespace GameEngine {
 

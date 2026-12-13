@@ -4,8 +4,8 @@
 #include <functional>
 #include <vector>
 #include <type_traits>
-#include "IScene.h"
-#include "SceneContext.h"
+#include "Scene/IScene.h"
+#include "Scene/SceneContext.h"
 
 namespace GameEngine {
 

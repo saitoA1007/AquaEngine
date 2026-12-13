@@ -1,9 +1,9 @@
 #pragma once
 #include <vector>
-#include "DrawRequest.h"
-#include "WorldTransform.h"
-#include "Material.h"
-#include "RefBuffer.h"
+#include "Renderer/Queue/DrawRequest.h"
+#include "3D/Transform/WorldTransform.h"
+#include "3D/Material/Material.h"
+#include "Graphics/Buffers/RefBuffer.h"
 
 namespace GameEngine {
 

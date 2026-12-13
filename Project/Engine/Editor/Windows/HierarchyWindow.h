@@ -1,6 +1,6 @@
 #pragma once
-#include "IEditorWindow.h"
-#include "ImGuiManager.h"
+#include "Editor/Windows/IEditorWindow.h"
+#include "Graphics/ImGui/ImGuiManager.h"
 
 namespace GameEngine {
 

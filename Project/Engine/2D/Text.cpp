@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "Text.h"
+#include "2D/Text.h"
 #include <algorithm>
-#include "MyMath.h"
-#include "Sprite.h"
-#include "LogManager.h"
+#include "Math/MyMath.h"
+#include "2D/Sprite.h"
+#include "Common/LogManager.h"
 
 using namespace GameEngine;
 

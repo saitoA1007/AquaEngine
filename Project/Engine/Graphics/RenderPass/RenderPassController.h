@@ -3,9 +3,9 @@
 #include <unordered_map>
 #include <string>
 #include <vector>
-#include "RenderPass.h"
-#include "RenderTextureManager.h"
-#include "Debug/PixMarker.h"
+#include "Graphics/RenderPass/RenderPass.h"
+#include "Graphics/RenderPass/RenderTextureManager.h"
+#include "Graphics/Debug/PixMarker.h"
 
 namespace GameEngine {
 

@@ -2,11 +2,11 @@
 #include <cassert>
 #include <unordered_map>
 #include <vector>
-#include "VertexBuffer.h"
-#include "IndexBuffer.h"
-#include "VertexData.h"
-#include "BLAS.h"
-#include "RefBuffer.h"
+#include "Graphics/Buffers/VertexBuffer.h"
+#include "Graphics/Buffers/IndexBuffer.h"
+#include "3D/Model/VertexData.h"
+#include "Graphics/Raytracing/BLAS.h"
+#include "Graphics/Buffers/RefBuffer.h"
 
 namespace GameEngine {
 

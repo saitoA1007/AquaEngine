@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "RootSignatureBuilder.h"
+#include "Graphics/PSO/RootSignatureBuilder.h"
 #include <cassert>
-#include "LogManager.h"
+#include "Common/LogManager.h"
 #include <d3d12shader.h>
 
 using namespace GameEngine;

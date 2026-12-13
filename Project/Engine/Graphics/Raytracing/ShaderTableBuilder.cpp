@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "ShaderTableBuilder.h"
+#include "Graphics/Raytracing/ShaderTableBuilder.h"
 
 using namespace GameEngine;
 

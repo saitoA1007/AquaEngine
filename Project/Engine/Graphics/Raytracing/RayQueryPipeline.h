@@ -4,12 +4,12 @@
 #include <d3d12.h>
 #include <wrl.h>
 
-#include "StructuredBuffer.h"
-#include "RtaoSettings.h"
-#include "TextureLodSettings.h"
-#include "CausticSettings.h"
-#include "IceAbsorptionSettings.h"
-#include "Vector4.h"
+#include "Graphics/Buffers/StructuredBuffer.h"
+#include "Graphics/Raytracing/RtaoSettings.h"
+#include "Graphics/Raytracing/TextureLodSettings.h"
+#include "Graphics/Raytracing/CausticSettings.h"
+#include "Graphics/Raytracing/IceAbsorptionSettings.h"
+#include "Math/Vector4.h"
 
 namespace GameEngine {
 

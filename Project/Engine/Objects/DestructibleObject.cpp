@@ -1,8 +1,8 @@
 #include "pch.h"
 #define NOMINMAX
-#include "DestructibleObject.h"
-#include "FPSCounter.h"
-#include "MyMath.h"
+#include "Objects/DestructibleObject.h"
+#include "Common/FPSCounter.h"
+#include "Math/MyMath.h"
 using namespace GameEngine;
 
 DestructibleObject::DestructibleObject(std::string name, Model* model, uint32_t colliderId, uint32_t colliderAttribute) {

@@ -1,9 +1,9 @@
 #pragma once
-#include "ConstantBuffer.h"
+#include "Graphics/Buffers/ConstantBuffer.h"
 #include <memory>
-#include "DirectionalLight.h"
-#include "PointLight.h"
-#include "SpotLight.h"
+#include "3D/Light/DirectionalLight.h"
+#include "3D/Light/PointLight.h"
+#include "3D/Light/SpotLight.h"
 
 namespace GameEngine {
 

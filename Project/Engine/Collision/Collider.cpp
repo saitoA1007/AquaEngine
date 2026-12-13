@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "Collider.h"
-#include "CollisionManager.h"
+#include "Collision/Collider.h"
+#include "Collision/CollisionManager.h"
 
 using namespace GameEngine;
 

@@ -4,7 +4,7 @@
 #include <memory>
 #include <functional>
 #include <stdexcept>
-#include "IEngineSubsystem.h"
+#include "System/Base/IEngineSubsystem.h"
 
 namespace GameEngine {
 
@@ -14,7 +14,7 @@ namespace GameEngine {
     class SubsystemRegistry {
     public:
         struct Entry {
-            std::string           name;
+            std::string name;
             IEngineSubsystem* system = nullptr;
         };
 

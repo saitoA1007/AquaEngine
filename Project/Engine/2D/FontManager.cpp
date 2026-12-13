@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "FontManager.h"
+#include "2D/FontManager.h"
 #include <filesystem>
-#include "LogManager.h"
+#include "Common/LogManager.h"
 using namespace GameEngine;
 
 namespace {

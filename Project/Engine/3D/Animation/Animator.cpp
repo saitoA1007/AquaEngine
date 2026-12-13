@@ -1,13 +1,13 @@
 #include "pch.h"
-#include "Animator.h"
+#include "3D/Animation/Animator.h"
 #include <cassert>
 #include <algorithm>
-#include "MyMath.h"
-#include "EasingManager.h"
-#include "FPSCounter.h"
-#include "Model.h"
-#include "PSOManager.h"
-#include "DebugRenderer.h"
+#include "Math/MyMath.h"
+#include "Math/EasingManager.h"
+#include "Common/FPSCounter.h"
+#include "3D/Model/Model.h"
+#include "Graphics/PSO/PSOManager.h"
+#include "Graphics/Debug/DebugRenderer.h"
 using namespace GameEngine;
 
 ID3D12GraphicsCommandList4* Animator::commandList_ = nullptr;

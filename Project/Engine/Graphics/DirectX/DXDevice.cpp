@@ -1,9 +1,9 @@
 #include "pch.h"
-#include"DXDevice.h"
+#include"Graphics/DirectX/DXDevice.h"
 #include<cassert>
-#include"LogManager.h"
-#include"ConvertString.h"
-#include"FatalError.h"
+#include"Common/LogManager.h"
+#include"Common/ConvertString.h"
+#include"Common/FatalError.h"
 
 using namespace Microsoft::WRL;
 using namespace GameEngine;

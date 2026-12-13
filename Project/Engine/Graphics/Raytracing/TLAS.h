@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
-#include "SrvResource.h"
-#include "BLAS.h"
+#include "Graphics/Resources/SrvResource.h"
+#include "Graphics/Raytracing/BLAS.h"
 #include "Externals/DirectXTex/d3dx12.h"
 
 namespace GameEngine {

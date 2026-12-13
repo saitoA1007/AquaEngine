@@ -1,20 +1,20 @@
 #pragma once
-#include "IScene.h"
-#include "SceneContext.h"
+#include "Scene/IScene.h"
+#include "Scene/SceneContext.h"
 
 // 派生シーンが使うエンジン機能
-#include "Input.h"
-#include "InputCommand.h"
-#include "TextureManager.h"
-#include "FontManager.h"
-#include "ModelManager.h"
-#include "AnimationManager.h"
-#include "GameObjectManager.h"
-#include "EffectsManager.h"
-#include "RenderQueue.h"
-#include "RenderPass/RenderPassController.h"
-#include "DebugRenderer.h"
-#include "PostProcess/PostEffectManager.h"
+#include "Input/Input.h"
+#include "Input/InputCommand.h"
+#include "Graphics/Texture/TextureManager.h"
+#include "2D/FontManager.h"
+#include "3D/Model/ModelManager.h"
+#include "3D/Animation/AnimationManager.h"
+#include "Objects/GameObjectManager.h"
+#include "Effects/EffectsManager.h"
+#include "Renderer/Queue/RenderQueue.h"
+#include "Graphics/RenderPass/RenderPassController.h"
+#include "Graphics/Debug/DebugRenderer.h"
+#include "Renderer/PostProcess/PostEffectManager.h"
 
 namespace GameEngine {
 

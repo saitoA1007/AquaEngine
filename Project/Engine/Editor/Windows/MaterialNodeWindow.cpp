@@ -1,11 +1,11 @@
 #include "pch.h"
-#include "MaterialNodeWindow.h"
+#include "Editor/Windows/MaterialNodeWindow.h"
 #include <fstream>
-#include "NodeSystem/MaterialNode.h"
-#include "NodeSystem/MaterialShaderGenerator.h"
-#include "PSOManager.h"
-#include "JsonSerializer.h"
-#include "TextureManager.h"
+#include "Editor/NodeSystem/MaterialNode.h"
+#include "Editor/NodeSystem/MaterialShaderGenerator.h"
+#include "Graphics/PSO/PSOManager.h"
+#include "Common/JsonSerializer.h"
+#include "Graphics/Texture/TextureManager.h"
 using namespace GameEngine;
 
 namespace {

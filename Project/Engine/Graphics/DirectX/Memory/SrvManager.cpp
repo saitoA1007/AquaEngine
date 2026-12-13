@@ -1,11 +1,11 @@
 #include "pch.h"
-#include "SrvManager.h"
-#include "DescriptorHandle.h"
-#include "DescriptorHeap.h"
+#include "Graphics/DirectX/Memory/SrvManager.h"
+#include "Graphics/DirectX/DescriptorHandle.h"
+#include "Graphics/DirectX/DescriptorHeap.h"
 #include <cassert>
-#include "ResourceGarbageCollector.h"
-#include "FatalError.h"
-#include "LogManager.h"
+#include "Graphics/Resources/ResourceGarbageCollector.h"
+#include "Common/FatalError.h"
+#include "Common/LogManager.h"
 #include <format>
 
 namespace {

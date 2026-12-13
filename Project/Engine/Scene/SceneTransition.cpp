@@ -1,7 +1,7 @@
 #include "pch.h"
-#include"SceneTransition.h"
-#include"EasingManager.h"
-#include"FPSCounter.h"
+#include"Scene/SceneTransition.h"
+#include"Math/EasingManager.h"
+#include"Common/FPSCounter.h"
 using namespace GameEngine;
 
 void SceneTransition::Initialize() {

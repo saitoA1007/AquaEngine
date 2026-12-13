@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "DynamicBuffer.h"
+#include "Graphics/Buffers/DynamicBuffer.h"
 #include <algorithm>
 #include <cassert>
-#include "CreateBufferResource.h"
-#include "ResourceGarbageCollector.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
+#include "Graphics/Resources/ResourceGarbageCollector.h"
 using namespace GameEngine;
 
 namespace {

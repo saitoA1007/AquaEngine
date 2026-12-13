@@ -1,10 +1,10 @@
 #include "pch.h"
-#include "ModelManager.h"
+#include "3D/Model/ModelManager.h"
 #include <filesystem>
 #include <iostream>
-#include "ParallelFor.h"
-#include "LogManager.h"
-#include "FatalError.h"
+#include "Common/ParallelFor.h"
+#include "Common/LogManager.h"
+#include "Common/FatalError.h"
 
 using namespace GameEngine;
 

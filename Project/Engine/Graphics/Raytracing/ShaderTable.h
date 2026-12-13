@@ -1,6 +1,6 @@
 #pragma once
 #define NOMINMAX
-#include "ShaderRecord.h"
+#include "Graphics/Raytracing/ShaderRecord.h"
 #include <vector>
 
 namespace GameEngine {

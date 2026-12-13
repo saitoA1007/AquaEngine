@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "CreateBufferResource.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
 #include <cassert>
 #include <cstdlib>
 #include <Windows.h>

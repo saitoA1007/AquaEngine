@@ -2,8 +2,8 @@
 #include <d3d12.h>
 #include <string>
 #include "Externals/DirectXTex/d3dx12.h"
-#include "RenderTexture.h"
-#include "Vector4.h"
+#include "Graphics/RenderPass/RenderTexture.h"
+#include "Math/Vector4.h"
 
 namespace GameEngine {
 

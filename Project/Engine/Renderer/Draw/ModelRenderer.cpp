@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "ModelRenderer.h"
+#include "Renderer/Draw/ModelRenderer.h"
 #include <cassert>
-#include "FrameUploader.h"
+#include "Graphics/Buffers/FrameUploader.h"
 
 using namespace GameEngine;
 

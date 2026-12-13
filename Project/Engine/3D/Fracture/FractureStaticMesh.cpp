@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "FractureStaticMesh.h"
+#include "3D/Fracture/FractureStaticMesh.h"
 using namespace GameEngine;
 
 ID3D12GraphicsCommandList4* FractureStaticMesh::commandList_ = nullptr;

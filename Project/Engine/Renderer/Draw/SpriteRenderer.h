@@ -2,9 +2,9 @@
 #include <d3d12.h>
 #include <wrl.h>
 
-#include "SrvManager.h"
-#include "Sprite.h"
-#include "Text.h"
+#include "Graphics/DirectX/Memory/SrvManager.h"
+#include "2D/Sprite.h"
+#include "2D/Text.h"
 
 namespace GameEngine {
 

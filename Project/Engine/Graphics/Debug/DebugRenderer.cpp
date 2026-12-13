@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "DebugRenderer.h"
+#include "Graphics/Debug/DebugRenderer.h"
 #include <cassert>
-#include "MyMath.h"
-#include "LogManager.h"
+#include "Math/MyMath.h"
+#include "Common/LogManager.h"
 using namespace GameEngine;
 
 DebugRenderer::DebugRenderer() {

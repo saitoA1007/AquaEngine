@@ -1,7 +1,7 @@
 #include "pch.h"
-#include"DXDepthStencil.h"
-#include"DepthStencilTexture.h"
-#include"LogManager.h"
+#include"Graphics/DirectX/DXDepthStencil.h"
+#include"Graphics/DirectX/DepthStencilTexture.h"
+#include"Common/LogManager.h"
 using namespace GameEngine;
 
 

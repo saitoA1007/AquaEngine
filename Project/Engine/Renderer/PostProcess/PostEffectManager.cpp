@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "PostEffectManager.h"
-#include "PostEffectGraphSerializer.h"
-#include "LogManager.h"
-#include "Debug/GpuProfiler.h"
+#include "Renderer/PostProcess/PostEffectManager.h"
+#include "Renderer/PostProcess/PostEffectGraphSerializer.h"
+#include "Common/LogManager.h"
+#include "Graphics/Debug/GpuProfiler.h"
 using namespace GameEngine;
 
 void PostEffectManager::Initialize(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager, PSOManager* psoManager, RenderPassController* renderPassController) {

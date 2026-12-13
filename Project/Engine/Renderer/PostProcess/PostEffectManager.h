@@ -1,15 +1,15 @@
 #pragma once
 #include <array>
 #include <unordered_set>
-#include "ConstantBuffer.h"
-#include "SrvManager.h"
-#include "PSO/PSOManager.h"
-#include "RenderPass/RenderPassController.h"
-#include "IPostEffect.h"
-#include "PostEffectData.h"
-#include "PostEffectRegistry.h"
-#include "PostProcess/PostEffectGraph.h"
-#include "JsonSerializer.h"
+#include "Graphics/Buffers/ConstantBuffer.h"
+#include "Graphics/DirectX/Memory/SrvManager.h"
+#include "Graphics/PSO/PSOManager.h"
+#include "Graphics/RenderPass/RenderPassController.h"
+#include "Renderer/PostProcess/IPostEffect.h"
+#include "Renderer/PostProcess/PostEffectData.h"
+#include "Renderer/PostProcess/PostEffectRegistry.h"
+#include "Renderer/PostProcess/PostEffectGraph.h"
+#include "Common/JsonSerializer.h"
 
 namespace GameEngine {
 

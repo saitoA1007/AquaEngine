@@ -1,6 +1,6 @@
 #pragma once
-#include"ITransitionEffect.h"
-#include"Sprite.h"
+#include"Scene/ITransitionEffect.h"
+#include"2D/Sprite.h"
 
 class SceneTransition {
 public:

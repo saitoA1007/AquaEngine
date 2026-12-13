@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "TLAS.h"
+#include "Graphics/Raytracing/TLAS.h"
 #include <algorithm>
-#include "CreateBufferResource.h"
-#include "ResourceGarbageCollector.h"
-#include "FrameUploader.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
+#include "Graphics/Resources/ResourceGarbageCollector.h"
+#include "Graphics/Buffers/FrameUploader.h"
 using namespace GameEngine;
 
 namespace {

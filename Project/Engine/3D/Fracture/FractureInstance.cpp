@@ -1,9 +1,9 @@
 #include "pch.h"
 #define NOMINMAX
 #include <algorithm>
-#include "FractureInstance.h"
-#include "RuntimeMeshFracturer.h"
-#include "MyMath.h"
+#include "3D/Fracture/FractureInstance.h"
+#include "3D/Fracture/RuntimeMeshFracturer.h"
+#include "Math/MyMath.h"
 using namespace GameEngine;
 
 FractureInstance::~FractureInstance() {

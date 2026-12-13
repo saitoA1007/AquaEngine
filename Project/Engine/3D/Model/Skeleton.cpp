@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "Skeleton.h"
+#include "3D/Model/Skeleton.h"
 #include <cassert>
 #include <algorithm>
-#include "MyMath.h"
+#include "Math/MyMath.h"
 using namespace GameEngine;
 
 void Skeleton::Create(ID3D12GraphicsCommandList4* cmdList, const SkeletonData& skeletonData,const ModelData& modelData) {

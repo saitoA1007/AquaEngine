@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include <memory>
-#include "IGameObject.h"
+#include "Objects/IGameObject.h"
 
 namespace GameEngine {
 

@@ -1,17 +1,17 @@
 #pragma once
-#include"Vector4.h"
-#include"Vector3.h"
-#include"Vector2.h"
-#include"Matrix4x4.h"
-#include"VertexData.h"
+#include"Math/Vector4.h"
+#include"Math/Vector3.h"
+#include"Math/Vector2.h"
+#include"Math/Matrix4x4.h"
+#include"3D/Model/VertexData.h"
 
 #include<vector>
 #include<map>
 
 #include <d3d12.h>
 
-#include "vertexBuffer.h"
-#include "StructuredBuffer.h"
+#include "Graphics/Buffers/VertexBuffer.h"
+#include "Graphics/Buffers/StructuredBuffer.h"
 
 template <typename tValue>
 struct Keyframe {

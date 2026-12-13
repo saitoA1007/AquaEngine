@@ -1,7 +1,7 @@
 #include "pch.h"
-#include"DebugCamera.h"
-#include"Engine/Math/MyMath.h"
-#include"CreateBufferResource.h"
+#include"Editor/DebugCamera.h"
+#include"Math/MyMath.h"
+#include"Graphics/DirectX/CreateBufferResource.h"
 #include<algorithm>
 
 using namespace GameEngine;

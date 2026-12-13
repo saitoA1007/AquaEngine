@@ -1,9 +1,9 @@
 #pragma once
-#include "VertexBuffer.h"
-#include "IndexBuffer.h"
-#include "VertexData.h"
-#include "BLAS.h"
-#include "Geometry.h"
+#include "Graphics/Buffers/VertexBuffer.h"
+#include "Graphics/Buffers/IndexBuffer.h"
+#include "3D/Model/VertexData.h"
+#include "Graphics/Raytracing/BLAS.h"
+#include "Math/Geometry.h"
 
 namespace GameEngine {
 

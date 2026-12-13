@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "ModelComponent.h"
-#include "Model.h"
-#include "RenderQueue.h"
+#include "Objects/ModelComponent.h"
+#include "3D/Model/Model.h"
+#include "Renderer/Queue/RenderQueue.h"
 using namespace GameEngine;
 
 ModelComponent::ModelComponent(Model* model) {

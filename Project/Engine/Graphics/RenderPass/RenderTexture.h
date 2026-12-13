@@ -1,10 +1,10 @@
 #pragma once
-#include "SrvResource.h"
-#include "RtvManager.h"
-#include "DsvManager.h"
-#include "Vector4.h"
-#include "Debug/DebugName.h"
-#include "RenderFormat.h"
+#include "Graphics/Resources/SrvResource.h"
+#include "Graphics/DirectX/Memory/RtvManager.h"
+#include "Graphics/DirectX/Memory/DsvManager.h"
+#include "Math/Vector4.h"
+#include "Graphics/Debug/DebugName.h"
+#include "Graphics/RenderPass/RenderFormat.h"
 #include <string>
 
 namespace GameEngine {

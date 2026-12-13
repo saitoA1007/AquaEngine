@@ -7,7 +7,7 @@
 #include <span>
 #include <type_traits>
 #include <cassert>
-#include "FrameContext.h"
+#include "Graphics/DirectX/FrameContext.h"
 
 namespace GameEngine {
 

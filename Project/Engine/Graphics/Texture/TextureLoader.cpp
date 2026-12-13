@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "TextureLoader.h"
-#include "ConvertString.h"
-#include "CreateBufferResource.h"
+#include "Graphics/Texture/TextureLoader.h"
+#include "Common/ConvertString.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
 using namespace GameEngine;
 
 namespace {

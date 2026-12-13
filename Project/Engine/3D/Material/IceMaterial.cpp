@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "IceMaterial.h"
-#include "MyMath.h"
+#include "3D/Material/IceMaterial.h"
+#include "Math/MyMath.h"
 using namespace GameEngine;
 
 IceMaterial::IceMaterial() {

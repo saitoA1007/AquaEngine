@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "ParticleBehavior.h"
-#include "FPSCounter.h"
-#include "MyMath.h"
-#include "ParticleEmitModules.h"
+#include "Effects/ParticleSystem/ParticleBehavior.h"
+#include "Common/FPSCounter.h"
+#include "Math/MyMath.h"
+#include "Effects/ParticleSystem/ParticleEmitModules.h"
 #include <algorithm>
 using namespace GameEngine;
 

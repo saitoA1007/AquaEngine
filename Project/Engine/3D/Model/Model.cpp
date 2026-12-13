@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Model.h"
+#include "3D/Model/Model.h"
 #include <cassert>
 using namespace GameEngine;
 

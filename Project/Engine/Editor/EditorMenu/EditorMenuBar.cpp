@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "EditorMenuBar.h"
-#include "ImGuiManager.h"
+#include "Editor/EditorMenu/EditorMenuBar.h"
+#include "Graphics/ImGui/ImGuiManager.h"
 
 using namespace GameEngine;
 

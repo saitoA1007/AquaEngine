@@ -1,6 +1,6 @@
 #pragma once
-#include "IEngineSubsystem.h"
-#include "EngineContext.h"
+#include "System/Base/IEngineSubsystem.h"
+#include "System/Base/EngineContext.h"
 
 namespace GameEngine {
 

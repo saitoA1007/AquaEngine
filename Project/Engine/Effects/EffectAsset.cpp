@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "EffectAsset.h"
-#include "JsonSerializer.h"
-#include "LogManager.h"
+#include "Effects/EffectAsset.h"
+#include "Common/JsonSerializer.h"
+#include "Common/LogManager.h"
 
 using namespace GameEngine;
 using json = nlohmann::json;

@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
-#include "SrvResource.h"
-#include "CreateBufferResource.h"
+#include "Graphics/Resources/SrvResource.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
 
 namespace GameEngine {
 

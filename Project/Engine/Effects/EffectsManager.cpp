@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "EffectsManager.h"
-#include "JsonSerializer.h"
-#include "LogManager.h"
+#include "Effects/EffectsManager.h"
+#include "Common/JsonSerializer.h"
+#include "Common/LogManager.h"
 
 using namespace GameEngine;
 

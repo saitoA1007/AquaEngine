@@ -4,7 +4,7 @@
 #include <filesystem>
 #include <memory>
 
-#include "EditorWindowManager.h"
+#include "Editor/EditorMenu/EditorWindowManager.h"
 
 #include <json.hpp>
 using json = nlohmann::json;

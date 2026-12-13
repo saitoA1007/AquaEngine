@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "Texture.h"
-#include "CreateBufferResource.h"
-#include "TextureLoader.h"
-#include "LogManager.h"
-#include "ResourceGarbageCollector.h"
+#include "Graphics/Texture/Texture.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
+#include "Graphics/Texture/TextureLoader.h"
+#include "Common/LogManager.h"
+#include "Graphics/Resources/ResourceGarbageCollector.h"
 using namespace GameEngine;
 
 Texture::~Texture() {

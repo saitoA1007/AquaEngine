@@ -1,11 +1,11 @@
 #pragma once
-#include"IEditorWindow.h"
-#include"ImGuiManager.h"
+#include"Editor/Windows/IEditorWindow.h"
+#include"Graphics/ImGui/ImGuiManager.h"
 #include <array>
 #include <cstdint>
 #include <string>
 #include <vector>
-#include "Debug/GpuProfiler.h"
+#include "Graphics/Debug/GpuProfiler.h"
 
 namespace GameEngine {
 

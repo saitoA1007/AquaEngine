@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "PixWindow.h"
-#include "Debug/PixCapture.h"
+#include "Editor/Windows/PixWindow.h"
+#include "Graphics/Debug/PixCapture.h"
 
 using namespace GameEngine;
 

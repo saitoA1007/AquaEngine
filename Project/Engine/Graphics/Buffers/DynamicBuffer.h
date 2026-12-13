@@ -6,8 +6,8 @@
 #include <vector>
 #include <memory>
 #include <span>
-#include "DynamicBufferRegistry.h"
-#include "FrameUploader.h"
+#include "Graphics/Buffers/DynamicBufferRegistry.h"
+#include "Graphics/Buffers/FrameUploader.h"
 
 namespace GameEngine {
 

@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "RayLibShaderCompiler.h"
+#include "Graphics/Raytracing/RayLibShaderCompiler.h"
 #include <cassert>
 #include <d3dcompiler.h>
 

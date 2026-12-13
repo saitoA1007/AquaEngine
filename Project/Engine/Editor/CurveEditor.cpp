@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "CurveEditor.h"
+#include "Editor/CurveEditor.h"
 #include <algorithm>
 #include <cmath>
 #include <vector>

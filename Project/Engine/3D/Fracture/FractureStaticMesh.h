@@ -1,10 +1,10 @@
 #pragma once
 #include <memory>
 #include <vector>
-#include "PackedGeometryBuffer.h"
-#include "IndexBuffer.h"
-#include "BLAS.h"
-#include "RefBuffer.h"
+#include "3D/Model/PackedGeometryBuffer.h"
+#include "Graphics/Buffers/IndexBuffer.h"
+#include "Graphics/Raytracing/BLAS.h"
+#include "Graphics/Buffers/RefBuffer.h"
 
 namespace GameEngine {
 

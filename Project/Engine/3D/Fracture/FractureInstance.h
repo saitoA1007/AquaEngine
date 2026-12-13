@@ -1,10 +1,10 @@
 #pragma once
-#include "Matrix4x4.h"
-#include "Transform.h"
-#include "ConstantBuffer.h"
-#include "StructuredBuffer.h"
-#include "PackedGeometryBuffer.h"
-#include "RuntimeFractureBuffer.h"
+#include "Math/Matrix4x4.h"
+#include "Math/Transform.h"
+#include "Graphics/Buffers/ConstantBuffer.h"
+#include "Graphics/Buffers/StructuredBuffer.h"
+#include "3D/Model/PackedGeometryBuffer.h"
+#include "3D/Fracture/RuntimeFractureBuffer.h"
 
 namespace GameEngine {
 

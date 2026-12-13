@@ -1,10 +1,10 @@
 #include "pch.h"
 #define NOMINMAX
 #include <algorithm>
-#include "RuntimeMeshFracturer.h"
-#include "Geometry.h"
-#include "MyMath.h"
-#include "RandomGenerator.h"
+#include "3D/Fracture/RuntimeMeshFracturer.h"
+#include "Math/Geometry.h"
+#include "Math/MyMath.h"
+#include "Math/RandomGenerator.h"
 using namespace GameEngine;
 
 namespace {

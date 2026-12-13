@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "SceneManager.h"
-#include "GameParamEditor.h"
-#include "StaticGameObjectManager.h"
+#include "Scene/SceneManager.h"
+#include "Parameter/GameParamEditor.h"
+#include "Objects/StaticGameObjectManager.h"
 using namespace GameEngine;
 
 SceneManager::~SceneManager() {

@@ -1,5 +1,5 @@
 #pragma once
-#include "ParticleModules.h"
+#include "Effects/ParticleSystem/ParticleModules.h"
 
 namespace GameEngine {
 

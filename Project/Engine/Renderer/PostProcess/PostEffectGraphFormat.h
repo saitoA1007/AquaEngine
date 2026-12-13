@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-#include "LogManager.h"
+#include "Common/LogManager.h"
 
 namespace GameEngine::PostEffectGraphFormat {
 

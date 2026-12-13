@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "Quaternion.h"
-#include "MyMath.h"
+#include "Math/Quaternion.h"
+#include "Math/MyMath.h"
 
 using namespace GameEngine;
 

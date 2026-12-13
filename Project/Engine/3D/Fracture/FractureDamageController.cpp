@@ -2,11 +2,11 @@
 #define NOMINMAX
 #include <algorithm>
 #include <queue>
-#include "FractureDamageController.h"
-#include "RandomGenerator.h"
-#include "FPSCounter.h"
-#include "MyMath.h"
-#include "LogManager.h"
+#include "3D/Fracture/FractureDamageController.h"
+#include "Math/RandomGenerator.h"
+#include "Common/FPSCounter.h"
+#include "Math/MyMath.h"
+#include "Common/LogManager.h"
 using namespace GameEngine;
 
 void FractureDamageController::Initialize(Model* model) {

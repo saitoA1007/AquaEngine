@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "SceneSubsystem.h"
-#include "ResourceSubsystem.h"
-#include "GraphicsSubsystem.h"
-#include "Collider.h"
-#include "GameObject.h"
+#include "System/Subsystems/SceneSubsystem.h"
+#include "System/Subsystems/ResourceSubsystem.h"
+#include "System/Subsystems/GraphicsSubsystem.h"
+#include "Collision/Collider.h"
+#include "Objects/GameObject.h"
 using namespace GameEngine;
 
 SceneSubsystem::SceneSubsystem() = default;

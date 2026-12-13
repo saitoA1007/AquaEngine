@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "StaticGameObject.h"
+#include "Objects/StaticGameObject.h"
 #include <algorithm>
-#include "Model.h"
-#include "MyMath.h"
+#include "3D/Model/Model.h"
+#include "Math/MyMath.h"
 
 using namespace GameEngine;
 
@@ -21,6 +21,10 @@ StaticGameObject::StaticGameObject(std::string name, std::string modelName, Mode
 	debugParame_->Register("SpecularColor", materialData->specularColor, index++, subGroup);
 	debugParame_->Register("Metalic", materialData->metallic, index++, subGroup);
 	debugParame_->Register("Roughness", materialData->roughness, index++, subGroup);
+
+	// 保存した値を適応する
+	debugParame_->ApplyGroup();
+	debugParame_->ApplyGroup(subGroup);
 }
 
 void StaticGameObject::Update() {
@@ -99,9 +103,10 @@ void StaticGameObject::SetCollider() {
 		std::string subGroup = "Collider";
 		int index = 0;
 		debugParame_->Register("ColliderData", shapeData_, index++, subGroup);
+		// 保存した値を適応する
+		debugParame_->ApplyGroup(subGroup);
 
-		// コライダーを生成
-		shapeData_.type = ShapeType::kSphere;
+		// コライダーを生成。保存した形状が球でなければ、下の変更処理で作り直す
 		std::unique_ptr<SphereCollider> sphereCollider = std::make_unique<SphereCollider>();
 		sphereCollider->SetRadius(shapeData_.radius);
 		sphereCollider->SetWorldPosition(modelComponent_.worldTransform_.GetWorldPosition());

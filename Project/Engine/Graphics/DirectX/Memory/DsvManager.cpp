@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "DsvManager.h"
+#include "Graphics/DirectX/Memory/DsvManager.h"
 #include <cassert>
-#include "DepthStencilTexture.h"
-#include "DescriptorHeap.h"
-#include "DescriptorHandle.h"
+#include "Graphics/DirectX/DepthStencilTexture.h"
+#include "Graphics/DirectX/DescriptorHeap.h"
+#include "Graphics/DirectX/DescriptorHandle.h"
 using namespace GameEngine;
 
 void DsvManager::Initialize(ID3D12Device* device) {

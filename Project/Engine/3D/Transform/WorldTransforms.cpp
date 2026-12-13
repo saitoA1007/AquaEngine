@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "WorldTransforms.h"
-#include "MyMath.h"
-#include "CreateBufferResource.h"
-#include "DescriptorHandle.h"
+#include "3D/Transform/WorldTransforms.h"
+#include "Math/MyMath.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
+#include "Graphics/DirectX/DescriptorHandle.h"
 using namespace GameEngine;
 
 WorldTransforms::~WorldTransforms() {

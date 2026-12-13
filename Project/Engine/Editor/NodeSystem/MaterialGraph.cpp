@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "MaterialGraph.h"
+#include "Editor/NodeSystem/MaterialGraph.h"
 using namespace GameEngine;
 
 const Pin* MaterialGraph::FindPin(int pinId) const {

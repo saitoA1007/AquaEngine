@@ -3,8 +3,8 @@
 #include <memory>
 #include <unordered_map>
 #include <d3d12.h>
-#include "Vector4.h"
-#include "Texture.h"
+#include "Math/Vector4.h"
+#include "Graphics/Texture/Texture.h"
 
 namespace GameEngine {
 

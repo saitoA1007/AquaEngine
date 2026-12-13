@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "CoreSubsystem.h"
-#include "RandomGenerator.h"
+#include "System/Subsystems/CoreSubsystem.h"
+#include "Math/RandomGenerator.h"
 using namespace GameEngine;
 
 CoreSubsystem::CoreSubsystem(const CoreSubsystemDesc& desc)

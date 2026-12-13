@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "PostEffectData.h"
-#include "FPSCounter.h"
-#include "ImGuiManager.h"
+#include "Renderer/PostProcess/PostEffectData.h"
+#include "Common/FPSCounter.h"
+#include "Graphics/ImGui/ImGuiManager.h"
 using namespace GameEngine;
 
 ColorGrading::ColorGrading() {

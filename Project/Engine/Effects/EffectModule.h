@@ -1,7 +1,7 @@
 #pragma once
 #include <memory>
-#include "ParticleBehavior.h"
-#include "EffectAsset.h"
+#include "Effects/ParticleSystem/ParticleBehavior.h"
+#include "Effects/EffectAsset.h"
 
 namespace GameEngine {
 

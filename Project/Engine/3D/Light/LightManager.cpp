@@ -1,7 +1,7 @@
 #include "pch.h"
-#include"LightManager.h"
-#include"CreateBufferResource.h"
-#include"Engine/Math/MyMath.h"
+#include"3D/Light/LightManager.h"
+#include"Graphics/DirectX/CreateBufferResource.h"
+#include"Math/MyMath.h"
 using namespace GameEngine;
 
 LightManager::~LightManager() {

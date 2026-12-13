@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "ModulesControl.h"
-#include "ParticleEmitModules.h"
-#include "ParticleUpdateModules.h"
+#include "Effects/ParticleSystem/ModulesControl.h"
+#include "Effects/ParticleSystem/ParticleEmitModules.h"
+#include "Effects/ParticleSystem/ParticleUpdateModules.h"
 using namespace GameEngine;
 
 ModulesControl::ModulesControl(DebugParameter* param) {

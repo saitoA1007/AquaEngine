@@ -1,12 +1,12 @@
 #include "pch.h"
 #define NOMINMAX
-#include "ModelLoader.h"
+#include "3D/Model/ModelLoader.h"
 #include <cassert>
 #include <stdexcept>
-#include "LogManager.h"
-#include "MyMath.h"
-#include "Model.h"
-#include "ParallelFor.h"
+#include "Common/LogManager.h"
+#include "Math/MyMath.h"
+#include "3D/Model/Model.h"
+#include "Common/ParallelFor.h"
 
 using namespace GameEngine;
 

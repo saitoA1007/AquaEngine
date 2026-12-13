@@ -3,7 +3,7 @@
 #include <vector>
 #include <cstdint>
 #include <json.hpp>
-#include "Vector3.h"
+#include "Math/Vector3.h"
 
 namespace GameEngine {
 

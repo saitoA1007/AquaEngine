@@ -1,7 +1,7 @@
 #pragma once
 #include <deque>
-#include "StructuredBuffer.h"
-#include "DescriptorCounts.h"
+#include "Graphics/Buffers/StructuredBuffer.h"
+#include "Graphics/DirectX/Memory/DescriptorCounts.h"
 
 namespace GameEngine {
 

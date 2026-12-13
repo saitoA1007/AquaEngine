@@ -1,12 +1,12 @@
 #pragma once
 #include <Windows.h>
-#include "GraphicsDevice.h"
-#include "FrameRateController.h"
-#include "SrvManager.h"
-#include "RenderPass/RenderPassController.h"
-#include "PSO/CopyPSO.h"
-#include "PostProcess/PostEffectManager.h"
-#include "SceneRenderManager.h"
+#include "Graphics/DirectX/GraphicsDevice.h"
+#include "Renderer/FrameRateController.h"
+#include "Graphics/DirectX/Memory/SrvManager.h"
+#include "Graphics/RenderPass/RenderPassController.h"
+#include "Graphics/PSO/CopyPSO.h"
+#include "Renderer/PostProcess/PostEffectManager.h"
+#include "Renderer/SceneRenderManager.h"
 
 namespace GameEngine {
 

@@ -1,9 +1,9 @@
 #pragma once
 #include <memory>
-#include "SrvResource.h"
-#include "DynamicBuffer.h"
-#include "CreateBufferResource.h"
-#include "ResourceGarbageCollector.h"
+#include "Graphics/Resources/SrvResource.h"
+#include "Graphics/Buffers/DynamicBuffer.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
+#include "Graphics/Resources/ResourceGarbageCollector.h"
 
 namespace GameEngine {
 

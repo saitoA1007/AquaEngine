@@ -2,7 +2,7 @@
 #include <deque>
 #include <memory>
 #include <utility>
-#include "IEditorCommand.h"
+#include "Editor/Command/IEditorCommand.h"
 
 namespace GameEngine {
 

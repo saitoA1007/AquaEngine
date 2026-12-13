@@ -1,5 +1,5 @@
 #pragma once
-#include "ShaderTable.h"
+#include "Graphics/Raytracing/ShaderTable.h"
 #include <d3d12.h>
 #include <wrl.h>
 #include <cassert>

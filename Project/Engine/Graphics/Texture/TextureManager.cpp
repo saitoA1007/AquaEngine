@@ -1,11 +1,11 @@
 #include "pch.h"
-#include "TextureManager.h"
+#include "Graphics/Texture/TextureManager.h"
 #include <format>
 #include <filesystem>
 #include <algorithm>
 #include <cctype>
-#include "LogManager.h"
-#include "FatalError.h"
+#include "Common/LogManager.h"
+#include "Common/FatalError.h"
 using namespace GameEngine;
 
 bool TextureManager::IsDataTexture(const std::string& filePath) {

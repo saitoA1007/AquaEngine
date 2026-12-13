@@ -1,5 +1,5 @@
 #pragma once
-#include "BufferRefManager.h"
+#include "Graphics/Buffers/BufferRefManager.h"
 
 namespace GameEngine {
 

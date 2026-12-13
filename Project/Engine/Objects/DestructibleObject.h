@@ -1,12 +1,12 @@
 #pragma once
 #include <memory>
-#include "GameObject.h"
-#include "Collider.h"
-#include "Model.h"
-#include "WorldTransform.h"
-#include "IceMaterial.h"
-#include "DebugParameter.h"
-#include "FractureDamageController.h"
+#include "Objects/GameObject.h"
+#include "Collision/Collider.h"
+#include "3D/Model/Model.h"
+#include "3D/Transform/WorldTransform.h"
+#include "3D/Material/IceMaterial.h"
+#include "Parameter/DebugParameter.h"
+#include "3D/Fracture/FractureDamageController.h"
 
 namespace GameEngine {
 

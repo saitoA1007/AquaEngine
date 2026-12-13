@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
-#include "Vector3.h"
-#include "VertexData.h"
+#include "Math/Vector3.h"
+#include "3D/Model/VertexData.h"
 
 namespace GameEngine {
 

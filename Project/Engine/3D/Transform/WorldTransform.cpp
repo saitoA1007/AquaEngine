@@ -1,7 +1,7 @@
 #include "pch.h"
-#include"WorldTransform.h"
-#include"MyMath.h"
-#include"FPSCounter.h"
+#include"3D/Transform/WorldTransform.h"
+#include"Math/MyMath.h"
+#include"Common/FPSCounter.h"
 using namespace GameEngine;
 
 WorldTransform::WorldTransform(const Transform& transform) {

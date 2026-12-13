@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "AssetWindow.h"
-#include "ImGuiManager.h"
+#include "Editor/Windows/AssetWindow.h"
+#include "Graphics/ImGui/ImGuiManager.h"
 
-#include "TextureManager.h"
+#include "Graphics/Texture/TextureManager.h"
 
 using namespace GameEngine;
 

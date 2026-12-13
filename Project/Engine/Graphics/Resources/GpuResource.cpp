@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "GpuResource.h"
-#include "DynamicBuffer.h"
+#include "Graphics/Resources/GpuResource.h"
+#include "Graphics/Buffers/DynamicBuffer.h"
 
 using namespace GameEngine;
 

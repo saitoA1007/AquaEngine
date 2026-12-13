@@ -1,16 +1,16 @@
 #include "pch.h"
-#include "SceneRenderManager.h"
+#include "Renderer/SceneRenderManager.h"
 #include <cassert>
-#include "PSO/PSOManager.h"
-#include "raytracingPipeline.h"
-#include "RayQueryPipeline.h"
-#include "Debug/GpuProfiler.h"
-#include "BufferRefManager.h"
-#include "ModelRenderer.h"
-#include "Animator.h"
-#include "DebugRenderer.h"
-#include "SpriteRenderer.h"
-#include "FrameUploader.h"
+#include "Graphics/PSO/PSOManager.h"
+#include "Graphics/Raytracing/RaytracingPipeline.h"
+#include "Graphics/Raytracing/RayQueryPipeline.h"
+#include "Graphics/Debug/GpuProfiler.h"
+#include "Graphics/Buffers/BufferRefManager.h"
+#include "Renderer/Draw/ModelRenderer.h"
+#include "3D/Animation/Animator.h"
+#include "Graphics/Debug/DebugRenderer.h"
+#include "Renderer/Draw/SpriteRenderer.h"
+#include "Graphics/Buffers/FrameUploader.h"
 using namespace GameEngine;
 
 void SceneRenderManager::Initialize(ID3D12GraphicsCommandList4* commandList, SrvManager* srvManager, PSOManager* psoManager, RenderPassController* renderPassController,

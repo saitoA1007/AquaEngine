@@ -1,9 +1,9 @@
 #include "pch.h"
-#include"DXCommand.h"
+#include"Graphics/DirectX/DXCommand.h"
 #include<cassert>
 #include<string>
-#include"LogManager.h"
-#include"Debug/DebugName.h"
+#include"Common/LogManager.h"
+#include"Graphics/Debug/DebugName.h"
 
 using namespace GameEngine;
 

@@ -1,8 +1,8 @@
 #pragma once
-#include "IEditorWindow.h"
-#include "ImGuiManager.h"
-#include "PostProcess/PostEffectGraph.h"
-#include "NodeSystem/NodeBuilder.h"
+#include "Editor/Windows/IEditorWindow.h"
+#include "Graphics/ImGui/ImGuiManager.h"
+#include "Renderer/PostProcess/PostEffectGraph.h"
+#include "Editor/NodeSystem/NodeBuilder.h"
 
 namespace GameEngine {
 

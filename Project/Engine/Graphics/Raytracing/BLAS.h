@@ -1,5 +1,5 @@
 #pragma once
-#include "GpuResource.h"
+#include "Graphics/Resources/GpuResource.h"
 #include <cstdint>
 
 namespace GameEngine {

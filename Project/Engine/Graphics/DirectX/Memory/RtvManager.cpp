@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "RtvManager.h"
-#include "LogManager.h"
-#include "DescriptorHeap.h"
-#include "DescriptorHandle.h"
+#include "Graphics/DirectX/Memory/RtvManager.h"
+#include "Common/LogManager.h"
+#include "Graphics/DirectX/DescriptorHeap.h"
+#include "Graphics/DirectX/DescriptorHandle.h"
 using namespace GameEngine;
 
 void RtvManager::Initialize(ID3D12Device* device) {

@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "PostEffectRegistry.h"
-#include "LogManager.h"
+#include "Renderer/PostProcess/PostEffectRegistry.h"
+#include "Common/LogManager.h"
 
 using namespace GameEngine;
 

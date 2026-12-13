@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "NodePinIcon.h"
+#include "Editor/NodeSystem/NodePinIcon.h"
 
 namespace GameEngine::NodeUI {
 

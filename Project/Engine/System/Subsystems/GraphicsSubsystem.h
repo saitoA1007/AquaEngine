@@ -1,21 +1,21 @@
 #pragma once
-#include "EngineSubsystemBase.h"
+#include "System/Base/EngineSubsystemBase.h"
 
-#include "ImGuiManager.h"
+#include "Graphics/ImGui/ImGuiManager.h"
 
-#include "GraphicsDevice.h"
-#include "DXC.h"
-#include "RenderPipeline.h"
-#include "RenderQueue.h"
-#include "DebugRenderer.h"
-#include "RenderTextureManager.h"
-#include "BufferRefManager.h"
-#include "SceneRenderManager.h"
+#include "Graphics/DirectX/GraphicsDevice.h"
+#include "Graphics/PSO/DXC.h"
+#include "Renderer/RenderPipeline.h"
+#include "Renderer/Queue/RenderQueue.h"
+#include "Graphics/Debug/DebugRenderer.h"
+#include "Graphics/RenderPass/RenderTextureManager.h"
+#include "Graphics/Buffers/BufferRefManager.h"
+#include "Renderer/SceneRenderManager.h"
 
 // あとで削除するべき処理
-#include "PSO/CopyPSO.h"
-#include "RaytracingPipeline.h"
-#include "RayQueryPipeline.h"
+#include "Graphics/PSO/CopyPSO.h"
+#include "Graphics/Raytracing/RaytracingPipeline.h"
+#include "Graphics/Raytracing/RayQueryPipeline.h"
 
 namespace GameEngine {
 

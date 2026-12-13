@@ -1,8 +1,8 @@
 #pragma once
 #include <dxgi1_6.h>
 
-#include"WindowsApp.h"
-#include"SrvManager.h"
+#include"Window/WindowsApp.h"
+#include"Graphics/DirectX/Memory/SrvManager.h"
 
 #ifdef USE_IMGUI
 #include "Externals/imgui/imgui.h"

@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "Engine.h"
-#include "CrashHandle.h"
-#include "LogManager.h"
-#include "ScopedTimer.h"
-#include "Debug/PixCapture.h"
+#include "System/Engine.h"
+#include "Common/CrashHandle.h"
+#include "Common/LogManager.h"
+#include "Common/ScopedTimer.h"
+#include "Graphics/Debug/PixCapture.h"
 
 #pragma comment(lib,"d3d12.lib")
 #pragma comment(lib,"dxgi.lib")

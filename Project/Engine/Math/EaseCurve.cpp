@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "EaseCurve.h"
+#include "Math/EaseCurve.h"
 #include <algorithm>
 
 using namespace GameEngine;

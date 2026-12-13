@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "InputSubsystem.h"
-#include "CoreSubsystem.h"
+#include "System/Subsystems/InputSubsystem.h"
+#include "System/Subsystems/CoreSubsystem.h"
 using namespace GameEngine;
 
 InputSubsystem::InputSubsystem() = default;

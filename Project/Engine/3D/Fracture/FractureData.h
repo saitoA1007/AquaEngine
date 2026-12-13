@@ -2,8 +2,8 @@
 #include <cstdint>
 #include <string>
 #include <vector>
-#include "Vector3.h"
-#include "Geometry.h"
+#include "Math/Vector3.h"
+#include "Math/Geometry.h"
 
 namespace GameEngine {
 

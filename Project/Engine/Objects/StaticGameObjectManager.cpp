@@ -1,7 +1,7 @@
 #include "pch.h"
-#include "StaticGameObjectManager.h"
-#include "CollisionUtils.h"
-#include "MyMath.h"
+#include "Objects/StaticGameObjectManager.h"
+#include "Collision/CollisionUtils.h"
+#include "Math/MyMath.h"
 using namespace GameEngine;
 
 void StaticGameObjectManager::Initialize(GameObjectManager* objectManager, ModelManager* modelManager) {

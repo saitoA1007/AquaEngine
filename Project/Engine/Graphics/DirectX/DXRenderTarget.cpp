@@ -1,9 +1,9 @@
 #include "pch.h"
-#include"DXRenderTarget.h"
-#include"LogManager.h"
-#include"DescriptorHeap.h"
-#include"DescriptorHandle.h"
-#include"Debug/DebugName.h"
+#include"Graphics/DirectX/DXRenderTarget.h"
+#include"Common/LogManager.h"
+#include"Graphics/DirectX/DescriptorHeap.h"
+#include"Graphics/DirectX/DescriptorHandle.h"
+#include"Graphics/Debug/DebugName.h"
 using namespace GameEngine;
 
 void DXRenderTarget::Initialize(ID3D12Device* device, IDXGISwapChain4* swapChain) {

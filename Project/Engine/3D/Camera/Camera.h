@@ -1,8 +1,8 @@
 #pragma once
-#include "Matrix4x4.h"
-#include "Vector3.h"
-#include "Transform.h"
-#include "TransformationMatrix.h"
+#include "Math/Matrix4x4.h"
+#include "Math/Vector3.h"
+#include "Math/Transform.h"
+#include "Math/TransformationMatrix.h"
 #include <d3d12.h>
 
 namespace GameEngine {

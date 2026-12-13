@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "ParticleUpdateModules.h"
-#include "MyMath.h"
+#include "Effects/ParticleSystem/ParticleUpdateModules.h"
+#include "Math/MyMath.h"
 #include <algorithm>
 using namespace GameEngine;
 

@@ -3,12 +3,12 @@
 #include <unordered_map>
 #include <algorithm>
 
-#include "Mesh.h"
-#include "Material.h"
-#include "TransformationMatrix.h"
-#include "Skeleton.h"
-#include "RefBuffer.h"
-#include "PackedGeometryBuffer.h"
+#include "3D/Model/Mesh.h"
+#include "3D/Material/Material.h"
+#include "Math/TransformationMatrix.h"
+#include "3D/Model/Skeleton.h"
+#include "Graphics/Buffers/RefBuffer.h"
+#include "3D/Model/PackedGeometryBuffer.h"
 
 namespace GameEngine {
 

@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <vector>
 
-#include "BlendMode.h"
+#include "Graphics/PSO/BlendMode.h"
 
 namespace GameEngine {
 

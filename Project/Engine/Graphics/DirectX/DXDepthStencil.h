@@ -2,7 +2,7 @@
 #include <d3d12.h>
 #include <wrl.h>
 #include"Externals/DirectXTex/d3dx12.h"
-#include"SrvManager.h"
+#include"Graphics/DirectX/Memory/SrvManager.h"
 
 namespace GameEngine {
 

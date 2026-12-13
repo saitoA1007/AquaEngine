@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "Material.h"
-#include "MyMath.h"
+#include "3D/Material/Material.h"
+#include "Math/MyMath.h"
 using namespace GameEngine;
 
 Material::~Material() {

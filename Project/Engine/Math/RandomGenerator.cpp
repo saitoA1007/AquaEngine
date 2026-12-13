@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "RandomGenerator.h"
+#include "Math/RandomGenerator.h"
 
 std::mt19937 RandomGenerator::randomEngine_;
 

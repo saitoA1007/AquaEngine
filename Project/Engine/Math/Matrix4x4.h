@@ -1,6 +1,6 @@
 #pragma once
-#include "Vector3.h"
-#include "Quaternion.h"
+#include "Math/Vector3.h"
+#include "Math/Quaternion.h"
 
 struct Matrix4x4 {
 	float m[4][4];

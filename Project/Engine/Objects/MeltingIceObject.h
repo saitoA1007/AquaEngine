@@ -1,11 +1,11 @@
 #pragma once
 #include <string>
-#include "GameObject.h"
-#include "Model.h"
-#include "WorldTransform.h"
-#include "IceMaterial.h"
-#include "IceSdfVolume.h"
-#include "MeltingIceMesh.h"
+#include "Objects/GameObject.h"
+#include "3D/Model/Model.h"
+#include "3D/Transform/WorldTransform.h"
+#include "3D/Material/IceMaterial.h"
+#include "3D/Melt/IceSdfVolume.h"
+#include "3D/Melt/MeltingIceMesh.h"
 
 namespace GameEngine {
 

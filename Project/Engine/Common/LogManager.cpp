@@ -1,5 +1,5 @@
 #include "pch.h"
-#include"LogManager.h"
+#include"Common/LogManager.h"
 #include<format>
 
 std::ofstream LogManager::logStream_;

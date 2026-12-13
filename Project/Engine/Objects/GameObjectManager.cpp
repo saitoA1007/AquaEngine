@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "GameObjectManager.h"
+#include "Objects/GameObjectManager.h"
 #include <algorithm>
 using namespace GameEngine;
 

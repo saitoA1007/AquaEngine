@@ -3,8 +3,8 @@
 #include <vector>
 #include <unordered_map>
 #include <memory>
-#include "Vector2.h"
-#include "NodeGraphTypes.h"
+#include "Math/Vector2.h"
+#include "Common/NodeGraphTypes.h"
 
 namespace GameEngine {
 

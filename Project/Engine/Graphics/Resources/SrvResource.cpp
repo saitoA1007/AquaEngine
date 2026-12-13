@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "SrvResource.h"
+#include "Graphics/Resources/SrvResource.h"
 
 using namespace GameEngine;
 

@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "GameParamEditor.h"
+#include "Parameter/GameParamEditor.h"
 #include <cassert>
 #include <algorithm>
-#include "JsonSerializer.h"
+#include "Common/JsonSerializer.h"
 using json = nlohmann::json;
 using namespace GameEngine;
 
@@ -166,7 +166,7 @@ void GameParamEditor::DeserializeGroupFromJson(Group& group, const json& node) {
 				}
 				if (itItem->contains("_rotate")) {
 					const auto& s = itItem->at("_rotate");
-					data.boxSize = { s[0], s[1], s[2] };
+					data.rotate = { s[0], s[1], s[2] };
 				}
 				group.items[itemName].value = data;
 

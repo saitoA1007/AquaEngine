@@ -3,16 +3,16 @@
 #include <map>
 #include <unordered_map>
 
-#include "DrawRequest.h"
-#include "RenderPass/RenderPassController.h"
+#include "Renderer/Queue/DrawRequest.h"
+#include "Graphics/RenderPass/RenderPassController.h"
 
-#include "RefBuffer.h"
-#include "Camera.h"
-#include "LightManager.h"
-#include "DirectionalLight.h"
-#include "TLAS.h"
+#include "Graphics/Buffers/RefBuffer.h"
+#include "3D/Camera/Camera.h"
+#include "3D/Light/LightManager.h"
+#include "3D/Light/DirectionalLight.h"
+#include "Graphics/Raytracing/TLAS.h"
 
-#include "PSO/BlendMode.h"
+#include "Graphics/PSO/BlendMode.h"
 
 namespace GameEngine {
 

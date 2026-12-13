@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "DynamicBufferRegistry.h"
+#include "Graphics/Buffers/DynamicBufferRegistry.h"
 #include <cassert>
 #include <utility>
-#include "FrameUploader.h"
-#include "Debug/DebugName.h"
+#include "Graphics/Buffers/FrameUploader.h"
+#include "Graphics/Debug/DebugName.h"
 using namespace GameEngine;
 
 DynamicBufferRegistry::Registration::Registration(std::weak_ptr<DynamicBufferRegistry> registry, uint32_t id)

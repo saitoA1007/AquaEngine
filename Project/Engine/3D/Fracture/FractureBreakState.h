@@ -2,7 +2,7 @@
 #include <vector>
 #include <memory>
 #include <unordered_map>
-#include "FractureInstance.h"
+#include "3D/Fracture/FractureInstance.h"
 
 namespace GameEngine {
 

@@ -1,10 +1,10 @@
 #pragma once
 #include <cstdint>
 #include <functional>
-#include "Vector3.h"
-#include "CollisionResult.h"
-#include "ColliderInfo.h"
-#include "MyMath.h"
+#include "Math/Vector3.h"
+#include "Collision/CollisionResult.h"
+#include "Collision/ColliderInfo.h"
+#include "Math/MyMath.h"
 
 namespace GameEngine {
 

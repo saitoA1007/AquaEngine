@@ -1,6 +1,6 @@
 #include "pch.h"
 #define NOMINMAX
-#include "Input.h"
+#include "Input/Input.h"
 #include <cassert>
 #include <algorithm>
 
@@ -8,7 +8,7 @@
 #pragma comment(lib,"dxguid.lib")
 #pragma comment(lib, "xinput.lib")
 
-#include "MyMath.h"
+#include "Math/MyMath.h"
 
 using namespace GameEngine;
 

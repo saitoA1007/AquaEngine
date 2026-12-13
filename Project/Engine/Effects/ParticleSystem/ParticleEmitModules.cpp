@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "ParticleEmitModules.h"
-#include "TextureManager.h"
-#include "RandomGenerator.h"
-#include "MyMath.h"
+#include "Effects/ParticleSystem/ParticleEmitModules.h"
+#include "Graphics/Texture/TextureManager.h"
+#include "Math/RandomGenerator.h"
+#include "Math/MyMath.h"
 #include <algorithm>
 #include <numbers>
 using namespace GameEngine;

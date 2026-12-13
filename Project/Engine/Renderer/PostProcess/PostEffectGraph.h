@@ -3,13 +3,13 @@
 #include <string>
 #include <unordered_set>
 #include <vector>
-#include "NodeGraphTypes.h"
-#include "PostProcess/IPostEffect.h"
-#include "Vector2.h"
-#include "RtaoSettings.h"
-#include "TextureLodSettings.h"
-#include "CausticSettings.h"
-#include "IceAbsorptionSettings.h"
+#include "Common/NodeGraphTypes.h"
+#include "Renderer/PostProcess/IPostEffect.h"
+#include "Math/Vector2.h"
+#include "Graphics/Raytracing/RtaoSettings.h"
+#include "Graphics/Raytracing/TextureLodSettings.h"
+#include "Graphics/Raytracing/CausticSettings.h"
+#include "Graphics/Raytracing/IceAbsorptionSettings.h"
 
 namespace GameEngine {
 

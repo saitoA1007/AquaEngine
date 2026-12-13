@@ -1,8 +1,8 @@
 #include "pch.h"
-#include "PSOManager.h"
-#include "LogManager.h"
+#include "Graphics/PSO/PSOManager.h"
+#include "Common/LogManager.h"
 #include <cassert>
-#include "RayQueryPipeline.h"
+#include "Graphics/Raytracing/RayQueryPipeline.h"
 
 using namespace GameEngine;
 

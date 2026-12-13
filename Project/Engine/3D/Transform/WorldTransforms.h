@@ -1,10 +1,10 @@
 #pragma once
 #include <queue>
 #include <unordered_set>
-#include "Matrix4x4.h"
-#include "Transform.h"
-#include "TransformationMatrix.h"
-#include "StructuredBuffer.h"
+#include "Math/Matrix4x4.h"
+#include "Math/Transform.h"
+#include "Math/TransformationMatrix.h"
+#include "Graphics/Buffers/StructuredBuffer.h"
 
 namespace GameEngine {
 

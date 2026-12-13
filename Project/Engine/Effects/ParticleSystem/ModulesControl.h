@@ -1,9 +1,9 @@
 #pragma once
 #include <functional>
 #include <unordered_map>
-#include "DebugParameter.h"
-#include "ParticleData.h"
-#include "ParticleModules.h"
+#include "Parameter/DebugParameter.h"
+#include "Effects/ParticleSystem/ParticleData.h"
+#include "Effects/ParticleSystem/ParticleModules.h"
 
 namespace GameEngine {
 

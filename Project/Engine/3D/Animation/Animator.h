@@ -1,10 +1,10 @@
 #pragma once
-#include "VertexData.h"
-#include "AnimationData.h"
+#include "3D/Model/VertexData.h"
+#include "3D/Animation/AnimationData.h"
 #include <memory>
-#include "VertexBuffer.h"
-#include "BLAS.h"
-#include "RefBuffer.h"
+#include "Graphics/Buffers/VertexBuffer.h"
+#include "Graphics/Raytracing/BLAS.h"
+#include "Graphics/Buffers/RefBuffer.h"
 
 namespace GameEngine {
 

@@ -2,7 +2,7 @@
 #include <string>
 #include <vector>
 #include <memory>
-#include "GameParamEditor.h"
+#include "Parameter/GameParamEditor.h"
 
 namespace GameEngine {
 
@@ -55,6 +55,9 @@ namespace GameEngine {
 
         // 値を適応する
         void Apply();
+
+        // 指定したグループの値だけを適応する
+        void ApplyGroup(const std::string& subGroupName = "");
 
         // 値が変更された時だけ適応する
         bool ApplyIfDirty();

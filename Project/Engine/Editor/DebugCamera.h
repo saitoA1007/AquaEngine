@@ -1,9 +1,9 @@
 #pragma once
-#include "Vector3.h"
-#include "Matrix4x4.h"
-#include "TransformationMatrix.h"
+#include "Math/Vector3.h"
+#include "Math/Matrix4x4.h"
+#include "Math/TransformationMatrix.h"
 #include <d3d12.h>
-#include "Input.h"
+#include "Input/Input.h"
 
 namespace GameEngine {
 

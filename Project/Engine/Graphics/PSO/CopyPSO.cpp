@@ -1,10 +1,10 @@
 #include "pch.h"
-#include"CopyPSO.h"
-#include"ConvertString.h"
-#include"CreateBufferResource.h"
+#include"Graphics/PSO/CopyPSO.h"
+#include"Common/ConvertString.h"
+#include"Graphics/DirectX/CreateBufferResource.h"
 #include <d3dcompiler.h>
 #include <cassert>
-#include"LogManager.h"
+#include"Common/LogManager.h"
 using namespace GameEngine;
 
 void CopyPSO::Initialize(ID3D12Device* device, const std::wstring& vsPath, const std::wstring psPath, DXC* dxc) {

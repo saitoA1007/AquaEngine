@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "EffectModule.h"
+#include "Effects/EffectModule.h"
 using namespace GameEngine;
 
 EffectModule::EffectModule(const EffectTrackData& data, TextureManager* textureManager, Model* model) {

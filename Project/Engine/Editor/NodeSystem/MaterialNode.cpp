@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "MaterialNode.h"
+#include "Editor/NodeSystem/MaterialNode.h"
 #include <format>
-#include "ImGuiManager.h"
-#include "TextureManager.h"
-#include "NodeBuilder.h"
+#include "Graphics/ImGui/ImGuiManager.h"
+#include "Graphics/Texture/TextureManager.h"
+#include "Editor/NodeSystem/NodeBuilder.h"
 using namespace GameEngine;
 
 namespace {

@@ -1,8 +1,8 @@
 #pragma once
 #include <unordered_map>
 #include <filesystem>
-#include "Texture.h"
-#include "SrvManager.h"
+#include "Graphics/Texture/Texture.h"
+#include "Graphics/DirectX/Memory/SrvManager.h"
 
 namespace GameEngine {
 

@@ -3,8 +3,8 @@
 #include <vector>
 #include <memory>
 #include <unordered_map>
-#include "GameObject.h"
-#include "EffectObject.h"
+#include "Objects/GameObject.h"
+#include "Effects/EffectObject.h"
 
 namespace GameEngine {
 

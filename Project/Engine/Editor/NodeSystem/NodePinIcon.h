@@ -1,6 +1,6 @@
 #pragma once
-#include "ImGuiManager.h"
-#include "MaterialGraph.h"
+#include "Graphics/ImGui/ImGuiManager.h"
+#include "Editor/NodeSystem/MaterialGraph.h"
 
 namespace GameEngine::NodeUI {
 

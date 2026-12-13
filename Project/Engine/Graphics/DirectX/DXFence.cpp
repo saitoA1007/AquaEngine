@@ -1,7 +1,7 @@
 #include "pch.h"
-#include"DXFence.h"
+#include"Graphics/DirectX/DXFence.h"
 #include<cassert>
-#include"LogManager.h"
+#include"Common/LogManager.h"
 using namespace GameEngine;
 
 DXFence::~DXFence() {

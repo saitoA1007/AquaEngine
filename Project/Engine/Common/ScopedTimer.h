@@ -1,5 +1,5 @@
 #pragma once
-#include "LogManager.h"
+#include "Common/LogManager.h"
 #include <chrono>
 
 namespace GameEngine {

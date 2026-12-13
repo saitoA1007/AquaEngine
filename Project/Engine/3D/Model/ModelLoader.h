@@ -1,8 +1,8 @@
 #pragma once
-#include "AnimationData.h"
-#include "TextureManager.h"
-#include "SrvManager.h"
-#include "FractureData.h"
+#include "3D/Animation/AnimationData.h"
+#include "Graphics/Texture/TextureManager.h"
+#include "Graphics/DirectX/Memory/SrvManager.h"
+#include "3D/Fracture/FractureData.h"
 
 #include <assimp/Importer.hpp>
 #include <assimp/scene.h>

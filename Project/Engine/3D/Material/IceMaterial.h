@@ -1,10 +1,10 @@
 #pragma once
 #pragma once
-#include "Vector4.h"
-#include "Vector3.h"
-#include "Matrix4x4.h"
-#include "Transform.h"
-#include "StructuredBuffer.h"
+#include "Math/Vector4.h"
+#include "Math/Vector3.h"
+#include "Math/Matrix4x4.h"
+#include "Math/Transform.h"
+#include "Graphics/Buffers/StructuredBuffer.h"
 
 namespace GameEngine {
 
