@@ -1,10 +1,10 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "DebugParameter.h"
 #include "ModelComponent.h"
 #include "IceMaterial.h"
 
-class BgIceRock : public GameEngine::IGameObject {
+class BgIceRock : public GameEngine::GameObject {
 public:
 	BgIceRock(GameEngine::Model* model);
 	~BgIceRock() = default;

@@ -1,13 +1,13 @@
 #pragma once
 #include <array>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Sprite.h"
 #include "DebugParameter.h"
 
 /// <summary>
 /// ロックオン対象の周りに4つの矢印を円状に並べて表示するUI
 /// </summary>
-class LockOnUI : public GameEngine::IGameObject {
+class LockOnUI : public GameEngine::GameObject {
 public:
 	LockOnUI(std::string name,uint32_t lockOnUIGH);
 	~LockOnUI() = default;

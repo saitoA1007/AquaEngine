@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ModelComponent.h"
 #include "Collider.h"
 #include "IceMaterial.h"
@@ -11,7 +11,7 @@ namespace GameEngine {
 }
 class CameraController;
 
-class Wall : public GameEngine::IGameObject {
+class Wall : public GameEngine::GameObject {
 public:
 	Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, GameEngine::DebugParameter* parame);
 	~Wall() = default;
@@ -34,9 +34,6 @@ public:
 	bool IsBroken() const { return isBreakIce_ || destructObject_.IsReassembling(); }
 
 private:
-
-	// 最大hp
-	int32_t maxHp_ = 3;
 
 	// 復活するまでの時間
 	float respawnTime_ = 3.0f;
@@ -80,9 +77,6 @@ private:
 
 	// タイマー
 	float respawnTimer_ = 0.0f;
-
-	// 現在のhp
-	int32_t currentHp_ = 1;
 
 	// obbの当たり判定
 	GameEngine::OBBCollider collider_;

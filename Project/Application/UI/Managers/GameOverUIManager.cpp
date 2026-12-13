@@ -78,8 +78,8 @@ void GameOverUIManager::Update() {
 
 void GameOverUIManager::Draw() {
 	// 描画
-	renderQueue_->SubmitSprite(&bgSprite_);
-	renderQueue_->SubmitSprite(&gameOverTextSprite_);
+	GetRenderQueue()->SubmitSprite(&bgSprite_);
+	GetRenderQueue()->SubmitSprite(&gameOverTextSprite_);
 	retryUI_->Draw();
 	backTitleUI_->Draw();
 }

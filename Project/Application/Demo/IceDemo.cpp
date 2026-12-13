@@ -54,5 +54,5 @@ void IceDemo::DebugUpdate() {
 }
 
 void IceDemo::Draw() {
-	modelComponent_.DrawRaytracing(renderQueue_);
+	modelComponent_.DrawRaytracing(GetRenderQueue());
 }

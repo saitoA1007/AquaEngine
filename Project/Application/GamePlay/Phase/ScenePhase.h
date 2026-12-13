@@ -1,5 +1,5 @@
 #pragma once
-#include "Application/GamePlay/IScenePhase.h"
+#include "Application/GamePlay/ScenePhaseBase.h"
 #include "Application/Utils/Timer.h"
 #include "Application/GamePlay/OptionSettings.h"
 
@@ -17,7 +17,7 @@ class OptionUIManager;
 class ScreenFadeUIManager;
 
 // タイトル
-class TitlePhase : public IScenePhase {
+class TitlePhase : public ScenePhaseBase {
 public:
     TitlePhase(PhaseCommonData& commonData, CameraController* cameraController, TitleUIManager* titleUIManager, Player* player);
     ~TitlePhase() = default;
@@ -40,7 +40,7 @@ private:
 };
 
 // チュートリアル
-class TutorialPhase : public IScenePhase {
+class TutorialPhase : public ScenePhaseBase {
 public:
     TutorialPhase(PhaseCommonData& commonData, CameraController* cameraController, Player* player, BossEnemy* bossEnemy, PlayUIManager* playUIManager,
         EnterMovieUIManager* enterMovieUIManager);
@@ -75,7 +75,7 @@ private:
 };
 
 // プレイ
-class PlayPhase : public IScenePhase {
+class PlayPhase : public ScenePhaseBase {
 public:
     PlayPhase(PhaseCommonData& commonData, Player* player, BossEnemy* bossEnemy, PlayUIManager* playUIManager, CameraController* cameraController);
     ~PlayPhase() = default;
@@ -107,7 +107,7 @@ private:
 };
 
 // ポーズシーン
-class PausePhase : public IScenePhase {
+class PausePhase : public ScenePhaseBase {
 public:
     PausePhase(PhaseCommonData& commonData, PauseUIManager* pauseUIManager);
     ~PausePhase() = default;
@@ -128,7 +128,7 @@ private:
 };
 
 // ゲームオーバーシーン
-class GameOverPhase : public IScenePhase {
+class GameOverPhase : public ScenePhaseBase {
 public:
     GameOverPhase(PhaseCommonData& commonData, GameOverUIManager* gameOverUIManager);
     ~GameOverPhase() = default;
@@ -146,7 +146,7 @@ private:
 };
 
 // 撃破ムービー
-class ClearMoviePhase : public IScenePhase {
+class ClearMoviePhase : public ScenePhaseBase {
 public:
     // ムービーの段階
     enum class Step {
@@ -181,7 +181,7 @@ private:
 };
 
 // クリア
-class ClearPhase : public IScenePhase {
+class ClearPhase : public ScenePhaseBase {
 public:
     ClearPhase(PhaseCommonData& commonData, ClearUIManager* clearUIManager);
     ~ClearPhase() = default;
@@ -200,7 +200,7 @@ private:
 };
 
 // オプション
-class OptionPhase : public IScenePhase {
+class OptionPhase : public ScenePhaseBase {
 public:
     // 押し続けた時に一定間隔で入力を受け付ける
     struct RepeatInput {

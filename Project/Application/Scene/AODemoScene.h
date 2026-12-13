@@ -1,5 +1,5 @@
 #pragma once
-#include "IScene.h"
+#include "SceneBase.h"
 
 // エンジン機能をインクルード
 #include "Camera.h"
@@ -13,9 +13,9 @@
 /// 床・壁の角、積んだ箱、床に置いた球など、遮蔽が起きやすい配置にしている。
 /// PostEffectウィンドウのSceneノードで、RTAOの Enabled / Debug view を切り替えると違いが分かる
 /// </summary>
-class AODemoScene : public GameEngine::IScene {
+class AODemoScene : public GameEngine::SceneBase {
 public:
-	AODemoScene();
+	explicit AODemoScene(const GameEngine::SceneContext& context);
 	~AODemoScene() = default;
 
 	void Initialize() override;

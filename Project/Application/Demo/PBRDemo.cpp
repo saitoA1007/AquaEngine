@@ -63,11 +63,11 @@ void PBRDemo::Update() {
 void PBRDemo::Draw() {
 	// ラスタライズ
 	//for (auto& sphere : spheres_) {
-	//	sphere->Draw(renderQueue_);
+	//	sphere->Draw(GetRenderQueue());
 	//}
 	// レイトレ
 	for (auto& sphere : spheres_) {
-		sphere->DrawRaytracing(renderQueue_);
+		sphere->DrawRaytracing(GetRenderQueue());
 	}
 }
 

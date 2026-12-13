@@ -93,10 +93,10 @@ void PauseUIManager::Update() {
 
 void PauseUIManager::Draw() {
 
-	renderQueue_->SubmitSprite(&bgSprite_);
-	renderQueue_->SubmitSprite(&frameSprite_);
-	renderQueue_->SubmitSprite(&playGuideSprite_);
-	renderQueue_->SubmitSprite(&pauseTextSprite_);
+	GetRenderQueue()->SubmitSprite(&bgSprite_);
+	GetRenderQueue()->SubmitSprite(&frameSprite_);
+	GetRenderQueue()->SubmitSprite(&playGuideSprite_);
+	GetRenderQueue()->SubmitSprite(&pauseTextSprite_);
 	for (DimmerUI* ui : selectUIs_) {
 		ui->Draw();
 	}

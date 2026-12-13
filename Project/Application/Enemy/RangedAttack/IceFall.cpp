@@ -11,7 +11,7 @@ IceFall::IceFall(GameEngine::Model* model, GameEngine::Model* fractureModel, Vec
 	destructibleObject_("IceFall", fractureModel, static_cast<uint32_t>(CollisionTypeID::kIceFall), kCollisionAttributeEnemy) {
 
 	// 設定だけするので有効フラグはオフにする
-	isActive_ = false;
+	SetActive(false);
 
 	// 初期位置を設定
 	destructibleObject_.worldTransform_.transform_.translate = Vector3(0.0f,100.0f,0.0f);
@@ -34,15 +34,10 @@ IceFall::IceFall(GameEngine::Model* model, GameEngine::Model* fractureModel, Vec
 	// 当たり判定
 	collider_.SetWorldPosition(destructibleObject_.worldTransform_.transform_.translate);
 	collider_.SetRadius(colliderRadius_);
-	collider_.SetCollisionAttribute(kCollisionAttributeEnemy);
-	collider_.SetCollisionMask(~kCollisionAttributeEnemy);
+	// 陣営、当たる相手、種類、持ち主を設定
+	SetupCollider(collider_, kCollisionAttributeEnemy, ~kCollisionAttributeEnemy, CollisionTypeID::kIceFall, this);
 	// 出現するまでは当たり判定を無効にしておく
 	collider_.SetActive(false);
-	// データを登録
-	UserData userData;
-	userData.typeID = static_cast<uint32_t>(CollisionTypeID::kIceFall);
-	userData.object = this;
-	collider_.SetUserData(userData);
 	// コールバック関数に登録する
 	collider_.SetOnCollisionStayCallback([this](const CollisionResult& result) {
 		this->OnCollisionEnter(result);
@@ -85,7 +80,7 @@ void IceFall::Update() {
 	
 		// 破片が落ちきったら非表示にして、次の出現まで待機させる
 		if (timer_ >= 1.0f) {
-			isActive_ = false;
+			SetActive(false);
 			isBreak_ = false;
 			timer_ = 0.0f;
 			iceFallCurrentNum_ -= 1;
@@ -95,7 +90,7 @@ void IceFall::Update() {
 
 void IceFall::Draw() {
 	// 壁を描画
-	//modelComponent_.DrawRaytracing(renderQueue_);
+	//modelComponent_.DrawRaytracing(GetRenderQueue());
 
 	// 破片の描画
 	destructibleObject_.Draw();
@@ -146,7 +141,7 @@ void IceFall::Start(Vector3 pos, bool withHeart) {
 
 	collider_.SetWorldPosition(pos);
 	collider_.SetActive(true);
-	isActive_ = true;
+	SetActive(true);
 
 	// ハートを中に入れる
 	hasHeart_ = withHeart && CanPutHeart();
@@ -167,12 +162,12 @@ void IceFall::Stop() {
 	}
 	hasHeart_ = false;
 
-	if (!isActive_) { return; }
+	if (!IsActive()) { return; }
 
 	// 現在数を減らす
 	iceFallCurrentNum_ -= 1;
 
-	isActive_ = false;
+	SetActive(false);
 	isBreak_ = false;
 	isEnterMoveActive_ = false;
 	timer_ = 0.0f;

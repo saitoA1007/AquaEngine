@@ -39,7 +39,7 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 	// パラメータ機能
 	debugParame_ = std::make_unique<DebugParameter>("Player");
 	// 値を登録
-	for (IPlayerAction* action : actions_) {
+	for (PlayerActionBase* action : actions_) {
 		action->RegisterParameter(debugParame_.get());
 	}
 	{
@@ -80,13 +80,8 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 	// 当たり判定の設定
 	collider_.SetRadius(1.0f);
 	collider_.SetWorldPosition(worldTransform_.transform_.translate);
-	collider_.SetCollisionAttribute(kCollisionAttributePlayer);
-	collider_.SetCollisionMask(~kCollisionAttributePlayer);
-	// データを登録
-	UserData userData;
-	userData.typeID = static_cast<uint32_t>(CollisionTypeID::kPlayer);
-	userData.object = this;
-	collider_.SetUserData(userData);
+	// 陣営、当たる相手、種類、持ち主を設定
+	SetupCollider(collider_, kCollisionAttributePlayer, ~kCollisionAttributePlayer, CollisionTypeID::kPlayer, this);
 	// コールバック登録
 	collider_.SetOnCollisionStayCallback([this](const CollisionResult& result) {
 		this->OnCollisionStay(result);
@@ -97,7 +92,7 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 	effectManager_ = effectManager;
 
 	// 各アクションを初期化
-	for (IPlayerAction* action : actions_) {
+	for (PlayerActionBase* action : actions_) {
 		action->Initialize(&commonData_, inputCommand);
 	}
 
@@ -137,7 +132,7 @@ void Player::Initialize() {
 	isDamageEnabled_ = false;
 
 	// 各アクションの状態をリセット
-	for (IPlayerAction* action : actions_) {
+	for (PlayerActionBase* action : actions_) {
 		action->Reset();
 	}
 
@@ -167,12 +162,12 @@ void Player::Update() {
 	moveAction_.UpdateCameraBasis(camera_->GetWorldMatrix());
 
 	// 入力処理
-	for (IPlayerAction* action : actions_) {
+	for (PlayerActionBase* action : actions_) {
 		action->ProcessInput();
 	}
 
 	// 更新処理
-	for (IPlayerAction* action : actions_) {
+	for (PlayerActionBase* action : actions_) {
 		action->Update();
 	}
 
@@ -219,7 +214,7 @@ void Player::Draw() {
 	if (playerStatus_.IsBlinkHidden()) { return; }
 
 	// モデル描画
-	renderQueue_->SubmitRaytracingModel(model_, worldTransform_, nullptr, animator_->GetAnimator());
+	GetRenderQueue()->SubmitRaytracingModel(model_, worldTransform_, nullptr, animator_->GetAnimator());
 }
 
 void Player::UpdateRotation() {

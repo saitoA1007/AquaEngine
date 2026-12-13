@@ -55,11 +55,11 @@ void TimeUI::Draw() {
 
 	// 数を描画
 	for (auto& sprite : numSprite_) {
-		renderQueue_->SubmitSprite(sprite.sprite_.get());
+		GetRenderQueue()->SubmitSprite(sprite.sprite_.get());
 	}
 
 	// 中間点
-	renderQueue_->SubmitSprite(dotSprite_.get());
+	GetRenderQueue()->SubmitSprite(dotSprite_.get());
 }
 
 void TimeUI::CalculateTotalCount() {

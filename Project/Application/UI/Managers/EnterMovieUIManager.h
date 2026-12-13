@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "DebugParameter.h"
 #include "Text.h"
 #include "Sprite.h"
@@ -10,7 +10,7 @@ namespace GameEngine {
 	class TextureManager;
 }
 
-class EnterMovieUIManager : public GameEngine::IGameObject {
+class EnterMovieUIManager : public GameEngine::GameObject {
 public:
 	// アニメーションの段階
 	enum class Phase {

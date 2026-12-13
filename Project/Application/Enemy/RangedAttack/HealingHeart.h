@@ -1,12 +1,12 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ModelComponent.h"
 #include "DebugParameter.h"
 #include "Collider.h"
 #include "EaseCurve.h"
 
 // 氷柱の中に入っている回復用のハート
-class HealingHeart : public GameEngine::IGameObject {
+class HealingHeart : public GameEngine::GameObject {
 public:
 	// ハートの状態
 	enum class State {

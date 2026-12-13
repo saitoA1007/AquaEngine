@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "GameObjectManager.h"
 #include "Model.h"
 #include "Application/Enemy/RangedAttack/WindAttack.h"
@@ -15,7 +15,7 @@ class IceFall;
 class HealingHeart;
 class Player;
 
-class BossRangedAttackManager : public GameEngine::IGameObject {
+class BossRangedAttackManager : public GameEngine::GameObject {
 public:
 	BossRangedAttackManager(GameEngine::GameObjectManager* objectManager, GameEngine::Model* iceFallModel, GameEngine::Model* iceFallFractureModel,
 		GameEngine::TextureManager* textureManager, GameEngine::Model* windModel, GameEngine::Model* rushModel, GameEngine::Model* heartModel);

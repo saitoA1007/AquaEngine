@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Model.h"
 #include "GameObjectManager.h"
 #include "ModelManager.h"
@@ -14,7 +14,7 @@ namespace GameEngine {
 class CameraController;
 class Floor;
 
-class StageManager : public GameEngine::IGameObject {
+class StageManager : public GameEngine::GameObject {
 public:
 	StageManager(GameEngine::GameObjectManager* objectManager, GameEngine::ModelManager* modelManager, GameEngine::TextureManager* textureManager, CameraController* camera);
 	~StageManager() = default;

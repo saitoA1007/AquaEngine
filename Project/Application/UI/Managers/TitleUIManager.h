@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "DebugParameter.h"
 #include "Sprite.h"
 #include "Text.h"
@@ -13,7 +13,7 @@ namespace GameEngine {
 /// <summary>
 /// タイトルUIの管理
 /// </summary>
-class TitleUIManager : public GameEngine::IGameObject {
+class TitleUIManager : public GameEngine::GameObject {
 public:
 	TitleUIManager(GameEngine::TextureManager* textureManager, GameEngine::FontManager* fontManager);
 	~TitleUIManager() = default;

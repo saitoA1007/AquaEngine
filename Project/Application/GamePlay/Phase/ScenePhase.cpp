@@ -22,7 +22,7 @@ using namespace GameEngine;
 // タイトル
 //=============================================================
 
-TitlePhase::TitlePhase(PhaseCommonData& commonData, CameraController* cameraController, TitleUIManager* titleUIManager, Player* player) : IScenePhase(commonData) {
+TitlePhase::TitlePhase(PhaseCommonData& commonData, CameraController* cameraController, TitleUIManager* titleUIManager, Player* player) : ScenePhaseBase(commonData) {
 
 	cameraController_ = cameraController;
 
@@ -61,20 +61,20 @@ void TitlePhase::Enter() {
 void TitlePhase::Update() {
 
 	// 決定ボタン
-	if (commonData_.inputCommand->IsCommandActive("Decision")) {
+	if (GetCommonData().inputCommand->IsCommandActive("Decision")) {
 		// UIを表示させない
 		titleUIManager_->SetIsDraw(false);
 	}
 
 	// オプションを開く(ゲーム開始の演出中は開かない)
-	if (titleUIManager_->IsDraw() && commonData_.inputCommand->IsCommandActive("OptionOpen")) {
-		commonData_.requestPhase = ScenePhase::kOption;
+	if (titleUIManager_->IsDraw() && GetCommonData().inputCommand->IsCommandActive("OptionOpen")) {
+		GetCommonData().requestPhase = ScenePhase::kOption;
 		return;
 	}
 
 	// タイトル文字のフェードが終わればチュートリアルシーンに移行
 	if (!titleUIManager_->IsDraw() && !titleUIManager_->IsActiveFadeOut()) {
-		commonData_.requestPhase = ScenePhase::kTutorial;
+		GetCommonData().requestPhase = ScenePhase::kTutorial;
 	}
 }
 
@@ -83,7 +83,7 @@ void TitlePhase::Exit() {
 	titleUIManager_->SetActive(false);
 
 	// オプションへ行く場合はタイトルの状態を保つ
-	if (commonData_.requestPhase == ScenePhase::kOption) { return; }
+	if (GetCommonData().requestPhase == ScenePhase::kOption) { return; }
 
 	// タイトルBGMを止める
 	GameEngine::AudioManager::GetInstance().Stop(titleBgmSH_);
@@ -100,7 +100,7 @@ void TitlePhase::Exit() {
 //=====================================================
 
 TutorialPhase::TutorialPhase(PhaseCommonData& commonData, CameraController* cameraController, Player* player, BossEnemy* bossEnemy, PlayUIManager* playUIManager,
-	EnterMovieUIManager* enterMovieUIManager) : IScenePhase(commonData) {
+	EnterMovieUIManager* enterMovieUIManager) : ScenePhaseBase(commonData) {
 
 	// カメラ管理を取得
 	cameraController_ = cameraController;
@@ -136,7 +136,7 @@ void TutorialPhase::Enter() {
 	player_->SetIsDamageEnabled(false);
 
 	// ポーズから戻った時以外は、ボスの名前を表示し直せるようにする
-	if (ScenePhase::kPause != commonData_.GetPrePhase()) {
+	if (ScenePhase::kPause != GetCommonData().GetPrePhase()) {
 		isPlayBossName_ = false;
 		enterMovieUIManager_->Initialize();
 	}
@@ -169,7 +169,7 @@ void TutorialPhase::Update() {
 		}
 
 		// 入りのムービーを飛ばす
-		if (commonData_.inputCommand->IsCommandActive("SkipMovie")) {
+		if (GetCommonData().inputCommand->IsCommandActive("SkipMovie")) {
 			bossEnemy_->SkipEnterMovie();
 			// 名前は表示しない
 			isPlayBossName_ = true;
@@ -182,27 +182,27 @@ void TutorialPhase::Update() {
 		playUIManager_->SetLockOn(cameraController_->IsLockOn(), cameraController_->GetTargetWorld());
 
 		// ポーズ画面を開く
-		if (commonData_.inputCommand->IsCommandActive("PauseAction")) {
-			commonData_.requestPhase = ScenePhase::kPause;
+		if (GetCommonData().inputCommand->IsCommandActive("PauseAction")) {
+			GetCommonData().requestPhase = ScenePhase::kPause;
 		}
 	}
 
 	// ボスの入りのアニメーションが終わればプレイシーンに移行
 	if (BossState::kBattle == bossEnemy_->GetBossState()) {
-		commonData_.requestPhase = ScenePhase::kPlay;
+		GetCommonData().requestPhase = ScenePhase::kPlay;
 	}
 }
 
 void TutorialPhase::Exit() {
 	// 表示させる
-	if (commonData_.requestPhase != ScenePhase::kPause) {
+	if (GetCommonData().requestPhase != ScenePhase::kPause) {
 		playUIManager_->SetIsDrawGamePlayUI(true);
 		playUIManager_->SetIsDrawPlayGuide(true);
 		playUIManager_->SetIsDrawArrowUI(false);
 		// プレイヤーを表示
 		player_->SetIsDraw(true);
 		// 登場シーン後のプレイヤーの初期位置
-		if (commonData_.requestPhase == ScenePhase::kPlay) {
+		if (GetCommonData().requestPhase == ScenePhase::kPlay) {
 			player_->SetPlayerPos(Vector3(0.0f, 2.0f, -10.0f));
 			// ムービー直後はダメージを受けないようにする
 			player_->StartAfterMovieInvincible();
@@ -218,7 +218,7 @@ void TutorialPhase::Exit() {
 // プレイ
 //===========================================
 
-PlayPhase::PlayPhase(PhaseCommonData& commonData, Player* player, BossEnemy* bossEnemy, PlayUIManager* playUIManager, CameraController* cameraController) : IScenePhase(commonData) {
+PlayPhase::PlayPhase(PhaseCommonData& commonData, Player* player, BossEnemy* bossEnemy, PlayUIManager* playUIManager, CameraController* cameraController) : ScenePhaseBase(commonData) {
 	// プレイヤー
 	player_ = player;
 	// ボス
@@ -240,7 +240,7 @@ void PlayPhase::Enter() {
 	}
 
 
-	if (ScenePhase::kPause != commonData_.GetPrePhase()) {
+	if (ScenePhase::kPause != GetCommonData().GetPrePhase()) {
 		// リセット
 		playTimer_.Reset();
 	}
@@ -260,8 +260,8 @@ void PlayPhase::Enter() {
 void PlayPhase::Update() {
 
 	// ポーズ画面を開く
-	if (commonData_.inputCommand->IsCommandActive("PauseAction")) {
-		commonData_.requestPhase = ScenePhase::kPause;
+	if (GetCommonData().inputCommand->IsCommandActive("PauseAction")) {
+		GetCommonData().requestPhase = ScenePhase::kPause;
 	}
 
 	// 黒帯UIを表示
@@ -275,10 +275,10 @@ void PlayPhase::Update() {
 
 	if (bossEnemy_->GetCurrentHp() <= 0) {
 		// ボスが撃破されれば撃破ムービーへ移行
-		commonData_.requestPhase = ScenePhase::kClearMovie;
+		GetCommonData().requestPhase = ScenePhase::kClearMovie;
 	} else if (player_->GetCurrentHp() <= 0) {
 		// プレイヤーが撃破されればゲームオーバーへ移行
-		commonData_.requestPhase = ScenePhase::kGameOver;
+		GetCommonData().requestPhase = ScenePhase::kGameOver;
 	}
 
 	// 計測
@@ -286,10 +286,10 @@ void PlayPhase::Update() {
 }
 
 void PlayPhase::Exit() {
-	if (commonData_.requestPhase != ScenePhase::kPause) {
+	if (GetCommonData().requestPhase != ScenePhase::kPause) {
 		// 計測停止
 		playTimer_.Stop();
-		commonData_.playTime_ = playTimer_.GetTimer();
+		GetCommonData().playTime_ = playTimer_.GetTimer();
 
 		// ロックオンUIを消す
 		playUIManager_->SetLockOn(false, nullptr);
@@ -303,15 +303,15 @@ void PlayPhase::Exit() {
 // ポーズ
 //=========================================================
 
-PausePhase::PausePhase(PhaseCommonData& commonData, PauseUIManager* pauseUIManager) : IScenePhase(commonData) {
+PausePhase::PausePhase(PhaseCommonData& commonData, PauseUIManager* pauseUIManager) : ScenePhaseBase(commonData) {
 	pauseUIManager_ = pauseUIManager;
 	pauseUIManager_->SetActive(false);
 }
 
 void PausePhase::Enter() {
 	// オプションから戻ってきた時以外は、戻り先のフェーズを保存する
-	if (ScenePhase::kOption != commonData_.GetPrePhase()) {
-		returnPhase_ = commonData_.GetPrePhase();
+	if (ScenePhase::kOption != GetCommonData().GetPrePhase()) {
+		returnPhase_ = GetCommonData().GetPrePhase();
 		selectNum_ = 0;
 		pauseUIManager_->SetType(PauseUIManager::SelectType::kBack);
 	}
@@ -325,11 +325,11 @@ void PausePhase::Enter() {
 void PausePhase::Update() {
 
 	// 時間を停止する
-	commonData_.timeController_->StartStopTime(3600.0f);
+	GetCommonData().timeController_->StartStopTime(3600.0f);
 
 	if (!pauseUIManager_->IsAnimation()) {
 		// 操作
-		if (commonData_.inputCommand->IsCommandActive("SelectUp")) {
+		if (GetCommonData().inputCommand->IsCommandActive("SelectUp")) {
 
 			if (selectNum_ >= 1) {
 				selectNum_--;
@@ -337,7 +337,7 @@ void PausePhase::Update() {
 			pauseUIManager_->SetType(static_cast<PauseUIManager::SelectType>(selectNum_));
 		}
 
-		if (commonData_.inputCommand->IsCommandActive("SelectDown")) {
+		if (GetCommonData().inputCommand->IsCommandActive("SelectDown")) {
 
 			if (selectNum_ < static_cast<int32_t>(PauseUIManager::SelectType::kMaxCount) - 1) {
 				selectNum_++;
@@ -346,19 +346,19 @@ void PausePhase::Update() {
 		}
 
 		// 決定
-		if (commonData_.inputCommand->IsCommandActive("Decision")) {
+		if (GetCommonData().inputCommand->IsCommandActive("Decision")) {
 
 			if (PauseUIManager::SelectType::kRetry == pauseUIManager_->GetType()) {
 				// やり直す
-				commonData_.requestPhase = ScenePhase::kTutorial;
+				GetCommonData().requestPhase = ScenePhase::kTutorial;
 			} else if (PauseUIManager::SelectType::kOption == pauseUIManager_->GetType()) {
 				// オプションを開く
-				commonData_.requestPhase = ScenePhase::kOption;
+				GetCommonData().requestPhase = ScenePhase::kOption;
 			} else if (PauseUIManager::SelectType::kBackTitle == pauseUIManager_->GetType()) {
 				// タイトルへ戻る
-				commonData_.requestPhase = ScenePhase::kTitle;
+				GetCommonData().requestPhase = ScenePhase::kTitle;
 				// リセットする
-				commonData_.resetScene = true;
+				GetCommonData().resetScene = true;
 			} else {
 
 				// 戻る場合はアニメーション
@@ -367,7 +367,7 @@ void PausePhase::Update() {
 		}
 
 		// 戻る
-		if (commonData_.inputCommand->IsCommandActive("PauseAction")) {
+		if (GetCommonData().inputCommand->IsCommandActive("PauseAction")) {
 			// 戻る場合はアニメーション
 			pauseUIManager_->Play(PauseUIManager::Phase::kOut);
 		}
@@ -380,7 +380,7 @@ void PausePhase::Update() {
 
 				if (PauseUIManager::SelectType::kBack == pauseUIManager_->GetType()) {
 					// ポーズを開く前のフェーズへ戻る
-					commonData_.requestPhase = returnPhase_;
+					GetCommonData().requestPhase = returnPhase_;
 				}
 			}
 		}
@@ -389,8 +389,8 @@ void PausePhase::Update() {
 
 void PausePhase::Exit() {
 	// オプションへ行く場合は時間を止めたままにする
-	if (commonData_.requestPhase != ScenePhase::kOption) {
-		commonData_.timeController_->Reset();
+	if (GetCommonData().requestPhase != ScenePhase::kOption) {
+		GetCommonData().timeController_->Reset();
 	}
 	pauseUIManager_->SetActive(false);
 }
@@ -399,7 +399,7 @@ void PausePhase::Exit() {
 // ゲームオーバー
 //=============================================================
 
-GameOverPhase::GameOverPhase(PhaseCommonData& commonData, GameOverUIManager* gameOverUIManager) : IScenePhase(commonData) {
+GameOverPhase::GameOverPhase(PhaseCommonData& commonData, GameOverUIManager* gameOverUIManager) : ScenePhaseBase(commonData) {
 
 	gameOverUIManager_ = gameOverUIManager;
 	gameOverUIManager_->SetActive(false);
@@ -416,28 +416,28 @@ void GameOverPhase::Enter() {
 void GameOverPhase::Update() {
 
 	// 操作
-	if (commonData_.inputCommand->IsCommandActive("SelectUp")) {
+	if (GetCommonData().inputCommand->IsCommandActive("SelectUp")) {
 		gameOverUIManager_->SetType(GameOverUIManager::SelectType::kRetry);
 	}
 
-	if (commonData_.inputCommand->IsCommandActive("SelectDown")) {
+	if (GetCommonData().inputCommand->IsCommandActive("SelectDown")) {
 		gameOverUIManager_->SetType(GameOverUIManager::SelectType::kBackTitle);
 	}
 
 	// 決定
-	if (commonData_.inputCommand->IsCommandActive("Decision")) {
+	if (GetCommonData().inputCommand->IsCommandActive("Decision")) {
 		gameOverUIManager_->Play();
 
 		// リセットする
-		commonData_.resetScene = true;
+		GetCommonData().resetScene = true;
 
 		// 遷移させる
 		if (gameOverUIManager_->GetType() == GameOverUIManager::SelectType::kRetry) {
 			// やり直す
-			commonData_.requestPhase = ScenePhase::kTutorial;
+			GetCommonData().requestPhase = ScenePhase::kTutorial;
 		} else {
 			// タイトルへ戻る
-			commonData_.requestPhase = ScenePhase::kTitle;
+			GetCommonData().requestPhase = ScenePhase::kTitle;
 		}
 	}
 }
@@ -452,7 +452,7 @@ void GameOverPhase::Exit() {
 //===========================================
 
 ClearMoviePhase::ClearMoviePhase(PhaseCommonData& commonData, Player* player, BossEnemy* bossEnemy, PlayUIManager* playUIManager,
-	CameraController* cameraController, ScreenFadeUIManager* screenFadeUIManager) : IScenePhase(commonData) {
+	CameraController* cameraController, ScreenFadeUIManager* screenFadeUIManager) : ScenePhaseBase(commonData) {
 
 	player_ = player;
 	bossEnemy_ = bossEnemy;
@@ -511,7 +511,7 @@ void ClearMoviePhase::Update() {
 	case Step::kMovie:
 		// ムービーが終わればクリアUIを表示する
 		if (bossEnemy_->IsDefeatMovieEnd()) {
-			commonData_.requestPhase = ScenePhase::kClear;
+			GetCommonData().requestPhase = ScenePhase::kClear;
 		}
 		break;
 	}
@@ -526,7 +526,7 @@ void ClearMoviePhase::Exit() {
 // クリア
 //===========================================
 
-ClearPhase::ClearPhase(PhaseCommonData& commonData, ClearUIManager* clearUIManager) : IScenePhase(commonData) {
+ClearPhase::ClearPhase(PhaseCommonData& commonData, ClearUIManager* clearUIManager) : ScenePhaseBase(commonData) {
 
 	clearUIManager_ = clearUIManager;
 	clearUIManager_->SetActive(false);
@@ -544,19 +544,19 @@ void ClearPhase::Enter() {
 	clearUIManager_->StartEnterAnimation();
 
 	// プレイ時間を取得
-	clearUIManager_->SetTime(commonData_.playTime_);
+	clearUIManager_->SetTime(GetCommonData().playTime_);
 }
 
 void ClearPhase::Update() {
 
 	// 決定
-	if (commonData_.inputCommand->IsCommandActive("Decision")) {
+	if (GetCommonData().inputCommand->IsCommandActive("Decision")) {
 		// 戻る音を再生
 		GameEngine::AudioManager::GetInstance().Play(backSH_, 1.0f, false, "SE");
 		// リセットする
-		commonData_.resetScene = true;
+		GetCommonData().resetScene = true;
 		// タイトルへ戻る
-		commonData_.requestPhase = ScenePhase::kTitle;
+		GetCommonData().requestPhase = ScenePhase::kTitle;
 	}
 }
 
@@ -569,7 +569,7 @@ void ClearPhase::Exit() {
 // オプション
 //===========================================
 
-OptionPhase::OptionPhase(PhaseCommonData& commonData, OptionUIManager* optionUIManager, CameraController* cameraController) : IScenePhase(commonData) {
+OptionPhase::OptionPhase(PhaseCommonData& commonData, OptionUIManager* optionUIManager, CameraController* cameraController) : ScenePhaseBase(commonData) {
 
 	optionUIManager_ = optionUIManager;
 	optionUIManager_->SetActive(false);
@@ -585,7 +585,7 @@ OptionPhase::OptionPhase(PhaseCommonData& commonData, OptionUIManager* optionUIM
 
 void OptionPhase::Enter() {
 	// 戻り先を保存
-	returnPhase_ = commonData_.GetPrePhase();
+	returnPhase_ = GetCommonData().GetPrePhase();
 
 	selectNum_ = 0;
 	upInput_ = {};
@@ -603,7 +603,7 @@ void OptionPhase::Update() {
 
 	// ポーズから開いた場合は時間を止めたままにする
 	if (ScenePhase::kPause == returnPhase_) {
-		commonData_.timeController_->StartStopTime(3600.0f);
+		GetCommonData().timeController_->StartStopTime(3600.0f);
 	}
 
 	constexpr int32_t kItemCount = static_cast<int32_t>(static_cast<uint32_t>(OptionUIManager::Item::kMaxCount));
@@ -627,7 +627,7 @@ void OptionPhase::Update() {
 
 	// 決定
 	bool isBack = false;
-	if (commonData_.inputCommand->IsCommandActive("Decision")) {
+	if (GetCommonData().inputCommand->IsCommandActive("Decision")) {
 		if (OptionUIManager::Item::kBack == optionUIManager_->GetSelectItem()) {
 			isBack = true;
 		} else if (selectNum_ >= static_cast<int32_t>(OptionUIManager::Item::kCameraX)) {
@@ -637,14 +637,14 @@ void OptionPhase::Update() {
 	}
 
 	// 戻る
-	if (commonData_.inputCommand->IsCommandActive("Cancel") ||
-		commonData_.inputCommand->IsCommandActive("OptionOpen") ||
-		commonData_.inputCommand->IsCommandActive("PauseAction")) {
+	if (GetCommonData().inputCommand->IsCommandActive("Cancel") ||
+		GetCommonData().inputCommand->IsCommandActive("OptionOpen") ||
+		GetCommonData().inputCommand->IsCommandActive("PauseAction")) {
 		isBack = true;
 	}
 
 	if (isBack) {
-		commonData_.requestPhase = returnPhase_;
+		GetCommonData().requestPhase = returnPhase_;
 	}
 }
 
@@ -654,12 +654,12 @@ void OptionPhase::Exit() {
 
 	// ポーズ以外に戻る場合は時間を戻す
 	if (ScenePhase::kPause != returnPhase_) {
-		commonData_.timeController_->Reset();
+		GetCommonData().timeController_->Reset();
 	}
 }
 
 bool OptionPhase::IsRepeatInput(const std::string& commandName, RepeatInput& state) {
-	bool isPush = commonData_.inputCommand->IsCommandActive(commandName);
+	bool isPush = GetCommonData().inputCommand->IsCommandActive(commandName);
 
 	bool result = false;
 	if (isPush) {

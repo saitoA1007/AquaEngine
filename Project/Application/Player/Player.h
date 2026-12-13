@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "WorldTransform.h"
 #include "InputCommand.h"
 #include "DebugParameter.h"
@@ -14,7 +14,7 @@
 class PlayerEffectManager;
 class TimeController;
 
-class Player : public GameEngine::IGameObject {
+class Player : public GameEngine::GameObject {
 public:
 	Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model, GameEngine::AnimationManager* animationManager, PlayerEffectManager* effectManager);
 	~Player();
@@ -211,7 +211,7 @@ private:
 	PlayerStatus playerStatus_;
 
 	// 一括処理用のアクション一覧
-	std::vector<IPlayerAction*> actions_;
+	std::vector<PlayerActionBase*> actions_;
 
 private:
 

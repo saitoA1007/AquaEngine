@@ -21,11 +21,11 @@ CameraController::CameraController(GameEngine::InputCommand* inputCommand, const
 	debugParame_ = std::make_unique<DebugParameter>("Camera");
 	
 	// 登録
-	states_[CameraState::kFollow] = std::make_unique<FollowCameraState>(this, debugParame_.get());
-	states_[CameraState::kLockOn] = std::make_unique<LockOnCameraState>(this, debugParame_.get());
-	states_[CameraState::kTitle] = std::make_unique<TitleCameraState>(this, debugParame_.get());
-	states_[CameraState::kEnterMovie] = std::make_unique<EnterMovieCameraState>(this, debugParame_.get());
-	states_[CameraState::kClearMovie] = std::make_unique<ClearMovieCameraState>(this, debugParame_.get());
+	states_.Register(CameraState::kFollow, std::make_unique<FollowCameraState>(this, debugParame_.get()));
+	states_.Register(CameraState::kLockOn, std::make_unique<LockOnCameraState>(this, debugParame_.get()));
+	states_.Register(CameraState::kTitle, std::make_unique<TitleCameraState>(this, debugParame_.get()));
+	states_.Register(CameraState::kEnterMovie, std::make_unique<EnterMovieCameraState>(this, debugParame_.get()));
+	states_.Register(CameraState::kClearMovie, std::make_unique<ClearMovieCameraState>(this, debugParame_.get()));
 
 	// 揺れの設定
 	debugParame_->Register("ShakeReferenceDistance", shakeReferenceDistance_, 0, "Shake");
@@ -33,9 +33,7 @@ CameraController::CameraController(GameEngine::InputCommand* inputCommand, const
 	// パラメーターの値を適応
 	debugParame_->Apply();
 
-	currentStateType_ = CameraState::kFollow;
-	currentState_ = states_[currentStateType_].get();
-	currentState_->Enter();
+	states_.ChangeState(CameraState::kFollow);
 }
 
 void CameraController::Initialize() {
@@ -48,9 +46,7 @@ void CameraController::Initialize() {
 	// 揺れを停止
 	shakeTimer_ = 1.0f;
 
-	currentStateType_ = CameraState::kFollow;
-	currentState_ = states_[currentStateType_].get();
-	currentState_->Enter();
+	states_.ChangeState(CameraState::kFollow);
 }
 
 void CameraController::Update() {
@@ -59,25 +55,20 @@ void CameraController::Update() {
 	float dt60 = FpsCounter::GetDeltaTime() * FpsCounter::kTargetFps;
 	
 	// カメラを切り替える
-	CameraCommonData& preCommon = currentState_->GetCommonData();
-
 	// 内部からの切り替え
-	if (preCommon.requestState.has_value()) {
-		CameraState next = preCommon.requestState.value();
-		preCommon.requestState = std::nullopt;
-		ChangeState(next);
+	if (states_.ApplyRequest(states_.GetCurrent()->GetCommonData().requestState)) {
+		ApplySnapOnEnter();
 	}
 	// 外部からの切り替え
-	if (requestState.has_value()) {
-		ChangeState(requestState.value());
-		requestState = std::nullopt;
+	if (states_.ApplyRequest(requestState)) {
+		ApplySnapOnEnter();
 	}
 
 	// 更新
-	currentState_->Update(dt60);
+	states_.Update(dt60);
 
 	// 切り替え後の状態のデータを使う
-	CameraCommonData& common = currentState_->GetCommonData();
+	CameraCommonData& common = states_.GetCurrent()->GetCommonData();
 
 	// 切り替えた直後に補間しない状態であれば、理想の位置へそのまま移動する
 	if (isSnapRequest_) {
@@ -133,14 +124,9 @@ void CameraController::Update() {
 	camera_->UpdateFromWorldMatrix();
 }
 
-void CameraController::ChangeState(CameraState next) {
-	currentState_->Exit();
-	currentStateType_ = next;
-	currentState_ = states_[currentStateType_].get();
-	currentState_->Enter();
-
+void CameraController::ApplySnapOnEnter() {
 	// 補間せずに切り替える状態か
-	isSnapRequest_ = currentState_->GetCommonData().snapOnEnter;
+	isSnapRequest_ = states_.GetCurrent()->GetCommonData().snapOnEnter;
 }
 
 void CameraController::StartShake(float intensity, float duration) {

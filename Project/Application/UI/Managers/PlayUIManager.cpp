@@ -104,20 +104,20 @@ void PlayUIManager::Draw() {
 	if (isDrawGamePlayUI_) {
 		// ボスHpを描画
 		bossHpBarUI_->Draw();
-		renderQueue_->SubmitSprite(&bossNameSprite_);
+		GetRenderQueue()->SubmitSprite(&bossNameSprite_);
 		// プレイヤーHpを描画
 		playerHpUI_->Draw();
 	}
 	
 	// 操作方法
 	if (isDrawPlayGuide_) {
-		renderQueue_->SubmitSprite(&playGuideSprite_);
+		GetRenderQueue()->SubmitSprite(&playGuideSprite_);
 	}
 
 	// チュートリアル
 	if (isDrawTutorialGuide_) {
 		for (auto& sprite : tutorialTextSprites_) {
-			renderQueue_->SubmitSprite(&sprite);
+			GetRenderQueue()->SubmitSprite(&sprite);
 		}
 	}
 }

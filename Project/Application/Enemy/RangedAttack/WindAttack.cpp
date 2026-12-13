@@ -27,13 +27,8 @@ WindAttack::WindAttack(GameEngine::Model* model, GameEngine::ParticleBehavior* w
 	collider_.SetSize(colliderSize_);
 	collider_.SetAnchor(colliderAnchor_);
 	collider_.UpdateOrientationsFromRotate(modelComponent_.worldTransform_.transform_.rotate);
-	collider_.SetCollisionAttribute(kCollisionAttributeEnemy);
-	collider_.SetCollisionMask(~kCollisionAttributeEnemy);
-	// データを登録
-	UserData userData;
-	userData.typeID = static_cast<uint32_t>(CollisionTypeID::kWind);
-	userData.object = this;
-	collider_.SetUserData(userData);
+	// 陣営、当たる相手、種類、持ち主を設定
+	SetupCollider(collider_, kCollisionAttributeEnemy, ~kCollisionAttributeEnemy, CollisionTypeID::kWind, this);
 	// コールバック関数に登録する
 	collider_.SetOnCollisionStayCallback([this](const CollisionResult& result) {
 		this->OnCollisionEnter(result);
@@ -67,7 +62,7 @@ void WindAttack::Update() {
 
 	if (timer_ >= 1.0f) {
 
-		isActive_ = false;
+		SetActive(false);
 		// 当たり判定を無効
 		collider_.SetActive(false);
 
@@ -85,11 +80,11 @@ void WindAttack::Update() {
 
 void WindAttack::Draw() {
 	// 描画
-	//modelComponent_.DrawRaytracing(renderQueue_);
+	//modelComponent_.DrawRaytracing(GetRenderQueue());
 }
 
 void WindAttack::Stop() {
-	isActive_ = false;
+	SetActive(false);
 	timer_ = 0.0f;
 	// 当たり判定を無効
 	collider_.SetActive(false);

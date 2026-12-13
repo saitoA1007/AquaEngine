@@ -37,5 +37,5 @@ void BgIceRock::Update() {
 
 void BgIceRock::Draw() {
 	// 氷を描画
-	iceModelComponent_.DrawRaytracing(renderQueue_);
+	iceModelComponent_.DrawRaytracing(GetRenderQueue());
 }

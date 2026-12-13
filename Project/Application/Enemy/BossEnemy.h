@@ -1,12 +1,13 @@
 #pragma once
 #include <array>
 #include <vector>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Collider.h"
 #include "ModelComponent.h"
 #include "IceMaterial.h"
-#include "IBossState.h"
-#include "Application/Enemy/BattleAction/IBossBattleAction.h"
+#include "BossStateCommon.h"
+#include "Application/Utils/StateMachine.h"
+#include "Application/Enemy/BattleAction/BossBattleActionBase.h"
 
 #include "WorldTransforms.h"
 
@@ -17,7 +18,7 @@ namespace GameEngine {
 class BossRangedAttackManager;
 class Player;
 
-class BossEnemy : public GameEngine::IGameObject {
+class BossEnemy : public GameEngine::GameObject {
 public:
 	BossEnemy(GameEngine::Model* model, GameEngine::Model* eggModel, GameEngine::WorldTransform& playerWorld, GameEngine::AnimationManager* animationManager, BossRangedAttackManager* rangedAttackManager);
 	~BossEnemy() = default;
@@ -40,7 +41,7 @@ public:
 	GameEngine::WorldTransform& GetWorldTransform() { return modelComponent_.worldTransform_; }
 
 	// 現在のHpを取得
-	int32_t GetCurrentHp() const { return stateCommonData_.hp_; }
+	int32_t GetCurrentHp() const { return stateCommonData_.health.GetCurrentHp(); }
 
 	// 最大Hpを取得
 	int32_t GetMaxHp() const { return maxHp_; }
@@ -50,7 +51,7 @@ public:
 
 	// 現在の状態を取得
 	BossState GetBossState() const {
-		return bossState_;
+		return states_.GetCurrentKey();
 	}
 
 	// 卵が割れたか
@@ -88,10 +89,7 @@ private:
 	GameEngine::SphereCollider collider_;
 
 	// 状態
-	std::array<std::unique_ptr<IBossState>, static_cast<size_t>(BossState::kMaxCount)> statesTable_;
-	// 現在の状態
-	IBossState* currentState_ = nullptr;
-	BossState bossState_ = BossState::kIn;
+	StateMachine<BossState, IState<>> states_;
 
 	// 各状態で共有するデータ
 	BossStateCommonData stateCommonData_;

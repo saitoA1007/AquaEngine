@@ -1,13 +1,13 @@
 # Sphinx(Breathe)用のXMLを出力するためのDoxygen設定
 PROJECT_NAME           = "AquaEngine"
 OUTPUT_DIRECTORY       = _doxygen
-INPUT                  = ../Project/EngineSource
+INPUT                  = ../Project/Engine
 INPUT_ENCODING         = UTF-8
 RECURSIVE              = YES
 FILE_PATTERNS          = *.h *.hpp
 EXCLUDE_PATTERNS       = */Externals/*
 FULL_PATH_NAMES        = YES
-STRIP_FROM_PATH        = ../Project/EngineSource
+STRIP_FROM_PATH        = ../Project/Engine
 EXTRACT_ALL            = YES
 EXTRACT_PRIVATE        = NO
 EXTRACT_STATIC         = YES

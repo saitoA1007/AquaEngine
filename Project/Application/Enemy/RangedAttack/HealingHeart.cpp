@@ -9,7 +9,7 @@ using namespace GameEngine;
 HealingHeart::HealingHeart(GameEngine::Model* model) : modelComponent_(model) {
 
 	// 出現するまでは無効
-	isActive_ = false;
+	SetActive(false);
 
 	// パラメータ機能
 	int index = 0;
@@ -28,14 +28,10 @@ HealingHeart::HealingHeart(GameEngine::Model* model) : modelComponent_(model) {
 	// モデルは寝た状態なので縦向きに起こす
 	modelComponent_.worldTransform_.transform_.rotate.x = baseRotateX_;
 
-	// 当たり判定(プレイヤーとだけ当たる)
+	// 当たり判定
 	collider_.SetRadius(colliderRadius_);
-	collider_.SetCollisionAttribute(kCollisionAttributeEnemy);
-	collider_.SetCollisionMask(kCollisionAttributePlayer);
-	UserData userData;
-	userData.typeID = static_cast<uint32_t>(CollisionTypeID::kHeart);
-	userData.object = this;
-	collider_.SetUserData(userData);
+	// 陣営、当たる相手、種類、持ち主を設定
+	SetupCollider(collider_, kCollisionAttributeEnemy, kCollisionAttributePlayer, CollisionTypeID::kHeart, this);
 	// 氷柱が壊れるまでは当たり判定を無効
 	collider_.SetActive(false);
 }
@@ -83,7 +79,7 @@ void HealingHeart::Update() {
 }
 
 void HealingHeart::Draw() {
-	modelComponent_.DrawRaytracing(renderQueue_);
+	modelComponent_.DrawRaytracing(GetRenderQueue());
 }
 
 void HealingHeart::StartInIce(const Vector3& icePos) {
@@ -97,7 +93,7 @@ void HealingHeart::StartInIce(const Vector3& icePos) {
 
 	SetIcePosition(icePos);
 	collider_.SetActive(false);
-	isActive_ = true;
+	SetActive(true);
 }
 
 void HealingHeart::SetIcePosition(const Vector3& icePos) {
@@ -108,7 +104,7 @@ void HealingHeart::SetIcePosition(const Vector3& icePos) {
 }
 
 void HealingHeart::Release() {
-	if (!isActive_ || state_ != State::kInIce) { return; }
+	if (!IsActive() || state_ != State::kInIce) { return; }
 
 	state_ = State::kReleased;
 	moveTimer_ = 0.0f;
@@ -121,14 +117,14 @@ void HealingHeart::Release() {
 }
 
 bool HealingHeart::Collect() {
-	if (!isActive_ || state_ != State::kReleased) { return false; }
+	if (!IsActive() || state_ != State::kReleased) { return false; }
 
 	Stop();
 	return true;
 }
 
 void HealingHeart::Stop() {
-	isActive_ = false;
+	SetActive(false);
 	state_ = State::kInIce;
 	collider_.SetActive(false);
 }

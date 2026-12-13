@@ -1,7 +1,7 @@
 #pragma once
 #include <list>
 #include <algorithm>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Sprite.h"
 #include "WorldTransform.h"
 #include "DebugParameter.h"
@@ -9,7 +9,7 @@
 /// <summary>
 /// バータイプのHP表示
 /// </summary>
-class HpBarUI : public GameEngine::IGameObject {
+class HpBarUI : public GameEngine::GameObject {
 public:
 
 	struct Point {

@@ -36,12 +36,12 @@ void ShockFloor::Update() {
 
 	if (timer_ >= 1.0f) {
 
-		isDead_ = true;
+		Destroy();
 	}
 }
 
 void ShockFloor::Draw() {
 	// 描画
-	//floorModelComponent_.Draw(renderQueue_, Draw3dType::DefaultAdd);
-	modelComponent_.Draw(renderQueue_, Draw3dType::DefaultAdd);
+	//floorModelComponent_.Draw(GetRenderQueue(), Draw3dType::DefaultAdd);
+	modelComponent_.Draw(GetRenderQueue(), Draw3dType::DefaultAdd);
 }

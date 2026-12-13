@@ -72,14 +72,14 @@ void DimmerUI::Draw() {
 
 	// フレーム描画
 	if (isFrameActive_) {
-		renderQueue_->SubmitSprite(frameSprite_.get());
+		GetRenderQueue()->SubmitSprite(frameSprite_.get());
 	}
 
 	// 描画
 	if (text_) {
-		renderQueue_->SubmitText(text_.get());
+		GetRenderQueue()->SubmitText(text_.get());
 	} else {
-		renderQueue_->SubmitSprite(&sprite_);
+		GetRenderQueue()->SubmitSprite(&sprite_);
 	}
 }
 

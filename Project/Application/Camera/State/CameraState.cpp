@@ -11,11 +11,11 @@ using namespace GameEngine;
 // 追跡カメラ
 //======================================================================
 
-FollowCameraState::FollowCameraState(CameraController* controller, GameEngine::DebugParameter* param) : ICameraState(controller) {
+FollowCameraState::FollowCameraState(CameraController* controller, GameEngine::DebugParameter* param) : CameraStateBase(controller) {
 	std::string subGroup = "Follow";
 	int index = 0;
-	param->Register("PositionLerpRate", commonData_.positionLerpRate, index++, subGroup);
-	param->Register("TargetLerpRate", commonData_.targetLerpRate, index++, subGroup);
+	param->Register("PositionLerpRate", GetCommonData().positionLerpRate, index++, subGroup);
+	param->Register("TargetLerpRate", GetCommonData().targetLerpRate, index++, subGroup);
 	param->Register("OffsetY", offsetY_, index++, subGroup);
 	param->Register("Distance", kDistance_, index++, subGroup);
 	param->Register("RotateSpeed", kRotateSpeed_, index++, subGroup);
@@ -29,7 +29,7 @@ FollowCameraState::FollowCameraState(CameraController* controller, GameEngine::D
 	param->Register("RotateAccelTime", kRotateAccelTime_, index++, subGroup);
 
 	// 回り込む時にプレイヤーとの距離を保つ
-	commonData_.keepDistance = true;
+	GetCommonData().keepDistance = true;
 
 	// ロックオンをオンにした時の音
 	lockOnInSH_ = AudioManager::GetInstance().GetHandleByName("LockOnCamera_In.mp3");
@@ -43,46 +43,46 @@ void FollowCameraState::Enter() {
 	holdY_ = {};
 
 	// Y軸の角度を初期値に戻す
-	controller_->GetRotateMove().y = std::clamp(kFollowRotateY_, kMinRotateY_, kMaxRotateY_);
+	GetController()->GetRotateMove().y = std::clamp(kFollowRotateY_, kMinRotateY_, kMaxRotateY_);
 }
 
 void FollowCameraState::Update(float dt60) {
 
 	// カメラの切り替え処理
-	if (controller_->GetInputCommand()->IsCommandActive("CameraLockOn")) {
-		commonData_.requestState = CameraState::kLockOn;
+	if (GetController()->GetInputCommand()->IsCommandActive("CameraLockOn")) {
+		GetCommonData().requestState = CameraState::kLockOn;
 		// ロックオンをオンにした音
 		AudioManager::GetInstance().Play(lockOnInSH_, 1.0f, false, "SE");
 	}
 
-	Vector2& rotateMove = controller_->GetRotateMove();
+	Vector2& rotateMove = GetController()->GetRotateMove();
 
-	Vector3 idealTarget = controller_->GetPlayerWorld()->GetWorldPosition();
+	Vector3 idealTarget = GetController()->GetPlayerWorld()->GetWorldPosition();
 	idealTarget.y += offsetY_;
 
 	// 入力
 	Vector2 input = {0.0f,0.0f};
-	if (controller_->GetInputCommand()->IsCommandActive("CameraMoveLeft")) {
+	if (GetController()->GetInputCommand()->IsCommandActive("CameraMoveLeft")) {
 		input.x += 1.0f;
 	}
 
-	if (controller_->GetInputCommand()->IsCommandActive("CameraMoveRight")) {
+	if (GetController()->GetInputCommand()->IsCommandActive("CameraMoveRight")) {
 		input.x -= 1.0f;
 	}
 
-	if (controller_->GetInputCommand()->IsCommandActive("CameraMoveUp")) {
+	if (GetController()->GetInputCommand()->IsCommandActive("CameraMoveUp")) {
 		input.y += 1.0f;
 	}
 
-	if (controller_->GetInputCommand()->IsCommandActive("CameraMoveDown")) {
+	if (GetController()->GetInputCommand()->IsCommandActive("CameraMoveDown")) {
 		input.y -= 1.0f;
 	}
 
 	// オプションの設定に応じて操作方向を反転する
-	if (controller_->IsInvertX()) {
+	if (GetController()->IsInvertX()) {
 		input.x = -input.x;
 	}
-	if (controller_->IsInvertY()) {
+	if (GetController()->IsInvertY()) {
 		input.y = -input.y;
 	}
 
@@ -109,9 +109,9 @@ void FollowCameraState::Update(float dt60) {
 	idealPosition.y = idealTarget.y + distance * std::cosf(rotateMove.y);
 	idealPosition.z = idealTarget.z + distance * std::sinf(rotateMove.y) * std::cosf(rotateMove.x);
 
-	commonData_.idealTarget = idealTarget;
-	commonData_.idealPosition = idealPosition;
-	commonData_.targetFov = kFollowFov_;
+	GetCommonData().idealTarget = idealTarget;
+	GetCommonData().idealPosition = idealPosition;
+	GetCommonData().targetFov = kFollowFov_;
 }
 
 float FollowCameraState::CalcHoldRotateSpeed(float inputDir, float baseSpeed, HoldInput& hold) {
@@ -134,12 +134,12 @@ float FollowCameraState::CalcHoldRotateSpeed(float inputDir, float baseSpeed, Ho
 // ロックオンカメラ
 //======================================================================
 
-LockOnCameraState::LockOnCameraState(CameraController* controller, GameEngine::DebugParameter* param) : ICameraState(controller) {
+LockOnCameraState::LockOnCameraState(CameraController* controller, GameEngine::DebugParameter* param) : CameraStateBase(controller) {
 	std::string subGroup = "LockOn";
 	int index = 0;
-	param->Register("PositionLerpRate", commonData_.positionLerpRate, index++, subGroup);
-	param->Register("TargetLerpRate", commonData_.targetLerpRate, index++, subGroup);
-	param->Register("FovLerpRate", commonData_.fovLerpRate, index++, subGroup);
+	param->Register("PositionLerpRate", GetCommonData().positionLerpRate, index++, subGroup);
+	param->Register("TargetLerpRate", GetCommonData().targetLerpRate, index++, subGroup);
+	param->Register("FovLerpRate", GetCommonData().fovLerpRate, index++, subGroup);
 	param->Register("LockOnRotateRate", lockOnRotateRate_, index++, subGroup);
 	param->Register("MinLockOnDistance", kMinLockOnDistance_, index++, subGroup);
 	param->Register("LockOnPlayerOffsetY", lockOnPlayerOffsetY_, index++, subGroup);
@@ -160,16 +160,16 @@ LockOnCameraState::LockOnCameraState(CameraController* controller, GameEngine::D
 void LockOnCameraState::Update(float dt60) {
 
 	// カメラの切り替え処理
-	if (controller_->GetInputCommand()->IsCommandActive("CameraLockOn")) {
-		commonData_.requestState = CameraState::kFollow;
+	if (GetController()->GetInputCommand()->IsCommandActive("CameraLockOn")) {
+		GetCommonData().requestState = CameraState::kFollow;
 		// ロックオンをオフにした音
 		AudioManager::GetInstance().Play(lockOnOutSH_, 1.0f, false, "SE");
 	}
 
-	Vector2& rotateMove = controller_->GetRotateMove();
+	Vector2& rotateMove = GetController()->GetRotateMove();
 
-	Vector3 playerPos = controller_->GetPlayerWorld()->transform_.translate;
-	Vector3 enemyPos = controller_->GetTargetWorld()->transform_.translate;
+	Vector3 playerPos = GetController()->GetPlayerWorld()->transform_.translate;
+	Vector3 enemyPos = GetController()->GetTargetWorld()->transform_.translate;
 
 	Vector3 idealTarget = (playerPos + enemyPos) * 0.5f;
 	idealTarget.y += lockOnPlayerOffsetY_;
@@ -205,9 +205,9 @@ void LockOnCameraState::Update(float dt60) {
 	// プレイヤーが画面外に出ないように、カメラを視線方向の後ろへ下げる
 	idealPosition = KeepPlayerInView(idealPosition, idealTarget, playerPos, targetFov);
 
-	commonData_.idealTarget = idealTarget;
-	commonData_.idealPosition = idealPosition;
-	commonData_.targetFov = targetFov;
+	GetCommonData().idealTarget = idealTarget;
+	GetCommonData().idealPosition = idealPosition;
+	GetCommonData().targetFov = targetFov;
 }
 
 Vector3 LockOnCameraState::KeepPlayerInView(const Vector3& eye, const Vector3& target, const Vector3& playerPos, float fovY) const {
@@ -242,11 +242,11 @@ Vector3 LockOnCameraState::KeepPlayerInView(const Vector3& eye, const Vector3& t
 // 入りのムービーカメラ
 //=================================================================================
 
-EnterMovieCameraState::EnterMovieCameraState(CameraController* controller, GameEngine::DebugParameter* param) : ICameraState(controller) {
+EnterMovieCameraState::EnterMovieCameraState(CameraController* controller, GameEngine::DebugParameter* param) : CameraStateBase(controller) {
 	std::string subGroup = "EnterMovie";
 	int index = 0;
-	param->Register("PositionLerpRate", commonData_.positionLerpRate, index++, subGroup);
-	param->Register("TargetLerpRate", commonData_.targetLerpRate, index++, subGroup);
+	param->Register("PositionLerpRate", GetCommonData().positionLerpRate, index++, subGroup);
+	param->Register("TargetLerpRate", GetCommonData().targetLerpRate, index++, subGroup);
 	param->Register("MovePosition", kMovePos_, index++, subGroup);
 	param->Register("MoveOffsetY", kMoveOfferY_, index++, subGroup);
 	param->Register("WaitPosition", kWaitPos_, index++, subGroup);
@@ -263,8 +263,8 @@ void EnterMovieCameraState::Enter() {
 
 void EnterMovieCameraState::Update(float dt60) {
 
-	Vector3 enemyPos = controller_->GetTargetWorld()->transform_.translate;
-	commonData_.idealTarget = enemyPos;
+	Vector3 enemyPos = GetController()->GetTargetWorld()->transform_.translate;
+	GetCommonData().idealTarget = enemyPos;
 
 	switch (phase_)
 	{
@@ -272,9 +272,9 @@ void EnterMovieCameraState::Update(float dt60) {
 		
 		timer_ += FpsCounter::GetGameDeltaTime() / kMoveMaxTime_;
 
-		commonData_.idealTarget.y += kMoveOfferY_;
-		commonData_.idealPosition = kMovePos_;
-		commonData_.targetFov = kMoveFov_;
+		GetCommonData().idealTarget.y += kMoveOfferY_;
+		GetCommonData().idealPosition = kMovePos_;
+		GetCommonData().targetFov = kMoveFov_;
 
 		if (timer_ >= 1.0f) {
 			timer_ = 0.0f;
@@ -286,8 +286,8 @@ void EnterMovieCameraState::Update(float dt60) {
 	case EnterMovieCameraState::Phase::kWait:
 		timer_ += FpsCounter::GetGameDeltaTime() / kWaitMaxTime_;
 
-		commonData_.idealPosition = kWaitPos_;
-		commonData_.targetFov = kWaitFov_;
+		GetCommonData().idealPosition = kWaitPos_;
+		GetCommonData().targetFov = kWaitFov_;
 
 		if (timer_ >= 1.0f) {
 
@@ -300,17 +300,17 @@ void EnterMovieCameraState::Update(float dt60) {
 // クリアのムービーカメラ
 //=================================================================================
 
-ClearMovieCameraState::ClearMovieCameraState(CameraController* controller, GameEngine::DebugParameter* param) : ICameraState(controller) {
+ClearMovieCameraState::ClearMovieCameraState(CameraController* controller, GameEngine::DebugParameter* param) : CameraStateBase(controller) {
 	std::string subGroup = "ClearMovie";
 	int index = 0;
-	param->Register("PositionLerpRate", commonData_.positionLerpRate, index++, subGroup);
-	param->Register("TargetLerpRate", commonData_.targetLerpRate, index++, subGroup);
+	param->Register("PositionLerpRate", GetCommonData().positionLerpRate, index++, subGroup);
+	param->Register("TargetLerpRate", GetCommonData().targetLerpRate, index++, subGroup);
 	param->Register("Position", kPosition_, index++, subGroup);
 	param->Register("TargetOffsetY", kTargetOffsetY_, index++, subGroup);
 	param->Register("Fov", kFov_, index++, subGroup);
 
 	// 画面が白で覆われている間に切り替えるので、補間せずに移動する
-	commonData_.snapOnEnter = true;
+	GetCommonData().snapOnEnter = true;
 }
 
 void ClearMovieCameraState::Enter() {
@@ -319,25 +319,25 @@ void ClearMovieCameraState::Enter() {
 
 void ClearMovieCameraState::Update(float dt60) {
 	// 固定位置から撃破されたボスを映す
-	Vector3 enemyPos = controller_->GetTargetWorld()->transform_.translate;
-	commonData_.idealTarget = enemyPos;
-	commonData_.idealTarget.y += kTargetOffsetY_;
-	commonData_.idealPosition = kPosition_;
-	commonData_.targetFov = kFov_;
+	Vector3 enemyPos = GetController()->GetTargetWorld()->transform_.translate;
+	GetCommonData().idealTarget = enemyPos;
+	GetCommonData().idealTarget.y += kTargetOffsetY_;
+	GetCommonData().idealPosition = kPosition_;
+	GetCommonData().targetFov = kFov_;
 }
 
 //================================================================================
 // タイトルのカメラ
 //================================================================================
 
-TitleCameraState::TitleCameraState(CameraController* controller, GameEngine::DebugParameter* param) : ICameraState(controller) {
+TitleCameraState::TitleCameraState(CameraController* controller, GameEngine::DebugParameter* param) : CameraStateBase(controller) {
 	std::string subGroup = "Title";
 	int index = 0;
-	param->Register("PositionLerpRate", commonData_.positionLerpRate, index++, subGroup);
-	param->Register("TargetLerpRate", commonData_.targetLerpRate, index++, subGroup);
-	param->Register("IdealTarget", commonData_.idealTarget, index++, subGroup);
-	param->Register("IdealPosition", commonData_.idealPosition, index++, subGroup);
-	param->Register("Fov", commonData_.targetFov, index++, subGroup);
+	param->Register("PositionLerpRate", GetCommonData().positionLerpRate, index++, subGroup);
+	param->Register("TargetLerpRate", GetCommonData().targetLerpRate, index++, subGroup);
+	param->Register("IdealTarget", GetCommonData().idealTarget, index++, subGroup);
+	param->Register("IdealPosition", GetCommonData().idealPosition, index++, subGroup);
+	param->Register("Fov", GetCommonData().targetFov, index++, subGroup);
 }
 
 void TitleCameraState::Enter() {

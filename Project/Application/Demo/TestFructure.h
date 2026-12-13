@@ -1,10 +1,10 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Collider.h"
 #include "DebugParameter.h"
 #include "DestructibleObject.h"
 
-class TestFructure : public GameEngine::IGameObject {
+class TestFructure : public GameEngine::GameObject {
 public:
 	TestFructure(GameEngine::Model* model);
 	~TestFructure() = default;

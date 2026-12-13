@@ -50,13 +50,8 @@ Floor::Floor(GameEngine::Model* model, GameEngine::Model* fractureModel, uint32_
 	collider_.SetWorldPosition(iceModelComponent_.worldTransform_.transform_.translate);
 	collider_.SetSize(colliderSize_);
 	collider_.SetAnchorPoint(colliderAnchor_);
-	collider_.SetCollisionAttribute(kCollisionAttributeTerrain);
-	collider_.SetCollisionMask(~kCollisionAttributeTerrain);
-	// データを登録
-	UserData userData;
-	userData.typeID = static_cast<uint32_t>(CollisionTypeID::kGround);
-	userData.object = this;
-	collider_.SetUserData(userData);
+	// 陣営、当たる相手、種類、持ち主を設定
+	SetupCollider(collider_, kCollisionAttributeTerrain, ~kCollisionAttributeTerrain, CollisionTypeID::kGround, this);
 	// コールバック関数に登録する
 	collider_.SetOnCollisionStayCallback([this](const CollisionResult& result) {
 		this->OnCollisionEnter(result);
@@ -132,10 +127,10 @@ void Floor::Draw() {
 	//destructObject_.Draw();
 
 	// 外側の氷を描画
-	iceModelComponent_.DrawRaytracing(renderQueue_);
+	iceModelComponent_.DrawRaytracing(GetRenderQueue());
 
 	// 地面を描画
-	terrainModelComponent_.DrawRaytracing(renderQueue_);
+	terrainModelComponent_.DrawRaytracing(GetRenderQueue());
 }
 
 void Floor::Break(const Vector3& worldPos) {

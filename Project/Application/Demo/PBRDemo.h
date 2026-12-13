@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include <memory>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "ModelComponent.h"
 #include "Vector3.h"
 #include "Vector4.h"
@@ -17,7 +17,7 @@ namespace GameEngine {
 	///   X軸 : roughness  (右にいく程粗い)
 	///   Y軸 : metallic   (上にいく程金属)
 	/// </summary>
-	class PBRDemo : public GameEngine::IGameObject {
+	class PBRDemo : public GameEngine::GameObject {
 	public:
 		PBRDemo(Model* sphereModel, uint32_t metallicSteps = 5, uint32_t roughnessSteps = 5);
 		~PBRDemo() = default;

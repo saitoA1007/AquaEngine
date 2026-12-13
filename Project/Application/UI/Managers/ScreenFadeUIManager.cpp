@@ -67,7 +67,7 @@ void ScreenFadeUIManager::Update() {
 void ScreenFadeUIManager::Draw() {
 	if (phase_ == Phase::kNone) { return; }
 
-	renderQueue_->SubmitSprite(&sprite_);
+	GetRenderQueue()->SubmitSprite(&sprite_);
 }
 
 void ScreenFadeUIManager::StartFadeIn() {

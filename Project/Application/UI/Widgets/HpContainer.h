@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Sprite.h"
 #include "WorldTransform.h"
 #include "DebugParameter.h"
@@ -8,7 +8,7 @@
 /// <summary>
 /// 個数タイプのHP表示
 /// </summary>
-class HpContainer : public GameEngine::IGameObject {
+class HpContainer : public GameEngine::GameObject {
 public:
 	HpContainer(std::string name, uint32_t texture);
 	~HpContainer() = default;

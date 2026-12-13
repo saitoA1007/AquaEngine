@@ -1,8 +1,8 @@
 #pragma once
-#include "IBossBattleAction.h"
+#include "BossBattleActionBase.h"
 
 // 突進攻撃
-class BossRushAttackAction : public IBossBattleAction {
+class BossRushAttackAction : public BossBattleActionBase {
 public:
     // 移動状態
     enum class State {
@@ -16,9 +16,9 @@ public:
     BossRushAttackAction(BossBattleStateCommonData& commonData);
     ~BossRushAttackAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
@@ -67,14 +67,14 @@ private:
 };
 
 // 待機
-class BossWaitAction : public IBossBattleAction {
+class BossWaitAction : public BossBattleActionBase {
 public:
     BossWaitAction(BossBattleStateCommonData& commonData);
     ~BossWaitAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
@@ -86,7 +86,7 @@ private:
 };
 
 // 横断する動き
-class BossCrossMoveAction : public IBossBattleAction {
+class BossCrossMoveAction : public BossBattleActionBase {
 public:
 
     // 横断の状態
@@ -102,9 +102,9 @@ public:
     BossCrossMoveAction(BossBattleStateCommonData& commonData);
     ~BossCrossMoveAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
@@ -139,14 +139,14 @@ private:
 };
 
 // ステージに沿って移動
-class RotateMoveAction : public IBossBattleAction {
+class RotateMoveAction : public BossBattleActionBase {
 public:
     RotateMoveAction(BossBattleStateCommonData& commonData);
     ~RotateMoveAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
@@ -180,14 +180,14 @@ private:
 };
 
 // 氷柱攻撃
-class IceFallAttackAction : public IBossBattleAction {
+class IceFallAttackAction : public BossBattleActionBase {
 public:
     IceFallAttackAction(BossBattleStateCommonData& commonData);
     ~IceFallAttackAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
@@ -218,7 +218,7 @@ private:
 };
 
 // 風攻撃
-class WindAttackAction : public IBossBattleAction {
+class WindAttackAction : public BossBattleActionBase {
 public:
 
     enum class State {
@@ -231,9 +231,9 @@ public:
     WindAttackAction(BossBattleStateCommonData& commonData);
     ~WindAttackAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
@@ -261,7 +261,7 @@ private:
 };
 
 // リセットアクション
-class ResetAction : public IBossBattleAction {
+class ResetAction : public BossBattleActionBase {
 public:
 
     enum class State {
@@ -276,9 +276,9 @@ public:
     ResetAction(BossBattleStateCommonData& commonData);
     ~ResetAction() = default;
 
-    void Initialize() override;
+    void Enter() override;
     void Update() override;
-    void Finalize() override;
+    void Exit() override;
 
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 

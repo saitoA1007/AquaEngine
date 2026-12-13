@@ -1,10 +1,10 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "Sprite.h"
 #include "Text.h"
 #include "DebugParameter.h"
 
-class DimmerUI : public GameEngine::IGameObject {
+class DimmerUI : public GameEngine::GameObject {
 public:
 	DimmerUI(std::string name, GameEngine::DebugParameter* debugParame, bool isFrameActive = false);
 	~DimmerUI() = default;

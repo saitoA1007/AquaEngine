@@ -1,5 +1,5 @@
 #pragma once
-#include "IScene.h"
+#include "SceneBase.h"
 
 // エンジン機能をインクルード
 #include "Camera.h"
@@ -7,9 +7,9 @@
 #include "Application/Scene/Transition/Fade.h"
 #include "Application/Camera/CameraController.h"
 
-class GameScene : public GameEngine::IScene {
+class GameScene : public GameEngine::SceneBase {
 public:
-	GameScene();
+	explicit GameScene(const GameEngine::SceneContext& context);
 	~GameScene();
 
 	/// <summary>

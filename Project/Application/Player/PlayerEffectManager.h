@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameObject.h"
+#include "GameObject.h"
 #include "GameObjectManager.h"
 #include "ParticleBehavior.h"
 #include "ModelManager.h"
@@ -7,7 +7,7 @@
 #include "Effect/PlayerHitAttackEffect.h"
 #include "EffectsManager.h"
 
-class PlayerEffectManager : public GameEngine::IGameObject {
+class PlayerEffectManager : public GameEngine::GameObject {
 public:
 	PlayerEffectManager(GameEngine::GameObjectManager* objectManager, GameEngine::ModelManager* modelManager, GameEngine::TextureManager* textureManager,
 		GameEngine::EffectsManager* effectsManager);

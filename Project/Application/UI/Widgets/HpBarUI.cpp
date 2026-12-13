@@ -53,9 +53,9 @@ void HpBarUI::Update() {
 
 void HpBarUI::Draw() {
 	// 描画
-	renderQueue_->SubmitSprite(&frameSprite_);
-	renderQueue_->SubmitSprite(&effectSprite_);
-	renderQueue_->SubmitSprite(&barSprite_);
+	GetRenderQueue()->SubmitSprite(&frameSprite_);
+	GetRenderQueue()->SubmitSprite(&effectSprite_);
+	GetRenderQueue()->SubmitSprite(&barSprite_);
 }
 
 void HpBarUI::EffectUpdate() {

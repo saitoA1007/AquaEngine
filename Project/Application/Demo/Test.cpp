@@ -25,5 +25,5 @@ void Test::Update() {
 }
 
 void Test::Draw() {
-	modelComponent_.DrawRaytracing(renderQueue_);
+	modelComponent_.DrawRaytracing(GetRenderQueue());
 }

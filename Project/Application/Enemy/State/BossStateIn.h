@@ -1,7 +1,7 @@
 #pragma once
-#include "Application/Enemy/IBossState.h"
+#include "Application/Enemy/BossStateCommon.h"
 
-class BossStateIn : public IBossState {
+class BossStateIn : public IState<> {
 
 public:
 	BossStateIn(BossStateCommonData& commonData);
