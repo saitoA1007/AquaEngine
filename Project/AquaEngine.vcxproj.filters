@@ -395,6 +395,9 @@
     <ClCompile Include="Application\Utils\Timer.cpp">
       <Filter>Application\Utils</Filter>
     </ClCompile>
+    <ClCompile Include="Application\Utils\MenuInput.cpp">
+      <Filter>Application\Utils</Filter>
+    </ClCompile>
     <ClCompile Include="Engine\2D\Font.cpp">
       <Filter>Engine\2D</Filter>
     </ClCompile>
@@ -1107,6 +1110,9 @@
       <Filter>Application\Utils</Filter>
     </ClInclude>
     <ClInclude Include="Application\Utils\Timer.h">
+      <Filter>Application\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Application\Utils\MenuInput.h">
       <Filter>Application\Utils</Filter>
     </ClInclude>
     <ClInclude Include="Engine\2D\Font.h">

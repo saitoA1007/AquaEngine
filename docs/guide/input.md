@@ -4,10 +4,10 @@
 
 | 方法 | 向いている場面 |
 |---|---|
-| `inputCommand_`（コマンド） | ゲームの操作。キーボードとパッドを1つの名前にまとめられるので、こちらがおすすめです。 |
-| `input_`（直接） | 特定のキーやマウスの位置を直接調べたいとき |
+| `GetInputCommand()`（コマンド） | ゲームの操作。キーボードとパッドを1つの名前にまとめられるので、こちらがおすすめです。 |
+| `GetInput()`（直接） | 特定のキーやマウスの位置を直接調べたいとき |
 
-どちらもシーン（`IScene`）のメンバーとして使えます。
+どちらもシーン（`SceneBase`）の中で呼び出せます。
 ゲームオブジェクトで使いたいときは、シーンからコンストラクタで渡してください。
 
 ## コマンドを使う
@@ -20,20 +20,20 @@
 using namespace GameEngine;
 
 // スペースキー、またはパッドの X ボタンを押した瞬間
-inputCommand_->RegisterCommand("Decision", {
+GetInputCommand()->RegisterCommand("Decision", {
 	KeyBinding{ DIK_SPACE, PressType::kTrigger },
 	PadButtonBinding{ XINPUT_GAMEPAD_X, PressType::kTrigger },
 });
 
 // A キーを押している間、左スティックを左に倒している間、十字キーの左を押している間
-inputCommand_->RegisterCommand("MoveLeft", {
+GetInputCommand()->RegisterCommand("MoveLeft", {
 	KeyBinding{ DIK_A },
 	PadStickBinding{ PadSide::kLeft, { -1.0f, 0.0f } },
 	PadButtonBinding{ XINPUT_GAMEPAD_DPAD_LEFT },
 });
 
 // 右クリックを離した瞬間、または R2 を押した瞬間
-inputCommand_->RegisterCommand("Shot", {
+GetInputCommand()->RegisterCommand("Shot", {
 	MouseBinding{ 1, PressType::kRelease },
 	PadTriggerBinding{ PadSide::kRight, PressType::kTrigger },
 });
@@ -42,7 +42,7 @@ inputCommand_->RegisterCommand("Shot", {
 ### 調べる
 
 ```cpp
-if (inputCommand_->IsCommandActive("MoveLeft")) {
+if (GetInputCommand()->IsCommandActive("MoveLeft")) {
 	position_.x -= speed_;
 }
 ```
@@ -67,22 +67,22 @@ if (inputCommand_->IsCommandActive("MoveLeft")) {
 
 左右（`PadSide`）は `kLeft` / `kRight` で指定します。
 
-パッドを振動させるときは `inputCommand_->PlayPadVibration(左, 右)` を使います（0〜1）。
+パッドを振動させるときは `GetInputCommand()->PlayPadVibration(左, 右)` を使います（0〜1）。
 
 ## 直接調べる
 
 ```cpp
 // キーボード
-if (input_->TriggerKey(DIK_ESCAPE)) { /* 押した瞬間 */ }
-if (input_->PushKey(DIK_W)) { /* 押している間 */ }
+if (GetInput()->TriggerKey(DIK_ESCAPE)) { /* 押した瞬間 */ }
+if (GetInput()->PushKey(DIK_W)) { /* 押している間 */ }
 
 // マウス
-if (input_->TriggerMouse(0)) { /* 左クリック */ }
-Vector2 mousePos = input_->GetMousePosition();
-int32_t wheel = input_->GetWheel();
+if (GetInput()->TriggerMouse(0)) { /* 左クリック */ }
+Vector2 mousePos = GetInput()->GetMousePosition();
+int32_t wheel = GetInput()->GetWheel();
 
 // パッド
-if (input_->IsPadConnected()) {
-	Vector2 stick = input_->GetLeftStick();
+if (GetInput()->IsPadConnected()) {
+	Vector2 stick = GetInput()->GetLeftStick();
 }
 ```

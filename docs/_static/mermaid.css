@@ -1,0 +1,9 @@
+/* Mermaid の図。枠に収まらないときは横にスクロールする */
+pre.mermaid {
+  background: none;
+  border: 1px solid var(--color-background-border);
+  border-radius: 0.3rem;
+  overflow-x: auto;
+  padding: 1rem;
+  text-align: center;
+}

@@ -316,6 +316,9 @@ void PausePhase::Enter() {
 		pauseUIManager_->SetType(PauseUIManager::SelectType::kBack);
 	}
 
+	// 入力状態をリセット
+	menuInput_.Reset();
+
 	pauseUIManager_->SetActive(true);
 	pauseUIManager_->Initialize();
 	// 入りのアニメーション
@@ -327,9 +330,12 @@ void PausePhase::Update() {
 	// 時間を停止する
 	GetCommonData().timeController_->StartStopTime(3600.0f);
 
+	// 上下の入力を更新
+	menuInput_.Update(GetCommonData().inputCommand);
+
 	if (!pauseUIManager_->IsAnimation()) {
 		// 操作
-		if (GetCommonData().inputCommand->IsCommandActive("SelectUp")) {
+		if (menuInput_.IsInput(MenuInput::Dir::kUp)) {
 
 			if (selectNum_ >= 1) {
 				selectNum_--;
@@ -337,7 +343,7 @@ void PausePhase::Update() {
 			pauseUIManager_->SetType(static_cast<PauseUIManager::SelectType>(selectNum_));
 		}
 
-		if (GetCommonData().inputCommand->IsCommandActive("SelectDown")) {
+		if (menuInput_.IsInput(MenuInput::Dir::kDown)) {
 
 			if (selectNum_ < static_cast<int32_t>(PauseUIManager::SelectType::kMaxCount) - 1) {
 				selectNum_++;
@@ -368,6 +374,8 @@ void PausePhase::Update() {
 
 		// 戻る
 		if (GetCommonData().inputCommand->IsCommandActive("PauseAction")) {
+			selectNum_ = static_cast<int32_t>(PauseUIManager::SelectType::kBack);
+			pauseUIManager_->SetType(PauseUIManager::SelectType::kBack);
 			// 戻る場合はアニメーション
 			pauseUIManager_->Play(PauseUIManager::Phase::kOut);
 		}
@@ -411,16 +419,22 @@ void GameOverPhase::Enter() {
 	// 初期化
 	gameOverUIManager_->Initialize();
 	gameOverUIManager_->StartEnterAnimation();
+
+	// 入力状態をリセット
+	menuInput_.Reset();
 }
 
 void GameOverPhase::Update() {
 
+	// 上下の入力を更新
+	menuInput_.Update(GetCommonData().inputCommand);
+
 	// 操作
-	if (GetCommonData().inputCommand->IsCommandActive("SelectUp")) {
+	if (menuInput_.IsInput(MenuInput::Dir::kUp)) {
 		gameOverUIManager_->SetType(GameOverUIManager::SelectType::kRetry);
 	}
 
-	if (GetCommonData().inputCommand->IsCommandActive("SelectDown")) {
+	if (menuInput_.IsInput(MenuInput::Dir::kDown)) {
 		gameOverUIManager_->SetType(GameOverUIManager::SelectType::kBackTitle);
 	}
 
@@ -588,10 +602,7 @@ void OptionPhase::Enter() {
 	returnPhase_ = GetCommonData().GetPrePhase();
 
 	selectNum_ = 0;
-	upInput_ = {};
-	downInput_ = {};
-	leftInput_ = {};
-	rightInput_ = {};
+	menuInput_.Reset();
 
 	// UIを有効化
 	optionUIManager_->SetActive(true);
@@ -608,20 +619,23 @@ void OptionPhase::Update() {
 
 	constexpr int32_t kItemCount = static_cast<int32_t>(static_cast<uint32_t>(OptionUIManager::Item::kMaxCount));
 
+	// 上下左右の入力を更新
+	menuInput_.Update(GetCommonData().inputCommand);
+
 	// 項目の選択
-	if (IsRepeatInput("OptionUp", upInput_)) {
+	if (menuInput_.IsInput(MenuInput::Dir::kUp)) {
 		selectNum_ = (selectNum_ + kItemCount - 1) % kItemCount;
 	}
-	if (IsRepeatInput("OptionDown", downInput_)) {
+	if (menuInput_.IsInput(MenuInput::Dir::kDown)) {
 		selectNum_ = (selectNum_ + 1) % kItemCount;
 	}
 	optionUIManager_->SetSelectItem(static_cast<OptionUIManager::Item>(selectNum_));
 
 	// 値の変更
-	if (IsRepeatInput("OptionLeft", leftInput_)) {
+	if (menuInput_.IsInput(MenuInput::Dir::kLeft)) {
 		ChangeValue(-1);
 	}
-	if (IsRepeatInput("OptionRight", rightInput_)) {
+	if (menuInput_.IsInput(MenuInput::Dir::kRight)) {
 		ChangeValue(1);
 	}
 
@@ -656,28 +670,6 @@ void OptionPhase::Exit() {
 	if (ScenePhase::kPause != returnPhase_) {
 		GetCommonData().timeController_->Reset();
 	}
-}
-
-bool OptionPhase::IsRepeatInput(const std::string& commandName, RepeatInput& state) {
-	bool isPush = GetCommonData().inputCommand->IsCommandActive(commandName);
-
-	bool result = false;
-	if (isPush) {
-		if (!state.isPrePush) {
-			// 押した瞬間
-			result = true;
-			state.timer = kRepeatDelay_;
-		} else {
-			// 押し続けている間は一定間隔で受け付ける
-			state.timer -= GameEngine::FpsCounter::GetDeltaTime();
-			if (state.timer <= 0.0f) {
-				result = true;
-				state.timer += kRepeatInterval_;
-			}
-		}
-	}
-	state.isPrePush = isPush;
-	return result;
 }
 
 void OptionPhase::ChangeValue(int32_t dir) {

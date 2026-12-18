@@ -30,4 +30,5 @@ DirectX 12 ベースの自作ゲームエンジン AquaEngine のドキュメン
    :maxdepth: 1
    :caption: 開発者向け
 
+   guide/architecture
    guide/writing_docs

@@ -17,9 +17,9 @@
 
 ```cpp
 // Player.h
-#include "Collider.h"
+#include "Collision/Collider.h"
 
-class Player : public GameEngine::IGameObject {
+class Player : public GameEngine::GameObject {
 	// ...
 private:
 	GameEngine::SphereCollider collider_;
@@ -60,12 +60,25 @@ void Player::Update() {
 
 ## ぶつかったときの処理
 
-コールバックは2種類あります。
+コールバックは3種類あります。使うものだけ登録してください。
 
 | 登録する関数 | 呼ばれるタイミング |
 |---|---|
 | `SetOnCollisionEnterCallback` | ぶつかった瞬間に1回 |
-| `SetOnCollisionCallback` | ぶつかっている間、毎フレーム |
+| `SetOnCollisionStayCallback` | ぶつかっている間、毎フレーム（ぶつかった最初のフレームも含みます） |
+| `SetOnCollisionExitCallback` | 離れた瞬間に1回 |
+
+```cpp
+// 地面に乗っている間は押し返す
+collider_.SetOnCollisionStayCallback([this](const GameEngine::CollisionResult& result) {
+	position_ += result.contactNormal * result.penetrationDepth;
+});
+
+// 地面から離れたら空中にいる扱いにする
+collider_.SetOnCollisionExitCallback([this](const GameEngine::CollisionResult& result) {
+	isGrounded_ = false;
+});
+```
 
 コールバックに渡される `CollisionResult` には、次の情報が入っています。
 
@@ -75,6 +88,8 @@ void Player::Update() {
 | `contactPosition` | ぶつかった位置 |
 | `contactNormal` | 相手から自分へ押し返す向き |
 | `penetrationDepth` | めり込んだ深さ |
+
+離れたときのコールバックでは、`userData` 以外（接触位置など）は入っていません。
 
 相手が何かは `userData.typeID` で調べ、相手のオブジェクトは `userData.As<型>()` で取り出せます（型が違うと `nullptr` になります）。
 
