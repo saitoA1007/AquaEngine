@@ -7,9 +7,9 @@
 
 ```cpp
 // Test.h
-#include "DebugParameter.h"
+#include "Parameter/DebugParameter.h"
 
-class Test : public GameEngine::IGameObject {
+class Test : public GameEngine::GameObject {
 	// ...
 private:
 	// エディタに表示されるグループ名を指定する

@@ -4,7 +4,7 @@
 音は `AudioManager::GetInstance()` からどこでも鳴らせます。
 
 ```cpp
-#include "AudioManager.h"
+#include "Audio/AudioManager.h"
 using namespace GameEngine;
 
 // ファイル名（拡張子付き）からハンドルを取り出す

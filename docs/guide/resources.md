@@ -7,11 +7,11 @@
 
 | 種類 | 置く場所 | 対応形式 | 取り出し方 |
 |---|---|---|---|
-| モデル | `Resources/Models/`（サブフォルダ可） | `.obj` `.gltf` | `modelManager_->GetNameByModel("player.gltf")` |
-| 画像 | `Resources/Textures/`（サブフォルダ可） | `.png` `.dds` など | `textureManager_->GetHandleByName("grass.png")` |
+| モデル | `Resources/Models/`（サブフォルダ可） | `.obj` `.gltf` | `GetModelManager()->GetNameByModel("player.gltf")` |
+| 画像 | `Resources/Textures/`（サブフォルダ可） | `.png` `.dds` など | `GetTextureManager()->GetHandleByName("grass.png")` |
 | 音 | `Resources/Sounds/` | `.wav` `.mp3` | `AudioManager::GetInstance().GetHandleByName("se.mp3")` |
-| フォント | `Resources/Text/Generated/` | MSDF フォント（`.json` + `.png`） | `fontManager_->GetFont("フォント名")`（下記参照） |
-| アニメーション | `AnimationsRegister.json` に登録 | `.gltf` | `animationManager_->GetNameByAnimations("登録名")`（下記参照） |
+| フォント | `Resources/Text/Generated/` | MSDF フォント（`.json` + `.png`） | `GetFontManager()->GetFont("フォント名")`（下記参照） |
+| アニメーション | `AnimationsRegister.json` に登録 | `.gltf` | `GetAnimationManager()->GetNameByAnimations("登録名")`（下記参照） |
 
 ```{important}
 モデル・画像・音は**ファイル名（拡張子付き）**で管理されます。フォルダが違っても、同じファイル名の素材は2つ目が読み込まれません。
@@ -21,12 +21,12 @@
 ## モデル
 
 ```cpp
-GameEngine::Model* model = modelManager_->GetNameByModel("terrain.obj");
+GameEngine::Model* model = GetModelManager()->GetNameByModel("terrain.obj");
 
 // モデル全体の初期設定を変える
 model->SetDefaultIsEnableLight(true);              // ライティングを有効にする
 model->SetDefaultColor({ 1.0f, 1.0f, 1.0f, 1.0f }); // 色
-model->SetDefaultTextureHandle(textureManager_->GetHandleByName("grass.png")); // テクスチャを差し替える
+model->SetDefaultTextureHandle(GetTextureManager()->GetHandleByName("grass.png")); // テクスチャを差し替える
 ```
 
 `Model` は同じファイル名なら1つを共有しています。`SetDefault〜` で変えた設定は、そのモデルを使うすべての場所に反映されます。
@@ -37,8 +37,8 @@ model->SetDefaultTextureHandle(textureManager_->GetHandleByName("grass.png")); /
 画像は `uint32_t` のハンドル（番号）で扱います。スプライトやモデルのテクスチャに渡して使います。
 
 ```cpp
-uint32_t skyboxGH = textureManager_->GetHandleByName("grasslands_sunset_1k.dds");
-renderQueue_->SetSkyboxTexture(skyboxGH);
+uint32_t skyboxGH = GetTextureManager()->GetHandleByName("grasslands_sunset_1k.dds");
+GetRenderQueue()->SetSkyboxTexture(skyboxGH);
 ```
 
 ## アニメーション
@@ -67,7 +67,7 @@ renderQueue_->SetSkyboxTexture(skyboxGH);
 
 ```cpp
 // 1つの gltf に入っているアニメーションがすべて取れる（名前 -> データ）
-walkAnimationData_ = animationManager_->GetNameByAnimations("Walk");
+walkAnimationData_ = GetAnimationManager()->GetNameByAnimations("Walk");
 
 walkAnimator_ = std::make_unique<Animator>();
 walkAnimator_->Initialize(model_, &walkAnimationData_["Armature|mixamo.com|Layer0"]);
@@ -87,5 +87,5 @@ walkAnimator_->ComputeUpdate();
 取り出すときの名前は、拡張子を除いたファイル名です。
 
 ```cpp
-const GameEngine::Font* font = fontManager_->GetFont("源直ゴシック EMG 2 - Medium");
+const GameEngine::Font* font = GetFontManager()->GetFont("源直ゴシック EMG 2 - Medium");
 ```

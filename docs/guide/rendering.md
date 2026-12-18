@@ -1,9 +1,9 @@
 # 描画する
 
-AquaEngine では、`Draw()` の中で直接描画するのではなく、**`renderQueue_` に「これを描いて」と登録**します。
+AquaEngine では、`Draw()` の中で直接描画するのではなく、**`GetRenderQueue()` で取り出した `RenderQueue` に「これを描いて」と登録**します。
 登録されたものは、そのフレームの最後にエンジンがまとめて描画します。
 
-`renderQueue_` は、シーン（`IScene`）とゲームオブジェクト（`IGameObject`）のどちらからでも使えます。
+`GetRenderQueue()` は、シーン（`SceneBase`）とゲームオブジェクト（`GameObject`）のどちらからでも呼び出せます。
 
 ## カメラ
 
@@ -19,7 +19,7 @@ mainCamera_->transform_.translate.z += 0.1f;
 mainCamera_->Update();
 
 // 描画（Draw）
-renderQueue_->SetCamera(mainCamera_.get());
+GetRenderQueue()->SetCamera(mainCamera_.get());
 ```
 
 ## 3D モデル
@@ -55,17 +55,17 @@ modelComponent_.materialData_->color = { 1.0f, 0.0f, 0.0f, 1.0f }; // このオ�
 modelComponent_.Update();
 
 // Draw
-modelComponent_.DrawRaytracing(renderQueue_); // レイトレーシングで描画
-modelComponent_.Draw(renderQueue_);           // ラスタライズで描画
+modelComponent_.DrawRaytracing(GetRenderQueue()); // レイトレーシングで描画
+modelComponent_.Draw(GetRenderQueue());           // ラスタライズで描画
 ```
 
-### renderQueue_ に直接登録する
+### RenderQueue に直接登録する
 
 `Model` と `WorldTransform` を直接渡すこともできます。
 
 ```cpp
-renderQueue_->SubmitRaytracingModel(terrainModel_, terrainWorld_); // レイトレーシング
-renderQueue_->SubmitModel(terrainModel_, terrainWorld_);           // ラスタライズ
+GetRenderQueue()->SubmitRaytracingModel(terrainModel_, terrainWorld_); // レイトレーシング
+GetRenderQueue()->SubmitModel(terrainModel_, terrainWorld_);           // ラスタライズ
 ```
 
 主な登録関数は次のとおりです。
@@ -86,7 +86,7 @@ renderQueue_->SubmitModel(terrainModel_, terrainWorld_);           // ラスタ�
 ```cpp
 // 生成
 sprite_ = std::make_unique<GameEngine::Sprite>();
-sprite_->textureHandle_ = textureManager_->GetHandleByName("title.png");
+sprite_->textureHandle_ = GetTextureManager()->GetHandleByName("title.png");
 sprite_->position_ = { 640.0f, 360.0f };  // 画面上の位置（ピクセル）
 sprite_->size_ = { 400.0f, 200.0f };      // 大きさ（ピクセル）
 sprite_->anchorPoint_ = { 0.5f, 0.5f };   // 中心を基準にする
@@ -95,14 +95,14 @@ sprite_->anchorPoint_ = { 0.5f, 0.5f };   // 中心を基準にする
 sprite_->Update();
 
 // Draw
-renderQueue_->SubmitSprite(sprite_.get());
+GetRenderQueue()->SubmitSprite(sprite_.get());
 ```
 
 ## 文字（Text）
 
 ```cpp
 // フォントと表示する文字列を渡す（3つ目の引数は最大文字数。初期値は 16）
-text_ = std::make_unique<GameEngine::Text>(fontManager_->GetFont("源直ゴシック EMG 2 - Medium"), "スコア", 32);
+text_ = std::make_unique<GameEngine::Text>(GetFontManager()->GetFont("源直ゴシック EMG 2 - Medium"), "スコア", 32);
 text_->position_ = { 100.0f, 50.0f };
 text_->scale_ = { 32.0f, 32.0f }; // 文字の大きさ
 
@@ -113,17 +113,17 @@ text_->SetText("スコア : 100");
 text_->Update();
 
 // Draw
-renderQueue_->SubmitText(text_.get());
+GetRenderQueue()->SubmitText(text_.get());
 ```
 
 フォントの用意のしかたは [リソースの読み込み](resources.md) を見てください。
 
 ## ライト
 
-ライトは `renderQueue_->GetLightManager()` から設定します。
+ライトは `GetRenderQueue()->GetLightManager()` から設定します。
 
 ```cpp
-auto* light = renderQueue_->GetLightManager();
+auto* light = GetRenderQueue()->GetLightManager();
 light->SetDirectionalDirction({ 0.0f, -1.0f, 0.0f });
 light->SetDirectionalIntensity(0.8f);
 light->SetDirectionalColor({ 1.0f, 1.0f, 1.0f, 1.0f });
@@ -132,5 +132,5 @@ light->SetDirectionalColor({ 1.0f, 1.0f, 1.0f, 1.0f });
 ## 背景（スカイボックス）
 
 ```cpp
-renderQueue_->SetSkyboxTexture(textureManager_->GetHandleByName("grasslands_sunset_1k.dds"));
+GetRenderQueue()->SetSkyboxTexture(GetTextureManager()->GetHandleByName("grasslands_sunset_1k.dds"));
 ```

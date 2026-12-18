@@ -5,7 +5,7 @@
 
 ## 1. クラスを作る
 
-`GameEngine::IGameObject` を継承し、必要な関数だけをオーバーライドします（すべて任意です）。
+`GameEngine::GameObject` を継承し、必要な関数だけをオーバーライドします（すべて任意です）。
 
 | 関数 | 呼ばれるタイミング |
 |---|---|
@@ -14,15 +14,20 @@
 | `Draw()` | 毎フレーム、描画のとき |
 | `DebugUpdate()` | エディタで一時停止している間も毎フレーム |
 
-`IGameObject` を継承すると、描画用の `renderQueue_` がそのまま使えます。
+`GameObject` を継承すると、描画用の `GetRenderQueue()` がそのまま使えます。
+
+```{note}
+`IGameObject` はゲームオブジェクトのインターフェースで、`GameObject` はそれに更新順・有効状態・削除の管理を足したものです。
+ゲームのオブジェクトは `GameObject` を継承してください。
+```
 
 ```cpp
 // Application/Demo/Test.h
 #pragma once
-#include "IGameObject.h"
-#include "ModelComponent.h"
+#include "Objects/GameObject.h"
+#include "Objects/ModelComponent.h"
 
-class Test : public GameEngine::IGameObject {
+class Test : public GameEngine::GameObject {
 public:
 	Test(GameEngine::Model* model) : modelComponent_(model) {}
 
@@ -32,7 +37,7 @@ public:
 	}
 
 	void Draw() override {
-		modelComponent_.DrawRaytracing(renderQueue_);
+		modelComponent_.DrawRaytracing(GetRenderQueue());
 	}
 
 private:
@@ -43,12 +48,12 @@ private:
 
 ## 2. シーンで生成する
 
-シーンの中で `gameObjectManager_->AddObject<型>(コンストラクタの引数...)` を呼びます。
+シーンの中で `GetGameObjectManager()->AddObject<型>(コンストラクタの引数...)` を呼びます。
 生成したオブジェクトのポインタが返ってくるので、あとで操作したいときは保存しておきます。
 
 ```cpp
-auto* model = modelManager_->GetNameByModel("sphere.obj");
-Test* test = gameObjectManager_->AddObject<Test>(model);
+auto* model = GetModelManager()->GetNameByModel("sphere.obj");
+Test* test = GetGameObjectManager()->AddObject<Test>(model);
 ```
 
 `Update()` の途中で `AddObject` を呼んでも問題ありません。その場合、追加されたオブジェクトは次のフレームから動きます。
@@ -65,7 +70,7 @@ void Bullet::Update() {
 }
 ```
 
-外から削除するときは `gameObjectManager_->RemoveObject(ptr)` を使います。
+外から削除するときは `GetGameObjectManager()->RemoveObject(ptr)` を使います。
 削除したオブジェクトのポインタは使えなくなるので、保存していた場合は `nullptr` にしてください。
 
 ```{note}

@@ -238,6 +238,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Application\UI\Managers\TitleUIManager.cpp" />
     <ClCompile Include="Application\Utils\TimeController.cpp" />
     <ClCompile Include="Application\Utils\Timer.cpp" />
+    <ClCompile Include="Application\Utils\MenuInput.cpp" />
     <ClCompile Include="Engine\2D\Font.cpp" />
     <ClCompile Include="Engine\2D\FontManager.cpp" />
     <ClCompile Include="Engine\Graphics\ImGui\ImGuiManager.cpp" />
@@ -733,6 +734,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Application\UI\Managers\TitleUIManager.h" />
     <ClInclude Include="Application\Utils\TimeController.h" />
     <ClInclude Include="Application\Utils\Timer.h" />
+    <ClInclude Include="Application\Utils\MenuInput.h" />
     <ClInclude Include="Engine\2D\Font.h" />
     <ClInclude Include="Engine\2D\FontManager.h" />
     <ClInclude Include="Engine\Graphics\ImGui\ImGuiManager.h" />

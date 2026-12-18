@@ -2,6 +2,7 @@
 #include "Application/GamePlay/ScenePhaseBase.h"
 #include "Application/Utils/Timer.h"
 #include "Application/GamePlay/OptionSettings.h"
+#include "Application/Utils/MenuInput.h"
 
 // 前方宣言
 class Player;
@@ -123,6 +124,9 @@ private:
 
     int32_t selectNum_ = 0;
 
+    // 上下の選択入力
+    MenuInput menuInput_{ "SelectUp", "SelectDown" };
+
     // ポーズを閉じた時に戻るフェーズ
     ScenePhase returnPhase_ = ScenePhase::kPlay;
 };
@@ -142,7 +146,8 @@ public:
 private:
     GameOverUIManager* gameOverUIManager_ = nullptr;
 
-
+    // 上下の選択入力
+    MenuInput menuInput_{ "SelectUp", "SelectDown" };
 };
 
 // 撃破ムービー
@@ -202,13 +207,6 @@ private:
 // オプション
 class OptionPhase : public ScenePhaseBase {
 public:
-    // 押し続けた時に一定間隔で入力を受け付ける
-    struct RepeatInput {
-        bool isPrePush = false;
-        float timer = 0.0f;
-    };
-
-public:
     OptionPhase(PhaseCommonData& commonData, OptionUIManager* optionUIManager, CameraController* cameraController);
     ~OptionPhase() = default;
 
@@ -231,24 +229,13 @@ private:
     // 選択中の項目
     int32_t selectNum_ = 0;
 
-    // 上下左右の入力状態
-    RepeatInput upInput_;
-    RepeatInput downInput_;
-    RepeatInput leftInput_;
-    RepeatInput rightInput_;
-
-    // 押し続けてからリピートが始まるまでの時間
-    float kRepeatDelay_ = 0.4f;
-    // リピートの間隔
-    float kRepeatInterval_ = 0.1f;
+    // 上下左右の入力
+    MenuInput menuInput_{ "OptionUp", "OptionDown", "OptionLeft", "OptionRight" };
 
     // SEの確認用の音
     uint32_t seCheckHandle_ = 0;
 
 private:
-    // 押した瞬間、または押し続けている間一定間隔でtrueを返す
-    bool IsRepeatInput(const std::string& commandName, RepeatInput& state);
-
     // 選択中の項目の値を変更する
     void ChangeValue(int32_t dir);
 

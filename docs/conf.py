@@ -1,7 +1,11 @@
 # AquaEngine ドキュメント設定
+import html
 import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+from docutils import nodes
+from sphinx.util.docutils import SphinxDirective
 
 DOCS_DIR = Path(__file__).parent.resolve()
 ENGINE_SOURCE_DIR = DOCS_DIR.parent / "Project" / "Engine"
@@ -25,6 +29,9 @@ source_suffix = {
 
 exclude_patterns = ["_build", "_doxygen"]
 
+# ```mermaid と書いたコードブロックを図として扱う(GitHub でも同じ書き方で図になる)
+myst_fence_as_directive = ["mermaid"]
+
 # -- Breathe -------------------------------------------------------------------
 breathe_projects = {"AquaEngine": str(DOCS_DIR / "_doxygen" / "xml")}
 breathe_default_project = "AquaEngine"
@@ -33,6 +40,9 @@ breathe_default_members = ("members", "undoc-members")
 # -- HTML出力 ------------------------------------------------------------------
 html_theme = "furo"
 html_title = "AquaEngine"
+html_static_path = ["_static"]
+html_css_files = ["mermaid.css"]
+html_js_files = ["mermaid_init.js"]
 
 
 def run_doxygen():
@@ -51,13 +61,18 @@ CATEGORY_INFO = {
         "group": "user",
         "summary": "シーンの作成・登録・切り替えを行う機能です。",
         "guide": "guide/scene",
-        "main": ["GameEngine::IScene", "GameEngine::SceneRegistry", "ITransitionEffect"],
+        "main": [
+            "GameEngine::SceneBase",
+            "GameEngine::SceneContext",
+            "GameEngine::SceneRegistry",
+            "ITransitionEffect",
+        ],
     },
     "Objects": {
         "group": "user",
         "summary": "ゲームオブジェクトの基底クラス・管理クラスと、モデルなどを持つオブジェクトです。",
         "guide": "guide/game_object",
-        "main": ["GameEngine::IGameObject", "GameEngine::GameObjectManager", "GameEngine::ModelComponent"],
+        "main": ["GameEngine::GameObject", "GameEngine::GameObjectManager", "GameEngine::ModelComponent"],
     },
     "3D": {
         "group": "user",
@@ -268,6 +283,20 @@ def _write_if_changed(path, text):
     if path.exists() and path.read_text(encoding="utf-8") == text:
         return
     path.write_text(text, encoding="utf-8")
+
+
+class MermaidDirective(SphinxDirective):
+    """Mermaid の記述をそのまま HTML に出力する。描画は _static/mermaid_init.js がブラウザで行う"""
+
+    has_content = True
+
+    def run(self):
+        source = html.escape("\n".join(self.content))
+        return [nodes.raw("", f'<pre class="mermaid">{source}</pre>', format="html")]
+
+
+def setup(app):
+    app.add_directive("mermaid", MermaidDirective)
 
 
 run_doxygen()

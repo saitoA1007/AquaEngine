@@ -5,11 +5,15 @@
 
 ## 1. シーンクラスを作る
 
-`GameEngine::IScene` を継承し、次の関数をすべて実装します。
+`GameEngine::SceneBase` を継承し、コンストラクタで `SceneContext` を受け取って `SceneBase` に渡します。
+`SceneContext` にはエンジンの機能がまとめて入っていて、エンジンがシーンを作るときに渡してくれます。
+
+そのうえで、次の関数をすべて実装します。
 
 | 関数 | 呼ばれるタイミング |
 |---|---|
-| `Initialize()` | シーンが作られた直後に1回 |
+| コンストラクタ | シーンが作られたとき。カメラやコマンドの準備はここで行います |
+| `Initialize()` | コンストラクタのすぐあとに1回 |
 | `Update()` | 毎フレーム |
 | `DebugUpdate()` | エディタで一時停止している間も毎フレーム（ImGui での調整用） |
 | `Draw()` | 毎フレーム、描画のとき |
@@ -19,13 +23,13 @@
 ```cpp
 // Application/Scene/TitleScene.h
 #pragma once
-#include "IScene.h"
-#include "Camera.h"
+#include "Scene/SceneBase.h"
+#include "3D/Camera/Camera.h"
 #include "Application/Scene/Transition/Fade.h"
 
-class TitleScene : public GameEngine::IScene {
+class TitleScene : public GameEngine::SceneBase {
 public:
-	TitleScene();
+	explicit TitleScene(const GameEngine::SceneContext& context);
 
 	void Initialize() override;
 	void Update() override;
@@ -43,19 +47,26 @@ private:
 };
 ```
 
+```{note}
+`IScene` はシーンのインターフェースで、`SceneBase` はそれにエンジン機能と終了の管理を足したものです。
+ゲームのシーンは `SceneBase` を継承してください。
+```
+
 ## 2. シーンからエンジンの機能を使う
 
-`IScene` を継承すると、次のメンバー変数がすぐに使えます。エンジンが起動時に設定してくれるので、自分で用意する必要はありません。
+`SceneBase` を継承すると、次の関数でエンジンの機能を取り出せます。自分で用意する必要はありません。
 
-| 変数 | できること |
+| 関数 | できること |
 |---|---|
-| `input_` | キーボード・マウス・パッドの入力を直接調べる |
-| `inputCommand_` | 名前を付けた入力（コマンド）を調べる（[入力を受け取る](input.md)） |
-| `textureManager_` / `modelManager_` / `animationManager_` / `fontManager_` | 読み込み済みの素材を取り出す（[リソースの読み込み](resources.md)） |
-| `gameObjectManager_` | ゲームオブジェクトを生成する（[ゲームオブジェクトを作る](game_object.md)） |
-| `renderQueue_` | 描画の命令を出す（[描画する](rendering.md)） |
-| `effectsManager_` / `postEffectManager_` | エフェクトやポストエフェクトを使う |
-| `debugRenderer_` | デバッグ用の線を描く |
+| `GetInput()` | キーボード・マウス・パッドの入力を直接調べる |
+| `GetInputCommand()` | 名前を付けた入力（コマンド）を調べる（[入力を受け取る](input.md)） |
+| `GetTextureManager()` / `GetModelManager()` / `GetAnimationManager()` / `GetFontManager()` | 読み込み済みの素材を取り出す（[リソースの読み込み](resources.md)） |
+| `GetGameObjectManager()` | ゲームオブジェクトを生成する（[ゲームオブジェクトを作る](game_object.md)） |
+| `GetRenderQueue()` | 描画の命令を出す（[描画する](rendering.md)） |
+| `GetEffectsManager()` / `GetPostEffectManager()` | エフェクトやポストエフェクトを使う |
+| `GetRenderPassController()` | 描画パスを管理する |
+| `GetDebugRenderer()` | デバッグ用の線を描く |
+| `Finish()` | シーンを終える（下の「シーンを切り替える」を参照） |
 
 ```cpp
 // Application/Scene/TitleScene.cpp
@@ -63,9 +74,10 @@ private:
 #include "TitleScene.h"
 using namespace GameEngine;
 
-TitleScene::TitleScene() {
+TitleScene::TitleScene(const SceneContext& context)
+	: SceneBase(context) {
 	// 決定ボタンを登録
-	inputCommand_->RegisterCommand("Decision", { {InputState::KeyTrigger, DIK_SPACE} });
+	GetInputCommand()->RegisterCommand("Decision", { KeyBinding{ DIK_SPACE, PressType::kTrigger } });
 
 	// カメラを用意
 	mainCamera_ = std::make_unique<Camera>();
@@ -78,8 +90,8 @@ void TitleScene::Update() {
 	mainCamera_->Update();
 
 	// スペースキーでシーンを終える
-	if (inputCommand_->IsCommandActive("Decision")) {
-		isFinished_ = true;
+	if (GetInputCommand()->IsCommandActive("Decision")) {
+		Finish();
 	}
 }
 
@@ -87,7 +99,7 @@ void TitleScene::DebugUpdate() {}
 
 void TitleScene::Draw() {
 	// このカメラで描画する
-	renderQueue_->SetCamera(mainCamera_.get());
+	GetRenderQueue()->SetCamera(mainCamera_.get());
 }
 ```
 
@@ -95,6 +107,7 @@ void TitleScene::Draw() {
 
 作ったシーンは `Application/Scene/Register/SetUpScenes.h` の `SetupScenes()` に登録します。
 ここで付けた名前が、`NextSceneName()` で使う名前になります。
+登録できるのは、`SceneContext` を受け取るコンストラクタを持つクラスだけです（持っていないとコンパイルエラーになります）。
 
 ```cpp
 void SetupScenes(SceneRegistry& factory) {
@@ -108,14 +121,14 @@ void SetupScenes(SceneRegistry& factory) {
 
 ## シーンを切り替える
 
-シーンの中で `isFinished_ = true;` にすると、次の順で切り替わります。
+シーンの中で `Finish()` を呼ぶと、次の順で切り替わります。
 
 1. `GetTransitionEffect()` で返した演出が始まる（この間、今のシーンの `Update()` は止まります）
 2. 演出の途中（`ITransitionEffect::IsMidTransition()` が `true` になったとき）で、`NextSceneName()` のシーンに入れ替わる
 3. 前のシーンのゲームオブジェクトはすべて削除される
 
 ```{note}
-シーンが切り替わると、`gameObjectManager_` に登録したオブジェクトは自動で削除されます。
+シーンが切り替わると、`GetGameObjectManager()` に登録したオブジェクトは自動で削除されます。
 シーンをまたいで残したいデータは、シーンの外で持つ必要があります。
 ```
 

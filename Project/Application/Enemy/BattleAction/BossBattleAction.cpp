@@ -1,5 +1,4 @@
 #include "pch.h"
-#define NOMINMAX
 #include "BossBattleAction.h"
 #include <numbers>
 #include "FPSCounter.h"
@@ -174,7 +173,7 @@ void BossRushAttackAction::RotateMove() {
 		float rushDistance = GetCommonData().stageRadius * 2.0f * std::cosf(diffAngle);
 		rushDistance *= rushDistanceRatio_;
 		endRushPos_ = GetCommonData().transform.translate + targetDir * rushDistance;
-		endRushPos_.y = 2.0f;
+		endRushPos_.y = -1.0f;
 
 		// アニメーション
 		GetCommonData().animator->StartAnimation(BossAnimationType::kRush, "Rush_End", rushMaxTime_, false);
