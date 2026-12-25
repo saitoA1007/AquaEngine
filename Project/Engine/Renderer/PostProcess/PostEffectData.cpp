@@ -4,6 +4,20 @@
 #include "Graphics/ImGui/ImGuiManager.h"
 using namespace GameEngine;
 
+namespace {
+    /// <summary>
+    /// 全画面を覆う三角形を描画。頂点は頂点シェーダーで生成する
+    /// </summary>
+    /// <param name="commandList"></param>
+    /// <param name="srvManager"></param>
+    /// <param name="cbvAddress">エフェクトのパラメータを持つ定数バッファのアドレス</param>
+    void DrawFullScreen(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager, D3D12_GPU_VIRTUAL_ADDRESS cbvAddress) {
+        commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+        commandList->SetGraphicsRootConstantBufferView(1, cbvAddress);
+        commandList->DrawInstanced(3, 1, 0, 0);
+    }
+}
+
 ColorGrading::ColorGrading() {
     // 作成
     buffer_.Create();
@@ -24,9 +38,7 @@ ColorGrading::ColorGrading() {
 }
 
 void ColorGrading::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
-    commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-    commandList->SetGraphicsRootConstantBufferView(1, buffer_.GetGpuVirtualAddress());
-    commandList->DrawInstanced(3, 1, 0, 0);
+    DrawFullScreen(commandList, srvManager, buffer_.GetGpuVirtualAddress());
 }
 
 void ColorGrading::DrawParamUI() {
@@ -82,9 +94,7 @@ RadialBlur::RadialBlur() {
 }
 
 void RadialBlur::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
-    commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-    commandList->SetGraphicsRootConstantBufferView(1, buffer_.GetGpuVirtualAddress());
-    commandList->DrawInstanced(3, 1, 0, 0);
+    DrawFullScreen(commandList, srvManager, buffer_.GetGpuVirtualAddress());
 }
 
 HighLumMask::HighLumMask() {
@@ -98,9 +108,7 @@ HighLumMask::HighLumMask() {
 }
 
 void HighLumMask::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
-    commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-    commandList->SetGraphicsRootConstantBufferView(1, buffer_.GetGpuVirtualAddress());
-    commandList->DrawInstanced(3, 1, 0, 0);
+    DrawFullScreen(commandList, srvManager, buffer_.GetGpuVirtualAddress());
 }
 
 void HighLumMask::DrawParamUI() {
@@ -132,9 +140,7 @@ GaussVertical::GaussVertical() {
 }
 
 void GaussVertical::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
-    commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-    commandList->SetGraphicsRootConstantBufferView(1, buffer_.GetGpuVirtualAddress());
-    commandList->DrawInstanced(3, 1, 0, 0);
+    DrawFullScreen(commandList, srvManager, buffer_.GetGpuVirtualAddress());
 }
 
 void GaussVertical::DrawParamUI() {
@@ -160,9 +166,7 @@ GaussHorizontal::GaussHorizontal() {
 }
 
 void GaussHorizontal::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
-    commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-    commandList->SetGraphicsRootConstantBufferView(1, buffer_.GetGpuVirtualAddress());
-    commandList->DrawInstanced(3, 1, 0, 0);
+    DrawFullScreen(commandList, srvManager, buffer_.GetGpuVirtualAddress());
 }
 
 void GaussHorizontal::DrawParamUI() {
@@ -189,9 +193,7 @@ Bloom::Bloom() {
 }
 
 void Bloom::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
-    commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-    commandList->SetGraphicsRootConstantBufferView(1, buffer_.GetGpuVirtualAddress());
-    commandList->DrawInstanced(3, 1, 0, 0);
+    DrawFullScreen(commandList, srvManager, buffer_.GetGpuVirtualAddress());
 }
 
 void Bloom::DrawParamUI() {
@@ -216,9 +218,7 @@ ToneMapping::ToneMapping() {
 }
 
 void ToneMapping::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
-    commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-    commandList->SetGraphicsRootConstantBufferView(1, buffer_.GetGpuVirtualAddress());
-    commandList->DrawInstanced(3, 1, 0, 0);
+    DrawFullScreen(commandList, srvManager, buffer_.GetGpuVirtualAddress());
 }
 
 void ToneMapping::DrawParamUI() {
@@ -244,9 +244,7 @@ Dissolve::Dissolve() {
 }
 
 void Dissolve::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
-    commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-    commandList->SetGraphicsRootConstantBufferView(1, buffer_.GetGpuVirtualAddress());
-    commandList->DrawInstanced(3, 1, 0, 0);
+    DrawFullScreen(commandList, srvManager, buffer_.GetGpuVirtualAddress());
 }
 
 void Dissolve::DrawParamUI() {
@@ -270,9 +268,7 @@ UIComposite::UIComposite() {
 }
 
 void UIComposite::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
-    commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-    commandList->SetGraphicsRootConstantBufferView(1, buffer_.GetGpuVirtualAddress());
-    commandList->DrawInstanced(3, 1, 0, 0);
+    DrawFullScreen(commandList, srvManager, buffer_.GetGpuVirtualAddress());
 }
 
 Fog::Fog() {
@@ -293,9 +289,7 @@ Fog::Fog() {
 
 void Fog::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
     buffer_.GetData()->depthTextureHandle = depthTextureIndex_;
-    commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-    commandList->SetGraphicsRootConstantBufferView(1, buffer_.GetGpuVirtualAddress());
-    commandList->DrawInstanced(3, 1, 0, 0);
+    DrawFullScreen(commandList, srvManager, buffer_.GetGpuVirtualAddress());
 }
 
 void Fog::DrawParamUI() {
@@ -340,7 +334,5 @@ OutLine::OutLine() {
 }
 
 void OutLine::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
-    commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-    commandList->SetGraphicsRootConstantBufferView(1, buffer_.GetGpuVirtualAddress());
-    commandList->DrawInstanced(3, 1, 0, 0);
+    DrawFullScreen(commandList, srvManager, buffer_.GetGpuVirtualAddress());
 }
