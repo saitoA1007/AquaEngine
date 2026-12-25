@@ -5,6 +5,7 @@
 #include <numbers>
 #include "ImguiManager.h"
 #include "FPSCounter.h"
+#include "ScreenSize.h"
 #include "TLAS.h"
 #include "Application/Demo/IceDemo.h"
 using namespace GameEngine;
@@ -29,7 +30,7 @@ LightingDemoScene::LightingDemoScene(const SceneContext& context)
 	GetInputCommand()->RegisterCommand("LightingDemoZoomOut", { KeyBinding{ DIK_S }, KeyBinding{ DIK_DOWN }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_DOWN } });
 
 	mainCamera_ = std::make_unique<Camera>();
-	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,std::numbers::pi_v<float>,0.0f},{0.0f,1.0f,cameraDistance_} }, 1280, 720);
+	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,std::numbers::pi_v<float>,0.0f},{0.0f,1.0f,cameraDistance_} }, kRenderWidth, kRenderHeight);
 	mainCamera_->Update();
 
 	// 背景
@@ -235,8 +236,7 @@ void LightingDemoScene::AddIce(Room& room, Model* model, const Vector3& scale, c
 	const size_t meshCount = model->GetMeshes().size();
 	for (size_t i = 0; i < meshCount; ++i) {
 		const uint32_t index = static_cast<uint32_t>(i);
-		ice->SetBufferMaterial(0, iceMaterial->GetMaterialSrvIndex(), index);
-		ice->SetHitGroup(1, index);
+		ice->SetIceMaterial(iceMaterial->GetMaterialSrvIndex(), index);
 		ice->SetInstanceMask(static_cast<uint32_t>(RayInstanceMask::kRayMaskIce), index);
 	}
 

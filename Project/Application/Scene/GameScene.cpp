@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "GameScene.h"
 #include "ImguiManager.h"
+#include "ScreenSize.h"
 using namespace GameEngine;
 
 #include "PostProcess/PostEffectData.h"
@@ -44,7 +45,7 @@ GameScene::GameScene(const SceneContext& context)
 
 	// メインカメラの初期化
 	mainCamera_ = std::make_unique<Camera>();
-	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,-10.0f} }, 1280, 720);
+	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,-10.0f} }, kRenderWidth, kRenderHeight);
 	// 描画に使用するカメラを設定
 	GetRenderQueue()->SetCamera(mainCamera_.get());
 

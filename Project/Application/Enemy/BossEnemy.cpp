@@ -31,8 +31,7 @@ BossEnemy::BossEnemy(GameEngine::Model* model, GameEngine::Model* eggModel, Game
 	for (uint32_t i = 0; i < meshNum; ++i) {
 		iceMaterial_[i].materialData_->dissolveThreshold = 0.0f;
 		iceMaterial_[i].materialData_->color = {0.0f,0.2f,0.8f,1.0f};
-		modelComponent_.SetBufferMaterial(0, iceMaterial_[i].GetMaterialSrvIndex(), i);
-		modelComponent_.SetHitGroup(1, i);
+		modelComponent_.SetIceMaterial(iceMaterial_[i].GetMaterialSrvIndex(), i);
 	}
 
 	// アニメーション

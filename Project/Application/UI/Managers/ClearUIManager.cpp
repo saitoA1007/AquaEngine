@@ -3,6 +3,7 @@
 #include "TextureManager.h"
 #include "EasingManager.h"
 #include "FPSCounter.h"
+#include "ScreenSize.h"
 using namespace GameEngine;
 
 ClearUIManager::ClearUIManager(GameEngine::TextureManager* textureManager) {
@@ -43,7 +44,7 @@ void ClearUIManager::Initialize() {
 	timeUI_->SetAlpha(alpha);
 	buttonTextSprite_.color_.w = alpha;
 	// 位置を初期化
-	frameSprite_.position_.x = 1280.0f;
+	frameSprite_.position_.x = kScreenWidth;
 	clearTextSprite_.position_.x = 1500.0f;
 
 	isEnterAnimation_ = false;
@@ -96,9 +97,9 @@ void ClearUIManager::EnterAnimation() {
 	} else if(timer_ <= 0.6f) {
 		float localT = (timer_ - 0.2f) / 0.4f;
 		// フレームの移動
-		frameSprite_.position_.x = Lerp(1280.0f,0.0f,localT, EaseType::kEaseOutQuad);
+		frameSprite_.position_.x = Lerp(kScreenWidth,0.0f,localT, EaseType::kEaseOutQuad);
 		// クリア文字の移動
-		clearTextSprite_.position_.x = Lerp(1500.0f, 640.0f, localT, EaseType::kEaseInQuad);
+		clearTextSprite_.position_.x = Lerp(1500.0f, kScreenCenterX, localT, EaseType::kEaseInQuad);
 
 	} else {
 		float localT = (timer_ - 0.6f) / 0.4f;
@@ -111,7 +112,7 @@ void ClearUIManager::EnterAnimation() {
 	if (timer_ >= 1.0f) {
 		bgSprite_.color_.w = 1.0f;
 		frameSprite_.position_.x = 0.0f;
-		clearTextSprite_.position_.x = 640.0f;
+		clearTextSprite_.position_.x = kScreenCenterX;
 		isEnterAnimation_ = false;
 	}
 }

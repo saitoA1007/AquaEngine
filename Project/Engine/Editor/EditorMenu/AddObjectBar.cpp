@@ -171,8 +171,6 @@ void AddObjectBar::ApplyGuizmo() {
         if (relX >= 0.0f && relX <= imageSize.x &&
             relY >= 0.0f && relY <= imageSize.y) {
 
-            constexpr float kScreenWidth = static_cast<float>(kRenderWidth);
-            constexpr float kScreenHeight = static_cast<float>(kRenderHeight);
             Vector2 mousePosInGame;
             mousePosInGame.x = (relX / imageSize.x) * kScreenWidth;
             mousePosInGame.y = (relY / imageSize.y) * kScreenHeight;

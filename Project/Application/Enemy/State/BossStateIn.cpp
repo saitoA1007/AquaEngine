@@ -1,9 +1,14 @@
 #include "pch.h"
 #include "BossStateIn.h"
-#include <numbers>
 #include "EasingManager.h"
 #include "FPSCounter.h"
+#include "MyMath.h"
 using namespace GameEngine;
+
+namespace {
+	// 登場時に回転する角度(4回転半)
+	constexpr float kAppearRotateRad = 360.0f * 4.5f * Math::kDegToRad;
+}
 
 BossStateIn::BossStateIn(BossStateCommonData& commonData) : stateCommonData_(commonData) {
 
@@ -50,12 +55,10 @@ void BossStateIn::Update() {
 		stateCommonData_.worldTransform->transform_.translate.y = startPos_.y + riseY;
 
 		// 回転
-		float targetDeg = Lerp(0.0f, 1620.0f, timer_);
-		float targetRad = targetDeg * (std::numbers::pi_v<float> / 180.0f);
-		stateCommonData_.worldTransform->transform_.rotate.y = targetRad;
+		stateCommonData_.worldTransform->transform_.rotate.y = Lerp(0.0f, kAppearRotateRad, timer_);
 
 		if (timer_ >= 1.0f) {
-			stateCommonData_.worldTransform->transform_.rotate.y = 1620.0f * (std::numbers::pi_v<float> / 180.0f);
+			stateCommonData_.worldTransform->transform_.rotate.y = kAppearRotateRad;
 			isMove_ = false;
 			// 次フェーズへ向けてタイマーリセット
 			timer_ = 0.0f;
@@ -91,7 +94,7 @@ void BossStateIn::Skip() {
 	timer_ = 0.0f;
 	stateCommonData_.worldTransform->transform_.translate = startPos_;
 	stateCommonData_.worldTransform->transform_.translate.y = startPos_.y + moveHeight_;
-	stateCommonData_.worldTransform->transform_.rotate.y = 1620.0f * (std::numbers::pi_v<float> / 180.0f);
+	stateCommonData_.worldTransform->transform_.rotate.y = kAppearRotateRad;
 
 	// 戦闘へ移る
 	stateCommonData_.bossStateRequest = BossState::kBattle;

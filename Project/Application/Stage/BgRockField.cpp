@@ -128,8 +128,7 @@ GameEngine::ModelComponent* BgRockField::AcquireRock(bool isIce) {
 		auto rock = std::make_unique<ModelComponent>(isIce ? iceRockModel_ : rockModel_);
 		if (isIce) {
 			// 参照するマテリアルを氷に変更
-			rock->SetBufferMaterial(0, iceMaterial_.GetMaterialSrvIndex());
-			rock->SetHitGroup(1);
+			rock->SetIceMaterial(iceMaterial_.GetMaterialSrvIndex());
 		}
 		pool.push_back(std::move(rock));
 	}

@@ -3,6 +3,7 @@
 #include "ImguiManager.h"
 #include "PostProcess/PostEffectData.h"
 #include "FPSCounter.h"
+#include "ScreenSize.h"
 #include "ParticleBehavior.h"
 #include "Application/Demo/IceDemo.h"
 #include "Application/Demo/FructureDemo.h"
@@ -128,7 +129,7 @@ IceDemoScene::IceDemoScene(const SceneContext& context)
 
 	// メインカメラの初期化
 	mainCamera_ = std::make_unique<Camera>();
-	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,1.0f,-15.0f} }, 1280, 720);
+	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,1.0f,-15.0f} }, kRenderWidth, kRenderHeight);
 	mainCamera_->Update();
 
 	// デモごとのカメラの初期状態
@@ -243,8 +244,7 @@ void IceDemoScene::AddSampleSlab(const Vector3& frontCenter, size_t thicknessInd
 	const size_t meshCount = cubeModel->GetMeshes().size();
 	for (size_t m = 0; m < meshCount; ++m) {
 		const uint32_t index = static_cast<uint32_t>(m);
-		slab->SetBufferMaterial(0, iceMaterial->GetMaterialSrvIndex(), index);
-		slab->SetHitGroup(1, index);
+		slab->SetIceMaterial(iceMaterial->GetMaterialSrvIndex(), index);
 		slab->SetInstanceMask(static_cast<uint32_t>(RayInstanceMask::kRayMaskIce), index);
 	}
 	slab->Update();
@@ -300,8 +300,7 @@ void IceDemoScene::BuildCausticLoadSample() {
 		const size_t meshCount = model->GetMeshes().size();
 		for (size_t m = 0; m < meshCount; ++m) {
 			const uint32_t index = static_cast<uint32_t>(m);
-			ice->SetBufferMaterial(0, causticIceMaterial_->GetMaterialSrvIndex(), index);
-			ice->SetHitGroup(1, index);
+			ice->SetIceMaterial(causticIceMaterial_->GetMaterialSrvIndex(), index);
 			ice->SetInstanceMask(static_cast<uint32_t>(RayInstanceMask::kRayMaskIce), index);
 		}
 		ice->Update();

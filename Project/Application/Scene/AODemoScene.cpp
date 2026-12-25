@@ -3,6 +3,7 @@
 #include <cmath>
 #include "ImguiManager.h"
 #include "FPSCounter.h"
+#include "ScreenSize.h"
 using namespace GameEngine;
 
 AODemoScene::AODemoScene(const SceneContext& context)
@@ -10,7 +11,7 @@ AODemoScene::AODemoScene(const SceneContext& context)
 
 	// メインカメラ。部屋の角を斜め上から見下ろす
 	mainCamera_ = std::make_unique<Camera>();
-	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.45f,-0.15f,0.0f},{0.0f,4.0f,-3.5f} }, 1280, 720);
+	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.45f,-0.15f,0.0f},{0.0f,4.0f,-3.5f} }, kRenderWidth, kRenderHeight);
 	mainCamera_->Update();
 
 	// 背景。明るい空のほうが環境光とAOの差が分かりやすい

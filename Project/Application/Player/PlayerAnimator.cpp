@@ -2,6 +2,7 @@
 #include "PlayerAnimator.h"
 #include <algorithm>
 #include <cmath>
+#include <numbers>
 #include "FPSCounter.h"
 #include "DebugParameter.h"
 using namespace GameEngine;
@@ -129,10 +130,9 @@ void PlayerAnimator::UpdateScaleAnimation() {
 	}
 
 	// 減衰しながら揺れるように
-	constexpr float kPi = 3.14159265f;
 	float decay = (1.0f - t) * (1.0f - t);
 	// 着地は衝撃で潰れた状態から始めるためcos、それ以外は0から始まるsin
-	float phase = t * kPi * scaleAnimWobbleCount_;
+	float phase = t * std::numbers::pi_v<float> * scaleAnimWobbleCount_;
 	float wave = (isLand ? std::cosf(phase) : std::sinf(phase)) * decay;
 
 	// 拡縮変化

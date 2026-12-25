@@ -3,6 +3,7 @@
 #include "Application/Camera/CameraController.h"
 #include "EasingManager.h"
 #include "FPSCounter.h"
+#include "ScreenSize.h"
 #include "DebugParameter.h"
 #include "AudioManager.h"
 using namespace GameEngine;
@@ -228,7 +229,7 @@ Vector3 LockOnCameraState::KeepPlayerInView(const Vector3& eye, const Vector3& t
 
 	// 画面端から余白を取った範囲
 	float tanHalfY = std::tanf(fovY * 0.5f) * kPlayerViewMarginY_;
-	float tanHalfX = std::tanf(fovY * 0.5f) * (1280.0f / 720.0f) * kPlayerViewMarginX_;
+	float tanHalfX = std::tanf(fovY * 0.5f) * kRenderAspect * kPlayerViewMarginX_;
 	if (tanHalfX <= 0.0f || tanHalfY <= 0.0f) { return eye; }
 
 	// 視線方向に沿って下げてもプレイヤーの横と縦の位置は変わらないので、範囲内に収まるのに必要な奥行きとの差だけ下げる

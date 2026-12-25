@@ -45,6 +45,12 @@ namespace GameEngine {
 			refBuffers_[i].SetHitGroupIndex(hitGroupIndex);
 		}
 
+		// 氷のマテリアルとヒットグループを設定
+		void SetIceMaterial(uint32_t srvIndex, uint32_t i = 0) {
+			SetBufferMaterial(static_cast<uint32_t>(BufferType::kDefalutMaterial), srvIndex, i);
+			SetHitGroup(static_cast<uint32_t>(HitGroupIndex::kIceModel), i);
+		}
+
 		// レイキャスト時のフィルタリング用マスクを設定
 		void SetInstanceMask(uint32_t mask, uint32_t i = 0) {
 			refBuffers_[i].SetInstanceMask(mask);

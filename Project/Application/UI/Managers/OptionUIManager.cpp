@@ -4,6 +4,7 @@
 #include "FontManager.h"
 #include "EasingManager.h"
 #include "FPSCounter.h"
+#include "ScreenSize.h"
 using namespace GameEngine;
 
 OptionUIManager::OptionUIManager(GameEngine::TextureManager* textureManager, GameEngine::FontManager* fontManager) {
@@ -120,12 +121,12 @@ void OptionUIManager::Update() {
 
 	// 背景
 	bgSprite_.position_ = { 0.0f,0.0f };
-	bgSprite_.size_ = { 1280.0f,720.0f };
+	bgSprite_.size_ = { kScreenWidth,kScreenHeight };
 	bgSprite_.color_ = MulAlpha(bgColor_, alpha);
 	bgSprite_.Update();
 
 	// 選択帯
-	cursorSprite_.position_ = { 640.0f, GetRowY(selectIndex) };
+	cursorSprite_.position_ = { kScreenCenterX, GetRowY(selectIndex) };
 	cursorSprite_.size_ = cursorSize_;
 	cursorSprite_.color_ = MulAlpha(cursorColor_, alpha);
 	cursorSprite_.Update();

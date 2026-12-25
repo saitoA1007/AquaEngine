@@ -4,6 +4,7 @@
 #include "PostProcess/PostEffectData.h"
 #include "RandomGenerator.h"
 #include "FPSCounter.h"
+#include "ScreenSize.h"
 #include "Application/CollisionConfig.h"
 #include "Application/Demo/IceDemo.h"
 #include "Application/Demo/FructureDemo.h"
@@ -28,7 +29,7 @@ TestScene::TestScene(const SceneContext& context)
 
 	// メインカメラの初期化
 	mainCamera_ = std::make_unique<Camera>();
-	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,1.0f,-15.0f} }, 1280, 720);
+	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,1.0f,-15.0f} }, kRenderWidth, kRenderHeight);
 	mainCamera_->Update();
 
 	// 背景画像を設定

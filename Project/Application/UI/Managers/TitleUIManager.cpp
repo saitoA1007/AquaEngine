@@ -4,6 +4,7 @@
 #include "FontManager.h"
 #include "EasingManager.h"
 #include "FPSCounter.h"
+#include "ScreenSize.h"
 using namespace GameEngine;
 
 TitleUIManager::TitleUIManager(GameEngine::TextureManager* textureManager, GameEngine::FontManager* fontManager) {
@@ -11,7 +12,7 @@ TitleUIManager::TitleUIManager(GameEngine::TextureManager* textureManager, GameE
 	// オプションの操作説明
 	optionGuideText_ = std::make_unique<Text>(fontManager->GetFont("Gisshiri"), "Viewボタン：オプション", 24);
 	optionGuideText_->anchorPoint_ = { 0.5f,0.5f };
-	optionGuideText_->position_ = { 640.0f,680.0f };
+	optionGuideText_->position_ = { kScreenCenterX,680.0f };
 	optionGuideText_->scale_ = { 24.0f,24.0f };
 
 	// テクスチャを取得

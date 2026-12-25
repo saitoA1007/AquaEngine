@@ -4,6 +4,7 @@
 #include "CameraController.h"
 #include "MyMath.h"
 #include "FPSCounter.h"
+#include "ScreenSize.h"
 #include "EasingManager.h"
 #include "State/CameraState.h"
 using namespace GameEngine;
@@ -15,7 +16,7 @@ CameraController::CameraController(GameEngine::InputCommand* inputCommand, const
 
 	// カメラの初期化
 	camera_ = std::make_unique<Camera>();
-	camera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},position_ }, 1280, 720);
+	camera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},position_ }, kRenderWidth, kRenderHeight);
 
 	// パラメータ機能
 	debugParame_ = std::make_unique<DebugParameter>("Camera");
@@ -102,7 +103,7 @@ void CameraController::Update() {
 	targetFov_ = common.targetFov;
 	float actualFovLerp = 1.0f - std::powf(1.0f - common.fovLerpRate, dt60);
 	currentFov_ = currentFov_ + (targetFov_ - currentFov_) * actualFovLerp;
-	camera_->SetProjectionMatrix(currentFov_, 1280, 720, 0.1f, 200.0f);
+	camera_->SetProjectionMatrix(currentFov_, kRenderWidth, kRenderHeight, 0.1f, 200.0f);
 	
 	// 揺れを加える
 	Vector3 shakeOffset = UpdateShake();

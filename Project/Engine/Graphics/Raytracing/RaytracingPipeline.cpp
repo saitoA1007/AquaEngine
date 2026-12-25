@@ -108,6 +108,7 @@ void RaytracingPipeline::CreateShaderTable() {
 	}
 	
 	// hitGroup
+	// 追加する順番はHitGroupIndexと揃える
 	{
 		// デフォルト
 		auto id = rtsoProps->GetShaderIdentifier(AppHitGroups::DefaultModel.c_str());

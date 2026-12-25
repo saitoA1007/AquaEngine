@@ -64,8 +64,7 @@ Floor::Floor(GameEngine::Model* model, GameEngine::Model* fractureModel, uint32_
 	//destructObject_.iceMaterial_.GetMaterialData()->dissolveThreshold = 0.0f;
 
 	// 参照するマテリアルを変更
-	iceModelComponent_.SetBufferMaterial(0, iceMaterial_.GetMaterialSrvIndex());
-	iceModelComponent_.SetHitGroup(1);
+	iceModelComponent_.SetIceMaterial(iceMaterial_.GetMaterialSrvIndex());
 
 	Update();
 }

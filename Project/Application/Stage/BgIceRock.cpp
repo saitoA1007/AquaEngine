@@ -18,8 +18,7 @@ BgIceRock::BgIceRock(GameEngine::Model* model) : iceModelComponent_(model) {
 	debugParame_->Apply();
 
 	// 参照するマテリアルを変更
-	iceModelComponent_.SetBufferMaterial(0, iceMaterial_.GetMaterialSrvIndex());
-	iceModelComponent_.SetHitGroup(1);
+	iceModelComponent_.SetIceMaterial(iceMaterial_.GetMaterialSrvIndex());
 
 	Update();
 }

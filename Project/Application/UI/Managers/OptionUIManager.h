@@ -5,6 +5,7 @@
 #include "DebugParameter.h"
 #include "Sprite.h"
 #include "Text.h"
+#include "ScreenSize.h"
 #include "Application/GamePlay/OptionSettings.h"
 
 // 前方宣言
@@ -66,7 +67,7 @@ private: // 調整項目
 	Vector4 barBgColor_ = { 0.3f,0.3f,0.3f,1.0f };
 
 	// タイトルの位置と大きさ
-	Vector2 titlePos_ = { 640.0f,110.0f };
+	Vector2 titlePos_ = { GameEngine::kScreenCenterX,110.0f };
 	float titleSize_ = 56.0f;
 
 	// 項目の配置
@@ -85,7 +86,7 @@ private: // 調整項目
 	float volumeNumberOffsetX_ = 30.0f;
 
 	// 操作説明の位置と大きさ
-	Vector2 guidePos_ = { 640.0f,660.0f };
+	Vector2 guidePos_ = { GameEngine::kScreenCenterX,660.0f };
 	float guideSize_ = 24.0f;
 
 	// フェードインの時間

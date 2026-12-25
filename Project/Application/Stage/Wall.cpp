@@ -43,8 +43,7 @@ Wall::Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, GameEngin
 		this->OnCollisionEnter(result);
 	});
 
-	underWallModelComponent_.SetBufferMaterial(0, iceMaterial_.GetMaterialSrvIndex());
-	underWallModelComponent_.SetHitGroup(1);
+	underWallModelComponent_.SetIceMaterial(iceMaterial_.GetMaterialSrvIndex());
 
 	// 地面の位置を設定
 	destructObject_.SetGroundHeight(floorPosY_);

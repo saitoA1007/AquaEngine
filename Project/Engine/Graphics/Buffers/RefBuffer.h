@@ -4,6 +4,13 @@
 
 namespace GameEngine {
 
+	// ヒットグループの番号
+	// RaytracingPipeline::CreateShaderTableでレコードを追加する順番と揃える
+	enum class HitGroupIndex : uint32_t {
+		kDefaultModel, // 標準
+		kIceModel,     // 氷
+	};
+
 	/// <summary>
 	/// レイトレで使用する参照したいバッファのハンドルを持つ構造体を作成する
 	/// </summary>
