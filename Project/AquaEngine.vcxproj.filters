@@ -1244,6 +1244,9 @@
     <ClInclude Include="Engine\Common\FatalError.h">
       <Filter>Engine\Common</Filter>
     </ClInclude>
+    <ClInclude Include="Engine\Common\FileUtils.h">
+      <Filter>Engine\Common</Filter>
+    </ClInclude>
     <ClInclude Include="Engine\Common\FPSCounter.h">
       <Filter>Engine\Common</Filter>
     </ClInclude>

@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Editor/NodeSystem/MaterialNode.h"
 #include <format>
+#include "Common/FileUtils.h"
 #include "Graphics/ImGui/ImGuiManager.h"
 #include "Graphics/Texture/TextureManager.h"
 #include "Editor/NodeSystem/NodeBuilder.h"
@@ -8,13 +9,6 @@ using namespace GameEngine;
 
 namespace {
     constexpr float kTexPreviewSize = 128.0f;
-
-    // テクスチャのファイルか判断
-    bool IsTextureFile(const std::filesystem::path& path) {
-        std::string ext = path.extension().string();
-        for (char& c : ext) { c = static_cast<char>(std::tolower(static_cast<unsigned char>(c))); }
-        return ext == ".png" || ext == ".jpg" || ext == ".jpeg";
-    }
 }
 
 //=======================================================
@@ -188,7 +182,7 @@ void TextureSampleNode::DrawNodeUI() {
             ImGuiDragDropFlags_AcceptBeforeDelivery | ImGuiDragDropFlags_AcceptNoDrawDefaultRect);
         if (payload && payload->DataSize > 0) {
             const std::filesystem::path path(static_cast<const char*>(payload->Data));
-            if (IsTextureFile(path)) {
+            if (IsImageFile(path)) {
                 ImGui::GetWindowDrawList()->AddRect(
                     ImGui::GetItemRectMin(), ImGui::GetItemRectMax(),
                     IM_COL32(255, 200, 60, 255), 4.0f, 0, 2.0f);

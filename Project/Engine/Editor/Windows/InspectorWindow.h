@@ -1,5 +1,6 @@
 #pragma once
 #include "Editor/Windows/IEditorWindow.h"
+#include "Common/FileUtils.h"
 #include "Parameter/GameParamEditor.h"
 #include "Graphics/ImGui/ImGuiManager.h"
 #include "Graphics/Texture/TextureManager.h"
@@ -38,15 +39,6 @@ namespace GameEngine {
 		TextureManager* textureManager_;
 		explicit DebugParameterVisitor(const std::string& name,bool& dirty, TextureManager* textureManager)
 			: itemName(name), isDirty(dirty), textureManager_(textureManager) {}
-
-		// 画像ファイルかどうか判定する
-		static bool IsTextureFile(const char* pathStr) {
-			std::string ext = std::filesystem::path(pathStr).extension().string();
-			for (char& c : ext) {
-				c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-			}
-			return ext == ".png" || ext == ".jpg";
-		}
 
 		// ## 付きのIDを生成するヘルパー
 		std::string HiddenLabel() const {
@@ -186,7 +178,7 @@ namespace GameEngine {
 
 			// ドラック&ドロップの受け取り
 			if (const ImGuiPayload* peek = ImGui::GetDragDropPayload()) {
-				if (peek->IsDataType("CONTENT_PATH") && IsTextureFile(static_cast<const char*>(peek->Data))) {
+				if (peek->IsDataType("CONTENT_PATH") && IsImageFile(static_cast<const char*>(peek->Data))) {
 					if (ImGui::BeginDragDropTarget()) {
 						if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("CONTENT_PATH")) {
 							std::filesystem::path path(static_cast<const char*>(payload->Data));

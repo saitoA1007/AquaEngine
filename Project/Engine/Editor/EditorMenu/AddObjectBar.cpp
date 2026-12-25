@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Editor/EditorMenu/AddObjectBar.h"
 #include <filesystem>
+#include "Common/FileUtils.h"
 #include "Math/MyMath.h"
 #include "Editor/DebugCamera.h"
 #include "Editor/Command/EditorCommand.h"
@@ -296,12 +297,7 @@ void AddObjectBar::ApplyGuizmo() {
 
 void AddObjectBar::AddObjectFromPath(const std::string& filePath) {
     std::filesystem::path path(filePath);
-    std::string ext = path.extension().string();
-
-    // 拡張子を小文字に統一
-    for (char& c : ext) {
-        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-    }
+    const std::string ext = GetLowerExtension(path);
 
     // モデルファイル以外がドロップされた場合は何もしない
     if (ext != ".obj" && ext != ".gltf") {

@@ -67,11 +67,6 @@ namespace GameEngine {
 		/// </summary>
 		static bool IsDataTexture(const std::string& filePath);
 
-		/// <summary>
-		/// 読み込み対象の画像ファイルかを拡張子で判定する
-		/// </summary>
-		static bool IsImageFile(const std::filesystem::path& path);
-
 	private:
 		TextureManager(const TextureManager&) = delete;
 		TextureManager& operator=(const TextureManager&) = delete;

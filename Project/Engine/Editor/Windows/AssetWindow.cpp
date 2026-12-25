@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Editor/Windows/AssetWindow.h"
+#include "Common/FileUtils.h"
 #include "Graphics/ImGui/ImGuiManager.h"
 
 #include "Graphics/Texture/TextureManager.h"
@@ -111,12 +112,7 @@ void AssetWindow::RenderContentArea() {
         for (const auto& entry : std::filesystem::directory_iterator(selectedPath)) {
            
             std::string filename = entry.path().filename().string();
-            std::string ext = entry.path().extension().string();
-
-            // 拡張子を小文字に統一
-            for (char& c : ext) {
-                c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-            }
+            const std::string ext = GetLowerExtension(entry.path());
 
             // 特定の拡張子は飛ばす
             if (ext == ".mtl" || ext == ".bin" || ext == ".dds" || ext == ".wav" || ext == ".mp3") {
@@ -129,7 +125,7 @@ void AssetWindow::RenderContentArea() {
             if (entry.is_directory()) {
                 // フォルダアイコン
                 currentGpuHandle = folderIconTextureHandle_;
-            } else if (ext == ".png" || ext == ".jpg") {
+            } else if (IsImageFile(entry.path())) {
                 uint32_t textureIndex = textureManager_->GetHandleByName(filename);
                 currentGpuHandle = textureManager_->GetTextureSrvHandlesGPU(textureIndex);
             } else if (ext == ".obj" || ext == ".gltf") {
