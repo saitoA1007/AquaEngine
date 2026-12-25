@@ -663,25 +663,9 @@ void ModelLoader::BuildFractureAdjacency(ModelData& modelData, float threshold) 
 			continue;
 		}
 
-		Vector3 aabbMin = { meshData.vertices[0].position.x, meshData.vertices[0].position.y, meshData.vertices[0].position.z };
-		Vector3 aabbMax = aabbMin;
-
-		for (const auto& vertex : meshData.vertices) {
-			aabbMin.x = std::min(aabbMin.x, vertex.position.x);
-			aabbMin.y = std::min(aabbMin.y, vertex.position.y);
-			aabbMin.z = std::min(aabbMin.z, vertex.position.z);
-			aabbMax.x = std::max(aabbMax.x, vertex.position.x);
-			aabbMax.y = std::max(aabbMax.y, vertex.position.y);
-			aabbMax.z = std::max(aabbMax.z, vertex.position.z);
-		}
-
-		meshData.fractureInfo->aabb.min = aabbMin;
-		meshData.fractureInfo->aabb.max = aabbMax;
-		meshData.fractureInfo->centroid = {
-			(aabbMin.x + aabbMax.x) * 0.5f,
-			(aabbMin.y + aabbMax.y) * 0.5f,
-			(aabbMin.z + aabbMax.z) * 0.5f,
-		};
+		const AABB aabb = ComputeAABB(meshData.vertices);
+		meshData.fractureInfo->aabb = aabb;
+		meshData.fractureInfo->centroid = (aabb.min + aabb.max) * 0.5f;
 	}
 
 	// グループごとの高さレンジから、最下層のチャンクを地面に固定されたアンカーとしてマークする

@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 #include"Math/Vector3.h"
 
 struct Plane {
@@ -47,3 +48,13 @@ struct OBB {
 struct Box {
 	Vector3 vertices[8]; // 頂点
 };
+
+/// <summary>
+/// 点を含むようにAABBを広げる
+/// </summary>
+/// <param name="aabb">広げるAABB</param>
+/// <param name="point">含める点</param>
+inline void ExpandAABB(AABB& aabb, const Vector3& point) {
+	aabb.min = { std::min(aabb.min.x, point.x), std::min(aabb.min.y, point.y), std::min(aabb.min.z, point.z) };
+	aabb.max = { std::max(aabb.max.x, point.x), std::max(aabb.max.y, point.y), std::max(aabb.max.z, point.z) };
+}

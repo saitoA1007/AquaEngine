@@ -169,23 +169,6 @@ namespace {
 		return result;
 	}
 
-	AABB ComputeBounds(const std::vector<VertexData>& verts) {
-		AABB aabb{};
-		if (verts.empty()) { return aabb; }
-
-		aabb.min = Vector3(verts[0].position.x, verts[0].position.y, verts[0].position.z);
-		aabb.max = Vector3(verts[0].position.x, verts[0].position.y, verts[0].position.z);
-		for (const auto& v : verts) {
-			aabb.min.x = std::min(aabb.min.x, v.position.x);
-			aabb.min.y = std::min(aabb.min.y, v.position.y);
-			aabb.min.z = std::min(aabb.min.z, v.position.z);
-			aabb.max.x = std::max(aabb.max.x, v.position.x);
-			aabb.max.y = std::max(aabb.max.y, v.position.y);
-			aabb.max.z = std::max(aabb.max.z, v.position.z);
-		}
-		return aabb;
-	}
-
 	std::vector<Vector3> GenerateVoronoiSites(const AABB& bounds, const Vector3& impactPos, int numSites) {
 		std::vector<Vector3> sites;
 		sites.reserve(numSites);
@@ -221,7 +204,7 @@ namespace {
 			return;
 		}
 
-		AABB bounds = ComputeBounds(verts);
+		AABB bounds = ComputeAABB(verts);
 		std::vector<Vector3> sites = GenerateVoronoiSites(bounds, impactPos, numSites);
 
 		for (size_t i = 0; i < sites.size(); ++i) {

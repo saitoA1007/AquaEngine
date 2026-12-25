@@ -3,6 +3,7 @@
 #include "3D/Melt/IceSdfVolume.h"
 #include <algorithm>
 #include <cmath>
+#include "Math/Geometry.h"
 using namespace GameEngine;
 
 namespace {
@@ -160,16 +161,14 @@ void IceSdfVolume::Bake(const std::vector<Vector3>& positions, const std::vector
 	}
 
 	// モデルのAABB
-	Vector3 minP = positions[0];
-	Vector3 maxP = positions[0];
+	AABB bounds = { positions[0], positions[0] };
 	for (const Vector3& p : positions) {
-		minP = { std::min(minP.x, p.x), std::min(minP.y, p.y), std::min(minP.z, p.z) };
-		maxP = { std::max(maxP.x, p.x), std::max(maxP.y, p.y), std::max(maxP.z, p.z) };
+		ExpandAABB(bounds, p);
 	}
-	Vector3 extent = Sub(maxP, minP);
+	Vector3 extent = Sub(bounds.max, bounds.min);
 	float maxExtent = std::max({ extent.x, extent.y, extent.z, 1e-4f });
 	maxExtent_ = maxExtent;
-	bottomY_ = minP.y;
+	bottomY_ = bounds.min.y;
 	height_ = std::max(extent.y, 1e-4f);
 
 	// 外側が必ず格子の端に入るよう、周りに数セルの余白を取る
@@ -180,7 +179,7 @@ void IceSdfVolume::Bake(const std::vector<Vector3>& positions, const std::vector
 	// そうならないよう、格子をセルの半端な量だけずらす
 	const float kGridShift = 0.37f;
 	const float offset = (kPadding + kGridShift) * cellSize_;
-	origin_ = Sub(minP, { offset, offset, offset });
+	origin_ = Sub(bounds.min, { offset, offset, offset });
 	nx_ = static_cast<int>(std::ceil(extent.x / cellSize_)) + 2 + kPadding * 2;
 	ny_ = static_cast<int>(std::ceil(extent.y / cellSize_)) + 2 + kPadding * 2;
 	nz_ = static_cast<int>(std::ceil(extent.z / cellSize_)) + 2 + kPadding * 2;
@@ -204,7 +203,7 @@ void IceSdfVolume::Bake(const std::vector<Vector3>& positions, const std::vector
 
 	// 三角形の向きを調べる。外向きの法線を、どちらの巻き順で作っているか
 	{
-		Vector3 center = Scale(Add(minP, maxP), 0.5f);
+		Vector3 center = Scale(Add(bounds.min, bounds.max), 0.5f);
 		float orientation = 0.0f;
 		for (int t = 0; t < triangleCount; ++t) {
 			Vector3 a, b, c;

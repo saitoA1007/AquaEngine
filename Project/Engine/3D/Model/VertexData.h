@@ -4,6 +4,7 @@
 #include "Math/Vector2.h"
 #include "Math/Matrix4x4.h"
 #include "Math/Transform.h"
+#include "Math/Geometry.h"
 #include "3D/Fracture/FractureData.h"
 
 #include <iostream>
@@ -87,4 +88,23 @@ struct SkeletonData {
 	std::map<std::string, int32_t> jointMap; // Joint名とIndexとの辞書
 	std::vector<Joint> joints; // 所属しているジョイント
 };
+
+/// <summary>
+/// 頂点を囲むAABBを求める
+/// </summary>
+/// <param name="vertices">頂点</param>
+/// <returns>頂点が空なら原点だけのAABB</returns>
+inline AABB ComputeAABB(std::span<const VertexData> vertices) {
+	AABB aabb{};
+	if (vertices.empty()) { return aabb; }
+
+	const Vector4& first = vertices.front().position;
+	aabb.min = { first.x, first.y, first.z };
+	aabb.max = aabb.min;
+	for (const VertexData& vertex : vertices) {
+		ExpandAABB(aabb, { vertex.position.x, vertex.position.y, vertex.position.z });
+	}
+	return aabb;
+}
+
 

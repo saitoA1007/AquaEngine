@@ -325,17 +325,7 @@ void Mesh::CreateVertexBuffer(const std::vector<VertexData>& vertices) {
 
 	// ローカルAABBを計算
 	if (!vertices.empty()) {
-		const Vector4& first = vertices[0].position;
-		localAABB_.min = { first.x, first.y, first.z };
-		localAABB_.max = localAABB_.min;
-		for (const auto& vertex : vertices) {
-			localAABB_.min.x = std::min(localAABB_.min.x, vertex.position.x);
-			localAABB_.min.y = std::min(localAABB_.min.y, vertex.position.y);
-			localAABB_.min.z = std::min(localAABB_.min.z, vertex.position.z);
-			localAABB_.max.x = std::max(localAABB_.max.x, vertex.position.x);
-			localAABB_.max.y = std::max(localAABB_.max.y, vertex.position.y);
-			localAABB_.max.z = std::max(localAABB_.max.z, vertex.position.z);
-		}
+		localAABB_ = ComputeAABB(vertices);
 	}
 
 	// 頂点データを作成
