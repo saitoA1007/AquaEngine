@@ -39,25 +39,12 @@ void PSOManager::RegisterPSO(const std::string& name, const CreatePSOData& psoDa
     }
 
     // シェーダーをコンパイル
-    LogManager::GetInstance().Log("Compiling vertex shader");
-    Microsoft::WRL::ComPtr<IDxcBlob> vsBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::VS, psoData.vsPath);
-
-    LogManager::GetInstance().Log("Compiling pixel shader");
-    Microsoft::WRL::ComPtr<IDxcBlob> psBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::PS, psoData.psPath);
-
-    if (!vsBlob || !psBlob) {
-        LogManager::GetInstance().Log("Shader compilation failed for: " + name);
-        return;
-    }
+    Microsoft::WRL::ComPtr<IDxcBlob> vsBlob;
+    Microsoft::WRL::ComPtr<IDxcBlob> psBlob;
+    if (!CompileGraphicsShaders(name, psoData, vsBlob, psBlob)) { return; }
 
     // ルートシグネチャが登録されていなければ生成する
-    if (rootSignatureList_.find(psoData.rootSigName) == rootSignatureList_.end()) {
-        RootSignatureData rootSignatureData;
-        rootSignatureData.rootSignature = rootSignature->GetRootSignature();
-        rootSignatureData.parameterTypes = rootSignature->GetParameterTypes();
-        // RootSignatureを保存
-        rootSignatureList_[psoData.rootSigName] = rootSignatureData;
-    }
+    RegisterRootSignature(psoData.rootSigName, *rootSignature);
 
     // DepthStencilStateの設定
      // DepthStencilStateの設定
@@ -88,17 +75,8 @@ void PSOManager::RegisterPSO(const std::string& name, const CreatePSOData& psoDa
     psoDesc.SampleDesc.Count = 1;
     psoDesc.SampleMask = D3D12_DEFAULT_SAMPLE_MASK;
 
-    // PSOの生成
-    PSOData pso;
-    // リンクするルートシグネチャを保存
-    pso.rootSigName = psoData.rootSigName;
-
-    // 実際に生成
-    HRESULT hr = device_->CreateGraphicsPipelineState(&psoDesc, IID_PPV_ARGS(&pso.pipelineState));
-    assert(SUCCEEDED(hr));
-
-    // PSOを保存
-    psoList_[name] = pso;
+    // PSOを生成して登録
+    CreateAndRegisterGraphicsPso(name, psoData.rootSigName, psoDesc);
 
     LogManager::GetInstance().Log("PSO registerd name : " + name);
 }
@@ -127,13 +105,7 @@ void PSOManager::RegisterComputePSO(const std::string& name, const CreatePSOData
     }
 
     // ルートシグネチャが登録されていなければ生成する
-    if (rootSignatureList_.find(psoData.rootSigName) == rootSignatureList_.end()) {
-        RootSignatureData rootSignatureData;
-        rootSignatureData.rootSignature = rootSignature->GetRootSignature();
-        rootSignatureData.parameterTypes = rootSignature->GetParameterTypes();
-        // RootSignatureを保存
-        rootSignatureList_[psoData.rootSigName] = rootSignatureData;
-    }
+    RegisterRootSignature(psoData.rootSigName, *rootSignature);
 
     // コンピュートパイプラインを設定
     D3D12_COMPUTE_PIPELINE_STATE_DESC computePipelineStateDesc{};
@@ -143,17 +115,11 @@ void PSOManager::RegisterComputePSO(const std::string& name, const CreatePSOData
     };
     computePipelineStateDesc.pRootSignature = rootSignatureList_[psoData.rootSigName].rootSignature.Get();
 
-    // PSOの生成
-    PSOData pso;
-    // リンクするルートシグネチャを保存
-    pso.rootSigName = psoData.rootSigName;
-
-    // 生成
-    HRESULT hr = device_->CreateComputePipelineState(&computePipelineStateDesc, IID_PPV_ARGS(&pso.pipelineState));
+    // PSOを生成して登録
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineState;
+    HRESULT hr = device_->CreateComputePipelineState(&computePipelineStateDesc, IID_PPV_ARGS(&pipelineState));
     assert(SUCCEEDED(hr));
-
-    // PSOを保存
-    psoList_[name] = pso;
+    StorePso(name, psoData.rootSigName, pipelineState);
 
     LogManager::GetInstance().Log("PSO registerd name : " + name);
 }
@@ -174,13 +140,7 @@ void PSOManager::RegisterShadowMapPSO(const std::string& name, const CreatePSODa
     }
 
     // ルートシグネチャが登録されていなければ生成する
-    if (rootSignatureList_.find(psoData.rootSigName) == rootSignatureList_.end()) {
-        RootSignatureData rootSignatureData;
-        rootSignatureData.rootSignature = rootSignature->GetRootSignature();
-        rootSignatureData.parameterTypes = rootSignature->GetParameterTypes();
-        // RootSignatureを保存
-        rootSignatureList_[psoData.rootSigName] = rootSignatureData;
-    }
+    RegisterRootSignature(psoData.rootSigName, *rootSignature);
 
     // DepthStencilStateの設定
     D3D12_DEPTH_STENCIL_DESC depthStencilDesc{};
@@ -213,17 +173,8 @@ void PSOManager::RegisterShadowMapPSO(const std::string& name, const CreatePSODa
     psoDesc.SampleDesc.Count = 1;
     psoDesc.SampleMask = D3D12_DEFAULT_SAMPLE_MASK;
 
-    // PSOの生成
-    PSOData pso;
-    // リンクするルートシグネチャを保存
-    pso.rootSigName = psoData.rootSigName;
-
-    // 実際に生成
-    HRESULT hr = device_->CreateGraphicsPipelineState(&psoDesc, IID_PPV_ARGS(&pso.pipelineState));
-    assert(SUCCEEDED(hr));
-
-    // PSOを保存
-    psoList_[name] = pso;
+    // PSOを生成して登録
+    CreateAndRegisterGraphicsPso(name, psoData.rootSigName, psoDesc);
 
     LogManager::GetInstance().Log("PSO registerd name : " + name);
 }
@@ -258,16 +209,9 @@ void PSOManager::CreatePSO(const std::string& psoName, const CreatePSOData& psoD
 	LogManager::GetInstance().Log("PSO create start : " + psoName);
 
     // シェーダーをコンパイル
-    LogManager::GetInstance().Log("Compiling vertex shader");
-    Microsoft::WRL::ComPtr<IDxcBlob> vsBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::VS, psoData.vsPath);
-
-    LogManager::GetInstance().Log("Compiling pixel shader");
-    Microsoft::WRL::ComPtr<IDxcBlob> psBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::PS, psoData.psPath);
-
-    if (!vsBlob || !psBlob) {
-        LogManager::GetInstance().Log("Shader compilation failed for: " + psoName);
-        return;
-    }
+    Microsoft::WRL::ComPtr<IDxcBlob> vsBlob;
+    Microsoft::WRL::ComPtr<IDxcBlob> psBlob;
+    if (!CompileGraphicsShaders(psoName, psoData, vsBlob, psBlob)) { return; }
 
     // ルートシグネチャが登録されていなければ生成する
     // RootSignatureの生成
@@ -275,11 +219,7 @@ void PSOManager::CreatePSO(const std::string& psoName, const CreatePSOData& psoD
     if (rootSignatureList_.find(psoData.rootSigName) == rootSignatureList_.end()) {
         rootSigBuilder.Initialize(device_);
         rootSigBuilder.CreateRootSignatureFromReflection(dxc_->GetIDxcUtils(), vsBlob.Get(), psBlob.Get());
-        RootSignatureData rootSignatureData;
-        rootSignatureData.rootSignature = rootSigBuilder.GetRootSignature();
-        rootSignatureData.parameterTypes = rootSigBuilder.GetParameterTypes();
-        // RootSignatureを保存
-        rootSignatureList_[psoData.rootSigName] = rootSignatureData;
+        RegisterRootSignature(psoData.rootSigName, rootSigBuilder);
     }
 
     // InputLayoutの生成
@@ -320,19 +260,54 @@ void PSOManager::CreatePSO(const std::string& psoName, const CreatePSOData& psoD
     // 描画タイプ
     psoDesc.PrimitiveTopologyType = psoData.primitiveType;
 
-    // PSOの生成
-    PSOData pso;
-    // リンクするルートシグネチャを保存
-    pso.rootSigName = psoData.rootSigName;
-
-    // 実際に生成
-    HRESULT hr = device_->CreateGraphicsPipelineState(&psoDesc, IID_PPV_ARGS(&pso.pipelineState));
-    assert(SUCCEEDED(hr));
-
-    // PSOを保存
-    psoList_[psoName] = pso;
+    // PSOを生成して登録
+    CreateAndRegisterGraphicsPso(psoName, psoData.rootSigName, psoDesc);
 
     LogManager::GetInstance().Log("PSO create end : " + psoName);
+}
+
+void PSOManager::RegisterRootSignature(const std::string& rootSigName, const RootSignatureBuilder& builder) {
+    // 既に登録されていたら飛ばす
+    if (rootSignatureList_.find(rootSigName) != rootSignatureList_.end()) {
+        return;
+    }
+
+    RootSignatureData rootSignatureData;
+    rootSignatureData.rootSignature = builder.GetRootSignature();
+    rootSignatureData.parameterTypes = builder.GetParameterTypes();
+    // RootSignatureを保存
+    rootSignatureList_[rootSigName] = rootSignatureData;
+}
+
+bool PSOManager::CompileGraphicsShaders(const std::string& psoName, const CreatePSOData& psoData,
+    Microsoft::WRL::ComPtr<IDxcBlob>& vsBlob, Microsoft::WRL::ComPtr<IDxcBlob>& psBlob) {
+    LogManager::GetInstance().Log("Compiling vertex shader");
+    vsBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::VS, psoData.vsPath);
+
+    LogManager::GetInstance().Log("Compiling pixel shader");
+    psBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::PS, psoData.psPath);
+
+    if (!vsBlob || !psBlob) {
+        LogManager::GetInstance().Log("Shader compilation failed for: " + psoName);
+        return false;
+    }
+    return true;
+}
+
+void PSOManager::CreateAndRegisterGraphicsPso(const std::string& psoName, const std::string& rootSigName, const D3D12_GRAPHICS_PIPELINE_STATE_DESC& desc) {
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineState;
+    HRESULT hr = device_->CreateGraphicsPipelineState(&desc, IID_PPV_ARGS(&pipelineState));
+    assert(SUCCEEDED(hr));
+    StorePso(psoName, rootSigName, pipelineState);
+}
+
+void PSOManager::StorePso(const std::string& psoName, const std::string& rootSigName, const Microsoft::WRL::ComPtr<ID3D12PipelineState>& pipelineState) {
+    PSOData pso;
+    pso.pipelineState = pipelineState;
+    // リンクするルートシグネチャを保存
+    pso.rootSigName = rootSigName;
+    // PSOを保存
+    psoList_[psoName] = pso;
 }
 
 ID3D12RootSignature* PSOManager::GetRootSignature(const std::string& name) {

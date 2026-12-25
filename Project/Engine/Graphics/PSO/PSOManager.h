@@ -162,6 +162,40 @@ namespace GameEngine {
 
 		// PSOを作成する
 		void CreatePSO(const std::string& psoName,const CreatePSOData& psoData);
+
+		/// <summary>
+		/// ルートシグネチャを登録する。既に登録されていれば何もしない
+		/// </summary>
+		/// <param name="rootSigName">登録名</param>
+		/// <param name="builder">生成済みのルートシグネチャを持つビルダー</param>
+		void RegisterRootSignature(const std::string& rootSigName, const RootSignatureBuilder& builder);
+
+		/// <summary>
+		/// 頂点シェーダーとピクセルシェーダーをコンパイルする
+		/// </summary>
+		/// <param name="psoName">失敗時のログに出すPSO名</param>
+		/// <param name="psoData">シェーダーのパスを持つデータ</param>
+		/// <param name="vsBlob">頂点シェーダーの出力先</param>
+		/// <param name="psBlob">ピクセルシェーダーの出力先</param>
+		/// <returns>両方成功したらtrue</returns>
+		bool CompileGraphicsShaders(const std::string& psoName, const CreatePSOData& psoData,
+			Microsoft::WRL::ComPtr<IDxcBlob>& vsBlob, Microsoft::WRL::ComPtr<IDxcBlob>& psBlob);
+
+		/// <summary>
+		/// グラフィックスPSOを生成して登録する
+		/// </summary>
+		/// <param name="psoName">登録名</param>
+		/// <param name="rootSigName">リンクするルートシグネチャの名前</param>
+		/// <param name="desc">PSOの設定</param>
+		void CreateAndRegisterGraphicsPso(const std::string& psoName, const std::string& rootSigName, const D3D12_GRAPHICS_PIPELINE_STATE_DESC& desc);
+
+		/// <summary>
+		/// 生成済みのPSOをリストに保存する
+		/// </summary>
+		/// <param name="psoName">登録名</param>
+		/// <param name="rootSigName">リンクするルートシグネチャの名前</param>
+		/// <param name="pipelineState">生成済みのPSO</param>
+		void StorePso(const std::string& psoName, const std::string& rootSigName, const Microsoft::WRL::ComPtr<ID3D12PipelineState>& pipelineState);
 	};
 }
 
