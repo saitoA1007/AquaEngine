@@ -4,6 +4,7 @@
 #include <cassert>
 #include <cstddef>
 #include "Common/LogManager.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
 #include "Graphics/PSO/PSOManager.h"
 #include "Graphics/Raytracing/TLAS.h"
 #include "Graphics/Debug/GpuProfiler.h"
@@ -58,13 +59,6 @@ void RayQueryPipeline::CreateBuffers() {
 	causticBounds_.CreateForUAV(4);
 	causticAccum_.CreateForUAV(pixelCount * 3);
 	causticOutput_.CreateForUAV(pixelCount);
-}
-
-void RayQueryPipeline::UavBarrier(ID3D12GraphicsCommandList4* cmdList, ID3D12Resource* resource) {
-	D3D12_RESOURCE_BARRIER barrier{};
-	barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_UAV;
-	barrier.UAV.pResource = resource;
-	cmdList->ResourceBarrier(1, &barrier);
 }
 
 RayQueryIndices RayQueryPipeline::BuildIndices(const RayQueryFrameParams& params) const {

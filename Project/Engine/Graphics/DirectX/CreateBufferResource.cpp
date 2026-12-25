@@ -51,6 +51,14 @@ void TransitionResource(ID3D12GraphicsCommandList* commandList, ID3D12Resource* 
 	commandList->ResourceBarrier(1, &barrier);
 }
 
+void UavBarrier(ID3D12GraphicsCommandList* commandList, ID3D12Resource* resource) {
+	D3D12_RESOURCE_BARRIER barrier{};
+	barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_UAV;
+	barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
+	barrier.UAV.pResource = resource;
+	commandList->ResourceBarrier(1, &barrier);
+}
+
 Microsoft::WRL::ComPtr<ID3D12Resource> CreateResource(ID3D12Device* device, const D3D12_RESOURCE_DESC& resourceDesc, 
 	D3D12_HEAP_TYPE heapType, D3D12_RESOURCE_STATES initialState,
 	const D3D12_CLEAR_VALUE* clearValue, D3D12_HEAP_FLAGS heapFlags) {

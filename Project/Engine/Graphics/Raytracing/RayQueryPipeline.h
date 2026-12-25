@@ -263,8 +263,5 @@ namespace GameEngine {
 
 		// 全パス共通のルート引数を作る
 		RayQueryIndices BuildIndices(const RayQueryFrameParams& params) const;
-
-		// UAVバリアを張る
-		void UavBarrier(ID3D12GraphicsCommandList4* cmdList, ID3D12Resource* resource);
 	};
 }

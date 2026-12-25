@@ -156,10 +156,7 @@ void TLAS::Update(ID3D12GraphicsCommandList4* cmdList, const std::vector<TLASIns
     cmdList->BuildRaytracingAccelerationStructure(&buildDesc, 0, nullptr);
 
     // バリア生成
-    D3D12_RESOURCE_BARRIER barrier{};
-    barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_UAV;
-    barrier.UAV.pResource = resource_.Get();
-    cmdList->ResourceBarrier(1, &barrier);
+    UavBarrier(cmdList, resource_.Get());
 
     previousInstanceCount_ = activeCount;
 }

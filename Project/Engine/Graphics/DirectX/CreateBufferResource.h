@@ -20,6 +20,13 @@ void TransitionResource(ID3D12GraphicsCommandList* commandList, ID3D12Resource* 
 	D3D12_RESOURCE_STATES before, D3D12_RESOURCE_STATES after);
 
 /// <summary>
+/// UAVバリアを張り、前の書き込みが終わるのを待つ
+/// </summary>
+/// <param name="commandList">コマンド</param>
+/// <param name="resource">対象のリソース。nullptrならすべてのUAVが対象</param>
+void UavBarrier(ID3D12GraphicsCommandList* commandList, ID3D12Resource* resource);
+
+/// <summary>
 /// リソースの作成
 /// </summary>
 Microsoft::WRL::ComPtr<ID3D12Resource> CreateResource(ID3D12Device* device, const D3D12_RESOURCE_DESC& resourceDesc,

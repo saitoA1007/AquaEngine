@@ -169,11 +169,7 @@ void RenderTexture::InsertUavBarrier(ID3D12GraphicsCommandList* commandList) {
 	assert((mode_ == RenderTextureMode::UavOnly || mode_ == RenderTextureMode::RtvAndUav) &&
 		"このモードはUAVバリアをサポートしていません");
 
-	D3D12_RESOURCE_BARRIER barrier{};
-	barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_UAV;
-	barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
-	barrier.UAV.pResource = resource_.Get();
-	commandList->ResourceBarrier(1, &barrier);
+	UavBarrier(commandList, resource_.Get());
 }
 
 void RenderTexture::SetDebugNames(const std::string& name) {

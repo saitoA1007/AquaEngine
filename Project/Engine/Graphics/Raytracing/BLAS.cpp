@@ -66,11 +66,7 @@ void BLAS::Create(ID3D12GraphicsCommandList4* cmdList,
     cmdList->BuildRaytracingAccelerationStructure(&buildDesc, 0, nullptr);
 
     // ビルド完了を待つUAVバリアを張る
-    D3D12_RESOURCE_BARRIER barrier{};
-    barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_UAV;
-    barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
-    barrier.UAV.pResource = resource_.Get();
-    cmdList->ResourceBarrier(1, &barrier);
+    UavBarrier(cmdList, resource_.Get());
 }
 
 void BLAS::Update(ID3D12GraphicsCommandList4* cmdList, const D3D12_VERTEX_BUFFER_VIEW& vertexBufView) {
@@ -94,9 +90,5 @@ void BLAS::Update(ID3D12GraphicsCommandList4* cmdList, const D3D12_VERTEX_BUFFER
     cmdList->BuildRaytracingAccelerationStructure(&buildDesc, 0, nullptr);
 
     // ビルド完了を待つUAVバリアを張る
-    D3D12_RESOURCE_BARRIER barrier{};
-    barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_UAV;
-    barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
-    barrier.UAV.pResource = resource_.Get();
-    cmdList->ResourceBarrier(1, &barrier);
+    UavBarrier(cmdList, resource_.Get());
 }
