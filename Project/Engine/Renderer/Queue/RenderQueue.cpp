@@ -102,13 +102,7 @@ void RenderQueue::SubmitModel(const Model* model, WorldTransform& worldTransform
     request.worldTransform = &worldTransform;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitAddModel(const Model* model, WorldTransform& worldTransform, const float& alpha, const GpuResource* material, const std::string& passName) {
@@ -120,13 +114,7 @@ void RenderQueue::SubmitAddModel(const Model* model, WorldTransform& worldTransf
     request.worldTransform = &worldTransform;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitInstancing(const Model* model, uint32_t numInstances, WorldTransforms& worldTransforms, const float& alpha, BlendMode blendMode, const GpuResource* material, const std::string& passName) {
@@ -155,13 +143,7 @@ void RenderQueue::SubmitInstancing(const Model* model, uint32_t numInstances, Wo
     request.worldTransforms = &worldTransforms;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitInstancingWboit(const Model* model, uint32_t numInstances, WorldTransforms& worldTransforms, const float& alpha, BlendMode blendMode, const GpuResource* material, const std::string& passName) {
@@ -190,13 +172,7 @@ void RenderQueue::SubmitInstancingWboit(const Model* model, uint32_t numInstance
     request.worldTransforms = &worldTransforms;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitParticleCS(const Model* model, uint32_t numInstances, SrvResource* particle, const float& alpha, const std::string& passName) {
@@ -208,13 +184,7 @@ void RenderQueue::SubmitParticleCS(const Model* model, uint32_t numInstances, Sr
     request.numInstances = numInstances;
     request.particleCsResource = particle;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitAnimation(const Model* model, WorldTransform& worldTransform, const float& alpha, const GpuResource* material, const std::string& passName, const Animator* animator) {
@@ -232,13 +202,7 @@ void RenderQueue::SubmitAnimation(const Model* model, WorldTransform& worldTrans
     request.worldTransform = &worldTransform;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitSkybox(const Model* model, WorldTransform& worldTransform, const GpuResource* material, const std::string& passName) {
@@ -387,13 +351,7 @@ void RenderQueue::SubmitFracture(const Model* model, FractureInstance& fractureI
     request.fractureInstance = &fractureInstance;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitRaytracingFracture(Model* model, FractureInstance& fractureInstance, WorldTransform& worldTransform) {
@@ -474,13 +432,7 @@ void RenderQueue::SubmitRuntimeCutFragments(FractureInstance& fractureInstance, 
     request.fractureInstance = &fractureInstance;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitRuntimeCutIceFragments(FractureInstance& fractureInstance, const GpuResource* material, const float& alpha, const std::string& passName) {
@@ -492,12 +444,16 @@ void RenderQueue::SubmitRuntimeCutIceFragments(FractureInstance& fractureInstanc
     request.fractureInstance = &fractureInstance;
     request.material = material;
 
+    PushDraw3dRequest(request, alpha);
+}
+
+void RenderQueue::PushDraw3dRequest(const Draw3dRequest& request, float alpha) {
     if (alpha == 1.0f) {
         // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
+        draw3dQueueList_[request.passName][request.layer][Get3dPsoName(request.type)].push_back(request);
     } else {
         // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
+        translucentDrawQueueList_[request.passName].push_back(request);
     }
 }
 

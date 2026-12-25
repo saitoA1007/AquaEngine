@@ -230,5 +230,14 @@ namespace GameEngine {
 
         // レイトレーシングをRayQueryで行うか
         bool useRayQuery_ = true;
+
+    private:
+
+        /// <summary>
+        /// アルファ値で不透明・半透明のキューに振り分けて登録
+        /// </summary>
+        /// <param name="request">描画コマンド。passNameのパスに登録する</param>
+        /// <param name="alpha">1.0fなら不透明、それ以外は半透明</param>
+        void PushDraw3dRequest(const Draw3dRequest& request, float alpha);
     };
 }
