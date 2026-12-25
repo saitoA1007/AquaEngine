@@ -32,27 +32,14 @@ void ModelRenderer::Draw(const Model* model, WorldTransform& worldTransform, con
 	const std::vector<std::unique_ptr<Mesh>>& meshes = model->GetMeshes();
 
 	for (uint32_t i = 0; i < meshes.size(); ++i) {
-		commandList_->IASetVertexBuffers(0, 1, &meshes[i]->GetVertexBufferView());
-		commandList_->IASetIndexBuffer(&meshes[i]->GetIndexBufferView());
-		commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		BindMesh(*meshes[i]);
 
-		// マテリアルが設定されていなければデフォルトのマテリアルを使う
-		if (material == nullptr) {
-			// マテリアルを設定
-			const Material* drawMaterial = model->GetMaterial(meshes[i]->GetMaterialName());
-			commandList_->SetGraphicsRootConstantBufferView(0, drawMaterial->GetGpuVirtualAddress());
-		} else {
-			commandList_->SetGraphicsRootConstantBufferView(0, material->GetGpuVirtualAddress());
-		}
+		BindMaterial(0, model, meshes[i]->GetMaterialName(), material);
 		commandList_->SetGraphicsRootConstantBufferView(1, frameUploader_->UploadConstant(worldTransform.GetGpuData()));
 		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
 		commandList_->SetGraphicsRootConstantBufferView(3, cameraAddress_);
 
-		if (meshes[i]->GetTotalIndices() != 0) {
-			commandList_->DrawIndexedInstanced(meshes[i]->GetTotalIndices(), 1, 0, 0, 0);
-		} else {
-			commandList_->DrawInstanced(meshes[i]->GetTotalVertices(), 1, 0, 0);
-		}
+		DrawMesh(*meshes[i], 1);
 	}
 }
 
@@ -66,27 +53,14 @@ void ModelRenderer::Draw(const Model* model, WorldTransform& worldTransform, Gpu
 	const std::vector<std::unique_ptr<Mesh>>& meshes = model->GetMeshes();
 
 	for (uint32_t i = 0; i < meshes.size(); ++i) {
-		commandList_->IASetVertexBuffers(0, 1, &meshes[i]->GetVertexBufferView());
-		commandList_->IASetIndexBuffer(&meshes[i]->GetIndexBufferView());
-		commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		BindMesh(*meshes[i]);
 
-		// マテリアルが設定されていなければデフォルトのマテリアルを使う
-		if (material == nullptr) {
-			// マテリアルを設定
-			const Material* drawMaterial = model->GetMaterial(meshes[i]->GetMaterialName());
-			commandList_->SetGraphicsRootConstantBufferView(0, drawMaterial->GetGpuVirtualAddress());
-		} else {
-			commandList_->SetGraphicsRootConstantBufferView(0, material->GetGpuVirtualAddress());
-		}
+		BindMaterial(0, model, meshes[i]->GetMaterialName(), material);
 		commandList_->SetGraphicsRootConstantBufferView(1, frameUploader_->UploadConstant(worldTransform.GetGpuData()));
 		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
 		commandList_->SetGraphicsRootConstantBufferView(3, cameraAddress_);
 		commandList_->SetGraphicsRootConstantBufferView(4, lightGroupResource->GetGpuVirtualAddress());
-		if (meshes[i]->GetTotalIndices() != 0) {
-			commandList_->DrawIndexedInstanced(meshes[i]->GetTotalIndices(), 1, 0, 0, 0);
-		} else {
-			commandList_->DrawInstanced(meshes[i]->GetTotalVertices(), 1, 0, 0);
-		}
+		DrawMesh(*meshes[i], 1);
 	}
 }
 
@@ -106,28 +80,15 @@ void ModelRenderer::DrawInstancing(const Model* model, const uint32_t& numInstan
 	const std::vector<std::unique_ptr<Mesh>>& meshes = model->GetMeshes();
 
 	for (uint32_t i = 0; i < meshes.size(); ++i) {
-		commandList_->IASetVertexBuffers(0, 1, &meshes[i]->GetVertexBufferView());
-		commandList_->IASetIndexBuffer(&meshes[i]->GetIndexBufferView());
-		commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		BindMesh(*meshes[i]);
 
-		// マテリアルが設定されていなければデフォルトのマテリアルを使う
-		if (material == nullptr) {
-			// マテリアルを設定
-			const Material* drawMaterial = model->GetMaterial(meshes[i]->GetMaterialName());
-			commandList_->SetGraphicsRootConstantBufferView(0, drawMaterial->GetGpuVirtualAddress());
-		} else {
-			commandList_->SetGraphicsRootConstantBufferView(0, material->GetGpuVirtualAddress());
-		}
+		BindMaterial(0, model, meshes[i]->GetMaterialName(), material);
 
 		commandList_->SetGraphicsRootDescriptorTable(1, worldTransforms.GetInstancingSrvGPU());
 		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
 		commandList_->SetGraphicsRootConstantBufferView(3, cameraAddress_);
 
-		if (meshes[i]->GetTotalIndices() != 0) {
-			commandList_->DrawIndexedInstanced(meshes[i]->GetTotalIndices(), numInstance, 0, 0, 0);
-		} else {
-			commandList_->DrawInstanced(meshes[i]->GetTotalVertices(), numInstance, 0, 0);
-		}
+		DrawMesh(*meshes[i], numInstance);
 	}
 }
 
@@ -146,29 +107,16 @@ void ModelRenderer::DrawWboitInstancing(const Model* model, const uint32_t& numI
 	const std::vector<std::unique_ptr<Mesh>>& meshes = model->GetMeshes();
 
 	for (uint32_t i = 0; i < meshes.size(); ++i) {
-		commandList_->IASetVertexBuffers(0, 1, &meshes[i]->GetVertexBufferView());
-		commandList_->IASetIndexBuffer(&meshes[i]->GetIndexBufferView());
-		commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		BindMesh(*meshes[i]);
 
 		commandList_->SetGraphicsRootConstantBufferView(0, cameraAddress_);
 		commandList_->SetGraphicsRootDescriptorTable(1, worldTransforms.GetInstancingSrvGPU());
 		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
 		commandList_->SetGraphicsRootConstantBufferView(3, wboit->GetGpuVirtualAddress());
 
-		// マテリアルが設定されていなければデフォルトのマテリアルを使う
-		if (material == nullptr) {
-			// マテリアルを設定
-			const Material* drawMaterial = model->GetMaterial(meshes[i]->GetMaterialName());
-			commandList_->SetGraphicsRootConstantBufferView(4, drawMaterial->GetGpuVirtualAddress());
-		} else {
-			commandList_->SetGraphicsRootConstantBufferView(4, material->GetGpuVirtualAddress());
-		}
+		BindMaterial(4, model, meshes[i]->GetMaterialName(), material);
 		
-		if (meshes[i]->GetTotalIndices() != 0) {
-			commandList_->DrawIndexedInstanced(meshes[i]->GetTotalIndices(), numInstance, 0, 0, 0);
-		} else {
-			commandList_->DrawInstanced(meshes[i]->GetTotalVertices(), numInstance, 0, 0);
-		}
+		DrawMesh(*meshes[i], numInstance);
 	}
 }
 
@@ -180,9 +128,7 @@ void ModelRenderer::DrawParticleCS(const Model* model, const uint32_t& numInstan
 	const std::vector<std::unique_ptr<Mesh>>& meshes = model->GetMeshes();
 
 	for (uint32_t i = 0; i < meshes.size(); ++i) {
-		commandList_->IASetVertexBuffers(0, 1, &meshes[i]->GetVertexBufferView());
-		commandList_->IASetIndexBuffer(&meshes[i]->GetIndexBufferView());
-		commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		BindMesh(*meshes[i]);
 
 		commandList_->SetGraphicsRootDescriptorTable(0, particle->GetSrvGpuHandle());
 		commandList_->SetGraphicsRootConstantBufferView(1, camera->GetGpuVirtualAddress());
@@ -192,11 +138,7 @@ void ModelRenderer::DrawParticleCS(const Model* model, const uint32_t& numInstan
 		//const Material* drawMaterial = model->GetMaterial(meshes[i]->GetMaterialName());
 		//commandList_->SetGraphicsRootConstantBufferView(4, drawMaterial->GetGpuVirtualAddress());
 
-		if (meshes[i]->GetTotalIndices() != 0) {
-			commandList_->DrawIndexedInstanced(meshes[i]->GetTotalIndices(), numInstance, 0, 0, 0);
-		} else {
-			commandList_->DrawInstanced(meshes[i]->GetTotalVertices(), numInstance, 0, 0);
-		}
+		DrawMesh(*meshes[i], numInstance);
 	}
 }
 
@@ -212,13 +154,7 @@ void ModelRenderer::DrawFracture(const Model* model, FractureInstance& fractureI
 		commandList_->IASetIndexBuffer(&ibView);
 		commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-		if (material == nullptr) {
-			// マテリアルを設定
-			const Material* drawMaterial = model->GetMaterial(chunks.begin()->materialName);
-			commandList_->SetGraphicsRootConstantBufferView(0, drawMaterial->GetGpuVirtualAddress());
-		} else {
-			commandList_->SetGraphicsRootConstantBufferView(0, material->GetGpuVirtualAddress());
-		}
+		BindMaterial(0, model, chunks.begin()->materialName, material);
 
 		commandList_->SetGraphicsRootDescriptorTable(1, fractureInstance.GetInstancingSrvGPU());
 		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
@@ -277,14 +213,7 @@ void ModelRenderer::DrawAnimation(const Model* model, WorldTransform& worldTrans
 		commandList_->IASetIndexBuffer(&meshes[i]->GetIndexBufferView());
 		commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-		// マテリアルが設定されていなければデフォルトのマテリアルを使う
-		if (material == nullptr) {
-			// マテリアルを設定
-			const Material* drawMaterial = model->GetMaterial(meshes[i]->GetMaterialName());
-			commandList_->SetGraphicsRootConstantBufferView(0, drawMaterial->GetGpuVirtualAddress());
-		} else {
-			commandList_->SetGraphicsRootConstantBufferView(0, material->GetGpuVirtualAddress());
-		}
+		BindMaterial(0, model, meshes[i]->GetMaterialName(), material);
 		commandList_->SetGraphicsRootConstantBufferView(1, frameUploader_->UploadConstant(worldTransform.GetGpuData()));
 		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
 
@@ -295,11 +224,7 @@ void ModelRenderer::DrawAnimation(const Model* model, WorldTransform& worldTrans
 		commandList_->SetGraphicsRootDescriptorTable(6, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
 		commandList_->SetGraphicsRootDescriptorTable(7, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
 
-		if (meshes[i]->GetTotalIndices() != 0) {
-			commandList_->DrawIndexedInstanced(meshes[i]->GetTotalIndices(), 1, 0, 0, 0);
-		} else {
-			commandList_->DrawInstanced(meshes[i]->GetTotalVertices(), 1, 0, 0);
-		}
+		DrawMesh(*meshes[i], 1);
 	}
 }
 
@@ -308,9 +233,7 @@ void ModelRenderer::DrawGrid(const Model* model, WorldTransform& worldTransform)
 	// メッシュを取得
 	const std::vector<std::unique_ptr<Mesh>>& meshes = model->GetMeshes();
 
-	commandList_->IASetVertexBuffers(0, 1, &meshes[0]->GetVertexBufferView());
-	commandList_->IASetIndexBuffer(&meshes[0]->GetIndexBufferView());
-	commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+	BindMesh(*meshes[0]);
 	commandList_->SetGraphicsRootConstantBufferView(0, frameUploader_->UploadConstant(worldTransform.GetGpuData()));
 	commandList_->SetGraphicsRootConstantBufferView(1, cameraAddress_);
 	commandList_->DrawIndexedInstanced(meshes[0]->GetTotalIndices(), 1, 0, 0, 0);
@@ -335,27 +258,14 @@ void ModelRenderer::DrawSkybox(const Model* model, WorldTransform& worldTransfor
 	const std::vector<std::unique_ptr<Mesh>>& meshes = model->GetMeshes();
 
 	for (uint32_t i = 0; i < meshes.size(); ++i) {
-		commandList_->IASetVertexBuffers(0, 1, &meshes[i]->GetVertexBufferView());
-		commandList_->IASetIndexBuffer(&meshes[i]->GetIndexBufferView());
-		commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		BindMesh(*meshes[i]);
 
-		// マテリアルが設定されていなければデフォルトのマテリアルを使う
-		if (material == nullptr) {
-			// マテリアルを設定
-			const Material* drawMaterial = model->GetMaterial(meshes[i]->GetMaterialName());
-			commandList_->SetGraphicsRootConstantBufferView(0, drawMaterial->GetGpuVirtualAddress());
-		} else {
-			commandList_->SetGraphicsRootConstantBufferView(0, material->GetGpuVirtualAddress());
-		}
+		BindMaterial(0, model, meshes[i]->GetMaterialName(), material);
 		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
 		commandList_->SetGraphicsRootConstantBufferView(1, frameUploader_->UploadConstant(worldTransform.GetGpuData()));
 		commandList_->SetGraphicsRootConstantBufferView(3, cameraAddress_);
 
-		if (meshes[i]->GetTotalIndices() != 0) {
-			commandList_->DrawIndexedInstanced(meshes[i]->GetTotalIndices(), 1, 0, 0, 0);
-		} else {
-			commandList_->DrawInstanced(meshes[i]->GetTotalVertices(), 1, 0, 0);
-		}
+		DrawMesh(*meshes[i], 1);
 	}
 }
 
@@ -369,18 +279,12 @@ void ModelRenderer::DrawShadowMap(const Model* model, WorldTransform& worldTrans
 	const std::vector<std::unique_ptr<Mesh>>& meshes = model->GetMeshes();
 
 	for (uint32_t i = 0; i < meshes.size(); ++i) {
-		commandList_->IASetVertexBuffers(0, 1, &meshes[i]->GetVertexBufferView());
-		commandList_->IASetIndexBuffer(&meshes[i]->GetIndexBufferView());
-		commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		BindMesh(*meshes[i]);
 
 		commandList_->SetGraphicsRootConstantBufferView(0, frameUploader_->UploadConstant(worldTransform.GetGpuData()));
 		commandList_->SetGraphicsRootConstantBufferView(1, cameraAddress_);
 
-		if (meshes[i]->GetTotalIndices() != 0) {
-			commandList_->DrawIndexedInstanced(meshes[i]->GetTotalIndices(), 1, 0, 0, 0);
-		} else {
-			commandList_->DrawInstanced(meshes[i]->GetTotalVertices(), 1, 0, 0);
-		}
+		DrawMesh(*meshes[i], 1);
 	}
 }
 
@@ -398,4 +302,28 @@ void ModelRenderer::DrawRaytracing(const Model* model, WorldTransform& worldTran
 	//for (const auto& blas : blasList) {
 	//
 	//}
+}
+
+void ModelRenderer::BindMesh(const Mesh& mesh) {
+	commandList_->IASetVertexBuffers(0, 1, &mesh.GetVertexBufferView());
+	commandList_->IASetIndexBuffer(&mesh.GetIndexBufferView());
+	commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+}
+
+void ModelRenderer::DrawMesh(const Mesh& mesh, uint32_t instanceCount) {
+	if (mesh.GetTotalIndices() != 0) {
+		commandList_->DrawIndexedInstanced(mesh.GetTotalIndices(), instanceCount, 0, 0, 0);
+	} else {
+		commandList_->DrawInstanced(mesh.GetTotalVertices(), instanceCount, 0, 0);
+	}
+}
+
+void ModelRenderer::BindMaterial(uint32_t rootIndex, const Model* model, const std::string& materialName, const GpuResource* material) {
+	// マテリアルが設定されていなければデフォルトのマテリアルを使う
+	if (material == nullptr) {
+		const Material* drawMaterial = model->GetMaterial(materialName);
+		commandList_->SetGraphicsRootConstantBufferView(rootIndex, drawMaterial->GetGpuVirtualAddress());
+	} else {
+		commandList_->SetGraphicsRootConstantBufferView(rootIndex, material->GetGpuVirtualAddress());
+	}
 }

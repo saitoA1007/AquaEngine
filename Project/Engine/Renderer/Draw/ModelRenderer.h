@@ -130,5 +130,29 @@ namespace GameEngine {
 
 		// フレームごとのアップロード領域
 		static FrameUploader* frameUploader_;
+
+	private:
+
+		/// <summary>
+		/// メッシュの頂点・インデックスバッファとトポロジーを設定
+		/// </summary>
+		/// <param name="mesh"></param>
+		static void BindMesh(const Mesh& mesh);
+
+		/// <summary>
+		/// メッシュを描画。インデックスがなければ頂点だけで描画する
+		/// </summary>
+		/// <param name="mesh"></param>
+		/// <param name="instanceCount">描画するインスタンス数</param>
+		static void DrawMesh(const Mesh& mesh, uint32_t instanceCount);
+
+		/// <summary>
+		/// マテリアルを設定
+		/// </summary>
+		/// <param name="rootIndex">マテリアルを割り当てるルートパラメータの番号</param>
+		/// <param name="model"></param>
+		/// <param name="materialName">デフォルトのマテリアルの名前</param>
+		/// <param name="material">nullptrならモデルが持つデフォルトのマテリアルを使う</param>
+		static void BindMaterial(uint32_t rootIndex, const Model* model, const std::string& materialName, const GpuResource* material);
 	};
 }
