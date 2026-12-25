@@ -695,6 +695,9 @@
     <ClCompile Include="Engine\Graphics\PSO\ShaderCompiler.cpp">
       <Filter>Engine\Graphics\PSO</Filter>
     </ClCompile>
+    <ClCompile Include="Engine\Graphics\PSO\ShaderFileTime.cpp">
+      <Filter>Engine\Graphics\PSO</Filter>
+    </ClCompile>
     <ClCompile Include="Engine\Graphics\Raytracing\BLAS.cpp">
       <Filter>Engine\Graphics\Raytracing</Filter>
     </ClCompile>
@@ -1520,6 +1523,9 @@
     <ClInclude Include="Engine\Graphics\PSO\ShaderCompiler.h">
       <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
+    <ClInclude Include="Engine\Graphics\PSO\ShaderFileTime.h">
+      <Filter>Engine\Graphics\PSO</Filter>
+    </ClInclude>
     <ClInclude Include="Engine\Graphics\Raytracing\BLAS.h">
       <Filter>Engine\Graphics\Raytracing</Filter>
     </ClInclude>
@@ -1933,6 +1939,12 @@
       <Filter>Resources\Shaders</Filter>
     </None>
     <None Include="Resources\Shaders\RandomUtils.hlsli">
+      <Filter>Resources\Shaders</Filter>
+    </None>
+    <None Include="Resources\Shaders\SharedConstants.hlsli">
+      <Filter>Resources\Shaders</Filter>
+    </None>
+    <None Include="Resources\Shaders\IceConstants.hlsli">
       <Filter>Resources\Shaders</Filter>
     </None>
     <None Include="Resources\Shaders\Rasterize\WBOIT.hlsli">

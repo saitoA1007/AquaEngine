@@ -1,5 +1,6 @@
 #ifndef RQ_ICE_SPECTRUM_HLSLI
 #define RQ_ICE_SPECTRUM_HLSLI
+#include "../IceConstants.hlsli"
 
 // 氷の吸収スペクトルの値
 
@@ -49,6 +50,6 @@
     0.000418f, 0.000324f, 0.000000f
 
 // 以前のRGBでの吸収係数。比較表示用
-#define ICE_ABSORPTION_RGB_LEGACY_VALUES 0.80f, 0.25f, 0.04f
+#define ICE_ABSORPTION_RGB_LEGACY_VALUES ICE_ABSORPTION_RGB_VALUES
 
 #endif

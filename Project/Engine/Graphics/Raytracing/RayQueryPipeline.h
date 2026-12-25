@@ -10,6 +10,8 @@
 #include "Graphics/Raytracing/CausticSettings.h"
 #include "Graphics/Raytracing/IceAbsorptionSettings.h"
 #include "Math/Vector4.h"
+// シェーダーと共有する値
+#include "Resources/Shaders/SharedConstants.hlsli"
 
 namespace GameEngine {
 
@@ -195,8 +197,7 @@ namespace GameEngine {
 		RayQueryPipeline& operator=(const RayQueryPipeline&) = delete;
 
 		// Dispatch時のスレッドグループサイズ
-		static constexpr uint32_t kTraceGroupSize = 8;   // 8x8
-		static constexpr uint32_t kShadeGroupSize = 64;  // 64x1
+		static constexpr uint32_t kTraceGroupSize = RQ_TRACE_GROUP_SIZE;
 		// 氷の範囲を探すフォトンの縦横の本数
 		static constexpr uint32_t kCausticCoarseResolution = 512;
 

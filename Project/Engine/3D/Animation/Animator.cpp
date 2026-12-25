@@ -8,6 +8,8 @@
 #include "3D/Model/Model.h"
 #include "Graphics/PSO/PSOManager.h"
 #include "Graphics/Debug/DebugRenderer.h"
+// シェーダーと共有する値
+#include "Resources/Shaders/SharedConstants.hlsli"
 using namespace GameEngine;
 
 ID3D12GraphicsCommandList4* Animator::commandList_ = nullptr;
@@ -284,7 +286,7 @@ void Animator::UpdateCompute() {
 		commandList_->SetComputeRootDescriptorTable(3, outputBuffer->GetUAVGpuHandle());
 		commandList_->SetComputeRootConstantBufferView(4, skeleton->GetConstantBuffer(i)->GetGpuVirtualAddress());
 
-		commandList_->Dispatch(UINT(skeleton->GetVerticesNum(i) + 1023) / 1024, 1, 1);
+		commandList_->Dispatch(UINT(skeleton->GetVerticesNum(i) + SKINNING_GROUP_SIZE - 1) / SKINNING_GROUP_SIZE, 1, 1);
 
 		outputBuffer->TransitionSRV(commandList_);
 

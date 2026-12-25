@@ -2,6 +2,8 @@
 #include "Effects/ParticleSystem/ParticleBehaviorGPU.h"
 #include "Graphics/PSO/PSOManager.h"
 #include "Common/FPSCounter.h"
+// シェーダーと共有する値
+#include "Resources/Shaders/SharedConstants.hlsli"
 using namespace GameEngine;
 
 ID3D12GraphicsCommandList4* ParticleBehaviorGPU::commandList_ = nullptr;
@@ -24,6 +26,7 @@ void ParticleBehaviorGPU::StaticInitialize(ID3D12GraphicsCommandList4* commandLi
 }
 
 ParticleBehaviorGPU::ParticleBehaviorGPU(const std::string& name, uint32_t maxNum, Model* model) {
+	assert(maxNum == GPU_PARTICLE_MAX && "シェーダーの最大数と合わせること");
 
 	name_ = name;
 	model_ = model;

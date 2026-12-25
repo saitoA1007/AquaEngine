@@ -1,6 +1,8 @@
 #ifndef RQ_COMMON_HLSLI
 #define RQ_COMMON_HLSLI
 #include "../LightElement.hlsli"
+#include "../SharedConstants.hlsli"
+#include "../IceConstants.hlsli"
 #include "RQIceSpectrum.hlsli"
 
 // マテリアルの種類
@@ -8,17 +10,6 @@
 #define RQ_MATERIAL_ICE     1
 #define RQ_MATERIAL_COUNT   2
 
-// スレッドグループサイズ
-#define RQ_TRACE_GROUP_SIZE 8
-#define RQ_SHADE_GROUP_SIZE 64
-
-// レイのフィルタリングに使うインスタンスマスク
-#define RAY_MASK_OPAQUE 0x01 // 不透明。影レイを完全に遮る
-#define RAY_MASK_ICE    0x02 // 氷などの透過物。影レイを一部だけ遮る
-#define RAY_MASK_ALL    0xFF // 全てのインスタンス
-
-// 氷が落とす影の濃さ
-static const float ICE_SHADOW_DENSITY = 0.25f;
 // ------------------------------------------------------------
 // 氷の吸収スペクトル
 // ------------------------------------------------------------
@@ -61,15 +52,6 @@ float3 IceTransmittance(bool legacyRgb, float absorpScale, float distance)
     }
     return IceSpectralTransmittance(absorpScale, distance);
 }
-
-// 影の中の氷にかける色
-static const float3 ICE_SHADOW_TINT = float3(0.80f, 0.87f, 1.00f);
-
-// この段数に達したヒットは背景で代用する
-static const int RQ_MAX_RECURSIVE = 4;
-
-static const float RQ_TMIN = 0.001f;
-static const float RQ_TMAX = 100000.0f;
 
 // カメラ
 struct Camera
@@ -192,7 +174,6 @@ struct VertexData
     float3 normal;
     float4 tangent;
 };
-static const uint VERTEX_STRIDE = 52;
 
 // 通常マテリアル
 struct MaterialData
@@ -280,7 +261,7 @@ ConstantBuffer<RQIndices> gIndices : register(b2);
 // 氷の吸収係数に掛ける倍率。粗い氷ほど弱く、全体の強さはSceneノードで調整する
 float IceAbsorptionScale(float roughness)
 {
-    return (1.0f - roughness * 0.6f) * gIndices.iceAbsorptionStrength;
+    return (1.0f - roughness * ICE_ROUGHNESS_ABSORPTION_FADE) * gIndices.iceAbsorptionStrength;
 }
 
 ConstantBuffer<Camera> gCamera : register(b0);
@@ -398,7 +379,7 @@ float3 LoadVertexPosition(BufferRef ref, uint indexPosition)
     ByteAddressBuffer indexBuffer = GetBuffer(ref.indexHandle);
     ByteAddressBuffer vertexBuffer = GetBuffer(ref.vertexHandle);
     uint index = indexBuffer.Load<uint>((indexPosition + ref.indexOffset) * 4) + ref.vertexOffset;
-    return vertexBuffer.Load<float3>(index * VERTEX_STRIDE);
+    return vertexBuffer.Load<float3>(index * VERTEX_STRIDE_BYTES);
 }
 
 // ============================================================
@@ -415,8 +396,8 @@ RayDesc GeneratePrimaryRay(uint2 pixel)
     ray.Origin = mul(float4(0, 0, 0, 1), gCamera.mtxViewInv).xyz;
     float4 target = mul(float4(d.x, -d.y, 1, 1), gCamera.mtxProjInv);
     ray.Direction = normalize(mul(float4(target.xyz / target.w, 0), gCamera.mtxViewInv).xyz);
-    ray.TMin = RQ_TMIN;
-    ray.TMax = RQ_TMAX;
+    ray.TMin = RAY_TMIN;
+    ray.TMax = RAY_TMAX;
     return ray;
 }
 
@@ -425,8 +406,8 @@ RayDesc MakeRay(float3 origin, float3 direction)
     RayDesc ray;
     ray.Origin = origin;
     ray.Direction = direction;
-    ray.TMin = RQ_TMIN;
-    ray.TMax = RQ_TMAX;
+    ray.TMin = RAY_TMIN;
+    ray.TMax = RAY_TMAX;
     return ray;
 }
 
@@ -519,7 +500,7 @@ VertexData FetchHitVertex(BufferRef ref, uint primitiveIndex, float2 barys)
     for (int i = 0; i < 3; ++i)
     {
         uint index = indexBuffer.Load<uint>((start + i + ref.indexOffset) * 4) + ref.vertexOffset;
-        VertexData v = vertexBuffer.Load<VertexData>(index * VERTEX_STRIDE);
+        VertexData v = vertexBuffer.Load<VertexData>(index * VERTEX_STRIDE_BYTES);
         positions[i] = v.position.xyz;
         normals[i] = v.normal;
         texcoords[i] = v.texcoord;
@@ -626,7 +607,7 @@ float3 FetchGeometricNormalWorld(BufferRef ref, uint primitiveIndex, float3x4 ob
     for (int i = 0; i < 3; ++i)
     {
         uint index = indexBuffer.Load<uint>((start + i + ref.indexOffset) * 4) + ref.vertexOffset;
-        p[i] = mul(objectToWorld, float4(vertexBuffer.Load<float3>(index * VERTEX_STRIDE), 1.0f));
+        p[i] = mul(objectToWorld, float4(vertexBuffer.Load<float3>(index * VERTEX_STRIDE_BYTES), 1.0f));
     }
     return normalize(cross(p[1] - p[0], p[2] - p[0]));
 }
@@ -653,7 +634,7 @@ TriangleWorld LoadTriangleWorld(BufferRef ref, uint primitiveIndex, float3x4 obj
     for (int i = 0; i < 3; ++i)
     {
         uint index = indexBuffer.Load<uint>((start + i + ref.indexOffset) * 4) + ref.vertexOffset;
-        VertexData v = vertexBuffer.Load<VertexData>(index * VERTEX_STRIDE);
+        VertexData v = vertexBuffer.Load<VertexData>(index * VERTEX_STRIDE_BYTES);
         p[i] = mul(objectToWorld, float4(v.position.xyz, 1.0f));
         uv[i] = v.texcoord;
     }
@@ -926,7 +907,7 @@ LiteResult ShadeLiteIce(SurfaceHit s, RQHit hit, float3 rayDir, float coneWidth)
     // Fresnel反射率
     float cosTheta = saturate(dot(-rayDir, N));
     float r0 = (1.0f - material.ior) / (1.0f + material.ior);
-    r0 = max(r0 * r0, 0.3f);
+    r0 = max(r0 * r0, ICE_MIN_REFLECTANCE);
     float F = saturate(r0 + (1.0f - r0) * pow(1.0f - cosTheta, 5.0f));
 
     // Beer-Lambert
@@ -964,7 +945,7 @@ LiteResult ShadeLiteIce(SurfaceHit s, RQHit hit, float3 rayDir, float coneWidth)
     // 近似SSS
     if (material.roughness > 0.01f && dot(rayDir, worldNormal) < 0.0f)
     {
-        r.emitted += IceFakeSSS(worldNormal, L, rayDir, lightColor, material.roughness * 0.4f) * (1.0f - F);
+        r.emitted += IceFakeSSS(worldNormal, L, rayDir, lightColor, material.roughness * ICE_SSS_STRENGTH) * (1.0f - F);
     }
     // 鏡面ハイライト
     if (gDirectionalLight.active)
@@ -994,7 +975,7 @@ float3 TraceRadiance(float3 origin, float3 direction, uint rayFlags, int recursi
     {
         RQHit hit;
         uint material;
-        if (!TraceClosest(MakeRay(origin, direction), rayFlags, RAY_MASK_ALL, hit, material) || bounce >= RQ_MAX_RECURSIVE)
+        if (!TraceClosest(MakeRay(origin, direction), rayFlags, RAY_MASK_ALL, hit, material) || bounce >= RAY_MAX_RECURSION)
         {
             // ミス、または再帰の上限に達したら背景
             radiance += throughput * SampleEnvironment(direction);

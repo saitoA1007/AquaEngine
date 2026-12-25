@@ -13,7 +13,7 @@ float3 IceBSDF(float3 rayDir, float3 worldPos, float3 worldNormal, int recursive
     float r0 = (1.0f - ior) / (1.0f + ior);
     r0 = r0 * r0;
     // 氷のr0はior1.31で反射はほぼ映らないが、ビジュアル重視で設定してる
-    r0 = max(r0, 0.3f);
+    r0 = max(r0, ICE_MIN_REFLECTANCE);
     float F = saturate(r0 + (1.0f - r0) * pow(1.0f - cosTheta, 5.0f));
 
     float3 reflectDir = reflect(rayDir, N);
@@ -38,7 +38,7 @@ float3 IceBSDF(float3 rayDir, float3 worldPos, float3 worldNormal, int recursive
     {
         float3 lightDir = normalize(-gDirectionalLight.direction);
         float3 lightColor = gDirectionalLight.color.rgb * gDirectionalLight.intensity;
-        sssContrib = IceFakeSSS(N, lightDir, rayDir, lightColor, roughness * 0.4f);
+        sssContrib = IceFakeSSS(N, lightDir, rayDir, lightColor, roughness * ICE_SSS_STRENGTH);
         sssContrib *= (1.0f - F) * shadowFactor;
     }
 
@@ -132,14 +132,14 @@ void main(uint3 id : SV_DispatchThreadID)
             float3 lightDir = normalize(-gDirectionalLight.direction);
             float3 halfVec = normalize(lightDir + viewDir);
 
-            float bubbleDiffuse = saturate(dot(bubbleNormalWorld, lightDir)) * 0.4f;
-            float bubbleSpec = pow(saturate(dot(bubbleNormalWorld, halfVec)), 48.0f);
-            float bubbleRim = pow(1.0f - NdotV, 3.0f) * 0.3f;
+            float bubbleDiffuse = saturate(dot(bubbleNormalWorld, lightDir)) * ICE_BUBBLE_DIFFUSE;
+            float bubbleSpec = pow(saturate(dot(bubbleNormalWorld, halfVec)), ICE_BUBBLE_SPECULAR_POWER);
+            float bubbleRim = pow(1.0f - NdotV, ICE_BUBBLE_RIM_POWER) * ICE_BUBBLE_RIM_STRENGTH;
 
             bubbleColor = float3(1.0f, 1.0f, 1.0f) * (bubbleDiffuse + bubbleSpec + bubbleRim) * material.bubbleHighlight;
 
             // 深度に応じて減衰させ、奥にある気泡ほど淡く見せる
-            float3 absorption = float3(0.15f, 0.05f, 0.02f);
+            float3 absorption = ICE_BUBBLE_ABSORPTION;
             bubbleColor *= BeerLambert(absorption, hitDistance);
         }
     }
@@ -217,7 +217,7 @@ void main(uint3 id : SV_DispatchThreadID)
     color += rimLight * shadowFactor;
 
     // バブルを描画。気泡のハイライトは影の中では消える
-    float3 F0Ice = float3(0.02f, 0.02f, 0.02f);
+    float3 F0Ice = ICE_F0;
     float NdotV = saturate(dot(worldNormal, viewDir));
     float surfaceTransmittance = 1.0f - F_Schlick(NdotV, F0Ice).x;
     color += bubbleColor * surfaceTransmittance * shadowFactor;

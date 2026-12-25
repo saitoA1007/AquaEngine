@@ -2,6 +2,8 @@
 #include "Graphics/Raytracing/RaytracingPipeline.h"
 #include "Graphics/PSO/RootSignatureBuilder.h"
 #include "Common/ScreenSize.h"
+// シェーダーと共有する値
+#include "Resources/Shaders/SharedConstants.hlsli"
 using namespace GameEngine;
 
 void RaytracingPipeline::Initialize(ID3D12Device5* device, SrvManager* srvManager, DXC* dxc) {
@@ -59,7 +61,7 @@ void RaytracingPipeline::CreateStateObject() {
 	const uint32_t MaxPayloadSize = sizeof(float) * 3 + sizeof(uint32_t) + sizeof(float);
 	const uint32_t MaxAttributeSize = sizeof(float) * 2;
 	stateObjectBuilder_.SetShaderConfig(MaxPayloadSize, MaxAttributeSize);
-	stateObjectBuilder_.SetPipelineConfig(4);
+	stateObjectBuilder_.SetPipelineConfig(RAY_MAX_RECURSION);
 
 	// グローバルルートシグネチャを設定
 	stateObjectBuilder_.SetGlobalRootSignature(rootSignatureGlobal_.Get());

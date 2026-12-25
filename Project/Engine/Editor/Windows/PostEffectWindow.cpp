@@ -5,7 +5,8 @@
 #include "Graphics/Texture/TextureManager.h"
 #include "Graphics/RenderPass/RenderPassController.h"
 #include "Externals/imgui/implot.h"
-// シェーダーと同じ氷の吸収スペクトルの値
+// シェーダーと同じ氷の係数と吸収スペクトルの値
+#include "Resources/Shaders/IceConstants.hlsli"
 #include "Resources/Shaders/RayQuery/RQIceSpectrum.hlsli"
 
 #include <algorithm>
@@ -76,9 +77,9 @@ namespace {
             }
             ImGui::SliderFloat("Roughness##IceAbsorption", &roughness, 0.0f, 1.0f);
             if (ImGui::IsItemHovered()) {
-                ImGui::SetTooltip("Material roughness. Absorption is scaled by 1 - roughness * 0.6");
+                ImGui::SetTooltip("Material roughness. Absorption is scaled by 1 - roughness * %.1f", ICE_ROUGHNESS_ABSORPTION_FADE);
             }
-            const float absorpScale = (1.0f - roughness * 0.6f) * strength;
+            const float absorpScale = (1.0f - roughness * ICE_ROUGHNESS_ABSORPTION_FADE) * strength;
 
             // 透過した白色光の色
             const std::array<float, 3> spectral = Transmittance(absorpScale, thickness);

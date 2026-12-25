@@ -3,8 +3,12 @@
 #include <cassert>
 #include <numbers>
 #include <algorithm>
+// シェーダーと共有する値
+#include "Resources/Shaders/SharedConstants.hlsli"
 
 using namespace GameEngine;
+
+static_assert(sizeof(VertexData) == VERTEX_STRIDE_BYTES, "VertexDataを変更したらSharedConstants.hlsliとシェーダーの頂点も揃えること");
 
 void Mesh::CreateTrianglePlaneMesh() {
 

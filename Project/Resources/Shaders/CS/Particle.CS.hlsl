@@ -1,7 +1,8 @@
 #include "ParticleCS.hlsli"
 #include "../RandomUtils.hlsli"
+#include "../SharedConstants.hlsli"
 
-static const uint kMaxParticles = 1024;
+static const uint kMaxParticles = GPU_PARTICLE_MAX;
 RWStructuredBuffer<ParticleCS> gParticle : register(u0);
 RWStructuredBuffer<int> gFreeListIndex : register(u1);
 RWStructuredBuffer<uint> gFreeList : register(u2);

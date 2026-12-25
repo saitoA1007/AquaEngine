@@ -471,6 +471,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\Graphics\PSO\PSOManager.cpp" />
     <ClCompile Include="Engine\Graphics\PSO\RasterizerBuilder.cpp" />
     <ClCompile Include="Engine\Graphics\PSO\ShaderCompiler.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\ShaderFileTime.cpp" />
     <ClCompile Include="Engine\Graphics\PSO\CopyPSO.cpp" />
     <ClCompile Include="Engine\Graphics\RenderPass\RenderPass.cpp" />
     <ClCompile Include="Engine\Graphics\RenderPass\RenderPassController.cpp" />
@@ -995,6 +996,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\Graphics\PSO\PSOManager.h" />
     <ClInclude Include="Engine\Graphics\PSO\RasterizerBuilder.h" />
     <ClInclude Include="Engine\Graphics\PSO\ShaderCompiler.h" />
+    <ClInclude Include="Engine\Graphics\PSO\ShaderFileTime.h" />
     <ClInclude Include="Engine\Graphics\PSO\CopyPSO.h" />
     <ClInclude Include="Engine\Graphics\RenderPass\RenderPass.h" />
     <ClInclude Include="Engine\Graphics\RenderPass\RenderPassController.h" />
@@ -1053,6 +1055,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <None Include="Resources\Shaders\Fracture.hlsli" />
     <None Include="Resources\Shaders\NoiseUtils.hlsli" />
     <None Include="Resources\Shaders\RandomUtils.hlsli" />
+    <None Include="Resources\Shaders\SharedConstants.hlsli" />
+    <None Include="Resources\Shaders\IceConstants.hlsli" />
     <None Include="Resources\Shaders\Rasterize\WBOIT.hlsli" />
     <None Include="Resources\Shaders\Raytracing\Common.hlsli" />
   </ItemGroup>

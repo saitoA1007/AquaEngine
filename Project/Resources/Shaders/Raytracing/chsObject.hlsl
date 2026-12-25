@@ -30,8 +30,6 @@ struct MaterialData {
     uint dissolveTextureHandle;
 };
 
-static const uint VERTEX_STRIDE = 52;
-
 VertexData GetHitVertex(MyAttribute attrib, uint vertexHandle, uint indexHandle)
 {
     uint start = PrimitiveIndex() * 3;
@@ -44,7 +42,7 @@ VertexData GetHitVertex(MyAttribute attrib, uint vertexHandle, uint indexHandle)
     for (int i = 0; i < 3; ++i) {
         uint index = GetBuffer(indexHandle).Load<uint>((start + i) * 4);
         
-        VertexData v = GetBuffer(vertexHandle).Load<VertexData>(index * VERTEX_STRIDE);
+        VertexData v = GetBuffer(vertexHandle).Load<VertexData>(index * VERTEX_STRIDE_BYTES);
         
         positions[i] = v.position.xyz;
         normals[i] = v.normal;

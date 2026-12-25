@@ -1,3 +1,4 @@
+#include "../SharedConstants.hlsli"
 
 // 頂点情報
 struct VertexData
@@ -32,7 +33,7 @@ StructuredBuffer<VertexInfluence> gInfluence : register(t2);
 RWStructuredBuffer<VertexData> gOutputVertices : register(u0);
 ConstantBuffer<SkinningInformation> gSkinningInformation : register(b0);
 
-[numthreads(1024, 1, 1)]
+[numthreads(SKINNING_GROUP_SIZE, 1, 1)]
 void main( uint3 DTid : SV_DispatchThreadID )
 {
     uint vertexIndex = DTid.x;

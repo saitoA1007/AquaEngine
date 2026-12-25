@@ -1,5 +1,6 @@
 #include "Fracture.hlsli"
 #include "LightElement.hlsli"
+#include "IceConstants.hlsli"
 
 struct IceMaterial
 {
@@ -84,7 +85,7 @@ struct PixelShaderOutput
 };
  
 // 氷のBeer-Lambert吸収係数
-static const float3 ICE_ABSORPTION_COEFF_PS = float3(0.80f, 0.25f, 0.04f);
+static const float3 ICE_ABSORPTION_COEFF_PS = float3(ICE_ABSORPTION_RGB_VALUES);
 
 float3x3 CalcTangentFrame(float3 N, float3 worldPos, float2 uv)
 {
@@ -183,7 +184,7 @@ PixelShaderOutput main(VertexShaderOutput input)
     // Beer-Lambert
     float thickness = 0.5f;
     float pathLength = thickness / max(NdotV, 0.15f);
-    float absorpScale = 1.0f - gMaterial.roughness * 0.6f;
+    float absorpScale = 1.0f - gMaterial.roughness * ICE_ROUGHNESS_ABSORPTION_FADE;
     float3 transmittance = BeerLambert(ICE_ABSORPTION_COEFF_PS * absorpScale, pathLength);
  
     float avgTransmittance = dot(transmittance, float3(1.0f, 1.0f, 1.0f) / 3.0f);
@@ -218,17 +219,17 @@ PixelShaderOutput main(VertexShaderOutput input)
             float3 lDir = normalize(-gDirectionalLight.direction);
             float3 halfVec = normalize(lDir + viewDir);
  
-            float bubbleDiffuse = saturate(dot(bubbleNormal, lDir)) * 0.4f;
-            float bubbleSpec = pow(saturate(dot(bubbleNormal, halfVec)), 48.0f);
-            float bubbleRim = pow(1.0f - bubbleNdotV, 3.0f) * 0.3f;
+            float bubbleDiffuse = saturate(dot(bubbleNormal, lDir)) * ICE_BUBBLE_DIFFUSE;
+            float bubbleSpec = pow(saturate(dot(bubbleNormal, halfVec)), ICE_BUBBLE_SPECULAR_POWER);
+            float bubbleRim = pow(1.0f - bubbleNdotV, ICE_BUBBLE_RIM_POWER) * ICE_BUBBLE_RIM_STRENGTH;
  
             float3 bubbleColor = (bubbleDiffuse + bubbleSpec + bubbleRim) * gMaterial.bubbleHighlight;
  
             // 奥の気泡ほど淡く
-            bubbleColor *= BeerLambert(float3(0.15f, 0.05f, 0.02f), hitDistance);
+            bubbleColor *= BeerLambert(ICE_BUBBLE_ABSORPTION, hitDistance);
  
             // 表面フレネル分だけ減衰させて内部の光として加算
-            float3 F0Ice = float3(0.02f, 0.02f, 0.02f);
+            float3 F0Ice = ICE_F0;
             float surfaceFresnel = F_Schlick(NdotV, F0Ice).x;
             bubbleColor *= (1.0f - surfaceFresnel);
  
@@ -262,7 +263,7 @@ PixelShaderOutput main(VertexShaderOutput input)
     // 疑似SSS
     if (gMaterial.roughness > 0.01f)
     {
-        float scatterStr = gMaterial.roughness * 0.4f;
+        float scatterStr = gMaterial.roughness * ICE_SSS_STRENGTH;
         float3 sss = IceFakeSSS(worldNormal, lightDir, incident, lightColor, scatterStr);
         color += sss * (1.0f - F);
     }
