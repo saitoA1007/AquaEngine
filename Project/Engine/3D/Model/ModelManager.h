@@ -48,13 +48,6 @@ namespace GameEngine {
 		/// <summary>
 		/// モデルデータを登録
 		/// </summary>
-		/// <param name="modelFile">モデルファイル名 : 登録名にもなる</param>
-		/// <param name="modelName">.obj名</param>
-		void RegisterModel(const std::string& modelFile,const std::string& objFileName);
-
-		/// <summary>
-		/// モデルデータを登録
-		/// </summary>
 		/// <param name="modelName">登録したいモデル名</param>
 		/// <param name="model">モデルデータ</param>
 		void RegisterModel(const std::string& modelName, std::unique_ptr<Model> model);

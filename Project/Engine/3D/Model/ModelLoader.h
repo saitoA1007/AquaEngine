@@ -32,12 +32,6 @@ namespace GameEngine {
     public: // 生成処理
 
         /// <summary>
-        /// gltfやobjファイルからモデルを生成
-        /// </summary>
-        [[nodiscard]]
-        std::unique_ptr<Model> CreateModel(const std::string& objFilename, const std::string& filename);
-
-        /// <summary>
         /// ファイルを読み込んでCPU上のデータにする
         /// </summary>
         [[nodiscard]]
@@ -48,18 +42,6 @@ namespace GameEngine {
         /// </summary>
         [[nodiscard]]
         std::unique_ptr<Model> BuildModel(const std::string& objFilename, std::unique_ptr<ModelData> parsed);
-
-        /// <summary>
-        /// 球モデルを生成
-        /// </summary>
-        [[nodiscard]]
-        std::unique_ptr<Model> CreateSphere(uint32_t subdivision);
-
-        /// <summary>
-        /// 平面モデルを生成
-        /// </summary>
-        [[nodiscard]]
-        std::unique_ptr<Model> CreatePlane(const Vector2& size);
 
         /// <summary>
         /// グリッド平面モデルを生成
@@ -78,13 +60,6 @@ namespace GameEngine {
         /// </summary>
         [[nodiscard]]
         std::unique_ptr<Model> CreateCylinder(uint32_t cylinderDivide, float topRadius, float bottomRadius, float height);
-
-        /// <summary>
-        /// アニメーションデータを読み込み
-        /// </summary>
-        [[nodiscard]]
-        AnimationData LoadAnimationFile(const std::string& objFilename,
-            const std::string& filename);
 
         /// <summary>
         /// アニメーションデータを読み込む

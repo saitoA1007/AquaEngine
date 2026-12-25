@@ -146,35 +146,6 @@ void RenderQueue::SubmitInstancing(const Model* model, uint32_t numInstances, Wo
     PushDraw3dRequest(request, alpha);
 }
 
-void RenderQueue::SubmitInstancingWboit(const Model* model, uint32_t numInstances, WorldTransforms& worldTransforms, const float& alpha, BlendMode blendMode, const GpuResource* material, const std::string& passName) {
-    Draw3dRequest request;
-    request.layer = RenderLayer::Opaque;
-    // ブレンド設定
-    switch (blendMode)
-    {
-    case GameEngine::kBlendModeNormal:
-    default:
-        request.type = Draw3dType::InstancingWboit;
-        break;
-
-    case GameEngine::kBlendModeNone:
-    case GameEngine::kBlendModeAdd:
-    case GameEngine::kBlendModeSubtract:
-    case GameEngine::kBlendModeMultily:
-    case GameEngine::kBlendModeScreen:
-        request.type = Draw3dType::InstancingWboit;
-        break;
-    }
-
-    request.passName = passName;
-    request.model = model;
-    request.numInstances = numInstances;
-    request.worldTransforms = &worldTransforms;
-    request.material = material;
-
-    PushDraw3dRequest(request, alpha);
-}
-
 void RenderQueue::SubmitParticleCS(const Model* model, uint32_t numInstances, SrvResource* particle, const float& alpha, const std::string& passName) {
     Draw3dRequest request;
     request.layer = RenderLayer::Opaque;

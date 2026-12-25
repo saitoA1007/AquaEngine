@@ -43,16 +43,6 @@ namespace GameEngine {
 		static void Draw(const Model* model, WorldTransform& worldTransform, const GpuResource* material = nullptr, const Matrix4x4* localMatrix = nullptr);
 
 		/// <summary>
-		/// 生成したモデルの描画(ライト適応、複数マテリアル対応)
-		/// </summary>
-		/// <param name="worldTransform"></param>
-		/// <param name="VPMatrix"></param>
-		/// <param name="lightGroupResource"></param>
-		/// <param name="cameraResource"></param>
-		/// <param name="material"></param>
-		static void Draw(const Model* model, WorldTransform& worldTransform, GpuResource* lightGroupResource, const GpuResource* material = nullptr);
-
-		/// <summary>
 		/// 生成したモデルの複数描画
 		/// </summary>
 		/// <param name="worldTransforms"></param>

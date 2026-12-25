@@ -17,47 +17,6 @@ void ModelLoader::Initialize(ID3D12GraphicsCommandList4* cmdList,TextureManager*
 }
 
 [[nodiscard]]
-std::unique_ptr<Model> ModelLoader::CreateSphere(uint32_t subdivision) {
-	// インスタンスを生成
-	std::unique_ptr<Model> model = std::make_unique<Model>();
-
-	// メッシュを作成
-	auto tmpMesh = std::make_unique<Mesh>();
-	tmpMesh->CreateSphereMesh(subdivision);
-	model->AddMesh(std::move(tmpMesh));
-
-	// Meshを元にBLASを作成する
-	model->AddBLAS(cmdList_, false);
-
-	// マテリアルを作成
-	std::unique_ptr<Material> tmpMaterial = std::make_unique<Material>();
-	tmpMaterial->Initialize({ 1.0f,1.0f,1.0f,1.0f }, { 1.0f,1.0f,1.0f }, 500.0f, false);
-	std::string materialName = tmpMesh->GetMaterialName();
-	model->AddMaterial(materialName, std::move(tmpMaterial));
-
-	return model;
-}
-
-[[nodiscard]]
-std::unique_ptr<Model> ModelLoader::CreatePlane(const Vector2& size) {
-
-	// インスタンスを生成
-	std::unique_ptr<Model> model = std::make_unique<Model>();
-	// メッシュを作成
-	auto tmpMesh = std::make_unique<Mesh>();
-	tmpMesh->CreatePlaneMesh(size);
-	model->AddMesh(std::move(tmpMesh));
-
-	// マテリアルを作成
-	std::unique_ptr<Material> tmpMaterial = std::make_unique<Material>();
-	tmpMaterial->Initialize({ 1.0f,1.0f,1.0f,1.0f }, { 1.0f,1.0f,1.0f }, 500.0f, false);
-	std::string materialName = tmpMesh->GetMaterialName();
-	model->AddMaterial(materialName, std::move(tmpMaterial));
-
-	return model;
-}
-
-[[nodiscard]]
 std::unique_ptr<Model> ModelLoader::CreateGridPlane(const Vector2& size) {
 
 	// インスタンスを生成
@@ -216,20 +175,6 @@ std::unique_ptr<Model> ModelLoader::BuildModel(const std::string& objFilename, s
 }
 
 [[nodiscard]]
-std::unique_ptr<Model> ModelLoader::CreateModel(const std::string& objFilename, const std::string& filename) {
-	LogManager::GetInstance().Log("Create From Assimp : Start loading Model file: " + filename + objFilename);
-
-	// ファイルを読み込む
-	std::unique_ptr<ModelData> parsed = ParseModel(objFilename, filename);
-
-	LogManager::GetInstance().Log("Create From Assimp : Success loaded Model file: " + filename + objFilename);
-
-	// 読み込んだデータからモデルを組み立てる
-	return BuildModel(objFilename, std::move(parsed));
-}
-
-
-[[nodiscard]]
 SkeletonData ModelLoader::CreateSkeleton(const Node& rootNode) {
 
 	SkeletonData skeleton;
@@ -240,58 +185,6 @@ SkeletonData ModelLoader::CreateSkeleton(const Node& rootNode) {
 		skeleton.jointMap.emplace(joint.name, joint.index);
 	}
 	return skeleton;
-}
-
-[[nodiscard]]
-AnimationData ModelLoader::LoadAnimationFile(const std::string& objFilename, const std::string& filename) {
-
-	// Assimpを使ったモデルの生成するログを出す
-	LogManager::GetInstance().Log("Load AnimationData From Assimp : Start loading Model file: " + filename + objFilename);
-
-	AnimationData animation;
-	Assimp::Importer importer;
-	std::string filePath = kDirectoryPath_ + "/" + filename + "/" + objFilename;
-	const aiScene* scene = importer.ReadFile(filePath.c_str(), 0);
-	assert(scene->mNumAnimations != 0); // アニメーションがない
-	aiAnimation* animationAssimp = scene->mAnimations[0];  // 最初のアニメーションだけ採用。
-	animation.duration = float(animationAssimp->mDuration / animationAssimp->mTicksPerSecond); // 時間の単位を秒に変換
-
-	// assimpでは個々のNodeのAnimationをchannelと呼んでいるのでchannelを回してNodeAnimationの情報を取ってくる
-	for (uint32_t channelIndex = 0; channelIndex < animationAssimp->mNumChannels; ++channelIndex) {
-		aiNodeAnim* nodeAnimationAssimp = animationAssimp->mChannels[channelIndex];
-		NodeAnimation& nodeAnimation = animation.nodeAnimations[nodeAnimationAssimp->mNodeName.C_Str()];
-
-		// 位置
-		for (uint32_t keyIndex = 0; keyIndex < nodeAnimationAssimp->mNumPositionKeys; ++keyIndex) {
-			aiVectorKey& keyAssimp = nodeAnimationAssimp->mPositionKeys[keyIndex];
-			KeyframeVector3 keyframe;
-			keyframe.time = float(keyAssimp.mTime / animationAssimp->mTicksPerSecond);  // ここも秒に変換
-			keyframe.value = { -keyAssimp.mValue.x,keyAssimp.mValue.y,keyAssimp.mValue.z }; // 右手->左手
-			nodeAnimation.translate.push_back(keyframe);
-		}
-		// 回転
-		for (uint32_t keyIndex = 0; keyIndex < nodeAnimationAssimp->mNumRotationKeys; ++keyIndex) {
-			aiQuatKey& keyAssimp = nodeAnimationAssimp->mRotationKeys[keyIndex];
-			KeyframeQuaternion keyframe;
-			keyframe.time = float(keyAssimp.mTime / animationAssimp->mTicksPerSecond);
-			keyframe.value = { keyAssimp.mValue.x,-keyAssimp.mValue.y, -keyAssimp.mValue.z, keyAssimp.mValue.w };
-			nodeAnimation.rotate.push_back(keyframe);
-		}
-		// 拡縮
-		for (uint32_t keyIndex = 0; keyIndex < nodeAnimationAssimp->mNumScalingKeys; ++keyIndex) {
-			aiVectorKey& keyAssimp = nodeAnimationAssimp->mScalingKeys[keyIndex];
-			KeyframeVector3 keyframe;
-			keyframe.time = float(keyAssimp.mTime / animationAssimp->mTicksPerSecond);
-			keyframe.value = { keyAssimp.mValue.x,keyAssimp.mValue.y, keyAssimp.mValue.z };
-			nodeAnimation.scale.push_back(keyframe);
-		}
-	}
-
-	// モデルが無事に作成されたログを出す
-	LogManager::GetInstance().Log("Load AnimationData From Assimp : Success loaded Model file: " + filename + objFilename);
-
-	// 解析結果を返す
-	return animation;
 }
 
 [[nodiscard]]

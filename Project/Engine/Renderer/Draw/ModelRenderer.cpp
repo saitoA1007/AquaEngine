@@ -43,27 +43,6 @@ void ModelRenderer::Draw(const Model* model, WorldTransform& worldTransform, con
 	}
 }
 
-void ModelRenderer::Draw(const Model* model, WorldTransform& worldTransform, GpuResource* lightGroupResource, const GpuResource* material) {
-	// カメラ座標に変換
-	if (model->IsLoad()) {
-		worldTransform.SetWVPMatrix(model->GetLocalMatrix());
-	}
-
-	// メッシュを取得
-	const std::vector<std::unique_ptr<Mesh>>& meshes = model->GetMeshes();
-
-	for (uint32_t i = 0; i < meshes.size(); ++i) {
-		BindMesh(*meshes[i]);
-
-		BindMaterial(0, model, meshes[i]->GetMaterialName(), material);
-		commandList_->SetGraphicsRootConstantBufferView(1, frameUploader_->UploadConstant(worldTransform.GetGpuData()));
-		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-		commandList_->SetGraphicsRootConstantBufferView(3, cameraAddress_);
-		commandList_->SetGraphicsRootConstantBufferView(4, lightGroupResource->GetGpuVirtualAddress());
-		DrawMesh(*meshes[i], 1);
-	}
-}
-
 void ModelRenderer::DrawInstancing(const Model* model, const uint32_t& numInstance, WorldTransforms& worldTransforms, const GpuResource* material) {
 
 	// 描画するのが0以下の場合は早期リターン
