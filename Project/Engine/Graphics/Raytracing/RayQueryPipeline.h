@@ -199,10 +199,6 @@ namespace GameEngine {
 		static constexpr uint32_t kShadeGroupSize = 64;  // 64x1
 		// 氷の範囲を探すフォトンの縦横の本数
 		static constexpr uint32_t kCausticCoarseResolution = 512;
-		// 氷の範囲へ撃つフォトンの縦横の本数の上限
-		static constexpr uint32_t kMaxCausticPhotonResolution = 4096;
-		// フォトンを集めるピクセルの半径の上限
-		static constexpr uint32_t kMaxCausticGatherRadius = 16;
 
 		ID3D12Device5* device_ = nullptr;
 

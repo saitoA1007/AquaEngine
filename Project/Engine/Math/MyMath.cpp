@@ -4,6 +4,11 @@
 #include <cmath>
 #include <algorithm>
 
+namespace {
+	constexpr float kPi = std::numbers::pi_v<float>;
+	constexpr float kTwoPi = 2.0f * kPi;
+}
+
 namespace GameEngine {
 	namespace Math {
 
@@ -85,12 +90,12 @@ namespace GameEngine {
 		float LerpShortAngle(float a, float b, float t) {
 			float diff = b - a;
 			// -2pi-2piに補正する
-			diff = std::fmodf(diff, TWO_PI);
+			diff = std::fmodf(diff, kTwoPi);
 			// -pi-piに補正する
-			if (diff < -PI) {
-				diff += TWO_PI;
-			} else if (diff > PI) {
-				diff -= TWO_PI;
+			if (diff < -kPi) {
+				diff += kTwoPi;
+			} else if (diff > kPi) {
+				diff -= kTwoPi;
 			}
 			return a + diff * t;
 		}
@@ -99,13 +104,13 @@ namespace GameEngine {
 			float diff = b - a;
 
 			// -2pi-2piに補正する
-			diff = std::fmodf(diff, TWO_PI);
+			diff = std::fmodf(diff, kTwoPi);
 
 			// -pi ~ piに補正
-			if (diff < -PI) {
-				diff += TWO_PI;
-			} else if (diff > PI) {
-				diff -= TWO_PI;
+			if (diff < -kPi) {
+				diff += kTwoPi;
+			} else if (diff > kPi) {
+				diff -= kTwoPi;
 			}
 
 			// 微小差分判定
@@ -117,9 +122,9 @@ namespace GameEngine {
 		}
 
 		float WrapAngle(float angle) {
-			angle = std::fmod(angle, TWO_PI);
+			angle = std::fmod(angle, kTwoPi);
 			if (angle < 0.0f) {
-				angle += TWO_PI;
+				angle += kTwoPi;
 			}
 			return angle;
 		}

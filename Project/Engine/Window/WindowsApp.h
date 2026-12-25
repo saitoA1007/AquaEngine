@@ -2,6 +2,7 @@
 #include <Windows.h>
 #include <cstdint>
 #include <string>
+#include "Common/ScreenSize.h"
 
 namespace GameEngine {
 
@@ -11,8 +12,8 @@ namespace GameEngine {
 		~WindowsApp() = default;
 
 		// ウィンドウサイズ
-		static const int32_t kWindowWidth = 1280;
-		static const int32_t kWindowHeight = 720;
+		static constexpr int32_t kWindowWidth = static_cast<int32_t>(kRenderWidth);
+		static constexpr int32_t kWindowHeight = static_cast<int32_t>(kRenderHeight);
 
 	public:
 

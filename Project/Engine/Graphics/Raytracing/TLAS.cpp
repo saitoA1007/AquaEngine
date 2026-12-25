@@ -123,7 +123,7 @@ void TLAS::Update(ID3D12GraphicsCommandList4* cmdList, const std::vector<TLASIns
         instanceDescs[i].Flags = D3D12_RAYTRACING_INSTANCE_FLAG_NONE;
 
         // Transform行列のコピー
-        std::memcpy(instanceDescs[i].Transform, instances[i].transform, sizeof(float) * 12);
+        std::memcpy(instanceDescs[i].Transform, instances[i].transform, sizeof(instanceDescs[i].Transform));
 
         // 対象となるBLASのGPUアドレスを指定
         instanceDescs[i].AccelerationStructure = instances[i].blas->GetGpuVirtualAddress();

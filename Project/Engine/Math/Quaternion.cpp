@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Math/Quaternion.h"
+#include <numbers>
 #include "Math/MyMath.h"
 
 using namespace GameEngine;
@@ -95,7 +96,7 @@ Quaternion Quaternion::DirectionToQuaternion(const Vector3& direction, const Vec
 			axis = xAxis.Cross(kForward);
 		}
 		axis.Normalize();
-		return MakeRotateAxisAngleQuaternion(axis, static_cast<float>(M_PI));
+		return MakeRotateAxisAngleQuaternion(axis, std::numbers::pi_v<float>);
 	}
 
 	// kForwardからdirへの回転軸と角度を求める

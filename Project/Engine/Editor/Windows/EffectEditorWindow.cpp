@@ -7,6 +7,7 @@
 #include "3D/Model/ModelManager.h"
 #include "Parameter/GameParamEditor.h"
 #include "Common/JsonSerializer.h"
+#include "Common/FPSCounter.h"
 #include "Effects/EffectsManager.h"
 
 using namespace GameEngine;
@@ -316,7 +317,7 @@ void EffectEditorWindow::DrawPlaybackBar() {
 		TogglePlay();
 	}
 	// コマ送り
-	constexpr float kFrameStep = 1.0f / 60.0f;
+	constexpr float kFrameStep = FpsCounter::kFixedDeltaTime;
 	ImGui::SameLine();
 	if (IconButton("##prevFrame", static_cast<ImTextureID>(leftSkipIconTextureHandle_.ptr), "PrevFrame") && preview_) {
 		SeekPreview(preview_->GetTime() - kFrameStep);

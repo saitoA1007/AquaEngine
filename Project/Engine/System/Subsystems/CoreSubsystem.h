@@ -7,8 +7,8 @@ namespace GameEngine {
 
     struct CoreSubsystemDesc {
         std::wstring title = L"GameEngine";
-        uint32_t     width = 1280;
-        uint32_t     height = 720;
+        uint32_t     width = WindowsApp::kWindowWidth;
+        uint32_t     height = WindowsApp::kWindowHeight;
         HINSTANCE    hInstance{};
     };
 

@@ -6,6 +6,7 @@
 #include "Graphics/RenderPass/RenderPass.h"
 #include "Graphics/RenderPass/RenderTextureManager.h"
 #include "Graphics/Debug/PixMarker.h"
+#include "Common/ScreenSize.h"
 
 namespace GameEngine {
 
@@ -18,7 +19,7 @@ namespace GameEngine {
 		void Initialize(RenderTextureManager* renderTextureManager, ID3D12GraphicsCommandList* commandList);
 
 		// パスを作成する
-		void AddPass(const std::string& name, RenderTextureMode mode = RenderTextureMode::RtvAndDsv,uint32_t wid = 1280,uint32_t hei = 720,
+		void AddPass(const std::string& name, RenderTextureMode mode = RenderTextureMode::RtvAndDsv,uint32_t wid = kRenderWidth, uint32_t hei = kRenderHeight,
 			const Vector4& clearColor = { 0.2f,0.2f,0.2f,1.0f }, DXGI_FORMAT colorFormat = kSceneColorFormat);
 
 		// 描画前に呼び出す

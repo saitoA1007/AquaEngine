@@ -434,7 +434,7 @@ void PostEffectWindow::DrawSceneSettings(RtaoSettings& rtao, TextureLodSettings&
 
         ImGui::BeginDisabled(!caustic.enabled);
         int photonResolution = static_cast<int>(caustic.photonResolution);
-        if (ImGui::SliderInt("Photons", &photonResolution, 128, 4096)) {
+        if (ImGui::SliderInt("Photons", &photonResolution, 128, static_cast<int>(CausticSettings::kMaxPhotonResolution))) {
             caustic.photonResolution = static_cast<uint32_t>(photonResolution);
         }
         if (ImGui::IsItemHovered()) {
@@ -445,7 +445,7 @@ void PostEffectWindow::DrawSceneSettings(RtaoSettings& rtao, TextureLodSettings&
             ImGui::SetTooltip("Ice within this radius around the camera casts caustics");
         }
         int gatherRadius = static_cast<int>(caustic.gatherRadius);
-        if (ImGui::SliderInt("Gather radius", &gatherRadius, 1, 16)) {
+        if (ImGui::SliderInt("Gather radius", &gatherRadius, 1, static_cast<int>(CausticSettings::kMaxGatherRadius))) {
             caustic.gatherRadius = static_cast<uint32_t>(gatherRadius);
         }
         if (ImGui::IsItemHovered()) {

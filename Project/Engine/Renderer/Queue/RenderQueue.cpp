@@ -12,6 +12,7 @@
 #include "Renderer/Queue/DrawRequest.h"
 #include "3D/Animation/Animator.h"
 #include "Math/MyMath.h"
+#include "Common/ScreenSize.h"
 using namespace GameEngine;
 
 RenderQueue::RenderQueue() {
@@ -20,7 +21,7 @@ RenderQueue::RenderQueue() {
 
 void RenderQueue::Initialize() {
     // カメラを設定
-    mainCamera_.Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,-10.0f} }, 1280, 720);
+    mainCamera_.Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,-10.0f} }, kRenderWidth, kRenderHeight);
 
     // 平行光源ライト
     directionalData_.active = true;
@@ -304,7 +305,7 @@ void RenderQueue::SubmitRaytracingModel(Model* model, WorldTransform& worldTrans
 
         // 座標を設定
         Matrix4x4 matrix = Matrix4x4::Transpose(worldMatrix);
-        std::memcpy(&data.transform, &matrix, sizeof(float) * 12);
+        std::memcpy(&data.transform, &matrix, sizeof(data.transform));
 
         // データを登録
         raytracingDrawQueueList_.push_back(std::move(data));
@@ -351,7 +352,7 @@ void RenderQueue::SubmitRaytracingFracture(Model* model, FractureInstance& fract
             // 座標
             Matrix4x4 finalMatrix = fractureInstance.GetChunkWorldMatrix(i) * worldTransform.GetWorldMatrix();
             Matrix4x4 matrix = Matrix4x4::Transpose(finalMatrix);
-            std::memcpy(&data.transform, &matrix, sizeof(float) * 12);
+            std::memcpy(&data.transform, &matrix, sizeof(data.transform));
 
             // データを登録
             raytracingDrawQueueList_.push_back(std::move(data));
@@ -373,7 +374,7 @@ void RenderQueue::SubmitRaytracingFractureStaticMesh(const FractureStaticMesh& s
     data.instanceID = staticMesh.GetRefIndex();
     // 静的なチャンクは動かないので、オブジェクトのワールド行列をそのまま使う
     Matrix4x4 matrix = Matrix4x4::Transpose(worldTransform.GetWorldMatrix());
-    std::memcpy(&data.transform, &matrix, sizeof(float) * 12);
+    std::memcpy(&data.transform, &matrix, sizeof(data.transform));
 
     // データを登録
     raytracingDrawQueueList_.push_back(std::move(data));
@@ -389,7 +390,7 @@ void RenderQueue::SubmitRaytracingMeltingIce(const MeltingIceMesh& mesh, WorldTr
     data.instanceMask = mesh.GetInstanceMask();
     data.instanceID = mesh.GetRefIndex();
     Matrix4x4 matrix = Matrix4x4::Transpose(worldTransform.GetWorldMatrix());
-    std::memcpy(&data.transform, &matrix, sizeof(float) * 12);
+    std::memcpy(&data.transform, &matrix, sizeof(data.transform));
 
     raytracingDrawQueueList_.push_back(std::move(data));
 }

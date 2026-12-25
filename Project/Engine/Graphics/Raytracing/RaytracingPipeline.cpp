@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Graphics/Raytracing/RaytracingPipeline.h"
 #include "Graphics/PSO/RootSignatureBuilder.h"
+#include "Common/ScreenSize.h"
 using namespace GameEngine;
 
 void RaytracingPipeline::Initialize(ID3D12Device5* device, SrvManager* srvManager, DXC* dxc) {
@@ -129,5 +130,5 @@ void RaytracingPipeline::CreateShaderTable() {
 	shaderTableBuilder_.Build(device_);
 
 	// 保存する
-	dispatchRayDesc_ = shaderTableBuilder_.CreateDispatchRaysDesc(1280, 720);
+	dispatchRayDesc_ = shaderTableBuilder_.CreateDispatchRaysDesc(kRenderWidth, kRenderHeight);
 }

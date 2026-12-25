@@ -98,9 +98,9 @@ RayQueryIndices RayQueryPipeline::BuildIndices(const RayQueryFrameParams& params
 	indices.causticAccum = causticAccum_.GetUAVIndex();
 	indices.causticOutput = causticOutput_.GetUAVIndex();
 	indices.causticCoarseResolution = kCausticCoarseResolution;
-	indices.causticPhotonResolution = std::clamp(causticSettings_.photonResolution, 1u, kMaxCausticPhotonResolution);
+	indices.causticPhotonResolution = std::clamp(causticSettings_.photonResolution, 1u, CausticSettings::kMaxPhotonResolution);
 	indices.causticEmitRange = (std::max)(causticSettings_.emitRange, 0.1f);
-	indices.causticGatherRadius = std::clamp(causticSettings_.gatherRadius, 1u, kMaxCausticGatherRadius);
+	indices.causticGatherRadius = std::clamp(causticSettings_.gatherRadius, 1u, CausticSettings::kMaxGatherRadius);
 	indices.causticIntensity = causticSettings_.intensity;
 	indices.causticIceShadowDensity = std::clamp(causticSettings_.iceShadowDensity, 0.0f, 1.0f);
 	indices.causticDebugView = (causticEnabled && causticSettings_.debugView) ? 1 : 0;

@@ -2,6 +2,7 @@
 #include <vector>
 #include <memory>
 #include "Effects/EffectModule.h"
+#include "Common/FPSCounter.h"
 
 namespace GameEngine {
 
@@ -30,7 +31,7 @@ namespace GameEngine {
 		/// </summary>
 		/// <param name="targetTime">移動先の時間</param>
 		/// <param name="step">1回の更新で進める時間</param>
-		void Seek(float targetTime, float step = 1.0f / 60.0f);
+		void Seek(float targetTime, float step = FpsCounter::kFixedDeltaTime);
 
 		// 描画処理
 		void Draw();

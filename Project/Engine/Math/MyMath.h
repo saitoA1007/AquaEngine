@@ -1,4 +1,5 @@
 #pragma once
+#include <numbers>
 #include"Math/Vector2.h"
 #include"Math/Vector3.h"
 #include"Math/Vector4.h"
@@ -6,13 +7,12 @@
 
 #include"Math/Quaternion.h"
 
-static const double M_PI = 3.14159265358979323846;
-constexpr float PI = 3.1415926535f;
-constexpr float TWO_PI = PI * 2.0f;
-
 namespace GameEngine {
 
 	namespace Math {
+
+		// 度数法から弧度法へ変換する係数
+		inline constexpr float kDegToRad = std::numbers::pi_v<float> / 180.0f;
 
 		// 方向からオイラー回転を求める
 		Vector3 DirectionToEuler(const Vector3& direction);
@@ -56,7 +56,7 @@ namespace GameEngine {
 		float WrapAngle(float angle);
 
 		// マウスの位置からレイの方向を取得
-		Vector3 CalculateRayDirection(Vector2 mousePos, const Matrix4x4& viewMatrix, const Matrix4x4& projectionMatrix, float windowWidth = 1280.0f, float windowHeight = 720.0f);
+		Vector3 CalculateRayDirection(Vector2 mousePos, const Matrix4x4& viewMatrix, const Matrix4x4& projectionMatrix, float windowWidth, float windowHeight);
 
 		// 最大値
 		Vector3 Max(const Vector3& v1, const Vector3& v2);

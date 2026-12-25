@@ -1,6 +1,7 @@
 #pragma once
 #include "Math/Vector3.h"
 #include <cstdint>
+#include <iterator>
 #include <string>
 
 namespace GameEngine {
@@ -16,7 +17,7 @@ namespace GameEngine {
 	inline constexpr const char* EmitShapeTypeNames[] = {
 		"Point", "Sphere", "Hemisphere", "Box", "Circle"
 	};
-	inline constexpr int kEmitShapeTypeCount = 5;
+	inline constexpr int kEmitShapeTypeCount = static_cast<int>(std::size(EmitShapeTypeNames));
 
 	struct EmitterShape {
 		EmitShapeType type = EmitShapeType::Point;

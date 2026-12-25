@@ -1,5 +1,6 @@
 #include "pch.h"
 #include"Renderer/FrameRateController.h"
+#include "Common/FPSCounter.h"
 
 void FrameRateController::InitializeFixFPS() {
 	// 現在の時間を記録する
@@ -7,8 +8,9 @@ void FrameRateController::InitializeFixFPS() {
 }
 
 void FrameRateController::UpdateFixFPS() {
-	// 1/60秒の時間
-	const std::chrono::nanoseconds kFrameTime(1'000'000'000 / 60);
+	// 1フレームの時間
+	constexpr std::chrono::nanoseconds kFrameTime =
+		std::chrono::nanoseconds(std::chrono::seconds(1)) / static_cast<int64_t>(GameEngine::FpsCounter::kTargetFps);
 	const std::chrono::microseconds kSpinTime(2000);
 
 	// 次のフレームを始める予定の時刻

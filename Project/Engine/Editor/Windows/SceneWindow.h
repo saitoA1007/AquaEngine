@@ -1,6 +1,7 @@
 #pragma once
 #include"Editor/Windows/IEditorWindow.h"
 #include"Graphics/RenderPass/RenderPassController.h"
+#include "Common/ScreenSize.h"
 
 namespace GameEngine {
 
@@ -19,7 +20,7 @@ namespace GameEngine {
 		GameEngine::RenderPassController* renderPassController_ = nullptr;
 		AddObjectBar* addObjectBar_ = nullptr;
 		DebugCamera* debugCamera_ = nullptr;
-		// 固定したいアスペクト比 (16:9)
-		const float kTargetAspect = 1280.0f / 720.0f;
+		// 固定したいアスペクト比
+		const float kTargetAspect = kRenderAspect;
 	};
 }

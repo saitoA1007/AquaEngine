@@ -4,6 +4,7 @@
 #include "Renderer/Queue/RenderQueue.h"
 #include "Editor/DebugCamera.h"
 #include "Graphics/Debug/DebugRenderer.h"
+#include "Common/ScreenSize.h"
 using namespace GameEngine;
 
 ViewOptionsBar::ViewOptionsBar(Input* input, RenderQueue* renderQueue, DebugRenderer* debugRenderer, Model* gridModel) {
@@ -12,7 +13,7 @@ ViewOptionsBar::ViewOptionsBar(Input* input, RenderQueue* renderQueue, DebugRend
 
 	// デバックカメラを生成
 	debugCamera_ = std::make_unique<DebugCamera>(input);
-	debugCamera_->Initialize({ 0.0f,2.0f,-20.0f }, 1280, 720);
+	debugCamera_->Initialize({ 0.0f,2.0f,-20.0f }, kRenderWidth, kRenderHeight);
 	debugCamera_->Update();
 
 	// モデルを取得

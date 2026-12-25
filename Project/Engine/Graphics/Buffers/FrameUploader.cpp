@@ -31,7 +31,7 @@ void FrameUploader::Initialize(ID3D12Device5* device) {
 
 FrameUploader::Page& FrameUploader::CreatePage(FrameData& frame, size_t sizeInBytes) {
 	Page page;
-	page.size = (sizeInBytes > kPageSize) ? AlignUp(sizeInBytes, 64 * 1024) : kPageSize;
+	page.size = (sizeInBytes > kPageSize) ? AlignUp(sizeInBytes, D3D12_DEFAULT_RESOURCE_PLACEMENT_ALIGNMENT) : kPageSize;
 	page.resource = CreateBufferResource(device_, page.size);
 	// Mapの出力はD3D12の都合で型の無いポインタなので、ここでバイト列として受け取る
 	void* mapped = nullptr;

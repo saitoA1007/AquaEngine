@@ -52,7 +52,7 @@ void DirectionEmitModule::Create(ParticleData& particleData) {
 		Vector3 spreadAxis = Quaternion::RotateVector(perpendicular, spin);
 
 		// spreadAxisを軸に基準方向をばらつき角の範囲で傾ける
-		float tiltAngle = RandomGenerator::Get(0.0f, spreadAngle_ * (std::numbers::pi_v<float> / 180.0f));
+		float tiltAngle = RandomGenerator::Get(0.0f, spreadAngle_ * Math::kDegToRad);
 		Quaternion tilt = Quaternion::MakeRotateAxisAngleQuaternion(spreadAxis, tiltAngle);
 		baseDir = Quaternion::RotateVector(baseDir, tilt);
 	}

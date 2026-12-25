@@ -1,5 +1,6 @@
 #include "pch.h"
 #include"Input/InputCommand.h"
+#include <limits>
 
 using namespace GameEngine;
 
@@ -45,7 +46,7 @@ namespace {
 	// パッドのトリガー入力の判定
 	bool Check(Input* input, const PadTriggerBinding& binding) {
 		// XInputのトリガー範囲は0-255なので、threshold(0.0-1.0)を変換する
-		float triggerThreshold = binding.threshold * 255.0f;
+		float triggerThreshold = binding.threshold * static_cast<float>(std::numeric_limits<BYTE>::max());
 		bool isLeft = (binding.side == PadSide::kLeft);
 
 		switch (binding.press) {

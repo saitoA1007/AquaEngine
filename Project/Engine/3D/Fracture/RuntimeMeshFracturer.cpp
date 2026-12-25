@@ -1,6 +1,7 @@
 #include "pch.h"
 #define NOMINMAX
 #include <algorithm>
+#include <numbers>
 #include "3D/Fracture/RuntimeMeshFracturer.h"
 #include "Math/Geometry.h"
 #include "Math/MyMath.h"
@@ -248,7 +249,7 @@ namespace {
 			return normals;
 		}
 
-		const float goldenAngle = 3.14159265f * (3.0f - std::sqrt(5.0f));
+		const float goldenAngle = std::numbers::pi_v<float> * (3.0f - std::sqrt(5.0f));
 		for (int i = 0; i < count; ++i) {
 			float y = 1.0f - (static_cast<float>(i) / static_cast<float>(count - 1)) * 2.0f;
 			float radiusAtY = std::sqrt(std::max(0.0f, 1.0f - y * y));

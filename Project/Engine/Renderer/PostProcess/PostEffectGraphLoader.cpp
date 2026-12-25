@@ -7,6 +7,9 @@ using namespace GameEngine;
 using namespace GameEngine::PostEffectGraphFormat;
 
 namespace {
+    // version1のエフェクト名の末尾に付いていた文字列
+    constexpr std::string_view kLegacyPassSuffix = "Pass";
+
     // "pos": [x, y]
     void ReadPosition(const nlohmann::json& n, PostEffectNode& node) {
         if (!n.contains("pos")) { return; }
@@ -123,7 +126,7 @@ PostEffectNode* PostEffectGraphLoader::LoadEffectNode(const nlohmann::json& n) {
     if (type.empty()) {
         // version1 互換: "effect": "BloomPass" → "Bloom"
         type = n.at("effect").get<std::string>();
-        if (type.ends_with("Pass")) { type.resize(type.size() - 4); }
+        if (type.ends_with(kLegacyPassSuffix)) { type.resize(type.size() - kLegacyPassSuffix.size()); }
     }
 
     auto fx = registry_.CreateInstance(type);

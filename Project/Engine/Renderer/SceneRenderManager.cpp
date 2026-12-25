@@ -11,6 +11,7 @@
 #include "Graphics/Debug/DebugRenderer.h"
 #include "Renderer/Draw/SpriteRenderer.h"
 #include "Graphics/Buffers/FrameUploader.h"
+#include "Common/ScreenSize.h"
 using namespace GameEngine;
 
 void SceneRenderManager::Initialize(ID3D12GraphicsCommandList4* commandList, SrvManager* srvManager, PSOManager* psoManager, RenderPassController* renderPassController,
@@ -147,9 +148,9 @@ void SceneRenderManager::CreateRenderPasses() {
     // レイトレーシングで描画するパス
     renderPassController_->AddPass("RaytracingPass", RenderTextureMode::RtvAndUav);
     // レイトレーシング描画の深度情報を記録する。描画に使用しない
-    renderPassController_->AddPass("RaytracingPassDepth", RenderTextureMode::UavOnly, 1280, 720, { 0.0f,0.0f,0.0f,1.0f }, DXGI_FORMAT_R32_FLOAT);
+    renderPassController_->AddPass("RaytracingPassDepth", RenderTextureMode::UavOnly, kRenderWidth, kRenderHeight, { 0.0f,0.0f,0.0f,1.0f }, DXGI_FORMAT_R32_FLOAT);
     // RayQueryの1次ヒットをラスタライズで求めるVisibility Buffer
-    renderPassController_->AddPass(kVisibilityPassName, RenderTextureMode::RtvAndDsv, 1280, 720, { 0.0f,0.0f,0.0f,0.0f }, DXGI_FORMAT_R32G32_UINT);
+    renderPassController_->AddPass(kVisibilityPassName, RenderTextureMode::RtvAndDsv, kRenderWidth, kRenderHeight, { 0.0f,0.0f,0.0f,0.0f }, DXGI_FORMAT_R32G32_UINT);
 
     // レイトレとラスタライズを合成する用のパス
     renderPassController_->AddPass("LightingCompositePass");
@@ -157,7 +158,7 @@ void SceneRenderManager::CreateRenderPasses() {
     // 影を描画するパス
     renderPassController_->AddPass("ShadowPass", RenderTextureMode::DsvOnly, 2048, 2048);
     // デフォルトで描画するパス
-    renderPassController_->AddPass("DefaultPass", RenderTextureMode::RtvAndDsv, 1280, 720, { 0.0f,0.0f,0.0f,0.0f });
+    renderPassController_->AddPass("DefaultPass", RenderTextureMode::RtvAndDsv, kRenderWidth, kRenderHeight, { 0.0f,0.0f,0.0f,0.0f });
 
     // ラスタライズの最終描画
     rasterizeFinalPassName_ = "DefaultPass";
@@ -169,13 +170,13 @@ void SceneRenderManager::CreateRenderPasses() {
     renderPassController_->SetPresentPass(finalPassName_);
 
     // WBOITに使用するパスを作成。半透明描画に使用
-    renderPassController_->AddPass("WBOITAccumulatePass", RenderTextureMode::RtvOnly, 1280, 720, { 0.0f,0.0f,0.0f,0.0f }, DXGI_FORMAT_R16G16B16A16_FLOAT);
-    renderPassController_->AddPass("WBOITResolvePass", RenderTextureMode::RtvOnly, 1280, 720, { 1.0f,1.0f,1.0f,1.0f }, DXGI_FORMAT_R8_UNORM);
+    renderPassController_->AddPass("WBOITAccumulatePass", RenderTextureMode::RtvOnly, kRenderWidth, kRenderHeight, { 0.0f,0.0f,0.0f,0.0f }, DXGI_FORMAT_R16G16B16A16_FLOAT);
+    renderPassController_->AddPass("WBOITResolvePass", RenderTextureMode::RtvOnly, kRenderWidth, kRenderHeight, { 1.0f,1.0f,1.0f,1.0f }, DXGI_FORMAT_R8_UNORM);
 
     renderPassController_->AddPass("CompositePass");
 
     // UIを描画するパス。ポストエフェクトが掛からないように分けて、後で合成する
-    renderPassController_->AddPass(uiPassName_, RenderTextureMode::RtvAndDsv, 1280, 720, { 0.0f,0.0f,0.0f,0.0f });
+    renderPassController_->AddPass(uiPassName_, RenderTextureMode::RtvAndDsv, kRenderWidth, kRenderHeight, { 0.0f,0.0f,0.0f,0.0f });
     renderPassController_->SetUIPass(uiPassName_);
 
     // 実行順序を設定

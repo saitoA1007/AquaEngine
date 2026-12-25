@@ -1250,6 +1250,9 @@
     <ClInclude Include="Engine\Common\FPSCounter.h">
       <Filter>Engine\Common</Filter>
     </ClInclude>
+    <ClInclude Include="Engine\Common\ScreenSize.h">
+      <Filter>Engine\Common</Filter>
+    </ClInclude>
     <ClInclude Include="Engine\Common\JsonSerializer.h">
       <Filter>Engine\Common</Filter>
     </ClInclude>

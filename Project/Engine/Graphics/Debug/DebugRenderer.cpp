@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Graphics/Debug/DebugRenderer.h"
 #include <cassert>
+#include <numbers>
 #include "Math/MyMath.h"
 #include "Common/LogManager.h"
 using namespace GameEngine;
@@ -135,7 +136,7 @@ void DebugRenderer::AddOBB(const OBB& obb, const Vector4& color) {
 }
 
 void DebugRenderer::AddSphere(const Sphere& sphere, const Vector4& color, int segments) {
-    float angleStep = 2.0f * 3.14159265f / segments;
+    float angleStep = 2.0f * std::numbers::pi_v<float> / segments;
 
     // XY平面の円
     for (int i = 0; i < segments; ++i) {
@@ -219,7 +220,7 @@ void DebugRenderer::AddCircle(const Vector3& centerPos, const Vector3& normal, f
         normal.x * tangent1.y - normal.y * tangent1.x
     };
 
-    float angleStep = 2.0f * 3.14159265f / segments;
+    float angleStep = 2.0f * std::numbers::pi_v<float> / segments;
     for (int i = 0; i < segments; ++i) {
         float angle1 = angleStep * i;
         float angle2 = angleStep * (i + 1);

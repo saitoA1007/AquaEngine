@@ -782,6 +782,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\Objects\MeltingIceObject.h" />
     <ClInclude Include="Engine\Common\ParallelFor.h" />
     <ClInclude Include="Engine\Common\ScopedTimer.h" />
+    <ClInclude Include="Engine\Common\ScreenSize.h" />
     <ClInclude Include="Engine\System\Engine.h" />
     <ClInclude Include="Engine\System\Base\EngineContext.h" />
     <ClInclude Include="Engine\System\Base\EngineSubsystemBase.h" />
