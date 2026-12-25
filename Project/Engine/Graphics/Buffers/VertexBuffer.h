@@ -16,7 +16,7 @@ namespace GameEngine {
 	public:
 		~VertexBuffer() {
 			if (isCreated_) {
-				// マッピングを解除する(動的バッファはシャドウメモリなので不要)
+				// マッピングを解除する
 				if (vertexData_ && !dynamic_) {
 					resource_->Unmap(0, nullptr);
 				}
@@ -52,20 +52,7 @@ namespace GameEngine {
 			std::memcpy(vertexData_, vertices.data(), sizeof(T) * totalVertices_);
 
 			/// SRVの作成
-			srvIndex_ = srvManager_->AllocateSrvIndex(SrvHeapType::Buffer);
-
-			D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc{};
-			srvDesc.Format = DXGI_FORMAT_UNKNOWN;
-			srvDesc.ViewDimension = D3D12_SRV_DIMENSION_BUFFER;
-			srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
-			srvDesc.Buffer.FirstElement = 0;
-			srvDesc.Buffer.NumElements = totalVertices_;
-			srvDesc.Buffer.StructureByteStride = sizeof(T);
-			srvDesc.Buffer.Flags = D3D12_BUFFER_SRV_FLAG_NONE;
-
-			srvCpuHandle_ = srvManager_->GetCPUHandle(srvIndex_);
-			srvGpuHandle_ = static_cast<CD3DX12_GPU_DESCRIPTOR_HANDLE>(srvManager_->GetGPUHandle(srvIndex_));
-			device_->CreateShaderResourceView(resource_.Get(), &srvDesc, srvCpuHandle_);
+			CreateStructuredSrv(totalVertices_, sizeof(T), SrvHeapType::Buffer);
 
 			isCreated_ = true;
 		}
@@ -91,20 +78,7 @@ namespace GameEngine {
 			std::ranges::copy(vertices, data.begin());
 
 			/// SRVの作成
-			srvIndex_ = srvManager_->AllocateSrvIndex(SrvHeapType::Buffer);
-
-			D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc{};
-			srvDesc.Format = DXGI_FORMAT_UNKNOWN;
-			srvDesc.ViewDimension = D3D12_SRV_DIMENSION_BUFFER;
-			srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
-			srvDesc.Buffer.FirstElement = 0;
-			srvDesc.Buffer.NumElements = totalVertices_;
-			srvDesc.Buffer.StructureByteStride = sizeof(T);
-			srvDesc.Buffer.Flags = D3D12_BUFFER_SRV_FLAG_NONE;
-
-			srvCpuHandle_ = srvManager_->GetCPUHandle(srvIndex_);
-			srvGpuHandle_ = static_cast<CD3DX12_GPU_DESCRIPTOR_HANDLE>(srvManager_->GetGPUHandle(srvIndex_));
-			device_->CreateShaderResourceView(resource_.Get(), &srvDesc, srvCpuHandle_);
+			CreateStructuredSrv(totalVertices_, sizeof(T), SrvHeapType::Buffer);
 
 			isCreated_ = true;
 		}
@@ -123,14 +97,8 @@ namespace GameEngine {
 			totalVertices_ = static_cast<uint32_t>(vertices.size());
 			size_t sizeInBytes = sizeof(T) * totalVertices_;
 
-			// DEFAULTヒープのリソースを作成
-			resource_ = CreateBufferResource(
-				device_,
-				sizeInBytes,
-				D3D12_HEAP_TYPE_DEFAULT,
-				D3D12_RESOURCE_STATE_COPY_DEST, // コピーを待つ状態
-				D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS
-			);
+			// DEFAULTヒープのリソースを作成し、データを転送
+			UploadToDefaultHeap(cmdList, vertices.data(), sizeInBytes);
 
 			// リソースの先頭のアドレスから使う
 			vertexBufferView_.BufferLocation = resource_->GetGPUVirtualAddress();
@@ -139,66 +107,12 @@ namespace GameEngine {
 			// 1頂点あたりのサイズ
 			vertexBufferView_.StrideInBytes = sizeof(T);
 
-			// UPLOADヒープのステージングバッファを作成
-			Microsoft::WRL::ComPtr<ID3D12Resource> stagingBuffer = CreateBufferResource(
-				device_,
-				sizeInBytes,
-				D3D12_HEAP_TYPE_UPLOAD,
-				D3D12_RESOURCE_STATE_GENERIC_READ,
-				D3D12_RESOURCE_FLAG_NONE
-			);
-
-			// ステージングバッファにCPUデータをコピー
-			void* mappedData = nullptr;
-			stagingBuffer->Map(0, nullptr, &mappedData);
-			std::memcpy(mappedData, vertices.data(), sizeInBytes);
-			stagingBuffer->Unmap(0, nullptr);
-
-			// GPU側でコピーコマンドを発行
-			cmdList->CopyBufferRegion(resource_.Get(), 0, stagingBuffer.Get(), 0, sizeInBytes);
-
-			// リソースの状態を遷移
-			TransitionResource(cmdList, resource_.Get(), D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
-
-			// リソースの破棄を登録する
-			ResourceGarbageCollector::GetInstance().Add(stagingBuffer);
-
 			/// SRVの作成
-			{
-				srvIndex_ = srvManager_->AllocateSrvIndex(SrvHeapType::Buffer);
+			CreateStructuredSrv(totalVertices_, sizeof(T), SrvHeapType::Buffer);
 
-				D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc{};
-				srvDesc.Format = DXGI_FORMAT_UNKNOWN;
-				srvDesc.ViewDimension = D3D12_SRV_DIMENSION_BUFFER;
-				srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
-				srvDesc.Buffer.FirstElement = 0;
-				srvDesc.Buffer.NumElements = totalVertices_;
-				srvDesc.Buffer.StructureByteStride = sizeof(T);
-				srvDesc.Buffer.Flags = D3D12_BUFFER_SRV_FLAG_NONE;
-
-				srvCpuHandle_ = srvManager_->GetCPUHandle(srvIndex_);
-				srvGpuHandle_ = static_cast<CD3DX12_GPU_DESCRIPTOR_HANDLE>(srvManager_->GetGPUHandle(srvIndex_));
-				device_->CreateShaderResourceView(resource_.Get(), &srvDesc, srvCpuHandle_);
-
-			}
-			
 			/// UAVの作成
-			{
-				uavIndex_ = srvManager_->AllocateSrvIndex(SrvHeapType::Buffer);
-
-				D3D12_UNORDERED_ACCESS_VIEW_DESC uavDesc{};
-				uavDesc.Format = DXGI_FORMAT_UNKNOWN;
-				uavDesc.ViewDimension = D3D12_UAV_DIMENSION_BUFFER;
-				uavDesc.Buffer.FirstElement = 0;
-				uavDesc.Buffer.NumElements = totalVertices_;
-				uavDesc.Buffer.StructureByteStride = sizeof(T);
-				uavDesc.Buffer.CounterOffsetInBytes = 0;
-				uavDesc.Buffer.Flags = D3D12_BUFFER_UAV_FLAG_NONE;
-
-				D3D12_CPU_DESCRIPTOR_HANDLE uavCPU = srvManager_->GetCPUHandle(uavIndex_);
-				uavGpuHandle_ = static_cast<CD3DX12_GPU_DESCRIPTOR_HANDLE>(srvManager_->GetGPUHandle(uavIndex_));
-				device_->CreateUnorderedAccessView(resource_.Get(), nullptr, &uavDesc, uavCPU);
-			}
+			uavIndex_ = CreateStructuredUav(totalVertices_, sizeof(T), SrvHeapType::Buffer);
+			uavGpuHandle_ = srvManager_->GetGPUHandle(uavIndex_);
 
 			isCreated_ = true;
 			enableUAV_ = true;
@@ -229,40 +143,11 @@ namespace GameEngine {
 			vertexBufferView_.StrideInBytes = sizeof(T);
 
 			/// SRVの作成
-			{
-				srvIndex_ = srvManager_->AllocateSrvIndex(SrvHeapType::Buffer);
-
-				D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc{};
-				srvDesc.Format = DXGI_FORMAT_UNKNOWN;
-				srvDesc.ViewDimension = D3D12_SRV_DIMENSION_BUFFER;
-				srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
-				srvDesc.Buffer.FirstElement = 0;
-				srvDesc.Buffer.NumElements = totalVertices_;
-				srvDesc.Buffer.StructureByteStride = sizeof(T);
-				srvDesc.Buffer.Flags = D3D12_BUFFER_SRV_FLAG_NONE;
-
-				srvCpuHandle_ = srvManager_->GetCPUHandle(srvIndex_);
-				srvGpuHandle_ = static_cast<CD3DX12_GPU_DESCRIPTOR_HANDLE>(srvManager_->GetGPUHandle(srvIndex_));
-				device_->CreateShaderResourceView(resource_.Get(), &srvDesc, srvCpuHandle_);
-			}
+			CreateStructuredSrv(totalVertices_, sizeof(T), SrvHeapType::Buffer);
 
 			/// UAVの作成
-			{
-				uavIndex_ = srvManager_->AllocateSrvIndex(SrvHeapType::Buffer);
-
-				D3D12_UNORDERED_ACCESS_VIEW_DESC uavDesc{};
-				uavDesc.Format = DXGI_FORMAT_UNKNOWN;
-				uavDesc.ViewDimension = D3D12_UAV_DIMENSION_BUFFER;
-				uavDesc.Buffer.FirstElement = 0;
-				uavDesc.Buffer.NumElements = totalVertices_;
-				uavDesc.Buffer.StructureByteStride = sizeof(T);
-				uavDesc.Buffer.CounterOffsetInBytes = 0;
-				uavDesc.Buffer.Flags = D3D12_BUFFER_UAV_FLAG_NONE;
-
-				D3D12_CPU_DESCRIPTOR_HANDLE uavCPU = srvManager_->GetCPUHandle(uavIndex_);
-				uavGpuHandle_ = static_cast<CD3DX12_GPU_DESCRIPTOR_HANDLE>(srvManager_->GetGPUHandle(uavIndex_));
-				device_->CreateUnorderedAccessView(resource_.Get(), nullptr, &uavDesc, uavCPU);
-			}
+			uavIndex_ = CreateStructuredUav(totalVertices_, sizeof(T), SrvHeapType::Buffer);
+			uavGpuHandle_ = srvManager_->GetGPUHandle(uavIndex_);
 
 			isCreated_ = true;
 			enableUAV_ = true;
