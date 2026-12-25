@@ -10,7 +10,7 @@ void StaticGameObjectManager::Initialize(GameObjectManager* objectManager, Model
 
 }
 
-uint32_t StaticGameObjectManager::AddObject(std::string objecctName, std::string modelName) {
+uint32_t StaticGameObjectManager::AddObject(const std::string& objecctName, const std::string& modelName) {
 
 	// モデルを取得
 	auto* model = modelManager_->GetNameByModel(modelName);

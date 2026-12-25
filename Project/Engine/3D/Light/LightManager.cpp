@@ -60,7 +60,7 @@ void LightManager::SetDirectionalIntensity(const float& intensity) {
     directionalLight_->SetLightIntensity(intensity);
 }
 
-void LightManager::SetDirectionalColor(Vector4 color) {
+void LightManager::SetDirectionalColor(const Vector4& color) {
     directionalLight_->SetLightColor(color);
 }
 

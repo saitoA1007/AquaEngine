@@ -28,7 +28,7 @@ namespace GameEngine {
 	public:
 		virtual ~ParticleModuleBase() = default;
 
-		void SetGroupName(const std::string& groupName, const std::string mainSubGroupName) {
+		void SetGroupName(const std::string& groupName, const std::string& mainSubGroupName) {
 			groupName_ = groupName;
 			mainSubGroupName_ = mainSubGroupName;
 		}

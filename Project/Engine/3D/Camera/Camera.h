@@ -70,7 +70,7 @@ namespace GameEngine {
 		/// ビュープロジェクション行列を設定
 		/// </summary>
 		/// <param name="VPMatrix"></param>
-		void SetVPMatrix(Matrix4x4 VPMatrix) { 
+		void SetVPMatrix(const Matrix4x4& VPMatrix) { 
 			VPMatrix_ = VPMatrix;
 			gpuData_.vpMatrix = VPMatrix;
 		}
@@ -86,7 +86,7 @@ namespace GameEngine {
 		/// </summary>
 		/// <param name="worldMatrix"></param>
 		/// <returns></returns>
-		Matrix4x4 MakeWVPMatrix(Matrix4x4 worldMatrix);
+		Matrix4x4 MakeWVPMatrix(const Matrix4x4& worldMatrix);
 
 		/// <summary>
 		/// 別のカメラの内容を受け取る

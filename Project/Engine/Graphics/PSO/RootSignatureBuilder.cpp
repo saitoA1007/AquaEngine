@@ -206,15 +206,16 @@ void RootSignatureBuilder::SerializeAndCreate(D3D12_ROOT_SIGNATURE_FLAGS flags) 
     assert(SUCCEEDED(hr) && "CreateRootSignature failed");
 }
 
-void RootSignatureBuilder::ReflectionBoundResourceToMap(IDxcUtils* utils, DxcBuffer reflectionBuffer, IDxcBlob* shaderBlob, D3D12_SHADER_VISIBILITY visibility,
+void RootSignatureBuilder::ReflectionBoundResourceToMap(IDxcUtils* utils, const DxcBuffer& reflectionBuffer, IDxcBlob* shaderBlob, D3D12_SHADER_VISIBILITY visibility,
     std::map<uint32_t, ResourceInfo>& cbvMap, std::map<uint32_t, ResourceInfo>& srvMap,
     std::map<uint32_t, ResourceInfo>& uavMap, std::map<uint32_t, ResourceInfo>& samplerMap) {
 
-    reflectionBuffer.Ptr = shaderBlob->GetBufferPointer();
-    reflectionBuffer.Size = shaderBlob->GetBufferSize();
+    DxcBuffer buffer = reflectionBuffer;
+    buffer.Ptr = shaderBlob->GetBufferPointer();
+    buffer.Size = shaderBlob->GetBufferSize();
 
     Microsoft::WRL::ComPtr<ID3D12ShaderReflection> reflection;
-    HRESULT hr = utils->CreateReflection(&reflectionBuffer, IID_PPV_ARGS(&reflection));
+    HRESULT hr = utils->CreateReflection(&buffer, IID_PPV_ARGS(&reflection));
     if (FAILED(hr)) {
         assert(0);
     }

@@ -2,7 +2,7 @@
 #include "Graphics/RenderPass/RenderPass.h"
 using namespace GameEngine;
 
-RenderPass::RenderPass(const std::string& name, ID3D12GraphicsCommandList* commandList, RenderTexture* renderTexture, Vector4 clearColor) {
+RenderPass::RenderPass(const std::string& name, ID3D12GraphicsCommandList* commandList, RenderTexture* renderTexture, const Vector4& clearColor) {
 	name_ = name;
 	renderTexture_ = renderTexture;
 	commandList_ = commandList;

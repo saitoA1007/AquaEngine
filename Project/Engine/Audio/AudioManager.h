@@ -247,7 +247,7 @@ namespace GameEngine {
 		/// </summary>
 		/// <param name="path"></param>
 		/// <returns></returns>
-		SoundData SoundLoadMp3(const std::wstring path);
+		SoundData SoundLoadMp3(const std::wstring& path);
 
 		/// <summary>
 		/// 音声データの解放

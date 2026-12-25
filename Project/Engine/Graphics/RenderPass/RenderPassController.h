@@ -19,11 +19,11 @@ namespace GameEngine {
 
 		// パスを作成する
 		void AddPass(const std::string& name, RenderTextureMode mode = RenderTextureMode::RtvAndDsv,uint32_t wid = 1280,uint32_t hei = 720,
-			Vector4 clearColor = { 0.2f,0.2f,0.2f,1.0f }, DXGI_FORMAT colorFormat = kSceneColorFormat);
+			const Vector4& clearColor = { 0.2f,0.2f,0.2f,1.0f }, DXGI_FORMAT colorFormat = kSceneColorFormat);
 
 		// 描画前に呼び出す
 		void PrePass(const std::string& name);
-		void PrePass(std::vector<std::string> names,const std::string dsvName = "");
+		void PrePass(const std::vector<std::string>& names,const std::string& dsvName = "");
 		void PostPass(const std::string& name);
 		void SwitchToUAV(const std::string& name);
 		void InsertUavBarrier(const std::string& name);

@@ -18,7 +18,7 @@ namespace GameEngine {
 		Vector3 DirectionToEuler(const Vector3& direction);
 
 		// 2つのベクトルからなす角を求める
-		float AngleBetweenRadians(Vector3 v1, Vector3 v2);
+		float AngleBetweenRadians(const Vector3& v1, const Vector3& v2);
 
 		// ワールドスクリーン座標変換(ワールド->スクリーン変換)
 		Vector3 Project(const Vector3& worldPosition, const Vector2& viewport, const float& viewportWidth, const float& viewportHeight, const Matrix4x4& viewProjection);
@@ -59,11 +59,11 @@ namespace GameEngine {
 		Vector3 CalculateRayDirection(Vector2 mousePos, const Matrix4x4& viewMatrix, const Matrix4x4& projectionMatrix, float windowWidth = 1280.0f, float windowHeight = 720.0f);
 
 		// 最大値
-		Vector3 Max(Vector3 v1, Vector3 v2);
-		Vector4 Max(Vector4 v1, Vector4 v2);
+		Vector3 Max(const Vector3& v1, const Vector3& v2);
+		Vector4 Max(const Vector4& v1, const Vector4& v2);
 		// 最小値
-		Vector3 Min(Vector3 v1, Vector3 v2);
-		Vector4 Min(Vector4 v1, Vector4 v2);
+		Vector3 Min(const Vector3& v1, const Vector3& v2);
+		Vector4 Min(const Vector4& v1, const Vector4& v2);
 
 		/// <summary>
 		/// ビルボードを適応させるためのworldMatrixを作成
@@ -78,7 +78,7 @@ namespace GameEngine {
 		Matrix4x4 MakeDirectionalBillboardMatrix(const Vector3& scale, const Vector3& translate, const Matrix4x4& cameraMatrix, const Matrix4x4& viewMatrix, const Vector3& velocity, float rotateZ = 0.0f);
 
 		// クウォータニオンによる回転行列を作成
-		Matrix4x4 MakeWorldMatrixFromEulerRotation(const Vector3 position, const Vector3& rotateEuler, const Vector3& scale);
+		Matrix4x4 MakeWorldMatrixFromEulerRotation(const Vector3& position, const Vector3& rotateEuler, const Vector3& scale);
 
 		/// <summary>
 		/// カメラをターゲットの方向に向かせる

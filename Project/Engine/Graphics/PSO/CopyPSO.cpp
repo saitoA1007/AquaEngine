@@ -7,7 +7,7 @@
 #include"Common/LogManager.h"
 using namespace GameEngine;
 
-void CopyPSO::Initialize(ID3D12Device* device, const std::wstring& vsPath, const std::wstring psPath, DXC* dxc) {
+void CopyPSO::Initialize(ID3D12Device* device, const std::wstring& vsPath, const std::wstring& psPath, DXC* dxc) {
 
     // 初期化を開始するログ
     LogManager::GetInstance().Log("CopyPSO Class start Initialize");

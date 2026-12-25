@@ -30,11 +30,11 @@ namespace GameEngine {
 		// 前回送った内容から変化した範囲。変化が無ければnullopt
 		virtual std::optional<ByteRange> FindDirtyRange() const = 0;
 		// 指定範囲の現在の内容
-		virtual std::span<const std::byte> GetBytes(ByteRange range) const = 0;
+		virtual std::span<const std::byte> GetBytes(const ByteRange& range) const = 0;
 		// コピー先のGPUリソース
 		virtual ID3D12Resource* GetDestination() const = 0;
 		// 指定範囲を送信済みとして記録する
-		virtual void MarkUploaded(ByteRange range) = 0;
+		virtual void MarkUploaded(const ByteRange& range) = 0;
 
 	protected:
 		IUploadSource() = default;

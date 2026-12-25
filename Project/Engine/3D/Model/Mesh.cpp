@@ -269,7 +269,7 @@ void Mesh::CreateCylinder(uint32_t cylinderDivide, float topRadius, float bottom
 	CreateVertexBuffer(vertices);
 }
 
-void Mesh::CreateModelMesh(ModelData modelData, const uint32_t& index) {
+void Mesh::CreateModelMesh(const ModelData& modelData, const uint32_t& index) {
 
 	// 要素が無ければエラー
 	assert(modelData.meshes.size() > index);

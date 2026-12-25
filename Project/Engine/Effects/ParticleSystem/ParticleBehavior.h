@@ -146,12 +146,12 @@ namespace GameEngine{
 		void Clear();
 
 		// 色を設定
-		void SetColor(Vector4 color) {
+		void SetColor(const Vector4& color) {
 			main_.color = color;
 		}
 
 		// サイズを設定
-		void SetScale(Vector3 scale) {
+		void SetScale(const Vector3& scale) {
 			main_.scale = scale;
 		}
 

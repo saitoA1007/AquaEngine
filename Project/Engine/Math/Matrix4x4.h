@@ -74,8 +74,8 @@ struct Matrix4x4 {
 	static Matrix4x4 MakeTranslateMatrix(const Vector3& translate);
 
 	// 4x4のSRTによるアフィン変換行列の作成
-	static Matrix4x4 MakeAffineMatrix(const Vector3& scale, const Vector3& theta, const Vector3 translate);
-	static Matrix4x4 MakeAffineMatrix(const Vector3& scale, const Quaternion& quaternion, const Vector3 translate);
+	static Matrix4x4 MakeAffineMatrix(const Vector3& scale, const Vector3& theta, const Vector3& translate);
+	static Matrix4x4 MakeAffineMatrix(const Vector3& scale, const Quaternion& quaternion, const Vector3& translate);
 
 	// 4x4行列の任意軸回転行列の作成
 	static Matrix4x4 MakeRotateAxisAngle(const Vector3& axis, float angle);

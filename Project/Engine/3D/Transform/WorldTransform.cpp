@@ -35,7 +35,7 @@ void WorldTransform::UpdateTransformMatrix() {
 	gpuData_.worldInverseTranspose = Matrix4x4::InverseTranspose(worldMatrix_);
 }
 
-void WorldTransform::UpdateWorldMatrix(const Matrix4x4 worldMatrix) {
+void WorldTransform::UpdateWorldMatrix(const Matrix4x4& worldMatrix) {
 	worldMatrix_ = worldMatrix;
 	// 親があれば親のワールド行列を掛ける
 	if (parent_) {

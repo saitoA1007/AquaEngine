@@ -11,7 +11,7 @@ DebugParameter::DebugParameter(const std::string& rootGroupName) {
 	rootGroupName_ = rootGroupName;
 }
 
-void DebugParameter::RegisterWorld(const std::string& worldName, WorldTransform& world, const std::string subGroupName) {
+void DebugParameter::RegisterWorld(const std::string& worldName, WorldTransform& world, const std::string& subGroupName) {
     std::string name = worldName + "WorldTransform";
     std::string path;
     if (subGroupName.empty()) {
@@ -25,7 +25,7 @@ void DebugParameter::RegisterWorld(const std::string& worldName, WorldTransform&
     Register("Translate", world.transform_.translate, 2, path);
 }
 
-void DebugParameter::RegisterSprite(const std::string& spriteName, Sprite& sprite, const std::string subGroupName) {
+void DebugParameter::RegisterSprite(const std::string& spriteName, Sprite& sprite, const std::string& subGroupName) {
     std::string name = spriteName + "Sprite";
     std::string path;
     if (subGroupName.empty()) {
@@ -43,7 +43,7 @@ void DebugParameter::RegisterSprite(const std::string& spriteName, Sprite& sprit
     Register("Color", sprite.color_, index++, path);
 }
 
-void DebugParameter::RegisterText(const std::string& textName, Text& text, const std::string subGroupName) {
+void DebugParameter::RegisterText(const std::string& textName, Text& text, const std::string& subGroupName) {
     std::string name = textName + "Text";
     std::string path;
     if (subGroupName.empty()) {

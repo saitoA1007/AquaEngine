@@ -136,7 +136,7 @@ namespace GameEngine {
 		void SerializeAndCreate(D3D12_ROOT_SIGNATURE_FLAGS flags);
 
 		// hlslから使用するリソースを取得する
-		void ReflectionBoundResourceToMap(IDxcUtils* utils, DxcBuffer reflectionBuffer, IDxcBlob* shaderBlob, D3D12_SHADER_VISIBILITY visibility,
+		void ReflectionBoundResourceToMap(IDxcUtils* utils, const DxcBuffer& reflectionBuffer, IDxcBlob* shaderBlob, D3D12_SHADER_VISIBILITY visibility,
 			std::map<uint32_t, ResourceInfo>& cbvMap, std::map<uint32_t, ResourceInfo>& srvMap, std::map<uint32_t, ResourceInfo>& uavMap, std::map<uint32_t, ResourceInfo>& samplerMap);
 
 		// リソースを適応させる

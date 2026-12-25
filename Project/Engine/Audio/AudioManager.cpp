@@ -231,7 +231,7 @@ uint32_t AudioManager::Load(const std::string& fileName) {
 	return uint32_t(soundData_.size() - 1);
 }
 
-AudioManager::SoundData AudioManager::SoundLoadMp3(const std::wstring path) {
+AudioManager::SoundData AudioManager::SoundLoadMp3(const std::wstring& path) {
 	using Microsoft::WRL::ComPtr;
 
 	SoundData soundData = {};

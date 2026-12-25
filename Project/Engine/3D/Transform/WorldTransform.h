@@ -24,7 +24,7 @@ namespace GameEngine {
 		/// </summary>
 		void UpdateTransformMatrix();
 
-		void UpdateWorldMatrix(const Matrix4x4 worldMatrix);
+		void UpdateWorldMatrix(const Matrix4x4& worldMatrix);
 
 	public:
 
@@ -32,7 +32,7 @@ namespace GameEngine {
 		/// ワールド行列を設定する
 		/// </summary>
 		/// <param name="worldMatrix"></param>
-		void SetWorldMatrix(const Matrix4x4 worldMatrix) { worldMatrix_ = worldMatrix; }
+		void SetWorldMatrix(const Matrix4x4& worldMatrix) { worldMatrix_ = worldMatrix; }
 
 		/// <summary>
 		/// ワールド行列を取得する

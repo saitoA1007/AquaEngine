@@ -46,7 +46,7 @@ RenderTexture::~RenderTexture() {
 	}
 }
 
-void RenderTexture::Create(uint32_t width, uint32_t height, RenderTextureMode mode, DXGI_FORMAT colorFormat, Vector4 clearColor) {
+void RenderTexture::Create(uint32_t width, uint32_t height, RenderTextureMode mode, DXGI_FORMAT colorFormat, const Vector4& clearColor) {
 	width_ = width;
 	height_ = height;
 	mode_ = mode;

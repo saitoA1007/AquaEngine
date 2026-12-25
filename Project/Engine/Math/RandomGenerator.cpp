@@ -17,7 +17,7 @@ Vector3 RandomGenerator::GetVector3(float min, float max) {
     );
 }
 
-Vector3 RandomGenerator::GetVector3(Vector3 min, Vector3 max) {
+Vector3 RandomGenerator::GetVector3(const Vector3& min, const Vector3& max) {
     return Vector3(
         Get<float>(min.x, max.x),
         Get<float>(min.y, max.y),

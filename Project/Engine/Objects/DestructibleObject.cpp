@@ -5,7 +5,7 @@
 #include "Math/MyMath.h"
 using namespace GameEngine;
 
-DestructibleObject::DestructibleObject(std::string name, Model* model, uint32_t colliderId, uint32_t colliderAttribute) {
+DestructibleObject::DestructibleObject(const std::string& name, Model* model, uint32_t colliderId, uint32_t colliderAttribute) {
 	name_ = name;
 	model_ = model;
 	colliderId_ = colliderId;

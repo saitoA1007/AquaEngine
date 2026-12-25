@@ -430,7 +430,7 @@ namespace GameEngine {
 		/// <param name="key"></param>
 		/// <param name="value"></param>
 		template<typename T>
-		void SetValue(const std::string& groupName, const std::string& key, T value) {
+		void SetValue(const std::string& groupName, const std::string& key, const T& value) {
 			// グループの参照を取得
 			Group& group = ResolveOrCreateGroup(groupName);
 			// 新しい項目のデータを設定

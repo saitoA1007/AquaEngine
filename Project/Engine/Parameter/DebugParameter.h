@@ -20,7 +20,7 @@ namespace GameEngine {
         }
 
 		template<typename T>
-        void Register(const std::string& key, T& valueRef, int priority = INT_MAX,const std::string subGroupName = "") {
+        void Register(const std::string& key, T& valueRef, int priority = INT_MAX,const std::string& subGroupName = "") {
             std::string path;
             if (subGroupName.empty()) {
                 path = rootGroupName_;
@@ -49,9 +49,9 @@ namespace GameEngine {
             bindings_.push_back(std::make_unique<ParamBinding<T>>(path, subGroupName, key, valueRef, itemPtr));
         }
 
-        void RegisterWorld(const std::string& worldName, WorldTransform& world, const std::string subGroupName = "");
-        void RegisterSprite(const std::string& spriteName, Sprite& sprite,const std::string subGroupName = "");
-        void RegisterText(const std::string& textName, Text& text, const std::string subGroupName = "");
+        void RegisterWorld(const std::string& worldName, WorldTransform& world, const std::string& subGroupName = "");
+        void RegisterSprite(const std::string& spriteName, Sprite& sprite,const std::string& subGroupName = "");
+        void RegisterText(const std::string& textName, Text& text, const std::string& subGroupName = "");
 
         // 値を適応する
         void Apply();

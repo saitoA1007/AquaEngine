@@ -79,7 +79,7 @@ namespace GameEngine {
 
 		// ノードを登録
 		template<typename T>
-		void RegisterNode(std::string nodeName) {
+		void RegisterNode(const std::string& nodeName) {
 			registerNode_[nodeName] = [](MaterialGraph& graph) {
 				graph.nodes.push_back(std::make_unique<T>(graph));
 			};

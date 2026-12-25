@@ -189,7 +189,7 @@ void DebugRenderer::AddSphere(const Sphere& sphere, const Vector4& color, int se
     }
 }
 
-void DebugRenderer::AddRay(const Segment segment, float length, const Vector4& color) {
+void DebugRenderer::AddRay(const Segment& segment, float length, const Vector4& color) {
     Vector3 end = {
         segment.origin.x + segment.diff.x * length,
         segment.origin.y + segment.diff.y * length,

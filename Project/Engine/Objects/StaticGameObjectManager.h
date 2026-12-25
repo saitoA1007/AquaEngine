@@ -16,7 +16,7 @@ namespace GameEngine {
 	public:
 		
 		// 追加
-		uint32_t AddObject(std::string objecctName, std::string modelName);
+		uint32_t AddObject(const std::string& objecctName, const std::string& modelName);
 
 		// 論理削除
 		void ReleaseObject(uint32_t id);

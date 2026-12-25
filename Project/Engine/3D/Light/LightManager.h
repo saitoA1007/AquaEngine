@@ -52,7 +52,7 @@ namespace GameEngine {
 
         void SetDirectionalIntensity(const float& intensity);
 
-        void SetDirectionalColor(Vector4 color);
+        void SetDirectionalColor(const Vector4& color);
 
         /// <summary>
         /// 平行光源の有効化

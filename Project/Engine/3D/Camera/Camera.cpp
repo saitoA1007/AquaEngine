@@ -52,7 +52,7 @@ void Camera::UpdateFromWorldMatrix() {
 	gpuData_.projectionMatrix = projectionMatrix_;
 }
 
-Matrix4x4 Camera::MakeWVPMatrix(Matrix4x4 worldMatrix) {
+Matrix4x4 Camera::MakeWVPMatrix(const Matrix4x4& worldMatrix) {
 	WVPMatrix_ = worldMatrix * (viewMatrix_ * projectionMatrix_);
 	return WVPMatrix_;
 }

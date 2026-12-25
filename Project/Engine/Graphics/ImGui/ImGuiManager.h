@@ -26,7 +26,7 @@ namespace GameEngine {
 		/// </summary>
 		/// <param name="windowsApp"></param>
 		/// <param name="dxCommon"></param>
-		void Initialize(ID3D12Device* device, ID3D12GraphicsCommandList* commandList, DXGI_SWAP_CHAIN_DESC1 swapChainDesc,
+		void Initialize(ID3D12Device* device, ID3D12GraphicsCommandList* commandList, const DXGI_SWAP_CHAIN_DESC1& swapChainDesc,
 			WindowsApp* windowsApp,SrvManager* srvManager);
 
 		/// <summary>

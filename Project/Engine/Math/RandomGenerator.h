@@ -25,7 +25,7 @@ public:
 	}
 
 	static Vector3 GetVector3(float min, float max);
-	static Vector3 GetVector3(Vector3 min, Vector3 max);
+	static Vector3 GetVector3(const Vector3& min, const Vector3& max);
 private:
 
 	static std::mt19937 randomEngine_;

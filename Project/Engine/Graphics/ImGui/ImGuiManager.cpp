@@ -2,7 +2,7 @@
 #include "Graphics/ImGui/ImGuiManager.h"
 using namespace GameEngine;
 
-void ImGuiManager::Initialize([[maybe_unused]]ID3D12Device* device, [[maybe_unused]] ID3D12GraphicsCommandList* commandList, [[maybe_unused]] DXGI_SWAP_CHAIN_DESC1 swapChainDesc,
+void ImGuiManager::Initialize([[maybe_unused]]ID3D12Device* device, [[maybe_unused]] ID3D12GraphicsCommandList* commandList, [[maybe_unused]] const DXGI_SWAP_CHAIN_DESC1& swapChainDesc,
 	[[maybe_unused]] WindowsApp* windowsApp, [[maybe_unused]] SrvManager* srvManager) {
 #ifdef USE_IMGUI
 	commandList_ = commandList;

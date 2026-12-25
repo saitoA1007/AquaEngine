@@ -56,7 +56,7 @@ namespace GameEngine {
 		/// モデルデータを読み込んでメッシュを作成する
 		/// </summary>
 		/// <param name="modelData">読み込んだモデルデータ</param>
-		void CreateModelMesh(ModelData modelData,const uint32_t& index);
+		void CreateModelMesh(const ModelData& modelData,const uint32_t& index);
 
 		/// <summary>
 		/// BLASを作成する

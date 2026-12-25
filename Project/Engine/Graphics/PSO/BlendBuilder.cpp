@@ -71,7 +71,7 @@ D3D12_BLEND_DESC BlendBuilder::GetBlendDesc(BlendMode blendMode) {
 	return blendDesc_[blendMode];
 }
 
-D3D12_BLEND_DESC BlendBuilder::CreateBlendDesc(std::vector<BlendMode> blendModes) {
+D3D12_BLEND_DESC BlendBuilder::CreateBlendDesc(const std::vector<BlendMode>& blendModes) {
 	D3D12_BLEND_DESC blendDesc{};
 
 	if (blendModes.size() > 1) {

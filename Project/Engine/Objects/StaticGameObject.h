@@ -12,7 +12,7 @@ namespace GameEngine {
 	/// </summary>
 	class StaticGameObject : public GameObject {
 	public:
-		StaticGameObject(std::string name, std::string modelName, Model* model);
+		StaticGameObject(const std::string& name, const std::string& modelName, Model* model);
 		~StaticGameObject() = default;
 
 		//void Initialize() override;
