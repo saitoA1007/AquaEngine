@@ -27,7 +27,7 @@ public:
 	void StartShockWave(Vector3 pos);
 
 	// ヒットエフェクト
-	void StartHitEffect(Vector3 pos, uint32_t level);
+	void StartHitEffect(Vector3 pos, AttackLevel level);
 
 	// 着地エフェクト
 	void StartLandingEffect(Vector3 pos);
@@ -77,19 +77,19 @@ private:
 	// ダメージを受けた時のエフェクト
 	std::unique_ptr<GameEngine::EffectObject> hitEffect_;
 
-	// 突進で壁に衝突した時の衝撃波(連続で当たった時のために複数持つ)
+	// 突進で壁に衝突した時の衝撃波
 	std::vector<std::unique_ptr<GameEngine::EffectObject>> wallHitEffects_;
 
-	// 突進開始時の空気の渦とリング(突進開始時の姿勢を親にして、その場に残す)
+	// 突進開始時の空気の渦とリング
 	std::unique_ptr<GameEngine::EffectObject> rushStartEffect_;
-	// 突進開始時の姿勢(突進中は更新しない)
+	// 突進開始時の姿勢
 	Matrix4x4 rushStartMatrix_{};
 	// 突進開始時の足元の土煙
 	std::unique_ptr<GameEngine::EffectObject> rushStartDustEffect_;
 	// 土煙を出す高さ
 	float rushStartDustHeight_ = 0.3f;
 
-	// 突進中の空気を切る線のパーティクル(ワールド空間に置いて、プレイヤーが追い越していく)
+	// 突進中の空気を切る線のパーティクル
 	GameEngine::ParticleBehavior* rushWindEffect_ = nullptr;
 	// 空気を切る線をプレイヤーの前方のどれだけ先に出すか
 	float rushWindForwardOffset_ = 3.0f;

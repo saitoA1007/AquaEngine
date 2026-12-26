@@ -214,7 +214,7 @@ void PlayerAttackRushAction::ProcessInput() {
 		if (GetInputCommand()->IsCommandActive("RushCharge")) {
 			chargeTimer_ = 0.0f;
 			// 溜め開始時はレベルをリセット
-			rushChargeLevel_ = 0;
+			rushChargeLevel_ = AttackLevel::kNone;
 			// 現在の状態
 			GetCommonData()->state = PlayerState::kCharging;
 			// 溜めアニメーション
@@ -228,16 +228,8 @@ void PlayerAttackRushAction::ProcessInput() {
 	// 発射状態
 	if (GetCommonData()->state == PlayerState::kCharging) {
 		if (GetInputCommand()->IsCommandActive("RushStart")) {
-			// 予備動作時間を溜め比率で決定
-			float chargeRatio_ = std::clamp(chargeTimer_, 0.0f, 1.0f);
 			// 溜め比率に応じてレベル決定
-			if (chargeRatio_ < kRushChargeLevel2Ratio_) {
-				rushChargeLevel_ = 1;
-			} else if (chargeRatio_ < kRushChargeLevel3Ratio_) {
-				rushChargeLevel_ = 2;
-			} else {
-				rushChargeLevel_ = 3;
-			}
+			rushChargeLevel_ = CalcChargeLevel();
 			rushTimer_ = 0.0f;
 			coolTime_ = 0.0f;
 
@@ -251,9 +243,9 @@ void PlayerAttackRushAction::ProcessInput() {
 			float levelMultiplier = 1.0f;
 			uint32_t rushSH = rushLv1SH_;
 			switch (rushChargeLevel_) {
-			case 1: levelMultiplier = kRushStrengthLevel1_; rushSH = rushLv1SH_; break;
-			case 2: levelMultiplier = kRushStrengthLevel2_; rushSH = rushLv2SH_; break;
-			case 3: levelMultiplier = kRushStrengthLevel3_; rushSH = rushLv3SH_; break;
+			case AttackLevel::kLevel1: levelMultiplier = kRushStrengthLevel1_; rushSH = rushLv1SH_; break;
+			case AttackLevel::kLevel2: levelMultiplier = kRushStrengthLevel2_; rushSH = rushLv2SH_; break;
+			case AttackLevel::kLevel3: levelMultiplier = kRushStrengthLevel3_; rushSH = rushLv3SH_; break;
 			default: levelMultiplier = kRushStrengthLevel1_; rushSH = rushLv1SH_; break;
 			}
 
@@ -283,26 +275,11 @@ void PlayerAttackRushAction::Update() {
 	if (GetCommonData()->state == PlayerState::kCharging) {
 		chargeTimer_ += FpsCounter::GetGameDeltaTime() / kRushChargeMaxTime_;
 
-		// 予備動作時間を溜め比率で決定
-		float chargeRatio_ = std::clamp(chargeTimer_, 0.0f, 1.0f);
 		// 溜め比率に応じてレベル決定
-		if (chargeRatio_ < kRushChargeLevel2Ratio_) {
-			rushChargeLevel_ = 1;
-		} else if (chargeRatio_ < kRushChargeLevel3Ratio_) {
-			rushChargeLevel_ = 2;
-		} else {
-			rushChargeLevel_ = 3;
-		}
-
-		Vector4 color = {};
-		switch (rushChargeLevel_) {
-		case 1: color = { 0.88f,1.0f,0.0f,1.0f}; break;
-		case 2: color = { 1.0f,0.6f,0.0f,1.0f }; break;
-		case 3: color = { 1.0f,0.09f,0.0f,1.0f }; break;
-		default: color = { 0.88f,1.0f,0.0f,1.0f }; break;
-		}
+		rushChargeLevel_ = CalcChargeLevel();
 
 		// チャージ演出
+		const Vector4& color = kRushChargeColors[ToAttackLevelIndex(rushChargeLevel_)];
 		GetCommonData()->effectManager_->StartChargeEffect(GetCommonData()->transform.translate, color, true);
 	}
 
@@ -332,6 +309,16 @@ void PlayerAttackRushAction::Update() {
 		}
 	}
 
+}
+
+AttackLevel PlayerAttackRushAction::CalcChargeLevel() const {
+	float chargeRatio = std::clamp(chargeTimer_, 0.0f, 1.0f);
+	if (chargeRatio < kRushChargeLevel2Ratio_) {
+		return AttackLevel::kLevel1;
+	} else if (chargeRatio < kRushChargeLevel3Ratio_) {
+		return AttackLevel::kLevel2;
+	}
+	return AttackLevel::kLevel3;
 }
 
 void PlayerAttackRushAction::RegisterParameter(GameEngine::DebugParameter* param) {

@@ -1,5 +1,7 @@
 #pragma once
 #include <algorithm>
+#include <array>
+#include "AttackLevel.h"
 #include "PlayerActionBase.h"
 #include "Application/Utils/Health.h"
 
@@ -125,12 +127,21 @@ public:
 	float GetRushMaxSpeed() const { return  kRushMaxSpeed_; }
 
 	// 突進の溜めレベルを取得
-	uint32_t GetRushChargeLevel() const { return rushChargeLevel_; }
+	AttackLevel GetRushChargeLevel() const { return rushChargeLevel_; }
 
 protected:
 	void OnInitialize() override;
 
 private:
+	// 溜めている時のエフェクトの色
+	static constexpr std::array<Vector4, kAttackLevelCount> kRushChargeColors = { {
+		{ 0.88f,1.0f,0.0f,1.0f },
+		{ 1.0f,0.6f,0.0f,1.0f },
+		{ 1.0f,0.09f,0.0f,1.0f },
+	} };
+
+private:
+
 	// 突撃最大速度
 	float kRushMaxSpeed_ = 32.0f;
 	// 突進溜め最大時間
@@ -156,7 +167,7 @@ private:
 private:
 	float chargeTimer_ = 0.0f;
 	Vector3 rushDirection_;
-	uint32_t rushChargeLevel_ = 0;
+	AttackLevel rushChargeLevel_ = AttackLevel::kNone;
 
 	float rushTimer_ = 0.0f;
 	float coolTime_ = 0.0f;
@@ -167,6 +178,11 @@ private:
 	uint32_t rushLv1SH_ = 0;
 	uint32_t rushLv2SH_ = 0;
 	uint32_t rushLv3SH_ = 0;
+
+private:
+
+	// 溜めた時間の割合から突進のレベルを求める
+	AttackLevel CalcChargeLevel() const;
 };
 
 // 跳ね返りアクション
@@ -245,23 +261,27 @@ public:
 	void StartLandStuck();
 
 	// 攻撃のレベル
-	uint32_t GetPowerLevel() const {
+	AttackLevel GetPowerLevel() const {
 		float diff = attackDownPower_ - kAttackDownMinPower_;
 		float ratio = diff / kAttackDownMaxPower_;
 
-		uint32_t level = 1;
-		if (ratio > 0.4f && ratio <= 0.7f) {
-			level = 2;
-		} else if(ratio > 0.7f) {
-			level = 3;
+		if (ratio > kPowerLevel3Ratio) {
+			return AttackLevel::kLevel3;
+		} else if (ratio > kPowerLevel2Ratio) {
+			return AttackLevel::kLevel2;
 		}
-		return level;
+		return AttackLevel::kLevel1;
 	}
 
 protected:
 	void OnInitialize() override;
 
 private:
+	// 攻撃のレベルがLv2になる攻撃力の割合
+	static constexpr float kPowerLevel2Ratio = 0.4f;
+	// 攻撃のレベルがLv3になる攻撃力の割合
+	static constexpr float kPowerLevel3Ratio = 0.7f;
+
 	// 落下前の硬直時間
 	float kAttackPreDownTime_ = 0.3f;
 	// 落下攻撃の最大落下速度

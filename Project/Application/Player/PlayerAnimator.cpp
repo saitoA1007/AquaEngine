@@ -74,14 +74,14 @@ void PlayerAnimator::StopScaleAnimation() {
 	scale_ = { 1.0f,1.0f,1.0f };
 }
 
-void PlayerAnimator::StartScaleAnimation(PlayerScaleAnimationType type, uint32_t level) {
+void PlayerAnimator::StartScaleAnimation(PlayerScaleAnimationType type, AttackLevel level) {
 	scaleAnimType_ = type;
 	scaleAnimTimer_ = 0.0f;
 
 	// 攻撃の強さに応じて拡縮の強さを変える
 	switch (level) {
-	case 2: scaleAnimStrength_ = scaleAnimLevel2Factor_; break;
-	case 3: scaleAnimStrength_ = scaleAnimLevel3Factor_; break;
+	case AttackLevel::kLevel2: scaleAnimStrength_ = scaleAnimLevel2Factor_; break;
+	case AttackLevel::kLevel3: scaleAnimStrength_ = scaleAnimLevel3Factor_; break;
 	default: scaleAnimStrength_ = scaleAnimLevel1Factor_; break;
 	}
 }

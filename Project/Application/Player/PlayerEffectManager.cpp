@@ -214,7 +214,7 @@ void PlayerEffectManager::StartShockWave(Vector3 pos) {
 }
 
 
-void PlayerEffectManager::StartHitEffect(Vector3 pos, uint32_t level) {
+void PlayerEffectManager::StartHitEffect(Vector3 pos, AttackLevel level) {
 	playerHitAttackEffect_->Start(pos, level);
 
 	if (playerHitAttackEffects_.empty()) { return; }

@@ -452,7 +452,7 @@ void Player::ClearAllEffects() {
 }
 
 void Player::StartHitEffect(Vector3 pos) {
-	uint32_t powerLevel = playerAttackDownAction_.GetPowerLevel();
+	AttackLevel powerLevel = playerAttackDownAction_.GetPowerLevel();
 	effectManager_->StartHitEffect(pos, powerLevel);
 
 	// 攻撃の強さに応じてカメラを揺らす
