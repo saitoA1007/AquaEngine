@@ -24,7 +24,6 @@ Wall::Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, GameEngin
 	parame_->Register("ReassembleDestroyedRatio", reassembleDestroyedRatio_, index++, subGroup);
 	parame_->Register("FloorPosY", floorPosY_, index++, subGroup);
 	parame_->Register("HitShakeIntensity", hitShakeIntensity_, index++, subGroup);
-	parame_->Register("BreakShakeIntensity", breakShakeIntensity_, index++, subGroup);
 	parame_->Register("ShakeDuration", shakeDuration_, index++, subGroup);
 	parame_->Register("HitVibrationIntensity", hitVibrationIntensity_, index++, subGroup);
 	parame_->Register("HitVibrationDuration", hitVibrationDuration_, index++, subGroup);

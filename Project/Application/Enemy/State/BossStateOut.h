@@ -32,13 +32,9 @@ public:
 private:
 	BossStateCommonData& stateCommonData_;
 
-	uint32_t cout_ = 0;
-
 	float timer_ = 0.0f;
 	float InmaxTime_ = 4.0f;
 	float FadeMaxTime_ = 2.0f;
-
-	bool isSet_ = false;
 
 	// 高さ
 	float startPosY_ = 0.0f;

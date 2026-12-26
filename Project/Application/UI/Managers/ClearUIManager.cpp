@@ -29,9 +29,6 @@ ClearUIManager::ClearUIManager(GameEngine::TextureManager* textureManager) {
 
 	// 時間
 	timeUI_ = std::make_unique<TimeUI>("ClearTimeUI", textureManager);
-
-	// 時間を設定
-	timeUI_->SetTime(60.0f);
 }
 
 void ClearUIManager::Initialize() {

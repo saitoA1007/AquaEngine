@@ -7,7 +7,6 @@ using namespace GameEngine;
 ShockFloor::ShockFloor(GameEngine::Model* model, uint32_t crackGH, uint32_t dissolveTexture, Vector3 pos) : modelComponent_(model), floorModelComponent_(model){
 
 	modelComponent_.worldTransform_.transform_.translate = pos;
-	modelComponent_.worldTransform_.transform_.scale = { 4.0f,4.0f,4.0f };
 	modelComponent_.worldTransform_.transform_.translate.y += 0.01f;
 	modelComponent_.worldTransform_.transform_.scale = { 4.0f,4.0f,4.0f };
 	floorModelComponent_.worldTransform_.transform_.translate = pos;

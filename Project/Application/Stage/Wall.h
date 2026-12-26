@@ -49,8 +49,6 @@ private:
 
 	// プレイヤーの突進が当たった時の揺れの強さ
 	float hitShakeIntensity_ = 0.15f;
-	// 壁が崩れた時の揺れの強さ
-	float breakShakeIntensity_ = 0.5f;
 	// 揺れる時間
 	float shakeDuration_ = 0.3f;
 

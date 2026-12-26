@@ -131,16 +131,10 @@ protected:
 	void OnInitialize() override;
 
 private:
-	// 突撃予備動作最大時間
-	float kPreRushMaxTime_ = 0.5f;
 	// 突撃最大速度
 	float kRushMaxSpeed_ = 32.0f;
-	// 突進時硬直最大時間
-	float kRushLockMaxTime_ = 1.0f;
 	// 突進溜め最大時間
 	float kRushChargeMaxTime_ = 2.0f;
-	// 突進の強さLv1になるまでの時間の割合
-	float kRushChargeLevel1Ratio_ = 0.0f;
 	// 突進の強さLv2になるまでの時間の割合
 	float kRushChargeLevel2Ratio_ = 0.5f;
 	// 突進の強さLv3になるまでの時間の割合
@@ -206,8 +200,6 @@ private:
 	float kWallBounceUpSpeed_ = 10.0f;
 	// 跳ね上がり後の壁から離れる距離
 	float kWallBounceAwaySpeed_ = 5.0f;
-	// 跳ね返り直後の硬直時間
-	float kWallBounceLockTime_ = 0.8f;
 
 	// 速さに応じた跳ね返りの倍率の最低値
 	float kWallBounceMinSpeedFactor_ = 0.5f;

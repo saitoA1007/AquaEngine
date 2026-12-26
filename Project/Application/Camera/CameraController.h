@@ -77,9 +77,6 @@ private:
 	Vector3 position_ = { 0.0f,4.0f,-10.0f };
 	Vector3 currentTarget_ = { 0.0f,0.0f,0.0f };
 
-	// 回転速度
-	float rotateVelocityX_ = 0.0f;
-
 	// 回転の移動量
 	Vector2 rotateMove_ = { 3.1f,1.0f };
 

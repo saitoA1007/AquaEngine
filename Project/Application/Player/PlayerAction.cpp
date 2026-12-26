@@ -337,12 +337,9 @@ void PlayerAttackRushAction::Update() {
 void PlayerAttackRushAction::RegisterParameter(GameEngine::DebugParameter* param) {
 	std::string subGroup = "AttackRush";
 	int index = 0;
-	param->Register("PreRushMaxTime", kPreRushMaxTime_, index++, subGroup);
 	param->Register("RushMaxSpeed", kRushMaxSpeed_, index++, subGroup);
-	param->Register("RushLockMaxTime", kRushLockMaxTime_, index++, subGroup);
 	param->Register("RushChargeMaxTime", kRushChargeMaxTime_, index++, subGroup);
 
-	param->Register("RushChargeLevel1Ratio", kRushChargeLevel1Ratio_, index++, subGroup);
 	param->Register("RushChargeLevel2Ratio", kRushChargeLevel2Ratio_, index++, subGroup);
 	param->Register("RushChargeLevel3Ratio", kRushChargeLevel3Ratio_, index++, subGroup);
 
@@ -390,8 +387,6 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 
 		// 跳ね返りアニメーション
 		GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_End", 1.0f, false);
-
-		//currentBounceLockTime_ = kWallBounceLockTime_;
 
 		Vector3 prevHoriz = { GetCommonData()->velocity.x, 0.0f, GetCommonData()->velocity.z };
 		float prevSpeed = prevHoriz.Length();
@@ -454,7 +449,6 @@ void PlayerBounceAction::RegisterParameter(GameEngine::DebugParameter* param) {
 	int index = 0;
 	param->Register("WallBounceUpSpeed", kWallBounceUpSpeed_, index++, subGroup);
 	param->Register("WallBounceAwaySpeed", kWallBounceAwaySpeed_, index++, subGroup);
-	param->Register("WallBounceLockTime", kWallBounceLockTime_, index++, subGroup);
 
 	param->Register("WallBounceMinSpeedFactor", kWallBounceMinSpeedFactor_, index++, subGroup);
 	param->Register("WallBounceMaxSpeedFactor", kWallBounceMaxSpeedFactor_, index++, subGroup);
