@@ -27,7 +27,7 @@ private:
 
 	// Y軸回転の初期値
 	float kFollowRotateY_ = -1.2f;
-	float kFollowFov_ = 0.45f;
+	float kFollowFov_ = kDefaultCameraFov;
 
 	// Y軸回転の入力速度
 	float kRotateSpeedY_ = 1.5f;
@@ -74,7 +74,7 @@ private:
 	// 敵が近くにいる時のFov
 	float kLockOnNearFov_ = 0.75f;
 	// 敵から離れている時の通常Fov
-	float kLockOnFarFov_ = 0.45f;
+	float kLockOnFarFov_ = kDefaultCameraFov;
 
 	// Fovが最大になる距離
 	float kLockOnFovMinDist_ = 5.0f;

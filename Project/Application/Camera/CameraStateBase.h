@@ -16,11 +16,14 @@ enum class CameraState {
 	kMaxCount
 };
 
+// 基準の画角
+inline constexpr float kDefaultCameraFov = 0.45f;
+
 struct CameraCommonData {
 	Vector3 idealPosition = {};
 	Vector3 idealTarget = {};
 
-	float targetFov = 0.45f;
+	float targetFov = kDefaultCameraFov;
 
 	// 注視点の追従
 	float targetLerpRate = 0.1f;

@@ -39,7 +39,7 @@ CameraController::CameraController(GameEngine::InputCommand* inputCommand, const
 
 void CameraController::Initialize() {
 	// カメラの位置を初期化
-	camera_->transform_ = { {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,4.0f,-10.0f } };
+	camera_->transform_ = { {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},kInitialPosition };
 
 	currentTarget_ = targetWorld_->GetWorldPosition();
 	currentTarget_.y = 1.0f;

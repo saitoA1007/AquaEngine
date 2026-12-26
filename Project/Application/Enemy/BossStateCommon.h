@@ -35,6 +35,9 @@ struct BossStateCommonData {
 	// 体力
 	Health health;
 
+	// ステージの半径。StageManagerの値を受け取る
+	float stageRadius = 0.0f;
+
 	// 状態の切り替えを管理
 	std::optional<BossState> bossStateRequest = std::nullopt;
 

@@ -47,6 +47,9 @@ BossStateBattle::BossStateBattle(BossStateCommonData& commonData, Vector3* playe
 	stateCommonData_.debugParame->Register("IceFallAttack", lotteryList_[4].weight, index++, subGroup);
 	stateCommonData_.debugParame->Register("WindAttack", lotteryList_[5].weight, index++, subGroup);
 
+	// 各行動で共通の値を登録
+	stateCommonData_.debugParame->Register("BaseHeight", battleStateCommonData_.baseHeight, 0, "BattleCommon");
+
 	// 値を登録
 	actions_.ForEach([this](BossBattleActionBase& action) {
 		action.RegisterParameter(stateCommonData_.debugParame);
@@ -64,6 +67,10 @@ BossStateBattle::BossStateBattle(BossStateCommonData& commonData, Vector3* playe
 }
 
 void BossStateBattle::Enter() {
+	// ステージの半径を受け取る
+	assert(stateCommonData_.stageRadius > 0.0f);
+	battleStateCommonData_.stageRadius = stateCommonData_.stageRadius;
+
 	actions_.ChangeState(BossBattleState::kResetMove);
 
 	// 戦闘中は移動音を鳴らす

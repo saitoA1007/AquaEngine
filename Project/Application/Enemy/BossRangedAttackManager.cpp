@@ -30,9 +30,9 @@ BossRangedAttackManager::BossRangedAttackManager(GameEngine::GameObjectManager* 
     windAttack_ = objectManager_->AddObject<WindAttack>(iceFallModel_, windParticle);
 
     // 氷柱をあらかじめ確保しておく
-    iceFalls_.reserve(6);
-    hearts_.reserve(6);
-    for (int i = 0; i < 6; ++i) {
+    iceFalls_.reserve(kIceFallPoolSize);
+    hearts_.reserve(kIceFallPoolSize);
+    for (int32_t i = 0; i < kIceFallPoolSize; ++i) {
         iceFalls_.push_back(objectManager_->AddObject<IceFall>(iceFallModel_, iceFallFractureModel_, Vector3(0.0f,0.0f,0.0f), currentIceFallNum_));
 
         // 氷柱の中に入れるハート
@@ -66,6 +66,9 @@ bool BossRangedAttackManager::ShouldPutHeart(int32_t putCount) const {
 }
 
 void BossRangedAttackManager::StartIceFall(float rangeRadius, float minDistance, int iceFallNum, int iceFallMaxNum, int maxIter) {
+    // 用意している氷柱の数より多くは出せない
+    iceFallMaxNum = std::min(iceFallMaxNum, kIceFallPoolSize);
+
     // 上限に達していたら生成しない
     if (currentIceFallNum_ >= iceFallMaxNum) { return; }
 

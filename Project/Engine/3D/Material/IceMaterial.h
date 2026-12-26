@@ -8,6 +8,9 @@
 
 namespace GameEngine {
 
+	// 氷の屈折率
+	inline constexpr float kIceIor = 1.31f;
+
 	class IceMaterial {
 	public:
 		struct alignas(16) IceMaterialData {

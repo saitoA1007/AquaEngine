@@ -203,7 +203,7 @@ void TutorialPhase::Exit() {
 		player_->SetIsDraw(true);
 		// 登場シーン後のプレイヤーの初期位置
 		if (GetCommonData().requestPhase == ScenePhase::kPlay) {
-			player_->SetPlayerPos(Vector3(0.0f, 2.0f, -10.0f));
+			player_->SetPlayerPos(Player::kBattleStartPosition);
 			// ムービー直後はダメージを受けないようにする
 			player_->StartAfterMovieInvincible();
 		}

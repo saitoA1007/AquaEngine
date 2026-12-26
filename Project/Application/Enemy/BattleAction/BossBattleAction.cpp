@@ -66,9 +66,9 @@ void BossRushAttackAction::Enter() {
 
 	// 突進の位置を取得
 	startRushPos_ = playerDir * GetCommonData().stageRadius;
-	startRushPos_.y = defaultPosY_;
+	startRushPos_.y = GetCommonData().baseHeight;
 	endRushPos_ = myDir * GetCommonData().stageRadius;
-	endRushPos_.y = defaultPosY_;
+	endRushPos_.y = GetCommonData().baseHeight;
 
 	GetCommonData().animator->StartAnimation(BossAnimationType::kRush, "Rush_End", rushMaxTime_, false);
 }
@@ -123,11 +123,11 @@ void BossRushAttackAction::RotateMove() {
 	float radius = GetCommonData().stageRadius + r;
 
 	// 回転移動
-	GetCommonData().transform.translate = GetXZFromAngle(angle_, radius, defaultPosY_);
+	GetCommonData().transform.translate = GetXZFromAngle(angle_, radius, GetCommonData().baseHeight);
 	
 	// 回転
 	GetCommonData().transform.rotate.z = 0.2f;
-	Vector3 prePos = GetXZFromAngle(preAngle, radius, defaultPosY_);
+	Vector3 prePos = GetXZFromAngle(preAngle, radius, GetCommonData().baseHeight);
 	Vector3 dir = GetCommonData().transform.translate - prePos;
 	dir.Normalize();
 	GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
@@ -304,7 +304,7 @@ void BossCrossMoveAction::Update() {
 	// 移動
 	Vector3 pos = Lerp(startPos_, endPos_, timer_, EaseType::kEaseInOutQuad);
 	GetCommonData().transform.translate = pos;
-	GetCommonData().transform.translate.y = defaultPosY_;
+	GetCommonData().transform.translate.y = GetCommonData().baseHeight;
 	GetCommonData().transform.translate.y += posY;
 
 	/// 回転
@@ -339,7 +339,6 @@ void BossCrossMoveAction::RegisterParameter(GameEngine::DebugParameter* param) {
 	int index = 0;
 
 	param->Register("CrossEndRatio", crossEndRatio_, index++, subGroup);
-	param->Register("DefaultPosY", defaultPosY_, index++, subGroup);
 	param->Register("MaxMoveHeight", maxMoveHeight_, index++, subGroup);
 	param->Register("UpDownCount", upDownCount_, index++, subGroup);
 	param->Register("MaxTime", maxTime_, index++, subGroup);
@@ -376,7 +375,7 @@ void RotateMoveAction::Enter() {
 
 	// 上下移動する回数を求める
 	float radius = GetCommonData().stageRadius + offsetStageRadius_;
-	Vector3 endPos = GetXZFromAngle(endAngle_, radius, defaultPosY_);
+	Vector3 endPos = GetXZFromAngle(endAngle_, radius, GetCommonData().baseHeight);
 	float angleDiff = std::fabs(endPos.Length());
 	cycleCount_ = angleDiff / (GetCommonData().stageRadius * 0.5f);
 
@@ -386,11 +385,11 @@ void RotateMoveAction::Enter() {
 	startCurrentRotDir_.Normalize();
 	// 最初の内の最後に向く方向
 	float angle = Lerp(startAngle_, endAngle_, 0.2f);
-	Vector3 prePos = GetXZFromAngle(angle, radius, defaultPosY_);
+	Vector3 prePos = GetXZFromAngle(angle, radius, GetCommonData().baseHeight);
 	endRotDir_ = Vector3::Normalize(prePos - GetCommonData().transform.translate);
 	// 最終的に向く方向
 	angle = Lerp(startAngle_, endAngle_, 1.0f);
-	prePos = GetXZFromAngle(angle, radius, defaultPosY_);
+	prePos = GetXZFromAngle(angle, radius, GetCommonData().baseHeight);
 	finalRotDir_ = Vector3::Normalize(prePos * -1.0f);
 
 	GetCommonData().animator->StartAnimation(BossAnimationType::kMove, "基本移動");
@@ -421,7 +420,7 @@ void RotateMoveAction::Update() {
 	}
 
 	// 回転移動
-	GetCommonData().transform.translate = GetXZFromAngle(angle_, radius, defaultPosY_);
+	GetCommonData().transform.translate = GetXZFromAngle(angle_, radius, GetCommonData().baseHeight);
 	GetCommonData().transform.translate.y += posY;
 
 	/// 回転
@@ -438,7 +437,7 @@ void RotateMoveAction::Update() {
 
 	} else if (timer_ <= 0.8f) {
 		// 回転
-		Vector3 prePos = GetXZFromAngle(preAngle, radius, defaultPosY_);
+		Vector3 prePos = GetXZFromAngle(preAngle, radius, GetCommonData().baseHeight);
 		dir = GetCommonData().transform.translate - prePos;
 		dir.Normalize();
 		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
@@ -464,7 +463,6 @@ void RotateMoveAction::RegisterParameter(GameEngine::DebugParameter* param) {
 	std::string subGroup = "RotateMove";
 	int index = 0;
 
-	param->Register("DefaultPosY", defaultPosY_, index++, subGroup);
 	param->Register("OffsetStageRadius", offsetStageRadius_, index++, subGroup);
 	param->Register("MaxTime", maxTime_, index++, subGroup);
 	param->Register("MaxMoveHeight", maxMoveHeight_, index++, subGroup);
@@ -657,7 +655,7 @@ void ResetAction::Enter() {
 
 	// 最後の位置を求める
 	endPos_ = dir * (GetCommonData().stageRadius * 0.8f);
-	endPos_.y = defaultPosY_;
+	endPos_.y = GetCommonData().baseHeight;
 
 	// 現在の向いている方向を求める
 	inStartRotDir_ = Math::YawToDirection(GetCommonData().transform.rotate.y);

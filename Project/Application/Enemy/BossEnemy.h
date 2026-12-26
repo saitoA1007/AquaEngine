@@ -72,6 +72,9 @@ public:
 	// プレイヤーを設定
 	void SetPlayer(const Player* player) { player_ = player; }
 
+	// 移動範囲に使うステージの半径を設定
+	void SetStageRadius(float radius) { stateCommonData_.stageRadius = radius; }
+
 private:
 	// パラメータ機能
 	std::unique_ptr<GameEngine::DebugParameter> debugParame_;

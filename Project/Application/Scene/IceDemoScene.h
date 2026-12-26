@@ -96,7 +96,7 @@ private: // シーン機能
 	Vector4 color_ = { 1.0f,1.0f,1.0f,1.0f };
 	float roughness_ = 0.5f;
 	// 屈折
-	float ior_ = 1.31f;
+	float ior_ = GameEngine::kIceIor;
 
 	float timer_ = 0.0f;
 	float maxTime_ = 1.0f;

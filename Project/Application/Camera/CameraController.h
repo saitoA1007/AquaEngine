@@ -65,6 +65,9 @@ public:
 	void StartShake(float intensity, float duration);
 
 private:
+	// カメラの初期位置
+	static constexpr Vector3 kInitialPosition = { 0.0f,4.0f,-10.0f };
+
 	GameEngine::InputCommand* inputCommand_ = nullptr;
 	const GameEngine::WorldTransform* targetWorld_ = nullptr;
 	const GameEngine::WorldTransform* playerWorld_ = nullptr;
@@ -74,15 +77,15 @@ private:
 
 	// カメラ
 	std::unique_ptr<GameEngine::Camera> camera_;
-	Vector3 position_ = { 0.0f,4.0f,-10.0f };
+	Vector3 position_ = kInitialPosition;
 	Vector3 currentTarget_ = { 0.0f,0.0f,0.0f };
 
 	// 回転の移動量
 	Vector2 rotateMove_ = { 3.1f,1.0f };
 
-	float currentFov_ = 0.45f;
+	float currentFov_ = kDefaultCameraFov;
 
-	float targetFov_ = 0.45f;
+	float targetFov_ = kDefaultCameraFov;
 
 	// 視点操作の反転
 	bool isInvertX_ = false;

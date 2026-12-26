@@ -148,7 +148,7 @@ LightingDemoScene::LightingDemoScene(const SceneContext& context)
 	auto* iceMiddleModel = GetModelManager()->GetNameByModel("ice_middlePolygon.gltf");
 	iceMiddleModel->SetDefaultIsEnableLight(true);
 	iceMiddleModel->SetDefaultColor({ 1.0f,1.0f,1.0f,0.9f });
-	iceMiddleModel->SetDefaultIOR(1.309f);
+	iceMiddleModel->SetDefaultIOR(kIceIor);
 
 	// 氷のデモ
 	GetGameObjectManager()->AddObject<IceDemo>("IceD", iceMiddleModel);

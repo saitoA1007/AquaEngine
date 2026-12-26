@@ -106,14 +106,14 @@ TestScene::TestScene(const SceneContext& context)
 	iceMiddleModel_ = GetModelManager()->GetNameByModel("ice_middlePolygon.gltf");
 	iceMiddleModel_->SetDefaultIsEnableLight(true);
 	iceMiddleModel_->SetDefaultColor({ 1.0f,1.0f,1.0f,0.9f });
-	iceMiddleModel_->SetDefaultIOR(1.309f);
+	iceMiddleModel_->SetDefaultIOR(kIceIor);
 	iceMiddleWorld_.Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,2.0f,0.0f} });
 
 	// キューブ氷
 	iceCubeModel_ = GetModelManager()->GetNameByModel("cube.obj");
 	iceCubeModel_->SetDefaultIsEnableLight(true);
 	iceCubeModel_->SetDefaultColor({ 1.0f,1.0f,1.0f,0.9f });
-	iceCubeModel_->SetDefaultIOR(1.309f);
+	iceCubeModel_->SetDefaultIOR(kIceIor);
 	iceCubeWorld_.Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{8.0f,2.0f,0.0f} });
 
 	// 破片のテスト

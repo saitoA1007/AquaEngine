@@ -20,7 +20,7 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 	model_ = model;
 
 	// ワールド行列を初期化
-	worldTransform_.Initialize({ {1.0f,1.0f,1.0f},{0.0f,2.0f,0.0f},{0.0f,2.0f,10.0f} });
+	worldTransform_.Initialize({ {1.0f,1.0f,1.0f},{0.0f,2.0f,0.0f},kStartPosition });
 
 	// アクションを登録
 	actions_ = {
@@ -117,7 +117,7 @@ void Player::Initialize() {
 	commonData_.currentYaw = std::atan2f(commonData_.currentDir.x, commonData_.currentDir.z);
 
 	// 位置を初期化
-	worldTransform_.transform_.translate = { 0.0f,2.0f,12.0f };
+	worldTransform_.transform_.translate = kStartPosition;
 	collider_.SetWorldPosition(worldTransform_.transform_.translate);
 
 	isDraw_ = true;

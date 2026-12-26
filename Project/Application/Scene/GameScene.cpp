@@ -85,6 +85,8 @@ GameScene::GameScene(const SceneContext& context)
 
 	// ステージ
 	auto* stageManager = GetGameObjectManager()->AddObject<StageManager>(GetGameObjectManager(), GetModelManager(), GetTextureManager(), cameraController_);
+	// ボスの移動範囲をステージに合わせる
+	bossEnemy->SetStageRadius(stageManager->GetRadius());
 
 	// 仮の背景の氷オブジェクト。後でオブジェクト設置エディターでマテリアルを変更出来るようにしておく。
 	auto* bgIceRockModel = GetModelManager()->GetNameByModel("BGIceRock.obj");

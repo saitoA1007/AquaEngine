@@ -51,8 +51,6 @@ private:
     Vector3 startRushPos_;
     Vector3 endRushPos_;
 
-    float defaultPosY_ = 5.0f;
-
     float timer_ = 0.0f;
 
     // 突進音
@@ -116,9 +114,6 @@ private:
     // 最大時間
     float maxTime_ = 4.0f;
 
-    // 移動する時のY軸の基本位置
-    float defaultPosY_ = 5.0f;
-
     // 最大の振れ幅
     float maxMoveHeight_ = 2.0f;
 
@@ -151,9 +146,6 @@ public:
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
 private:
-    // 移動する時のY軸の基本位置
-    float defaultPosY_ = 5.0f;
-
     // ステージ半径の割合
     float offsetStageRadius_ = 0.0f;
 
@@ -289,9 +281,6 @@ private:
 
     // 回転速度。回転する時間を求めるのに使用
     float rotateSpeed_ = 6.0f;
-
-    // 高さ
-    float defaultPosY_ = 5.0f;
 
 private:
     Vector3 inStartRotDir_;

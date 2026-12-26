@@ -4,6 +4,7 @@
 #include "Floor.h"
 #include "BgRockField.h"
 #include "TextureManager.h"
+#include "IceMaterial.h"
 using namespace GameEngine;
 
 StageManager::StageManager(GameEngine::GameObjectManager* objectManager, GameEngine::ModelManager* modelManager, GameEngine::TextureManager* textureManager, CameraController* camera) {
@@ -16,7 +17,7 @@ StageManager::StageManager(GameEngine::GameObjectManager* objectManager, GameEng
 	auto* wallModel = modelManager->GetNameByModel("wall.obj");
 	wallModel->SetDefaultIsEnableLight(true);
 	wallModel->SetDefaultColor({ 1,1,1,0.9f });
-	wallModel->SetDefaultIOR(1.31f);
+	wallModel->SetDefaultIOR(kIceIor);
 
 	// 地面用の画像を取得
 	uint32_t iceNormalGH = textureManager->GetHandleByName("stone_tiles_02_nor_gl_1k_nrm.png");
