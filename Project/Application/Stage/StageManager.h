@@ -51,6 +51,9 @@ private:
 	// 半径
 	float radius_ = 20.0f;
 	
+	// 全ての壁で共有する調整値
+	WallParameter wallParameter_;
+
 	// 壁のデータ
 	std::vector<Wall*> walls_;
 

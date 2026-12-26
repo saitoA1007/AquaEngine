@@ -65,6 +65,9 @@ private:
 	float timer_ = 0.0f;
 	float kEnterMaxTime_ = 3.0f;
 
+	// クリア文字の最後の位置
+	float clearTextEndPosX_ = 0.0f;
+
 private:
 
 	// 入りのアニメーション

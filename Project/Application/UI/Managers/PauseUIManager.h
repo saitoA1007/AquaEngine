@@ -107,6 +107,10 @@ private:
 	float kInMaxTime_ = 1.0f;
 	float kOutMaxTime_ = 0.8f;
 
+	// 表示し終わった時の値
+	float bgEndAlpha_ = 0.0f;
+	float pauseTextEndPosX_ = 0.0f;
+
 private:
 
 	// アニメーション

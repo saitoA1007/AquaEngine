@@ -3,7 +3,6 @@
 #include <algorithm>
 #include "Wall.h"
 #include "FPSCounter.h"
-#include "DebugParameter.h"
 #include "Application/CollisionConfig.h"
 #include "Application/Player/Player.h"
 #include "Application/Enemy/BossEnemy.h"
@@ -11,29 +10,17 @@
 #include "AudioManager.h"
 using namespace GameEngine;
 
-Wall::Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, GameEngine::DebugParameter* parame) : underWallModelComponent_(model),
+Wall::Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, const WallParameter* parameter) : underWallModelComponent_(model),
 	destructObject_("Wall", fractureModel, static_cast<uint32_t>(CollisionTypeID::kWall), kCollisionAttributeTerrain) {
-	// パラメーター機能を取得
-	parame_ = parame;
-
-	std::string subGroup = "Wall";
-	int index = 0;
-	parame_->Register("ModelScale", destructObject_.worldTransform_.transform_.scale, index++, subGroup);
-	parame_->Register("ColliderSize", colliderSize_, index++, subGroup);
-	parame_->Register("RespawnTime", respawnTime_, index++, subGroup);
-	parame_->Register("ReassembleDestroyedRatio", reassembleDestroyedRatio_, index++, subGroup);
-	parame_->Register("FloorPosY", floorPosY_, index++, subGroup);
-	parame_->Register("HitShakeIntensity", hitShakeIntensity_, index++, subGroup);
-	parame_->Register("ShakeDuration", shakeDuration_, index++, subGroup);
-	parame_->Register("HitVibrationIntensity", hitVibrationIntensity_, index++, subGroup);
-	parame_->Register("HitVibrationDuration", hitVibrationDuration_, index++, subGroup);
+	// 壁の調整値を取得
+	parameter_ = parameter;
 
 	// 破片側の当たり判定を無効
 	destructObject_.SetIsColliderActive(false);
 
 	// 当たり判定
 	collider_.SetWorldPosition(destructObject_.worldTransform_.transform_.translate);
-	collider_.SetSize(colliderSize_);
+	collider_.SetSize(parameter_->colliderSize);
 	collider_.UpdateOrientationsFromRotate(destructObject_.worldTransform_.transform_.rotate);
 	// 陣営、当たる相手、種類、持ち主を設定
 	SetupCollider(collider_, kCollisionAttributeTerrain, ~kCollisionAttributeTerrain, CollisionTypeID::kWall, this);
@@ -44,9 +31,6 @@ Wall::Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, GameEngin
 
 	underWallModelComponent_.SetIceMaterial(iceMaterial_.GetMaterialSrvIndex());
 
-	// 地面の位置を設定
-	destructObject_.SetGroundHeight(floorPosY_);
-
 	// 音を取得
 	clackSH_ = AudioManager::GetInstance().GetHandleByName("Clack.mp3");
 }
@@ -55,20 +39,33 @@ void Wall::SetParameter(const Transform& transform) {
 	// 位置を取得
 	destructObject_.worldTransform_.transform_.translate = transform.translate;
 	destructObject_.worldTransform_.transform_.rotate = transform.rotate;
-	destructObject_.worldTransform_.transform_.scale = { 2.0f,2.0f,1.5f };
 
-	// 下に存在する壁を設置する
-	underWallModelComponent_.worldTransform_.transform_ = destructObject_.worldTransform_.transform_;
-	underWallModelComponent_.worldTransform_.transform_.translate.y = -2.0f;
-	underWallModelComponent_.worldTransform_.transform_.scale *= 0.8f;
+	// 調整値を反映
+	ApplyParameter();
 
 	// 初期化
 	Initialize();
 }
 
+void Wall::ApplyParameter() {
+	destructObject_.worldTransform_.transform_.scale = parameter_->modelScale;
+
+	// 地面の位置を設定
+	destructObject_.SetGroundHeight(parameter_->floorPosY);
+
+	// 当たり判定の大きさを設定
+	collider_.SetSize(parameter_->colliderSize);
+
+	// 下に存在する壁を設置する
+	underWallModelComponent_.worldTransform_.transform_ = destructObject_.worldTransform_.transform_;
+	underWallModelComponent_.worldTransform_.transform_.translate.y = -2.0f;
+	underWallModelComponent_.worldTransform_.transform_.scale *= 0.8f;
+	underWallModelComponent_.Update();
+}
+
 void Wall::Initialize() {
 	collider_.SetWorldPosition(destructObject_.worldTransform_.transform_.translate);
-	collider_.SetSize(colliderSize_);
+	collider_.SetSize(parameter_->colliderSize);
 	collider_.UpdateOrientationsFromRotate(destructObject_.worldTransform_.transform_.rotate);
 	destructObject_.Update();
 	underWallModelComponent_.Update();
@@ -81,7 +78,7 @@ void Wall::Update() {
 
 	// 設定した破壊率を超えたら、壁を元に戻す
 	if (!destructObject_.IsReassembling()) {
-		if (destructObject_.GetDestroyedRatio() >= reassembleDestroyedRatio_) {
+		if (destructObject_.GetDestroyedRatio() >= parameter_->reassembleDestroyedRatio) {
 			if (!isBreakIce_) {
 				isBreakIce_ = true;
 				// 壁が壊れた音
@@ -91,7 +88,7 @@ void Wall::Update() {
 	}
 
 	if (!isBreakIce_) { return; }
-	respawnTimer_ += FpsCounter::GetGameDeltaTime() / respawnTime_;
+	respawnTimer_ += FpsCounter::GetGameDeltaTime() / parameter_->respawnTime;
 
 	// リスポーン時間を超えたら、復活する
 	if (respawnTimer_ >= 1.0f) {
@@ -148,11 +145,11 @@ void Wall::OnCollisionEnter([[maybe_unused]] const GameEngine::CollisionResult& 
 			
 			// 当たった強さに応じてカメラを揺らす
 			if (camera_) {
-				camera_->StartShake(hitShakeIntensity_ * std::clamp(ratio, 0.0f, 1.0f), shakeDuration_);
+				camera_->StartShake(parameter_->hitShakeIntensity * std::clamp(ratio, 0.0f, 1.0f), parameter_->shakeDuration);
 			}
 
 			// 当たった強さに応じてコントローラーを振動させる
-			player->StartVibration(hitVibrationIntensity_ * std::clamp(ratio, 0.0f, 1.0f), hitVibrationDuration_);
+			player->StartVibration(parameter_->hitVibrationIntensity * std::clamp(ratio, 0.0f, 1.0f), parameter_->hitVibrationDuration);
 		}
 	} else if (boss != nullptr) {
 

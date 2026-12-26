@@ -22,6 +22,8 @@ ClearUIManager::ClearUIManager(GameEngine::TextureManager* textureManager) {
 	debugParame_->RegisterSprite("ButtonText", buttonTextSprite_);
 	debugParame_->Apply();
 
+	clearTextEndPosX_ = clearTextSprite_.position_.x;
+
 	// テクスチャを設定
 	clearTextSprite_.textureHandle_ = clearTextGH;
 	clearTimeTextSprite_.textureHandle_ = clearTimeTextGH;
@@ -51,7 +53,11 @@ void ClearUIManager::Initialize() {
 }
 
 void ClearUIManager::Update() {
-	debugParame_->ApplyIfDirty();
+	// エディタで変更された値を、アニメーションの最後の値にも反映する
+	const float preClearTextPosX = clearTextSprite_.position_.x;
+	if (debugParame_->ApplyIfDirty()) {
+		if (clearTextSprite_.position_.x != preClearTextPosX) { clearTextEndPosX_ = clearTextSprite_.position_.x; }
+	}
 
 	if (isEnterAnimation_) {
 		EnterAnimation();
@@ -96,7 +102,7 @@ void ClearUIManager::EnterAnimation() {
 		// フレームの移動
 		frameSprite_.position_.x = Lerp(kScreenWidth,0.0f,localT, EaseType::kEaseOutQuad);
 		// クリア文字の移動
-		clearTextSprite_.position_.x = Lerp(1500.0f, kScreenCenterX, localT, EaseType::kEaseInQuad);
+		clearTextSprite_.position_.x = Lerp(1500.0f, clearTextEndPosX_, localT, EaseType::kEaseInQuad);
 
 	} else {
 		float localT = (timer_ - 0.6f) / 0.4f;
@@ -109,7 +115,7 @@ void ClearUIManager::EnterAnimation() {
 	if (timer_ >= 1.0f) {
 		bgSprite_.color_.w = 1.0f;
 		frameSprite_.position_.x = 0.0f;
-		clearTextSprite_.position_.x = kScreenCenterX;
+		clearTextSprite_.position_.x = clearTextEndPosX_;
 		isEnterAnimation_ = false;
 	}
 }

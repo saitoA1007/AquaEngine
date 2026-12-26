@@ -6,14 +6,39 @@
 #include "DestructibleObject.h"
 
 // 前方宣言
-namespace GameEngine {
-	class DebugParameter;
-}
 class CameraController;
+
+// 壁の調整値
+struct WallParameter {
+	// モデルの大きさ
+	Vector3 modelScale = { 2.0f,2.0f,1.5f };
+
+	// 当たり判定の大きさ
+	Vector3 colliderSize = { 10.0f,100.0f,0.5f };
+
+	// 復活するまでの時間
+	float respawnTime = 3.0f;
+
+	// 破壊された時に戻す割合
+	float reassembleDestroyedRatio = 0.4f;
+
+	// 破片が着地する地面の位置
+	float floorPosY = 0.0f;
+
+	// プレイヤーの突進が当たった時の揺れの強さ
+	float hitShakeIntensity = 0.15f;
+	// 揺れる時間
+	float shakeDuration = 0.3f;
+
+	// プレイヤーの突進が当たった時の振動の強さ
+	float hitVibrationIntensity = 0.8f;
+	// 振動する時間
+	float hitVibrationDuration = 0.2f;
+};
 
 class Wall : public GameEngine::GameObject {
 public:
-	Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, GameEngine::DebugParameter* parame);
+	Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, const WallParameter* parameter);
 	~Wall() = default;
 
 	// 初期化
@@ -25,7 +50,11 @@ public:
 	// 描画処理
 	void Draw() override;
 
+	// 位置と向きを設定する
 	void SetParameter(const Transform& transform);
+
+	// 調整値を大きさや当たり判定に反映する
+	void ApplyParameter();
 
 	// カメラを設定
 	void SetCamera(CameraController* camera) { camera_ = camera; }
@@ -34,32 +63,8 @@ public:
 	bool IsBroken() const { return isBreakIce_ || destructObject_.IsReassembling(); }
 
 private:
-
-	// 復活するまでの時間
-	float respawnTime_ = 3.0f;
-
-	// 当たり判定の大きさ
-	Vector3 colliderSize_ = { 10.0f,100.0f,0.5f };
-
-	// 破壊された時に戻す割合
-	float reassembleDestroyedRatio_ = 0.4f;
-
-	// 破片が着地する地面の位置
-	float floorPosY_ = 0.0f;
-
-	// プレイヤーの突進が当たった時の揺れの強さ
-	float hitShakeIntensity_ = 0.15f;
-	// 揺れる時間
-	float shakeDuration_ = 0.3f;
-
-	// プレイヤーの突進が当たった時の振動の強さ
-	float hitVibrationIntensity_ = 0.8f;
-	// 振動する時間
-	float hitVibrationDuration_ = 0.2f;
-
-private:
-	// パラメーター機能
-	GameEngine::DebugParameter* parame_ = nullptr;
+	// 壁の調整値
+	const WallParameter* parameter_ = nullptr;
 
 	// カメラ機能
 	CameraController* camera_ = nullptr;
