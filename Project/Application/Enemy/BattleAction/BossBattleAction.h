@@ -1,4 +1,5 @@
 #pragma once
+#include <numbers>
 #include "BossBattleActionBase.h"
 
 // 突進攻撃
@@ -34,6 +35,21 @@ private:
 
     // 突進の移動範囲の割合
     float rushDistanceRatio_ = 1.5f;
+
+    // 回り込む時に外側へ膨らむ量
+    float swellRadius_ = 2.0f;
+
+    // 回り込んでいる時の体の傾き
+    float rotateMoveTilt_ = 0.2f;
+
+    // 突進エフェクトを体から前に出す距離
+    float rushEffectOffset_ = 4.0f;
+
+    // 突進の向きをステージの中心方向から変えられる角度の上限
+    float rushLimitAngle_ = std::numbers::pi_v<float> / 6.0f;
+
+    // 突進が終わる高さ
+    float rushEndPosY_ = -1.0f;
 
 private:
 
@@ -120,6 +136,9 @@ private:
     // 上下移動する回数
     float upDownCount_ = 3.0f;
 
+    // 横断する方向のばらつき
+    float crossAngleRange_ = std::numbers::pi_v<float> / 4.0f;
+
 private:
     State state_ = State::kIn;
 
@@ -154,6 +173,9 @@ private:
 
     // 最大の振れ幅
     float maxMoveHeight_ = 2.0f;
+
+    // 1回の移動で進む角度
+    float rotateMoveAngle_ = std::numbers::pi_v<float> * 0.5f;
 
 private:
     // 回転移動の角度
@@ -237,6 +259,9 @@ private:
 
     float windDirY_ = -0.1f;
 
+    // 正面から左右に首を振る角度
+    float windSwingAngle_ = std::numbers::pi_v<float> / 4.0f;
+
 private:
 
     float timer_ = 0.0f;
@@ -281,6 +306,9 @@ private:
 
     // 回転速度。回転する時間を求めるのに使用
     float rotateSpeed_ = 6.0f;
+
+    // 戻る位置
+    float resetRadiusRatio_ = 0.8f;
 
 private:
     Vector3 inStartRotDir_;

@@ -1,6 +1,5 @@
 #include "pch.h"
 #include "BossBattleAction.h"
-#include <numbers>
 #include "FPSCounter.h"
 #include "MyMath.h"
 #include "EasingManager.h"
@@ -11,8 +10,27 @@
 #include "AudioManager.h"
 using namespace GameEngine;
 
-// ヘルパー関数
 namespace {
+	// 突進前の回り込みで、外側に膨らみ始める時間と戻り始める時間の割合
+	constexpr float kSwellStart = 0.4f;
+	constexpr float kSwellEnd = 0.8f;
+
+	// 突進で地面まで降り終わる時間と、最後の高さに動き始める時間の割合
+	constexpr float kRushDescendEnd = 0.3f;
+	constexpr float kRushLastMoveStart = 0.7f;
+
+	// 横断移動と回転移動で、進む方向に向き終わる時間と、中心に向き始める時間の割合
+	constexpr float kTurnInEnd = 0.2f;
+	constexpr float kTurnOutStart = 0.8f;
+
+	// 回転移動で1回上下する間に進む距離
+	constexpr float kUpDownIntervalRatio = 0.5f;
+
+	// startからendまでの区間を0～1に変換する
+	float SectionRate(float t, float start, float end) {
+		return (t - start) / (end - start);
+	}
+
 	// SEを一回鳴らす
 	void PlayBossSE(const uint32_t handle) {
 		AudioManager::GetInstance().Play(handle, 1.0f, false, "SE");
@@ -101,6 +119,11 @@ void BossRushAttackAction::RegisterParameter(GameEngine::DebugParameter* param) 
 	param->Register("RotateMoveMinTime", rotateMoveMinTime_, index++, subGroup);
 	param->Register("RushMaxTime", rushMaxTime_, index++, subGroup);
 	param->Register("RushDistanceRatio", rushDistanceRatio_, index++, subGroup);
+	param->Register("SwellRadius", swellRadius_, index++, subGroup);
+	param->Register("RotateMoveTilt", rotateMoveTilt_, index++, subGroup);
+	param->Register("RushEffectOffset", rushEffectOffset_, index++, subGroup);
+	param->Register("RushLimitAngle", rushLimitAngle_, index++, subGroup);
+	param->Register("RushEndPosY", rushEndPosY_, index++, subGroup);
 }
 
 void BossRushAttackAction::RotateMove() {
@@ -111,12 +134,12 @@ void BossRushAttackAction::RotateMove() {
 	angle_ = Lerp(startAngle_, endAngle_, timer_);
 
 	float r = 0.0f;
-	if (timer_ >= 0.4f && timer_ < 0.8f) {
-		float localT = (timer_ - 0.4f) / 0.4f;
-		r = Lerp(0.0f, 2.0f, localT);
-	} else if (timer_ >= 0.8f) {
-		float localT = (timer_ - 0.8f) / 0.2f;
-		r = Lerp(2.0f, 0.0f, localT);
+	if (timer_ >= kSwellStart && timer_ < kSwellEnd) {
+		float localT = SectionRate(timer_, kSwellStart, kSwellEnd);
+		r = Lerp(0.0f, swellRadius_, localT);
+	} else if (timer_ >= kSwellEnd) {
+		float localT = SectionRate(timer_, kSwellEnd, 1.0f);
+		r = Lerp(swellRadius_, 0.0f, localT);
 	}
 
 	// 膨らむような円の軌跡
@@ -126,14 +149,14 @@ void BossRushAttackAction::RotateMove() {
 	GetCommonData().transform.translate = GetXZFromAngle(angle_, radius, GetCommonData().baseHeight);
 	
 	// 回転
-	GetCommonData().transform.rotate.z = 0.2f;
+	GetCommonData().transform.rotate.z = rotateMoveTilt_;
 	Vector3 prePos = GetXZFromAngle(preAngle, radius, GetCommonData().baseHeight);
 	Vector3 dir = GetCommonData().transform.translate - prePos;
 	dir.Normalize();
 	GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 
 	// 突進エフェクト
-	GetCommonData().rangedAttackManager->SetRush(GetCommonData().transform.translate + (dir * 4.0f), dir, true);
+	GetCommonData().rangedAttackManager->SetRush(GetCommonData().transform.translate + (dir * rushEffectOffset_), dir, true);
 
 	if (timer_ >= 1.0f) {
 		state_ = State::kRush;
@@ -158,11 +181,10 @@ void BossRushAttackAction::RotateMove() {
 		float diffAngle = Math::GetAngleDiff(myAngle, targetAngle);
 
 		// 角度差を範囲に制限する
-		float limitAngle = std::numbers::pi_v<float> / 6.0f;
-		if (diffAngle > limitAngle) {
-			diffAngle = limitAngle;
-		} else if(diffAngle < -limitAngle) {
-			diffAngle = -limitAngle;
+		if (diffAngle > rushLimitAngle_) {
+			diffAngle = rushLimitAngle_;
+		} else if(diffAngle < -rushLimitAngle_) {
+			diffAngle = -rushLimitAngle_;
 		}
 
 		// 突進する方向を求める
@@ -173,7 +195,7 @@ void BossRushAttackAction::RotateMove() {
 		float rushDistance = GetCommonData().stageRadius * 2.0f * std::cosf(diffAngle);
 		rushDistance *= rushDistanceRatio_;
 		endRushPos_ = GetCommonData().transform.translate + targetDir * rushDistance;
-		endRushPos_.y = -1.0f;
+		endRushPos_.y = rushEndPosY_;
 
 		// アニメーション
 		GetCommonData().animator->StartAnimation(BossAnimationType::kRush, "Rush_End", rushMaxTime_, false);
@@ -187,11 +209,11 @@ void BossRushAttackAction::RushAttack() {
 	GetCommonData().transform.translate = Lerp(startRushPos_, endRushPos_,timer_,EaseType::kEaseOutQuad);
 
 	// 高さ
-	if (timer_ <= 0.3f) {
-		float localT = timer_ / 0.3f;
+	if (timer_ <= kRushDescendEnd) {
+		float localT = SectionRate(timer_, 0.0f, kRushDescendEnd);
 		GetCommonData().transform.translate.y = Lerp(startRushPos_.y, 0.0f, localT,EaseType::kEaseOutQuad);
-	} else if (timer_ >= 0.7f) {
-		float localT = (timer_ - 0.7f) / 0.3f;
+	} else if (timer_ >= kRushLastMoveStart) {
+		float localT = SectionRate(timer_, kRushLastMoveStart, 1.0f);
 		GetCommonData().transform.translate.y = Lerp(0.0f, endRushPos_.y, localT,EaseType::kEaseInQuad);
 	}
 
@@ -202,7 +224,7 @@ void BossRushAttackAction::RushAttack() {
 	GetCommonData().transform.rotate.z = 0.0f;
 
 	// 突進エフェクト
-	GetCommonData().rangedAttackManager->SetRush(GetCommonData().transform.translate + (dir * 4.0f), dir, true);
+	GetCommonData().rangedAttackManager->SetRush(GetCommonData().transform.translate + (dir * rushEffectOffset_), dir, true);
 
 	if (timer_ >= 1.0f) {
 		SetFinished(true);
@@ -264,7 +286,7 @@ void BossCrossMoveAction::Enter() {
 	startDir.y = 0.0f;
 	startDir.Normalize();
 
-	float angle = RandomGenerator::Get(-std::numbers::pi_v<float> / 4.0f, std::numbers::pi_v<float> / 4.0f);
+	float angle = RandomGenerator::Get(-crossAngleRange_, crossAngleRange_);
 	Vector3 dir = RotateVectorXZ(startDir, angle);
 	// 反転
 	dir *= -1.0f;
@@ -311,15 +333,15 @@ void BossCrossMoveAction::Update() {
 	Vector3 dir = { 0,0,1 };
 
 	// 回転の処理
-	if (timer_ <= 0.2f) {
-		float localT = timer_ / 0.2f;
+	if (timer_ <= kTurnInEnd) {
+		float localT = SectionRate(timer_, 0.0f, kTurnInEnd);
 		// 回転
 		dir = Slerp(startCurrentRotDir_, endRotDir_, localT, EaseType::kEaseInQuad);
 		// Y軸周りの角度
 		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
-	} else if (timer_ >= 0.8f) {
+	} else if (timer_ >= kTurnOutStart) {
 
-		float localT = (timer_ - 0.8f) / 0.2f;
+		float localT = SectionRate(timer_, kTurnOutStart, 1.0f);
 		// 回転
 		dir = Slerp(endRotDir_, finalRotDir_, localT, EaseType::kEaseOutQuad);
 		// Y軸周りの角度
@@ -342,6 +364,7 @@ void BossCrossMoveAction::RegisterParameter(GameEngine::DebugParameter* param) {
 	param->Register("MaxMoveHeight", maxMoveHeight_, index++, subGroup);
 	param->Register("UpDownCount", upDownCount_, index++, subGroup);
 	param->Register("MaxTime", maxTime_, index++, subGroup);
+	param->Register("CrossAngleRange", crossAngleRange_, index++, subGroup);
 }
 
 //===============================================================
@@ -365,9 +388,9 @@ void RotateMoveAction::Enter() {
 	// 回転する方向を求める
 	float rotOffset = 0.0f;
 	if (RandomGenerator::Get(0, 1) == 0) {
-		rotOffset = std::numbers::pi_v<float> *0.5f;
+		rotOffset = rotateMoveAngle_;
 	} else {
-		rotOffset = -std::numbers::pi_v<float> *0.5f;
+		rotOffset = -rotateMoveAngle_;
 	}
 
 	// 反対側の角度を求める
@@ -377,14 +400,14 @@ void RotateMoveAction::Enter() {
 	float radius = GetCommonData().stageRadius + offsetStageRadius_;
 	Vector3 endPos = GetXZFromAngle(endAngle_, radius, GetCommonData().baseHeight);
 	float angleDiff = std::fabs(endPos.Length());
-	cycleCount_ = angleDiff / (GetCommonData().stageRadius * 0.5f);
+	cycleCount_ = angleDiff / (GetCommonData().stageRadius * kUpDownIntervalRatio);
 
 	// 最初の回転するための角度を求める
 	startCurrentRotDir_ = GetCommonData().transform.translate;
 	startCurrentRotDir_.y = 0.0f;
 	startCurrentRotDir_.Normalize();
 	// 最初の内の最後に向く方向
-	float angle = Lerp(startAngle_, endAngle_, 0.2f);
+	float angle = Lerp(startAngle_, endAngle_, kTurnInEnd);
 	Vector3 prePos = GetXZFromAngle(angle, radius, GetCommonData().baseHeight);
 	endRotDir_ = Vector3::Normalize(prePos - GetCommonData().transform.translate);
 	// 最終的に向く方向
@@ -427,15 +450,15 @@ void RotateMoveAction::Update() {
 	Vector3 dir = { 0,0,1 };
 
 	// 回転の処理
-	if (timer_ <= 0.2f) {
-		float localT = timer_ / 0.2f;
+	if (timer_ <= kTurnInEnd) {
+		float localT = SectionRate(timer_, 0.0f, kTurnInEnd);
 
 		// 回転
 		dir = Slerp(startCurrentRotDir_, endRotDir_, localT, EaseType::kEaseInQuad);
 		// Y軸周りの角度
 		GetCommonData().transform.rotate.y = std::atan2f(dir.x, dir.z);
 
-	} else if (timer_ <= 0.8f) {
+	} else if (timer_ <= kTurnOutStart) {
 		// 回転
 		Vector3 prePos = GetXZFromAngle(preAngle, radius, GetCommonData().baseHeight);
 		dir = GetCommonData().transform.translate - prePos;
@@ -444,7 +467,7 @@ void RotateMoveAction::Update() {
 		// 保存
 		startCurrentRotDir_ = dir;
 	} else {
-		float localT = (timer_ - 0.8f) / 0.2f;
+		float localT = SectionRate(timer_, kTurnOutStart, 1.0f);
 		// 回転
 		dir = Slerp(startCurrentRotDir_, finalRotDir_, localT, EaseType::kEaseOutQuad);
 		// Y軸周りの角度
@@ -466,6 +489,7 @@ void RotateMoveAction::RegisterParameter(GameEngine::DebugParameter* param) {
 	param->Register("OffsetStageRadius", offsetStageRadius_, index++, subGroup);
 	param->Register("MaxTime", maxTime_, index++, subGroup);
 	param->Register("MaxMoveHeight", maxMoveHeight_, index++, subGroup);
+	param->Register("RotateMoveAngle", rotateMoveAngle_, index++, subGroup);
 }
 
 //==========================================================================
@@ -537,9 +561,8 @@ void WindAttackAction::Enter() {
 	startCurrentRotDir_.Normalize();
 	startCurrentRotDir_ *= -1.0f;
 
-	float angle = std::numbers::pi_v<float> / 4.0f;
-	startRotDir_ = RotateVectorXZ(startCurrentRotDir_, angle);
-	endRotDir_ = RotateVectorXZ(startCurrentRotDir_, -angle);
+	startRotDir_ = RotateVectorXZ(startCurrentRotDir_, windSwingAngle_);
+	endRotDir_ = RotateVectorXZ(startCurrentRotDir_, -windSwingAngle_);
 
 	GetCommonData().animator->StartAnimation(BossAnimationType::kBreath, "IceBreath_Prepare", inMaxTime_,false);
 }
@@ -622,6 +645,7 @@ void WindAttackAction::RegisterParameter(GameEngine::DebugParameter* param) {
 	param->Register("MainMaxTime", mainMaxTime_, index++, subGroup);
 	param->Register("OutMaxTime", outMaxTime_, index++, subGroup);
 	param->Register("WindDirY", windDirY_, index++, subGroup);
+	param->Register("WindSwingAngle", windSwingAngle_, index++, subGroup);
 }
 
 //================================================================================
@@ -654,7 +678,7 @@ void ResetAction::Enter() {
 	dir.Normalize();
 
 	// 最後の位置を求める
-	endPos_ = dir * (GetCommonData().stageRadius * 0.8f);
+	endPos_ = dir * (GetCommonData().stageRadius * resetRadiusRatio_);
 	endPos_.y = GetCommonData().baseHeight;
 
 	// 現在の向いている方向を求める
@@ -751,4 +775,5 @@ void ResetAction::RegisterParameter(GameEngine::DebugParameter* param) {
 
 	param->Register("MoveSpeed", moveSpeed_, index++, subGroup);
 	param->Register("RotateSpeed", rotateSpeed_, index++, subGroup);
+	param->Register("ResetRadiusRatio", resetRadiusRatio_, index++, subGroup);
 }

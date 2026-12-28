@@ -5,6 +5,13 @@
 #include "AudioManager.h"
 using namespace GameEngine;
 
+namespace {
+	// 撃破ムービーの開始位置
+	constexpr Vector3 kDefeatStartPosition = { 0.0f,2.0f,0.0f };
+	// 前後に揺れる速さ
+	constexpr float kSwaySpeedRatioZ = 2.0f;
+}
+
 BossStateOut::BossStateOut(BossStateCommonData& commonData) : stateCommonData_(commonData) {
 
 	std::string subGroup = "StateOutAnimation";
@@ -18,6 +25,7 @@ BossStateOut::BossStateOut(BossStateCommonData& commonData) : stateCommonData_(c
 	stateCommonData_.debugParame->Register("SwayWeithX", swayWeithX_, index++, subGroup);
 	stateCommonData_.debugParame->Register("SwayWeithZ", swayWeithZ_, index++, subGroup);
 	stateCommonData_.debugParame->Register("CycleHeight", cycleHeight_, index++, subGroup);
+	stateCommonData_.debugParame->Register("CycleCount", cycleCount_, index++, subGroup);
 
 	// 音声取得
 	bossDieSH_ = AudioManager::GetInstance().GetHandleByName("BossDie.mp3");
@@ -35,7 +43,7 @@ void BossStateOut::Enter() {
 
 void BossStateOut::StartMovie() {
 	// 初期位置
-	stateCommonData_.worldTransform->transform_.translate = { 0.0f,2.0f,0.0f };
+	stateCommonData_.worldTransform->transform_.translate = kDefeatStartPosition;
 	stateCommonData_.worldTransform->transform_.rotate = { 0.0f,3.2f,0.0f };
 
 	phase_ = Phase::kIn;
@@ -64,7 +72,7 @@ void BossStateOut::Update() {
 
 		float timeValue = timer_ * swaySpeed_ + swayPhase_;
 		float swayOffsetX = std::sinf(timeValue) * swayWeithX_ * swayFade;
-		float swayOffsetZ = std::sinf(timeValue * 2.0f) * swayWeithZ_ * swayFade;
+		float swayOffsetZ = std::sinf(timeValue * kSwaySpeedRatioZ) * swayWeithZ_ * swayFade;
 
 		Vector3 basePos;
 		basePos.x = 0.0f;
@@ -73,7 +81,7 @@ void BossStateOut::Update() {
 
 		// 縦移動
 		float posY = 0.0f;
-		float totalCycle = timer_ * 3.0f;
+		float totalCycle = timer_ * cycleCount_;
 		float localTimer = std::fmodf(totalCycle, 1.0f);
 
 		if (localTimer <= 0.5f) {

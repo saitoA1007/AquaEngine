@@ -46,6 +46,8 @@ private:
 	float swayWeithX_ = 10.0f;
 	float swayWeithZ_ = 5.0f;
 	float cycleHeight_ = 2.0f;
+	// 上下に動く回数
+	float cycleCount_ = 3.0f;
 
 	Phase phase_ = Phase::kWait;
 

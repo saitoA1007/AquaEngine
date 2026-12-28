@@ -13,6 +13,7 @@ class BossStateBattle : public IState<> {
 public:
 	// 行動に重みを付ける
 	struct BehaviorWeight {
+		std::string name; // パラメータの登録名
 		BossBattleState behavior;
 		uint32_t weight;
 	};
