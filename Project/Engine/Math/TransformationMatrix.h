@@ -4,7 +4,7 @@
 #include"Math/Vector3.h"
 #include<cstdint>
 
-struct alignas(16) TransformationMatrix {
+struct TransformationMatrix {
 	Matrix4x4 World;
 	Matrix4x4 worldInverseTranspose;
 };
@@ -16,7 +16,7 @@ struct alignas(16) ParticleForGPU {
 	float padding[3];
 };
 
-struct alignas(16) CameraForGPU {
+struct CameraForGPU {
 	Vector3 worldPosition;
 	float pad;
 	Matrix4x4 vpMatrix;

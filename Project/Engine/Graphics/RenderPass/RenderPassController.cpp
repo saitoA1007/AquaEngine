@@ -79,10 +79,10 @@ void RenderPassController::PrePass(const std::vector<std::string>& names, const 
 		dsvHandle = render->second->GetDsvHandle();
 
 		// マルチレンダーターゲットを設定
-		commandList_->OMSetRenderTargets(renderHandleList.size(), renderHandleList.data(), false, &dsvHandle);
+		commandList_->OMSetRenderTargets(static_cast<UINT>(renderHandleList.size()), renderHandleList.data(), false, &dsvHandle);
 	} else {
 		// マルチレンダーターゲットを設定
-		commandList_->OMSetRenderTargets(renderHandleList.size(), renderHandleList.data(), false, nullptr);
+		commandList_->OMSetRenderTargets(static_cast<UINT>(renderHandleList.size()), renderHandleList.data(), false, nullptr);
 	}
 }
 

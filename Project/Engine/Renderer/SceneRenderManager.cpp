@@ -38,7 +38,7 @@ void SceneRenderManager::Initialize(ID3D12GraphicsCommandList4* commandList, Srv
     iceFractureCommandSignature_ = psoManager->GetCommandSignature("IceDrawIndexedIndirect");
 
     // tlasを作成
-    tlas_.Create(commandList_, maxRayInstanceNum_);
+    tlas_.Create(maxRayInstanceNum_);
 }
 
 void SceneRenderManager::Begin() {

@@ -98,7 +98,7 @@ GameScene::GameScene(const SceneContext& context)
 	GetGameObjectManager()->AddObject<ParticleBehavior>("BgSnowParticle", 64, GetTextureManager(), planeModel);
 	// 床の近くを流れる吹雪
 	auto* crossPlaneModel = GetModelManager()->GetNameByModel("crossPlane.gltf");
-	GetGameObjectManager()->AddObject<ParticleBehavior>("BgDriftSnowParticle", 160, GetTextureManager(), planeModel);
+	GetGameObjectManager()->AddObject<ParticleBehavior>("BgDriftSnowParticle", 160, GetTextureManager(), crossPlaneModel);
 
 	// タイトル中のUI
 	auto* titleUIManager = GetGameObjectManager()->AddObject<TitleUIManager>(GetTextureManager(), GetFontManager());

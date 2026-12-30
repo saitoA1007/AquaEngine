@@ -10,7 +10,7 @@ ModelComponent::ModelComponent(Model* model) {
 
 	// モデルからマテリアル情報を取得
 	auto& meshes = model_->GetMeshes();
-	uint32_t meshNum = meshes.size();
+	uint32_t meshNum = static_cast<uint32_t>(meshes.size());
 
 	// 参照用
 	refBuffers_.resize(meshNum);

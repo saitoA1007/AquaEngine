@@ -33,7 +33,7 @@ BossRangedAttackManager::BossRangedAttackManager(GameEngine::GameObjectManager* 
     iceFalls_.reserve(kIceFallPoolSize);
     hearts_.reserve(kIceFallPoolSize);
     for (int32_t i = 0; i < kIceFallPoolSize; ++i) {
-        iceFalls_.push_back(objectManager_->AddObject<IceFall>(iceFallModel_, iceFallFractureModel_, Vector3(0.0f,0.0f,0.0f), currentIceFallNum_));
+        iceFalls_.push_back(objectManager_->AddObject<IceFall>(iceFallFractureModel_, currentIceFallNum_));
 
         // 氷柱の中に入れるハート
         hearts_.push_back(objectManager_->AddObject<HealingHeart>(heartModel));
@@ -54,7 +54,6 @@ void BossRangedAttackManager::Update() {
 
 bool BossRangedAttackManager::ShouldPutHeart(int32_t putCount) const {
     // プレイヤーのHpが減っていなければ入れない
-    return false;
     if (player_ == nullptr) { return false; }
     if (player_->GetCurrentHp() >= player_->GetMaxHp()) { return false; }
 

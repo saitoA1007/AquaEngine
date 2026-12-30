@@ -6,7 +6,7 @@ using namespace GameEngine;
 
 namespace {
 
-	DXGI_FORMAT SelectCompressFormat(const DirectX::TexMetadata& meta, bool isSRGB) {
+	DXGI_FORMAT SelectCompressFormat(bool isSRGB) {
 		return isSRGB ? DXGI_FORMAT_BC7_UNORM_SRGB : DXGI_FORMAT_BC7_UNORM;
 	}
 
@@ -127,7 +127,7 @@ DirectX::ScratchImage TextureLoader::LoadFromFileCached(const std::string& fileP
 	DirectX::ScratchImage out{};
 	const auto& m = mip.GetMetadata();
 	if (m.width % 4 == 0 && m.height % 4 == 0) {
-		hr = DirectX::Compress(mip.GetImages(), mip.GetImageCount(), m, SelectCompressFormat(m, isSRGB),
+		hr = DirectX::Compress(mip.GetImages(), mip.GetImageCount(), m, SelectCompressFormat(isSRGB),
 			DirectX::TEX_COMPRESS_PARALLEL, 1.0f, out);
 		if (FAILED(hr)) {
 			out = std::move(mip);

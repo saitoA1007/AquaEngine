@@ -560,7 +560,7 @@ void PostEffectWindow::DrawNode(PostEffectGraph& graph, PostEffectNode& node) {
     // 中間描画結果のプレビュー
     if (showPreview_) {
         ImTextureID tex{};
-        const std::string pass = GetPreviewPassName(graph, node);
+        const std::string pass = GetPreviewPassName(node);
         if (!pass.empty()) { tex = (ImTextureID)renderPassController_->GetSrvHandle(pass).ptr; }
         nb.Preview(tex, !active);
     }
@@ -689,7 +689,7 @@ bool PostEffectWindow::IsDeletePending(const PostEffectGraph& graph, const Link&
         || (e && has(pendingNodeDeletes_, e->parentNodeId));
 }
 
-std::string PostEffectWindow::GetPreviewPassName(const PostEffectGraph& graph, const PostEffectNode& node) const {
+std::string PostEffectWindow::GetPreviewPassName(const PostEffectNode& node) const {
     switch (node.kind) {
         // 元のシーン画像
     case PostEffectNodeKind::kScene:

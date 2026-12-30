@@ -262,7 +262,7 @@ void EnterMovieCameraState::Enter() {
 	timer_ = 0.0f;
 }
 
-void EnterMovieCameraState::Update(float dt60) {
+void EnterMovieCameraState::Update(float /*dt60*/) {
 
 	Vector3 enemyPos = GetController()->GetTargetWorld()->transform_.translate;
 	GetCommonData().idealTarget = enemyPos;
@@ -318,7 +318,7 @@ void ClearMovieCameraState::Enter() {
 
 }
 
-void ClearMovieCameraState::Update(float dt60) {
+void ClearMovieCameraState::Update(float /*dt60*/) {
 	// 固定位置から撃破されたボスを映す
 	Vector3 enemyPos = GetController()->GetTargetWorld()->transform_.translate;
 	GetCommonData().idealTarget = enemyPos;
@@ -345,6 +345,6 @@ void TitleCameraState::Enter() {
 
 }
 
-void TitleCameraState::Update(float dt60) {
+void TitleCameraState::Update(float /*dt60*/) {
 
 }

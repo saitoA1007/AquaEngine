@@ -26,7 +26,7 @@ TLAS::~TLAS() {
     }
 }
 
-void TLAS::Create(ID3D12GraphicsCommandList4* cmdList, const uint32_t& initialCapacity) {
+void TLAS::Create(const uint32_t& initialCapacity) {
     // SRV用のスロットは容量拡張時も使い回すため、ここで一度だけ確保する
     srvIndex_ = srvManager_->AllocateSrvIndex(SrvHeapType::AccessData);
     srvHandleCPU_ = srvManager_->GetCPUHandle(srvIndex_);

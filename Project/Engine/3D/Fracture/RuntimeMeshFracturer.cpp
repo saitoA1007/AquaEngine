@@ -23,10 +23,7 @@ namespace {
 
 	// 平面をまたぐ三角形の分割
 	void SplitStraddlingTriangle(const VertexData v[3], const float d[3],
-		const Vector3& planeNormal, float planeDist,
 		ClipResult& result, std::vector<std::pair<VertexData, VertexData>>& cutEdges) {
-
-		(void)planeDist;
 
 		auto Lerp = [](const VertexData& a, const VertexData& b, float t) {
 			VertexData r;
@@ -161,7 +158,7 @@ namespace {
 			}
 
 			// 平面をまたぐ三角形からエッジとの交点を計算し、front,backに三角形分割して振り分け
-			SplitStraddlingTriangle(v, d, planeNormal, planeDist, result, cutEdges);
+			SplitStraddlingTriangle(v, d, result, cutEdges);
 		}
 
 		// 切断エッジ群をつないで多角形化から三角形ファンでキャップし、front,back両方に追加

@@ -103,7 +103,7 @@ ConstantNode::ConstantNode(MaterialGraph& g)
     GetOutputs().push_back({ g.GetNextId(), "Value", PinType::kFloat, PinKind::kOutput, GetId() });
 }
 
-std::string ConstantNode::GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const {
+std::string ConstantNode::GenerateHLSL(const std::unordered_map<int, std::string>& /*pinVars*/) const {
     return std::format("float v{} = {};\n", GetOutputs()[0].id, value_);
 }
 
@@ -122,7 +122,7 @@ ColorNode::ColorNode(MaterialGraph& g)
     GetOutputs().push_back({ g.GetNextId(), "RGBA", PinType::kFloat4, PinKind::kOutput, GetId() });
 }
 
-std::string ColorNode::GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const {
+std::string ColorNode::GenerateHLSL(const std::unordered_map<int, std::string>& /*pinVars*/) const {
     return std::format("float4 v{} = float4({}, {}, {}, {});\n",
         GetOutputs()[0].id, color_[0], color_[1], color_[2], color_[3]);
 }
@@ -230,7 +230,7 @@ CameraNode::CameraNode(MaterialGraph& g)
     GetOutputs().push_back({ g.GetNextId(), "ViewDirection",  PinType::kFloat3, PinKind::kOutput, GetId() });
 }
 
-std::string CameraNode::GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const {
+std::string CameraNode::GenerateHLSL(const std::unordered_map<int, std::string>& /*pinVars*/) const {
     return std::format(
         "float3 v{0} = gCamera.worldPosition;\n"
         "float3 v{1} = normalize(gCamera.worldPosition - input.worldPosition);\n",

@@ -116,7 +116,7 @@ void RaytracingPipeline::CreateShaderTable() {
 			assert(false && "Not found ShaderIdentifier");
 		}
 		ShaderRecord record;
-		auto& table = record.SetIdentifier(id);
+		record.SetIdentifier(id);
 		shaderTableBuilder_.HitGroup().AddRecord(std::move(record));
 
 		// 氷
@@ -125,7 +125,7 @@ void RaytracingPipeline::CreateShaderTable() {
 			assert(false && "Not found ShaderIdentifier");
 		}
 		ShaderRecord iceRecord;
-		auto& iceTable = iceRecord.SetIdentifier(iceId);
+		iceRecord.SetIdentifier(iceId);
 		shaderTableBuilder_.HitGroup().AddRecord(std::move(iceRecord));
 	}
 

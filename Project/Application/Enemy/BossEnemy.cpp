@@ -31,7 +31,7 @@ BossEnemy::BossEnemy(GameEngine::Model* model, GameEngine::Model* eggModel, Game
 	modelComponent_.worldTransform_.Initialize({ {3.0f,3.0f,3.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,0.0f} });
 
 	// 参照するマテリアルを変更
-	uint32_t meshNum = model->GetMeshes().size();
+	uint32_t meshNum = static_cast<uint32_t>(model->GetMeshes().size());
 	iceMaterial_.resize(meshNum);
 	for (uint32_t i = 0; i < meshNum; ++i) {
 		iceMaterial_[i].materialData_->dissolveThreshold = 0.0f;

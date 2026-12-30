@@ -218,18 +218,13 @@ void DestructibleObject::Draw() {
 	if (breakState.HasMicroDebris() || breakState.HasDentedChunks()) {
 		const auto& fractureChunks = model_->GetFractureChunks();
 		if (!fractureChunks.empty()) {
-			const auto& chunks = fractureChunks.begin()->second;
-			Material* drawMaterial = model_->GetMaterial(chunks.front().materialName);
-
 			// 積み上がったマイクロ破片バッチ全てを描画する
 			for (auto& batch : breakState.MicroDebrisBatches()) {
-				//GetRenderQueue()->SubmitRuntimeCutFragments(*batch, &drawMaterial->GetMaterialBuffer());
 				GetRenderQueue()->SubmitRuntimeCutIceFragments(*batch, &iceMaterial_.GetMaterialBuffer());
 			}
 
 			// 付着したまま動的に凹んでいるチャンクを描画する
 			for (auto& [chunkId, instance] : breakState.DentedChunks()) {
-				//GetRenderQueue()->SubmitRuntimeCutFragments(*instance, &drawMaterial->GetMaterialBuffer());
 				GetRenderQueue()->SubmitRuntimeCutIceFragments(*instance, &iceMaterial_.GetMaterialBuffer());
 			}
 		}

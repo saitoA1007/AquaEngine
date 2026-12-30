@@ -35,7 +35,7 @@ namespace GameEngine {
 		/// <summary>
 		/// 初期容量分のバッファを確保してTLASを初期化する
 		/// </summary>
-		void Create(ID3D12GraphicsCommandList4* cmdList, const uint32_t& initialCapacity);
+		void Create(const uint32_t& initialCapacity);
 
 		/// <summary>
 		/// 更新

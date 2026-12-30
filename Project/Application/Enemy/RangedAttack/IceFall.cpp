@@ -11,7 +11,7 @@ namespace {
 	constexpr Vector3 kStandbyPosition = { 0.0f,100.0f,0.0f };
 }
 
-IceFall::IceFall(GameEngine::Model* model, GameEngine::Model* fractureModel, Vector3 pos, int32_t& iceFallCurrentNum) :
+IceFall::IceFall(GameEngine::Model* fractureModel, int32_t& iceFallCurrentNum) :
 	iceFallCurrentNum_(iceFallCurrentNum),
 	destructibleObject_("IceFall", fractureModel, static_cast<uint32_t>(CollisionTypeID::kIceFall), kCollisionAttributeEnemy) {
 

@@ -203,8 +203,7 @@ namespace GameEngine {
 		void ApplyExplosionImpulse(FractureInstance& instance,
 			const std::vector<uint32_t>& chunkIds, const Vector3& impactPos, float damageRadius);
 
-		void ApplyExplosionImpulseUniform(FractureInstance& instance,
-			const Vector3& impactPos, float strength);
+		void ApplyExplosionImpulseUniform(FractureInstance& instance, float strength);
 
 		// 崩落する破片に、爆発ではなく重力で崩れ落ちるような弱い初速を与える
 		void ApplyCollapseImpulse(FractureInstance& instance);

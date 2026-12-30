@@ -376,7 +376,7 @@ void FractureDamageController::ApplyDamage(const Vector3& impactPos, float damag
 	microBatch.Update();
 
 	// シード由来の破片に爆発の初速を与える
-	ApplyExplosionImpulseUniform(microBatch, impactPos, 8.0f);
+	ApplyExplosionImpulseUniform(microBatch, 8.0f);
 	ApplyDebrisSpin(microBatch, true);
 
 	Log("microDebris numInstance = " + std::to_string(microBatch.GetNumInstance()));
@@ -648,8 +648,7 @@ void FractureDamageController::ApplyExplosionImpulse(FractureInstance& instance,
 	}
 }
 
-void FractureDamageController::ApplyExplosionImpulseUniform(FractureInstance& instance,
-	const Vector3& impactPos, float strength) {
+void FractureDamageController::ApplyExplosionImpulseUniform(FractureInstance& instance, float strength) {
 
 	// ランタイムカット破片には個別の重心情報がないので、破片ごとにランダム方向へ均等に飛ばす
 	auto& transforms = instance.GetTransformDatas();

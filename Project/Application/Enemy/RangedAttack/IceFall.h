@@ -10,7 +10,7 @@ class HealingHeart;
 
 class IceFall : public GameEngine::GameObject {
 public:
-	IceFall(GameEngine::Model* model, GameEngine::Model* fractureModel, Vector3 pos, int32_t& iceFallCurrentNum);
+	IceFall(GameEngine::Model* fractureModel, int32_t& iceFallCurrentNum);
 	~IceFall();
 
 	// 初期化

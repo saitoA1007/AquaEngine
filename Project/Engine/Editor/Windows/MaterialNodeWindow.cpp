@@ -377,7 +377,7 @@ void MaterialNodeWindow::DrawMaterialToolbar() {
 
 void MaterialNodeWindow::InitializeAndLoadAllMaterials() {
     // JsonSerializerを使って、フォルダ内のJSONを一括読み込みしてキャッシュに登録
-    JsonSerializer::LoadDirectory(kDirectoryPath, [this](const std::string& stem, const nlohmann::json& root) {
+    JsonSerializer::LoadDirectory(kDirectoryPath, [this](const std::string& stem, const nlohmann::json& /*root*/) {
         MaterialGraph graph;
 
         // 実際の復元処理を行う

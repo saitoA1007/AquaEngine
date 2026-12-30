@@ -438,13 +438,13 @@ void IceSdfVolume::Extract(float meltAmount, bool keepOnGround, std::vector<Vert
 					if ((v0 < 0.0f) == (v1 < 0.0f)) {
 						continue;
 					}
-					float t = v0 / (v0 - v1);
+					float crossT = v0 / (v0 - v1);
 					const int* c0 = kCorners[e[0]];
 					const int* c1 = kCorners[e[1]];
 					sum = Add(sum, {
-						c0[0] + (c1[0] - c0[0]) * t,
-						c0[1] + (c1[1] - c0[1]) * t,
-						c0[2] + (c1[2] - c0[2]) * t });
+						c0[0] + (c1[0] - c0[0]) * crossT,
+						c0[1] + (c1[1] - c0[1]) * crossT,
+						c0[2] + (c1[2] - c0[2]) * crossT });
 					++crossings;
 				}
 				Vector3 local = Scale(sum, 1.0f / static_cast<float>(crossings));
