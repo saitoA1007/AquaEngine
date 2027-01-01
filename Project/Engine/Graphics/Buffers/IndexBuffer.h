@@ -13,8 +13,8 @@ namespace GameEngine {
 		~IndexBuffer() {
 			if (isCreated_) {
 				// SRV インデックス解放
-				if (srvManager_) {
-					srvManager_->ReleaseIndex(srvIndex_);
+				if (sSrvManager) {
+					sSrvManager->ReleaseIndex(srvIndex_);
 				}
 				isCreated_ = false;
 			}
@@ -25,7 +25,7 @@ namespace GameEngine {
 			totalIndices_ = static_cast<uint32_t>(indices.size());
 
 			// インデックスバッファを作成
-			resource_ = CreateBufferResource(device_, sizeof(uint32_t) * totalIndices_);
+			resource_ = CreateBufferResource(sDevice, sizeof(uint32_t) * totalIndices_);
 			// リソースの先頭のアドレスから使う
 			indexBufferView_.BufferLocation = resource_->GetGPUVirtualAddress();
 			// 使用するリソースのサイズはインデックス6つ分のサイズ
@@ -44,7 +44,7 @@ namespace GameEngine {
 			indexData = nullptr;
 
 			/// SRVの作成
-			CreateStructuredSrv(totalIndices_, sizeof(uint32_t), SrvHeapType::Buffer);
+			CreateStructuredSrv(totalIndices_, sizeof(uint32_t), SrvHeapType::kBuffer);
 
 			isCreated_ = true;
 		}

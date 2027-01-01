@@ -15,8 +15,8 @@ namespace GameEngine {
 	class ResourceGarbageCollector {
 	public:
 		static ResourceGarbageCollector& GetInstance() {
-			static ResourceGarbageCollector instance;
-			return instance;
+			static ResourceGarbageCollector sInstance;
+			return sInstance;
 		}
 
         // フェンス機能を取得。nullptrを設定すると以降は即時破棄になる

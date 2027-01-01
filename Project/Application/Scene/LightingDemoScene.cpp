@@ -3,8 +3,8 @@
 #include <algorithm>
 #include <cmath>
 #include <numbers>
-#include "ImguiManager.h"
-#include "FPSCounter.h"
+#include "ImGuiManager.h"
+#include "FpsCounter.h"
 #include "ScreenSize.h"
 #include "TLAS.h"
 #include "Application/Demo/IceDemo.h"
@@ -246,7 +246,7 @@ void LightingDemoScene::AddIce(Room& room, Model* model, const Vector3& scale, c
 }
 
 float LightingDemoScene::GetRoomX(size_t index) const {
-	return -kRoomSpacing_ * static_cast<float>(index);
+	return -kRoomSpacing * static_cast<float>(index);
 }
 
 void LightingDemoScene::Initialize() {
@@ -273,7 +273,7 @@ void LightingDemoScene::Update() {
 	if (GetInputCommand()->IsCommandActive("LightingDemoZoomOut")) {
 		targetCameraDistance_ *= std::exp(kZoomSpeed * deltaTime);
 	}
-	targetCameraDistance_ = std::clamp(targetCameraDistance_, kMinCameraDistance_, kMaxCameraDistance_);
+	targetCameraDistance_ = std::clamp(targetCameraDistance_, kMinCameraDistance, kMaxCameraDistance);
 
 	// 目標へ滑らかに近づける
 	const float follow = 1.0f - std::exp(-8.0f * deltaTime);

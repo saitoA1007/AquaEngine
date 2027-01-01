@@ -79,8 +79,8 @@ namespace GameEngine{
 				attraction->SetTargetPosition(targetPos);
 			}
 
-			if (auto* Vortex = modulesControl_->GetModule<VortexModule>("Vortex")) {
-				Vortex->SetCenterPosition(targetPos);
+			if (auto* vortex = modulesControl_->GetModule<VortexModule>("Vortex")) {
+				vortex->SetCenterPosition(targetPos);
 			}
 		}
 
@@ -93,15 +93,15 @@ namespace GameEngine{
 
 		// 発射形状の半径の範囲を設定
 		void SetShapeEmit(float radius) {
-			if (auto* ShapeEmit = modulesControl_->GetModule<ShapeEmitModule>("ShapeEmit")) {
-				ShapeEmit->SetRadius(radius);
+			if (auto* shapeEmit = modulesControl_->GetModule<ShapeEmitModule>("ShapeEmit")) {
+				shapeEmit->SetRadius(radius);
 			}
 		}
 
 		// 最終的な大きさ
 		void SetSizeOverLifeTime(float endScale) {
-			if (auto* ShapeEmit = modulesControl_->GetModule<SizeOverLifeTimeModule>("SizeOverLifeTime")) {
-				ShapeEmit->SetEndScale(endScale);
+			if (auto* sizeOverLifeTime = modulesControl_->GetModule<SizeOverLifeTimeModule>("SizeOverLifeTime")) {
+				sizeOverLifeTime->SetEndScale(endScale);
 			}
 		}
 

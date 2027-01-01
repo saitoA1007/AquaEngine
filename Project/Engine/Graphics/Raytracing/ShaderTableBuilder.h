@@ -32,7 +32,7 @@ namespace GameEngine {
         D3D12_GPU_VIRTUAL_ADDRESS missAddr_ = 0;
         D3D12_GPU_VIRTUAL_ADDRESS hitgroupAddr_ = 0;
 
-        static constexpr UINT TABLE_ALIGN =
+        static constexpr UINT kTableAlign =
             D3D12_RAYTRACING_SHADER_TABLE_BYTE_ALIGNMENT;
 
         static UINT Align(UINT size, UINT alignment) {

@@ -64,9 +64,9 @@ namespace GameEngine {
 			return viewPos.z <= 0.0f;
 		}
 
-		Vector2 WorldToScreen(const Vector3& pos, const Matrix4x4& VPMatrix, float screenWidth, float screenHeight) {
+		Vector2 WorldToScreen(const Vector3& pos, const Matrix4x4& vpMatrix, float screenWidth, float screenHeight) {
 			// ワールド->正規化デバイス座標
-			Vector3 ndc = Matrix4x4::Transform(pos, VPMatrix);
+			Vector3 ndc = Matrix4x4::Transform(pos, vpMatrix);
 
 			// 正規化デバイス座標->スクリーン座標
 			return Vector2{

@@ -65,7 +65,7 @@ namespace GameEngine {
 		StructuredBuffer<BufferRef> bufferRefs_;
 
 		// 最大数
-		uint32_t maxCount_ = static_cast<uint32_t>(SrvHeapTypeCount::BufferMaxCount);
+		uint32_t maxCount_ = static_cast<uint32_t>(SrvHeapTypeCount::kBufferMaxCount);
 		// 次のインデックス
 		uint32_t nextIndex_ = 0;
 

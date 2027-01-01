@@ -1,7 +1,7 @@
 #include "pch.h"
 #include"3D/Transform/WorldTransform.h"
 #include"Math/MyMath.h"
-#include"Common/FPSCounter.h"
+#include"Common/FpsCounter.h"
 using namespace GameEngine;
 
 WorldTransform::WorldTransform(const Transform& transform) {
@@ -9,7 +9,7 @@ WorldTransform::WorldTransform(const Transform& transform) {
 	worldMatrix_ = Math::MakeWorldMatrixFromEulerRotation(transform_.translate, transform_.rotate, transform_.scale);
 
 	// 単位行列を書き込んでおく
-	gpuData_.World = Matrix4x4::MakeIdentity();
+	gpuData_.world = Matrix4x4::MakeIdentity();
 	gpuData_.worldInverseTranspose = Matrix4x4::MakeIdentity();
 }
 
@@ -31,7 +31,7 @@ void WorldTransform::UpdateTransformMatrix() {
 	if (parent_) {
 		worldMatrix_ *= parent_->GetWorldMatrix();
 	}
-	gpuData_.World = worldMatrix_;
+	gpuData_.world = worldMatrix_;
 	gpuData_.worldInverseTranspose = Matrix4x4::InverseTranspose(worldMatrix_);
 }
 
@@ -41,12 +41,12 @@ void WorldTransform::UpdateWorldMatrix(const Matrix4x4& worldMatrix) {
 	if (parent_) {
 		worldMatrix_ *= parent_->GetWorldMatrix();
 	}
-	gpuData_.World = worldMatrix_;
+	gpuData_.world = worldMatrix_;
 	gpuData_.worldInverseTranspose = Matrix4x4::InverseTranspose(worldMatrix_);
 }
 
 void WorldTransform::SetWVPMatrix(const Matrix4x4& localMatrix) {
-	gpuData_.World = localMatrix * worldMatrix_;
+	gpuData_.world = localMatrix * worldMatrix_;
 	gpuData_.worldInverseTranspose = Matrix4x4::InverseTranspose(worldMatrix_);
 }
 

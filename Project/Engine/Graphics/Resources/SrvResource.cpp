@@ -5,10 +5,10 @@
 
 using namespace GameEngine;
 
-SrvManager* SrvResource::srvManager_ = nullptr;
+SrvManager* SrvResource::sSrvManager = nullptr;
 
 void SrvResource::CreateStructuredSrv(uint32_t numElements, uint32_t stride, SrvHeapType type) {
-	srvIndex_ = srvManager_->AllocateSrvIndex(type);
+	srvIndex_ = sSrvManager->AllocateSrvIndex(type);
 
 	D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc{};
 	srvDesc.Format = DXGI_FORMAT_UNKNOWN;
@@ -19,13 +19,13 @@ void SrvResource::CreateStructuredSrv(uint32_t numElements, uint32_t stride, Srv
 	srvDesc.Buffer.StructureByteStride = stride;
 	srvDesc.Buffer.Flags = D3D12_BUFFER_SRV_FLAG_NONE;
 
-	srvCpuHandle_ = srvManager_->GetCPUHandle(srvIndex_);
-	srvGpuHandle_ = srvManager_->GetGPUHandle(srvIndex_);
-	device_->CreateShaderResourceView(resource_.Get(), &srvDesc, srvCpuHandle_);
+	srvCpuHandle_ = sSrvManager->GetCPUHandle(srvIndex_);
+	srvGpuHandle_ = sSrvManager->GetGPUHandle(srvIndex_);
+	sDevice->CreateShaderResourceView(resource_.Get(), &srvDesc, srvCpuHandle_);
 }
 
 uint32_t SrvResource::CreateStructuredUav(uint32_t numElements, uint32_t stride, SrvHeapType type) {
-	const uint32_t uavIndex = srvManager_->AllocateSrvIndex(type);
+	const uint32_t uavIndex = sSrvManager->AllocateSrvIndex(type);
 
 	D3D12_UNORDERED_ACCESS_VIEW_DESC uavDesc{};
 	uavDesc.Format = DXGI_FORMAT_UNKNOWN;
@@ -36,14 +36,14 @@ uint32_t SrvResource::CreateStructuredUav(uint32_t numElements, uint32_t stride,
 	uavDesc.Buffer.CounterOffsetInBytes = 0;
 	uavDesc.Buffer.Flags = D3D12_BUFFER_UAV_FLAG_NONE;
 
-	device_->CreateUnorderedAccessView(resource_.Get(), nullptr, &uavDesc, srvManager_->GetCPUHandle(uavIndex));
+	sDevice->CreateUnorderedAccessView(resource_.Get(), nullptr, &uavDesc, sSrvManager->GetCPUHandle(uavIndex));
 	return uavIndex;
 }
 
 void SrvResource::UploadToDefaultHeap(ID3D12GraphicsCommandList* cmdList, const void* data, size_t sizeInBytes) {
 	// DEFAULTヒープのリソースを作成
 	resource_ = CreateBufferResource(
-		device_,
+		sDevice,
 		sizeInBytes,
 		D3D12_HEAP_TYPE_DEFAULT,
 		D3D12_RESOURCE_STATE_COPY_DEST, // コピーを待つ状態
@@ -52,7 +52,7 @@ void SrvResource::UploadToDefaultHeap(ID3D12GraphicsCommandList* cmdList, const 
 
 	// UPLOADヒープのステージングバッファを作成
 	Microsoft::WRL::ComPtr<ID3D12Resource> stagingBuffer = CreateBufferResource(
-		device_,
+		sDevice,
 		sizeInBytes,
 		D3D12_HEAP_TYPE_UPLOAD,
 		D3D12_RESOURCE_STATE_GENERIC_READ,

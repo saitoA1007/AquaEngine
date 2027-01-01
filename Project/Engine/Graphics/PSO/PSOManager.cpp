@@ -97,7 +97,7 @@ void PSOManager::RegisterComputePSO(const std::string& name, const CreatePSOData
 
     // シェーダーをコンパイル
     LogManager::GetInstance().Log("Compiling compute shader");
-    Microsoft::WRL::ComPtr<IDxcBlob> csBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::Cs, psoData.csPath);
+    Microsoft::WRL::ComPtr<IDxcBlob> csBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::kCS, psoData.csPath);
 
     if (!csBlob) {
         LogManager::GetInstance().Log("Shader compilation failed for: " + name);
@@ -132,7 +132,7 @@ void PSOManager::RegisterShadowMapPSO(const std::string& name, const CreatePSODa
 
     // シェーダーをコンパイル
     LogManager::GetInstance().Log("Compiling vertex shader");
-    Microsoft::WRL::ComPtr<IDxcBlob> vsBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::VS, psoData.vsPath);
+    Microsoft::WRL::ComPtr<IDxcBlob> vsBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::kVS, psoData.vsPath);
 
     if (!vsBlob) {
         LogManager::GetInstance().Log("Shader compilation failed for: " + name);
@@ -282,10 +282,10 @@ void PSOManager::RegisterRootSignature(const std::string& rootSigName, const Roo
 bool PSOManager::CompileGraphicsShaders(const std::string& psoName, const CreatePSOData& psoData,
     Microsoft::WRL::ComPtr<IDxcBlob>& vsBlob, Microsoft::WRL::ComPtr<IDxcBlob>& psBlob) {
     LogManager::GetInstance().Log("Compiling vertex shader");
-    vsBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::VS, psoData.vsPath);
+    vsBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::kVS, psoData.vsPath);
 
     LogManager::GetInstance().Log("Compiling pixel shader");
-    psBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::PS, psoData.psPath);
+    psBlob = shaderCompiler_.CompileShader(ShaderCompiler::Type::kPS, psoData.psPath);
 
     if (!vsBlob || !psBlob) {
         LogManager::GetInstance().Log("Shader compilation failed for: " + psoName);
@@ -332,9 +332,9 @@ ID3D12PipelineState* PSOManager::GetPSO(const std::string& name) {
 	return nullptr;
 }
 
-DrawPsoData PSOManager::GetDrawPsoData(const std::string& PsoName) const {
+DrawPsoData PSOManager::GetDrawPsoData(const std::string& psoName) const {
 
-    auto pso = psoList_.find(PsoName);
+    auto pso = psoList_.find(psoName);
     if (pso == psoList_.end()) {
         assert(0);
     }
@@ -379,18 +379,18 @@ void PSOManager::DefaultLoadPSO() {
     default3D.rootSigName = "Default3D";
     default3D.vsPath = L"Resources/Shaders/Rasterize/Object3d.VS.hlsl";
     default3D.psPath = L"Resources/Shaders/Rasterize/Object3d.PS.hlsl";
-    default3D.drawMode = DrawModel::None;
+    default3D.drawMode = DrawModel::kNone;
     default3D.blendMode = { BlendMode::kBlendModeNormalAndSaveObjectAlpha };
     default3D.isDepthEnable = true;
     RootSignatureBuilder rootSigBuilder;
     rootSigBuilder.Initialize(device_);
     rootSigBuilder.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_PIXEL);
     rootSigBuilder.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_VERTEX);
-    rootSigBuilder.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
+    rootSigBuilder.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
     rootSigBuilder.AddCBVParameter(1, D3D12_SHADER_VISIBILITY_ALL);
     rootSigBuilder.AddCBVParameter(2, D3D12_SHADER_VISIBILITY_PIXEL);
-    rootSigBuilder.AddSRVDescriptorTable(1, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount), 1, D3D12_SHADER_VISIBILITY_PIXEL);
-    rootSigBuilder.AddSRVDescriptorTable(2, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount) + static_cast<uint32_t>(SrvHeapTypeCount::SystemMaxCount),2, D3D12_SHADER_VISIBILITY_PIXEL);
+    rootSigBuilder.AddSRVDescriptorTable(1, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount), 1, D3D12_SHADER_VISIBILITY_PIXEL);
+    rootSigBuilder.AddSRVDescriptorTable(2, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount) + static_cast<uint32_t>(SrvHeapTypeCount::kSystemMaxCount),2, D3D12_SHADER_VISIBILITY_PIXEL);
     rootSigBuilder.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_WRAP, D3D12_SHADER_VISIBILITY_PIXEL);
     rootSigBuilder.AddSampler(1, D3D12_FILTER_COMPARISON_MIN_MAG_LINEAR_MIP_POINT, D3D12_TEXTURE_ADDRESS_MODE_BORDER, D3D12_SHADER_VISIBILITY_PIXEL, D3D12_COMPARISON_FUNC_LESS_EQUAL);
     rootSigBuilder.CreateRootSignature();
@@ -407,13 +407,13 @@ void PSOManager::DefaultLoadPSO() {
     defaultSprite.rootSigName = "Default2D";
     defaultSprite.vsPath = L"Resources/Shaders/Rasterize/Sprite.VS.hlsl";
     defaultSprite.psPath = L"Resources/Shaders/Rasterize/Sprite.PS.hlsl";
-    defaultSprite.drawMode = DrawModel::None;
+    defaultSprite.drawMode = DrawModel::kNone;
     defaultSprite.blendMode = { BlendMode::kBlendModeNormalAndSaveObjectAlpha };
     defaultSprite.isDepthEnable = false;
     RootSignatureBuilder spriteRoot;
     spriteRoot.Initialize(device_);
     spriteRoot.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_ALL);
-    spriteRoot.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
+    spriteRoot.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
     spriteRoot.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_WRAP, D3D12_SHADER_VISIBILITY_PIXEL);
     spriteRoot.CreateRootSignature();
     InputLayoutBuilder spriteInput;
@@ -427,21 +427,21 @@ void PSOManager::DefaultLoadPSO() {
     instancing3D.rootSigName = "Instancing3D";
     instancing3D.vsPath = L"Resources/Shaders/Rasterize/Particle.VS.hlsl";
     instancing3D.psPath = L"Resources/Shaders/Rasterize/Particle.PS.hlsl";
-    instancing3D.drawMode = DrawModel::FillFront;
+    instancing3D.drawMode = DrawModel::kFillFront;
     instancing3D.blendMode = { BlendMode::kBlendModeNormalAndSaveObjectAlpha };
     instancing3D.isDepthEnable = true;
     RootSignatureBuilder instancingRootSigBuilder;
     instancingRootSigBuilder.Initialize(device_);
     instancingRootSigBuilder.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_PIXEL);
     instancingRootSigBuilder.AddSRVDescriptorTable(0, 1,0, D3D12_SHADER_VISIBILITY_VERTEX);
-    instancingRootSigBuilder.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount),0, D3D12_SHADER_VISIBILITY_PIXEL);
+    instancingRootSigBuilder.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount),0, D3D12_SHADER_VISIBILITY_PIXEL);
     instancingRootSigBuilder.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_VERTEX);
     instancingRootSigBuilder.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_WRAP, D3D12_SHADER_VISIBILITY_PIXEL);
     instancingRootSigBuilder.CreateRootSignature();
     RegisterPSO("Instancing3D", instancing3D, &instancingRootSigBuilder, &inputLayoutBuilder);
 
     // インスタンシング描画の加算合成用PSO
-    instancing3D.drawMode = DrawModel::None;
+    instancing3D.drawMode = DrawModel::kNone;
     instancing3D.blendMode = { BlendMode::kBlendModeAddAndSaveObjectAlpha };
     instancing3D.depthMask = D3D12_DEPTH_WRITE_MASK::D3D12_DEPTH_WRITE_MASK_ZERO; // 書き込みだけ無効化
     RegisterPSO("AdditiveInstancing3D", instancing3D, &instancingRootSigBuilder, &inputLayoutBuilder);
@@ -451,27 +451,27 @@ void PSOManager::DefaultLoadPSO() {
     text.rootSigName = "Text";
     text.vsPath = L"Resources/Shaders/Rasterize/Text.VS.hlsl";
     text.psPath = L"Resources/Shaders/Rasterize/Text.PS.hlsl";
-    text.drawMode = DrawModel::None;
+    text.drawMode = DrawModel::kNone;
     text.blendMode = { BlendMode::kBlendModeNormalAndSaveObjectAlpha };
     text.isDepthEnable = false;
-    RootSignatureBuilder TextRootSigBuilder;
-    TextRootSigBuilder.Initialize(device_);
-    TextRootSigBuilder.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_ALL); // テキストの定数
-    TextRootSigBuilder.AddSRVDescriptorTable(0, 1, 0, D3D12_SHADER_VISIBILITY_VERTEX); // 文字データ
-    TextRootSigBuilder.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL); // フォントアトラス
-    TextRootSigBuilder.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_CLAMP, D3D12_SHADER_VISIBILITY_PIXEL);
-    TextRootSigBuilder.CreateRootSignature();
+    RootSignatureBuilder textRootSigBuilder;
+    textRootSigBuilder.Initialize(device_);
+    textRootSigBuilder.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_ALL); // テキストの定数
+    textRootSigBuilder.AddSRVDescriptorTable(0, 1, 0, D3D12_SHADER_VISIBILITY_VERTEX); // 文字データ
+    textRootSigBuilder.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL); // フォントアトラス
+    textRootSigBuilder.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_CLAMP, D3D12_SHADER_VISIBILITY_PIXEL);
+    textRootSigBuilder.CreateRootSignature();
     // 頂点はVSで生成するので入力は無し
     InputLayoutBuilder textInput;
     textInput.CreateNone();
-    RegisterPSO("Text", text, &TextRootSigBuilder, &textInput);
+    RegisterPSO("Text", text, &textRootSigBuilder, &textInput);
 
     // グリッド描画用のPSO
     CreatePSOData grid;
     grid.rootSigName = "Grid";
     grid.vsPath = L"Resources/Shaders/Rasterize/Grid.VS.hlsl";
     grid.psPath = L"Resources/Shaders/Rasterize/Grid.PS.hlsl";
-    grid.drawMode = DrawModel::None;
+    grid.drawMode = DrawModel::kNone;
     grid.blendMode = { BlendMode::kBlendModeNormalAndSaveObjectAlpha };
     grid.isDepthEnable = true;
     RootSignatureBuilder gridRootSigBuilder;
@@ -488,7 +488,7 @@ void PSOManager::DefaultLoadPSO() {
     line.rootSigName = "Line";
     line.vsPath = L"Resources/Shaders/Rasterize/Primitive.VS.hlsl";
     line.psPath = L"Resources/Shaders/Rasterize/Primitive.PS.hlsl";
-    line.drawMode = DrawModel::None;
+    line.drawMode = DrawModel::kNone;
     line.blendMode = { BlendMode::kBlendModeNormalAndSaveObjectAlpha };
     line.isDepthEnable = true;
     line.primitiveType = D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE;
@@ -505,19 +505,19 @@ void PSOManager::DefaultLoadPSO() {
     animation.rootSigName = "Animation";
     animation.vsPath = L"Resources/Shaders/Rasterize/SkinningObject3d.VS.hlsl";
     animation.psPath = L"Resources/Shaders/Rasterize/Object3d.PS.hlsl";
-    animation.drawMode = DrawModel::FillFront;
+    animation.drawMode = DrawModel::kFillFront;
     animation.blendMode = { BlendMode::kBlendModeNormalAndSaveObjectAlpha };
     animation.isDepthEnable = true;
     RootSignatureBuilder animationRootSigBuilder;
     animationRootSigBuilder.Initialize(device_);
     animationRootSigBuilder.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_PIXEL);
     animationRootSigBuilder.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_VERTEX);
-    animationRootSigBuilder.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
+    animationRootSigBuilder.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
     animationRootSigBuilder.AddSRVDescriptorTable(0, 1,0, D3D12_SHADER_VISIBILITY_VERTEX);
     animationRootSigBuilder.AddCBVParameter(1, D3D12_SHADER_VISIBILITY_ALL);
     animationRootSigBuilder.AddCBVParameter(2, D3D12_SHADER_VISIBILITY_PIXEL);
-    animationRootSigBuilder.AddSRVDescriptorTable(1, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount), 1, D3D12_SHADER_VISIBILITY_PIXEL);
-    animationRootSigBuilder.AddSRVDescriptorTable(2, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount) + static_cast<uint32_t>(SrvHeapTypeCount::SystemMaxCount), 2, D3D12_SHADER_VISIBILITY_PIXEL);
+    animationRootSigBuilder.AddSRVDescriptorTable(1, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount), 1, D3D12_SHADER_VISIBILITY_PIXEL);
+    animationRootSigBuilder.AddSRVDescriptorTable(2, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount) + static_cast<uint32_t>(SrvHeapTypeCount::kSystemMaxCount), 2, D3D12_SHADER_VISIBILITY_PIXEL);
     animationRootSigBuilder.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_WRAP, D3D12_SHADER_VISIBILITY_PIXEL);
     animationRootSigBuilder.AddSampler(1, D3D12_FILTER_COMPARISON_MIN_MAG_LINEAR_MIP_POINT, D3D12_TEXTURE_ADDRESS_MODE_BORDER, D3D12_SHADER_VISIBILITY_PIXEL, D3D12_COMPARISON_FUNC_LESS_EQUAL);
     animationRootSigBuilder.CreateRootSignature();
@@ -530,7 +530,7 @@ void PSOManager::DefaultLoadPSO() {
     skybox.rootSigName = "Skybox";
     skybox.vsPath = L"Resources/Shaders/Rasterize/Skybox.VS.hlsl";
     skybox.psPath = L"Resources/Shaders/Rasterize/Skybox.PS.hlsl";
-    skybox.drawMode = DrawModel::FillFront;
+    skybox.drawMode = DrawModel::kFillFront;
     skybox.blendMode = { BlendMode::kBlendModeNormal };
     skybox.isDepthEnable = true;
     skybox.depthMask = D3D12_DEPTH_WRITE_MASK::D3D12_DEPTH_WRITE_MASK_ZERO;
@@ -538,7 +538,7 @@ void PSOManager::DefaultLoadPSO() {
     skyRoot.Initialize(device_);
     skyRoot.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_PIXEL);
     skyRoot.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_VERTEX);
-    skyRoot.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
+    skyRoot.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
     skyRoot.AddCBVParameter(1, D3D12_SHADER_VISIBILITY_VERTEX);
     skyRoot.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_WRAP, D3D12_SHADER_VISIBILITY_PIXEL);
     skyRoot.CreateRootSignature();
@@ -578,7 +578,7 @@ void PSOManager::DefaultLoadPSO() {
     wboit3D.rootSigName = "wboit3D";
     wboit3D.vsPath = L"Resources/Shaders/Rasterize/WBOITAccumulate.VS.hlsl";
     wboit3D.psPath = L"Resources/Shaders/Rasterize/WBOITAccumulate.PS.hlsl";
-    wboit3D.drawMode = DrawModel::FillFront;
+    wboit3D.drawMode = DrawModel::kFillFront;
     wboit3D.blendMode = { BlendMode::kBlendModeWboitAccumulation, BlendMode::kBlendModeWboitRevealage };
     wboit3D.isDepthEnable = true;
     wboit3D.depthMask = D3D12_DEPTH_WRITE_MASK_ZERO;
@@ -588,7 +588,7 @@ void PSOManager::DefaultLoadPSO() {
     wboitRootSigBuilder.Initialize(device_);
     wboitRootSigBuilder.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_VERTEX);
     wboitRootSigBuilder.AddSRVDescriptorTable(0, 1, 0, D3D12_SHADER_VISIBILITY_VERTEX);
-    wboitRootSigBuilder.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
+    wboitRootSigBuilder.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
     wboitRootSigBuilder.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_PIXEL);
     wboitRootSigBuilder.AddCBVParameter(1, D3D12_SHADER_VISIBILITY_PIXEL);
     wboitRootSigBuilder.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_WRAP, D3D12_SHADER_VISIBILITY_PIXEL);
@@ -627,21 +627,21 @@ void PSOManager::DefaultLoadPSO() {
 
     // CSパーティクル描画用PSO
     {
-        CreatePSOData CSParticle3D;
-        CSParticle3D.rootSigName = "CSParticle";
-        CSParticle3D.vsPath = L"Resources/Shaders/CS/ParticleC.VS.hlsl";
-        CSParticle3D.psPath = L"Resources/Shaders/CS/ParticleC.PS.hlsl";
-        CSParticle3D.drawMode = DrawModel::FillFront;
-        CSParticle3D.blendMode = { BlendMode::kBlendModeAddAndSaveObjectAlpha };
-        CSParticle3D.isDepthEnable = true;
-        RootSignatureBuilder CsParticleRs;
-        CsParticleRs.Initialize(device_);
-        CsParticleRs.AddSRVDescriptorTable(0, 1, 0, D3D12_SHADER_VISIBILITY_VERTEX);
-        CsParticleRs.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_VERTEX);
-        CsParticleRs.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
-        CsParticleRs.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_WRAP, D3D12_SHADER_VISIBILITY_PIXEL);
-        CsParticleRs.CreateRootSignature();
-        RegisterPSO("CSParticle3D", CSParticle3D, &CsParticleRs, &inputLayoutBuilder);
+        CreatePSOData csParticle3D;
+        csParticle3D.rootSigName = "CSParticle";
+        csParticle3D.vsPath = L"Resources/Shaders/CS/ParticleC.VS.hlsl";
+        csParticle3D.psPath = L"Resources/Shaders/CS/ParticleC.PS.hlsl";
+        csParticle3D.drawMode = DrawModel::kFillFront;
+        csParticle3D.blendMode = { BlendMode::kBlendModeAddAndSaveObjectAlpha };
+        csParticle3D.isDepthEnable = true;
+        RootSignatureBuilder csParticleRs;
+        csParticleRs.Initialize(device_);
+        csParticleRs.AddSRVDescriptorTable(0, 1, 0, D3D12_SHADER_VISIBILITY_VERTEX);
+        csParticleRs.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_VERTEX);
+        csParticleRs.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
+        csParticleRs.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_WRAP, D3D12_SHADER_VISIBILITY_PIXEL);
+        csParticleRs.CreateRootSignature();
+        RegisterPSO("CSParticle3D", csParticle3D, &csParticleRs, &inputLayoutBuilder);
     }
 
     // 破片描画用PSO
@@ -650,14 +650,14 @@ void PSOManager::DefaultLoadPSO() {
         fracture3D.rootSigName = "Fracture3D";
         fracture3D.vsPath = L"Resources/Shaders/Fracture.VS.hlsl";
         fracture3D.psPath = L"Resources/Shaders/Fracture.PS.hlsl";
-        fracture3D.drawMode = DrawModel::FillFront;
+        fracture3D.drawMode = DrawModel::kFillFront;
         fracture3D.blendMode = { BlendMode::kBlendModeNormalAndSaveObjectAlpha };
         fracture3D.isDepthEnable = true;
         RootSignatureBuilder fractureRs;
         fractureRs.Initialize(device_);
         fractureRs.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_PIXEL);
         fractureRs.AddSRVDescriptorTable(0, 1, 0, D3D12_SHADER_VISIBILITY_VERTEX);
-        fractureRs.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
+        fractureRs.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
         fractureRs.AddCBVParameter(1, D3D12_SHADER_VISIBILITY_ALL);
         fractureRs.AddCBVParameter(2, D3D12_SHADER_VISIBILITY_PIXEL);
         fractureRs.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_WRAP, D3D12_SHADER_VISIBILITY_PIXEL);
@@ -699,14 +699,14 @@ void PSOManager::DefaultLoadPSO() {
         fracture3D.rootSigName = "IceFracture3D";
         fracture3D.vsPath = L"Resources/Shaders/Fracture.VS.hlsl";
         fracture3D.psPath = L"Resources/Shaders/IceFracture.PS.hlsl";
-        fracture3D.drawMode = DrawModel::None;
+        fracture3D.drawMode = DrawModel::kNone;
         fracture3D.blendMode = { BlendMode::kBlendModeNormalAndSaveObjectAlpha };
         fracture3D.isDepthEnable = true;
         RootSignatureBuilder fractureRs;
         fractureRs.Initialize(device_);
         fractureRs.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_PIXEL);
         fractureRs.AddSRVDescriptorTable(0, 1, 0, D3D12_SHADER_VISIBILITY_VERTEX);
-        fractureRs.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
+        fractureRs.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount), 0, D3D12_SHADER_VISIBILITY_PIXEL);
         fractureRs.AddCBVParameter(1, D3D12_SHADER_VISIBILITY_ALL);
         fractureRs.AddCBVParameter(2, D3D12_SHADER_VISIBILITY_PIXEL);
         fractureRs.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_WRAP, D3D12_SHADER_VISIBILITY_PIXEL);
@@ -756,12 +756,12 @@ void PSOManager::DefaultLoadPostEffectPSO() {
     defaultPostEffect.rootSigName = "DefaultPostEffect";
     defaultPostEffect.vsPath = L"Resources/Shaders/PostEffect/FullScreen.VS.hlsl";
     defaultPostEffect.psPath = L"Resources/Shaders/PostEffect/ColorGrading.PS.hlsl";
-    defaultPostEffect.drawMode = DrawModel::FillFront;
+    defaultPostEffect.drawMode = DrawModel::kFillFront;
     defaultPostEffect.blendMode = { BlendMode::kBlendModeNone };
     defaultPostEffect.isDepthEnable = false;
     RootSignatureBuilder rootSigBuilder;
     rootSigBuilder.Initialize(device_);
-    rootSigBuilder.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount) + static_cast<uint32_t>(SrvHeapTypeCount::SystemMaxCount),
+    rootSigBuilder.AddSRVDescriptorTable(0, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount) + static_cast<uint32_t>(SrvHeapTypeCount::kSystemMaxCount),
         0, D3D12_SHADER_VISIBILITY_PIXEL);
     rootSigBuilder.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_PIXEL);
     rootSigBuilder.AddSampler(0, D3D12_FILTER_MIN_MAG_MIP_LINEAR, D3D12_TEXTURE_ADDRESS_MODE_WRAP, D3D12_SHADER_VISIBILITY_PIXEL);
@@ -828,7 +828,7 @@ void PSOManager::DefaultLoadPostEffectPSO() {
     // rtvのコピー
     defaultPostEffect.rootSigName = "ColorCopy";
     defaultPostEffect.psPath = L"Resources/Shaders/PostEffect/Copy.PS.hlsl";
-    defaultPostEffect.drawMode = DrawModel::FillFront;
+    defaultPostEffect.drawMode = DrawModel::kFillFront;
     defaultPostEffect.blendMode = { BlendMode::kBlendModeNone };
     defaultPostEffect.isDepthEnable = false;
     RootSignatureBuilder rsCopyBuilder;
@@ -903,7 +903,7 @@ void PSOManager::DefaultLoadRayQueryPSO() {
         data.vsPath = L"Resources/Shaders/RayQuery/RQVisibility.VS.hlsl";
         data.psPath = L"Resources/Shaders/RayQuery/RQVisibility.PS.hlsl";
         // レイと同じく裏面も描く
-        data.drawMode = DrawModel::None;
+        data.drawMode = DrawModel::kNone;
         data.blendMode = { BlendMode::kBlendModeNone };
         data.isDepthEnable = true;
         data.depthFunc = D3D12_COMPARISON_FUNC_LESS;

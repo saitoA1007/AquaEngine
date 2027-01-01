@@ -3,7 +3,7 @@
 #include "FontManager.h"
 #include "TextureManager.h"
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 using namespace GameEngine;
 
 EnterMovieUIManager::EnterMovieUIManager(GameEngine::FontManager* fontManager, GameEngine::TextureManager* textureManager) :

@@ -4,8 +4,8 @@
 namespace GameEngine {
 
 	enum class ScenePlayMode {
-		Play,  // 再生
-		Stop,  // 停止
+		kPlay,  // 再生
+		kStop,  // 停止
 	};
 
 	class EditorToolBar {
@@ -33,7 +33,7 @@ namespace GameEngine {
 		D3D12_GPU_DESCRIPTOR_HANDLE stopImagesrvHandle_;
 
 		// 実行状態を管理する
-		ScenePlayMode playMode_ = ScenePlayMode::Stop;
+		ScenePlayMode playMode_ = ScenePlayMode::kStop;
 
 		bool isPause_ = false;
 

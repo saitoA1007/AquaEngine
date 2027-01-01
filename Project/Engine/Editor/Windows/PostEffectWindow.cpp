@@ -67,23 +67,23 @@ namespace {
 
         // strengthは描画に使っている吸収の強さ
         void Draw(float strength) {
-            static float thickness = 3.0f;
-            static float roughness = 0.0f;
+            static float sThickness = 3.0f;
+            static float sRoughness = 0.0f;
 
             ImGui::TextDisabled("Graph preview only: Thickness and Roughness do not change the rendering");
-            ImGui::DragFloat("Thickness", &thickness, 0.1f, 0.0f, kMaxThickness);
+            ImGui::DragFloat("Thickness", &sThickness, 0.1f, 0.0f, kMaxThickness);
             if (ImGui::IsItemHovered()) {
                 ImGui::SetTooltip("Distance travelled inside the ice (world units)");
             }
-            ImGui::SliderFloat("Roughness##IceAbsorption", &roughness, 0.0f, 1.0f);
+            ImGui::SliderFloat("Roughness##IceAbsorption", &sRoughness, 0.0f, 1.0f);
             if (ImGui::IsItemHovered()) {
                 ImGui::SetTooltip("Material roughness. Absorption is scaled by 1 - roughness * %.1f", ICE_ROUGHNESS_ABSORPTION_FADE);
             }
-            const float absorpScale = (1.0f - roughness * ICE_ROUGHNESS_ABSORPTION_FADE) * strength;
+            const float absorpScale = (1.0f - sRoughness * ICE_ROUGHNESS_ABSORPTION_FADE) * strength;
 
             // 透過した白色光の色
-            const std::array<float, 3> spectral = Transmittance(absorpScale, thickness);
-            const std::array<float, 3> legacy = LegacyTransmittance(absorpScale, thickness);
+            const std::array<float, 3> spectral = Transmittance(absorpScale, sThickness);
+            const std::array<float, 3> legacy = LegacyTransmittance(absorpScale, sThickness);
             ImGui::ColorButton("##SpectralColor", ToDisplay(spectral), ImGuiColorEditFlags_NoTooltip, ImVec2(28, 16));
             ImGui::SameLine();
             ImGui::Text("Spectral  R %.3f  G %.3f  B %.3f", spectral[0], spectral[1], spectral[2]);
@@ -91,8 +91,8 @@ namespace {
             ImGui::SameLine();
             ImGui::Text("RGB (old) R %.3f  G %.3f  B %.3f", legacy[0], legacy[1], legacy[2]);
 
-            static ImU32 sampleColors[kSampleCount];
-            for (int i = 0; i < kSampleCount; ++i) { sampleColors[i] = SampleColor(i); }
+            static ImU32 sSampleColors[kSampleCount];
+            for (int i = 0; i < kSampleCount; ++i) { sSampleColors[i] = SampleColor(i); }
 
             const float plotHeight = 180.0f;
 
@@ -129,7 +129,7 @@ namespace {
                 ImPlotSpec marker;
                 marker.Marker = ImPlotMarker_Circle;
                 marker.MarkerSize = 4.0f;
-                marker.MarkerFillColors = sampleColors;
+                marker.MarkerFillColors = sSampleColors;
                 marker.MarkerLineColor = ImVec4(0.0f, 0.0f, 0.0f, 0.6f);
                 ImPlot::PlotScatter("Shader samples", sx, sy, kSampleCount, marker);
                 ImPlot::EndPlot();
@@ -144,10 +144,10 @@ namespace {
                 float ys[kSampleCount];
                 for (int i = 0; i < kSampleCount; ++i) {
                     xs[i] = kSampleLambda[i];
-                    ys[i] = std::exp(-kSampleSigma[i] * kScale * absorpScale * thickness);
+                    ys[i] = std::exp(-kSampleSigma[i] * kScale * absorpScale * sThickness);
                 }
                 ImPlotSpec bars;
-                bars.FillColors = sampleColors;
+                bars.FillColors = sSampleColors;
                 bars.LineColor = ImVec4(0.0f, 0.0f, 0.0f, 0.0f);
                 ImPlot::PlotBars("##lambdaBars", xs, ys, kSampleCount, 19.0, bars);
                 ImPlot::EndPlot();
@@ -159,16 +159,16 @@ namespace {
                 ImPlot::SetupAxesLimits(0.0, kMaxThickness, 0.0, 1.05, ImPlotCond_Always);
                 ImPlot::SetupLegend(ImPlotLocation_NorthEast);
 
-                static float ds[kThicknessPoints];
-                static float spec[3][kThicknessPoints];
-                static float old[3][kThicknessPoints];
+                static float sThicknesses[kThicknessPoints];
+                static float sTransmittances[3][kThicknessPoints];
+                static float sLegacyTransmittances[3][kThicknessPoints];
                 for (int i = 0; i < kThicknessPoints; ++i) {
-                    ds[i] = kMaxThickness * static_cast<float>(i) / static_cast<float>(kThicknessPoints - 1);
-                    std::array<float, 3> s = Transmittance(absorpScale, ds[i]);
-                    std::array<float, 3> o = LegacyTransmittance(absorpScale, ds[i]);
+                    sThicknesses[i] = kMaxThickness * static_cast<float>(i) / static_cast<float>(kThicknessPoints - 1);
+                    std::array<float, 3> s = Transmittance(absorpScale, sThicknesses[i]);
+                    std::array<float, 3> o = LegacyTransmittance(absorpScale, sThicknesses[i]);
                     for (int c = 0; c < 3; ++c) {
-                        spec[c][i] = s[c];
-                        old[c][i] = o[c];
+                        sTransmittances[c][i] = s[c];
+                        sLegacyTransmittances[c][i] = o[c];
                     }
                 }
                 const ImVec4 channelColors[3] = {
@@ -182,19 +182,19 @@ namespace {
                     ImPlotSpec oldLine;
                     oldLine.LineColor = ImVec4(channelColors[c].x, channelColors[c].y, channelColors[c].z, 0.45f);
                     oldLine.LineWeight = 1.0f;
-                    ImPlot::PlotLine(legacyNames[c], ds, old[c], kThicknessPoints, oldLine);
+                    ImPlot::PlotLine(legacyNames[c], sThicknesses, sLegacyTransmittances[c], kThicknessPoints, oldLine);
 
                     ImPlotSpec newLine;
                     newLine.LineColor = channelColors[c];
                     newLine.LineWeight = 2.0f;
-                    ImPlot::PlotLine(spectralNames[c], ds, spec[c], kThicknessPoints, newLine);
+                    ImPlot::PlotLine(spectralNames[c], sThicknesses, sTransmittances[c], kThicknessPoints, newLine);
                 }
 
-                double dragThickness = thickness;
+                double dragThickness = sThickness;
                 if (ImPlot::DragLineX(0, &dragThickness, ImVec4(1.0f, 1.0f, 1.0f, 0.7f), 1.0f)) {
-                    thickness = static_cast<float>(std::clamp(dragThickness, 0.0, static_cast<double>(kMaxThickness)));
+                    sThickness = static_cast<float>(std::clamp(dragThickness, 0.0, static_cast<double>(kMaxThickness)));
                 }
-                ImPlot::TagX(thickness, ImVec4(1.0f, 1.0f, 1.0f, 0.7f), "%.2f", thickness);
+                ImPlot::TagX(sThickness, ImVec4(1.0f, 1.0f, 1.0f, 0.7f), "%.2f", sThickness);
                 ImPlot::EndPlot();
             }
         }
@@ -525,18 +525,18 @@ void PostEffectWindow::DrawNode(PostEffectGraph& graph, PostEffectNode& node) {
 
     // メインの入出力
     if (mainIn && hasOut) {
-        nb.PinPair(ned::PinId(mainIn->id), "", NodeUI::PinIconType::Flow, flowColor, graph.IsPinLinked(mainIn->id),
-            ned::PinId(node.output.id), "", NodeUI::PinIconType::Flow, flowColor, graph.IsPinLinked(node.output.id));
+        nb.PinPair(ned::PinId(mainIn->id), "", NodeUI::PinIconType::kFlow, flowColor, graph.IsPinLinked(mainIn->id),
+            ned::PinId(node.output.id), "", NodeUI::PinIconType::kFlow, flowColor, graph.IsPinLinked(node.output.id));
     } else if (mainIn) {
-        nb.InputPin(ned::PinId(mainIn->id), "", NodeUI::PinIconType::Flow, flowColor, graph.IsPinLinked(mainIn->id));
+        nb.InputPin(ned::PinId(mainIn->id), "", NodeUI::PinIconType::kFlow, flowColor, graph.IsPinLinked(mainIn->id));
     } else if (hasOut) {
-        nb.OutputPin(ned::PinId(node.output.id), "", NodeUI::PinIconType::Flow, flowColor, graph.IsPinLinked(node.output.id));
+        nb.OutputPin(ned::PinId(node.output.id), "", NodeUI::PinIconType::kFlow, flowColor, graph.IsPinLinked(node.output.id));
     }
 
     // 2番目以降の入力
     for (size_t i = 1; i < node.inputs.size(); ++i) {
         const Pin& pin = node.inputs[i];
-        nb.InputPin(ned::PinId(pin.id), pin.name, NodeUI::PinIconType::Data, NodeUI::PinTypeColor(pin.pinType), graph.IsPinLinked(pin.id));
+        nb.InputPin(ned::PinId(pin.id), pin.name, NodeUI::PinIconType::kData, NodeUI::PinTypeColor(pin.pinType), graph.IsPinLinked(pin.id));
     }
 
     // Sceneノードはシーン描画の設定

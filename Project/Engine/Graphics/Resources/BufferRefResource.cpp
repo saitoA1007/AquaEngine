@@ -2,4 +2,4 @@
 #include "Graphics/Resources/BufferRefResource.h"
 using namespace GameEngine;
 
-BufferRefManager* BufferRefResource::bufferRefManager_;
+BufferRefManager* BufferRefResource::sBufferRefManager;

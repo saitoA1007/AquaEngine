@@ -28,8 +28,8 @@ namespace GameEngine {
 
 		// 拡張子の種類
 		enum Type {
-			MP3,
-			WAV,
+			kMP3,
+			kWAV,
 		};
 
 		// チャンクヘッダ

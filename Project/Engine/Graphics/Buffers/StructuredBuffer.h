@@ -19,11 +19,11 @@ namespace GameEngine {
 			if (isCreated_) {
 				data_ = nullptr;
 				// srvの解放
-				if (srvManager_) {
-					srvManager_->ReleaseIndex(srvIndex_);
+				if (sSrvManager) {
+					sSrvManager->ReleaseIndex(srvIndex_);
 
 					if (enableUAV_) {
-						srvManager_->ReleaseIndex(uavIndex_);
+						sSrvManager->ReleaseIndex(uavIndex_);
 					}
 				}
 			}
@@ -32,7 +32,7 @@ namespace GameEngine {
 		/// <summary>
 		/// 要素数を指定してバッファを作成
 		/// </summary>
-		void Create(uint32_t numElements = 1, SrvHeapType type = SrvHeapType::Buffer) {
+		void Create(uint32_t numElements = 1, SrvHeapType type = SrvHeapType::kBuffer) {
 			if (isCreated_) { return; }
 
 			numElements_ = numElements;
@@ -48,7 +48,7 @@ namespace GameEngine {
 			isCreated_ = true;
 		}
 
-		void CreateTypeless(uint32_t numElements = 1, SrvHeapType type = SrvHeapType::Buffer) {
+		void CreateTypeless(uint32_t numElements = 1, SrvHeapType type = SrvHeapType::kBuffer) {
 			if (isCreated_) { return; }
 
 			numElements_ = numElements;
@@ -62,7 +62,7 @@ namespace GameEngine {
 			data_ = dynamic_->GetData<T>().data();
 
 			// SRVのインデックスを取得
-			srvIndex_ = srvManager_->AllocateSrvIndex(type);
+			srvIndex_ = sSrvManager->AllocateSrvIndex(type);
 			// SRVの作成
 			D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc{};
 			srvDesc.Format = DXGI_FORMAT_R32_TYPELESS;
@@ -71,14 +71,14 @@ namespace GameEngine {
 			srvDesc.Buffer.FirstElement = 0;
 			srvDesc.Buffer.Flags = D3D12_BUFFER_SRV_FLAG_RAW;
 			srvDesc.Buffer.NumElements = bufferSize / 4;
-			srvCpuHandle_ = srvManager_->GetCPUHandle(srvIndex_);
-			srvGpuHandle_ = srvManager_->GetGPUHandle(srvIndex_);
-			device_->CreateShaderResourceView(resource_.Get(), &srvDesc, srvCpuHandle_);
+			srvCpuHandle_ = sSrvManager->GetCPUHandle(srvIndex_);
+			srvGpuHandle_ = sSrvManager->GetGPUHandle(srvIndex_);
+			sDevice->CreateShaderResourceView(resource_.Get(), &srvDesc, srvCpuHandle_);
 
 			isCreated_ = true;
 		}
 
-		void Create(ID3D12GraphicsCommandList4* cmdList, const std::vector<T>& data, SrvHeapType type = SrvHeapType::Buffer) {
+		void Create(ID3D12GraphicsCommandList4* cmdList, const std::vector<T>& data, SrvHeapType type = SrvHeapType::kBuffer) {
 			if (isCreated_) { return; }
 
 			numElements_ = static_cast<uint32_t>(data.size());
@@ -92,14 +92,14 @@ namespace GameEngine {
 
 			/// UAVの作成
 			uavIndex_ = CreateStructuredUav(numElements_, sizeof(T), type);
-			uavGpuHandle_ = srvManager_->GetGPUHandle(uavIndex_);
+			uavGpuHandle_ = sSrvManager->GetGPUHandle(uavIndex_);
 
 			isCreated_ = true;
 			enableUAV_ = true;
 			isSrvState_ = true;
 		}
 
-		void CreateForUAV(uint32_t numElements, SrvHeapType type = SrvHeapType::Buffer) {
+		void CreateForUAV(uint32_t numElements, SrvHeapType type = SrvHeapType::kBuffer) {
 			if (isCreated_) { return; }
 
 			numElements_ = numElements;
@@ -107,7 +107,7 @@ namespace GameEngine {
 
 			// 最初からuavとして作成
 			resource_ = CreateBufferResource(
-				device_,
+				sDevice,
 				sizeInBytes,
 				D3D12_HEAP_TYPE_DEFAULT,
 				D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
@@ -119,7 +119,7 @@ namespace GameEngine {
 
 			/// UAVの作成
 			uavIndex_ = CreateStructuredUav(numElements_, sizeof(T), type);
-			uavGpuHandle_ = srvManager_->GetGPUHandle(uavIndex_);
+			uavGpuHandle_ = sSrvManager->GetGPUHandle(uavIndex_);
 
 			// 状態フラグの設定
 			isCreated_ = true;
@@ -132,10 +132,10 @@ namespace GameEngine {
 			if (!isCreated_) { return; }
 			data_ = nullptr;
 			// srvの解放
-			if (srvManager_) {
-				srvManager_->ReleaseIndex(srvIndex_);
+			if (sSrvManager) {
+				sSrvManager->ReleaseIndex(srvIndex_);
 				if (enableUAV_) {
-					srvManager_->ReleaseIndex(uavIndex_);
+					sSrvManager->ReleaseIndex(uavIndex_);
 				}
 			}
 			// GPUが参照し終わってから破棄する

@@ -234,7 +234,7 @@ namespace GameEngine::CurveEditor {
 			if (selected >= 0 && selected < static_cast<int>(keys.size())) {
 				EaseKey key = keys[selected];
 				for (int i = 0; i < static_cast<int>(TangentMode::kMaxCount); ++i) {
-					if (ImGui::MenuItem(TangentModeNames[i], nullptr, key.mode == static_cast<TangentMode>(i))) {
+					if (ImGui::MenuItem(kTangentModeNames[i], nullptr, key.mode == static_cast<TangentMode>(i))) {
 						key.mode = static_cast<TangentMode>(i);
 						curve.SetKey(selected, key);
 						changed = true;
@@ -320,7 +320,7 @@ namespace GameEngine::CurveEditor {
 			if (ImGui::DragFloat("Value", &key.value, 0.01f)) { edited = true; }
 
 			int modeIdx = static_cast<int>(key.mode);
-			if (ImGui::Combo("Tangent", &modeIdx, TangentModeNames, static_cast<int>(TangentMode::kMaxCount))) {
+			if (ImGui::Combo("Tangent", &modeIdx, kTangentModeNames, static_cast<int>(TangentMode::kMaxCount))) {
 				key.mode = static_cast<TangentMode>(modeIdx);
 				edited = true;
 			}

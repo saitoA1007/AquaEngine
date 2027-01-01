@@ -32,13 +32,13 @@ struct PhaseCommonData {
     std::optional<ScenePhase> requestPhase = std::nullopt;
 
     // プレイ時間
-    float playTime_ = 0.0f;
+    float playTime = 0.0f;
 
     // 入力処理
     GameEngine::InputCommand* inputCommand = nullptr;
 
     // 時間の管理
-    TimeController* timeController_ = nullptr;
+    TimeController* timeController = nullptr;
 
     // シーンの状態をリセットする
     bool resetScene = false;

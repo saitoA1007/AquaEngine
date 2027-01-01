@@ -3,7 +3,7 @@
 #include <algorithm>
 #include "CameraController.h"
 #include "MyMath.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "ScreenSize.h"
 #include "EasingManager.h"
 #include "State/CameraState.h"
@@ -61,7 +61,7 @@ void CameraController::Update() {
 		ApplySnapOnEnter();
 	}
 	// 外部からの切り替え
-	if (states_.ApplyRequest(requestState)) {
+	if (states_.ApplyRequest(requestState_)) {
 		ApplySnapOnEnter();
 	}
 
@@ -113,15 +113,15 @@ void CameraController::Update() {
 	Vector3 target = currentTarget_ + shakeOffset * shakeScale;
 
 	// 回転行列に変換
-	Matrix4x4 rotateMatrix_ = LookAt(eye, target, { 0.0f,1.0f,0.0f });
+	Matrix4x4 rotateMatrix = LookAt(eye, target, { 0.0f,1.0f,0.0f });
 	// ワールド行列
-	Matrix4x4 worldMatrix_ = rotateMatrix_;
-	worldMatrix_.m[3][0] = eye.x;
-	worldMatrix_.m[3][1] = eye.y;
-	worldMatrix_.m[3][2] = eye.z;
+	Matrix4x4 worldMatrix = rotateMatrix;
+	worldMatrix.m[3][0] = eye.x;
+	worldMatrix.m[3][1] = eye.y;
+	worldMatrix.m[3][2] = eye.z;
 	
 	// ワールド行を設定
-	camera_->SetWorldMatrix(worldMatrix_);
+	camera_->SetWorldMatrix(worldMatrix);
 	camera_->UpdateFromWorldMatrix();
 }
 

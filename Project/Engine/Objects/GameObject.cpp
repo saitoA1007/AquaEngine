@@ -3,4 +3,4 @@
 
 using namespace GameEngine;
 
-RenderQueue* GameObject::renderQueue_ = nullptr;
+RenderQueue* GameObject::sRenderQueue = nullptr;

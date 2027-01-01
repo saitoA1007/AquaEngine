@@ -110,16 +110,16 @@ namespace GameEngine {
 	private:
 
 		// コマンドリスト
-		static ID3D12GraphicsCommandList* commandList_;
+		static ID3D12GraphicsCommandList* sCommandList;
 
 		// srv
-		static SrvManager* srvManager_;
+		static SrvManager* sSrvManager;
 
 		// カメラ定数のGPUアドレス
-		static D3D12_GPU_VIRTUAL_ADDRESS cameraAddress_;
+		static D3D12_GPU_VIRTUAL_ADDRESS sCameraAddress;
 
 		// フレームごとのアップロード領域
-		static FrameUploader* frameUploader_;
+		static FrameUploader* sFrameUploader;
 
 	private:
 

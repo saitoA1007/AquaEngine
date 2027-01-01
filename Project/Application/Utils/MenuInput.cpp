@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "MenuInput.h"
 #include "InputCommand.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 
 using namespace GameEngine;
 
@@ -28,8 +28,8 @@ void MenuInput::Update(InputCommand* inputCommand) {
 		bool isStick = (static_cast<size_t>(stickDir_) == i);
 
 		// キーボード、十字キーとスティックの入力をまとめる
-		bool button = UpdateRepeat(isButton, buttonInputs_[i], kRepeatDelay_, kRepeatInterval_, deltaTime);
-		bool stick = UpdateRepeat(isStick, stickInputs_[i], kStickRepeatDelay_, kStickRepeatInterval_, deltaTime);
+		bool button = UpdateRepeat(isButton, buttonInputs_[i], kRepeatDelay, kRepeatInterval, deltaTime);
+		bool stick = UpdateRepeat(isStick, stickInputs_[i], kStickRepeatDelay, kStickRepeatInterval, deltaTime);
 		isInputs_[i] = button || stick;
 	}
 }
@@ -59,10 +59,10 @@ void MenuInput::UpdateStickDir(InputCommand* inputCommand) {
 
 	// 倒れている方向の成分が戻されるまでは、同じ方向を保つ
 	switch (stickDir_) {
-	case Dir::kUp:    if (stick.y > kStickReleaseThreshold_) { return; } break;
-	case Dir::kDown:  if (-stick.y > kStickReleaseThreshold_) { return; } break;
-	case Dir::kLeft:  if (-stick.x > kStickReleaseThreshold_) { return; } break;
-	case Dir::kRight: if (stick.x > kStickReleaseThreshold_) { return; } break;
+	case Dir::kUp:    if (stick.y > kStickReleaseThreshold) { return; } break;
+	case Dir::kDown:  if (-stick.y > kStickReleaseThreshold) { return; } break;
+	case Dir::kLeft:  if (-stick.x > kStickReleaseThreshold) { return; } break;
+	case Dir::kRight: if (stick.x > kStickReleaseThreshold) { return; } break;
 	default: break;
 	}
 
@@ -70,15 +70,15 @@ void MenuInput::UpdateStickDir(InputCommand* inputCommand) {
 
 	// 斜めに倒した時は大きい方の軸だけを使い、上下と左右が同時に反応しないようにする
 	if (std::abs(stick.y) >= std::abs(stick.x)) {
-		if (stick.y > kStickPressThreshold_) {
+		if (stick.y > kStickPressThreshold) {
 			stickDir_ = Dir::kUp;
-		} else if (-stick.y > kStickPressThreshold_) {
+		} else if (-stick.y > kStickPressThreshold) {
 			stickDir_ = Dir::kDown;
 		}
 	} else {
-		if (stick.x > kStickPressThreshold_) {
+		if (stick.x > kStickPressThreshold) {
 			stickDir_ = Dir::kRight;
-		} else if (-stick.x > kStickPressThreshold_) {
+		} else if (-stick.x > kStickPressThreshold) {
 			stickDir_ = Dir::kLeft;
 		}
 	}

@@ -2,7 +2,7 @@
 #include <vector>
 #include <memory>
 #include "Effects/EffectModule.h"
-#include "Common/FPSCounter.h"
+#include "Common/FpsCounter.h"
 
 namespace GameEngine {
 

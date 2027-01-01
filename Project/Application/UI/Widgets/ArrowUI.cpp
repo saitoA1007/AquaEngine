@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "ArrowUI.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "EasingManager.h"
 #include "MyMath.h"
 using namespace GameEngine;

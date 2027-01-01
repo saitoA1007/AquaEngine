@@ -37,14 +37,14 @@ void RenderPipeline::BeginFrame() {
     GpuProfiler::GetInstance().BeginFrame(graphicsDevice_->GetCommandList());
 
     // PIX上でこのフレーム全体を括るイベントを開始
-    PixBeginEvent(graphicsDevice_->GetCommandList(), PixColor::Frame, "Frame");
+    PixBeginEvent(graphicsDevice_->GetCommandList(), PixColor::kFrame, "Frame");
 
       // ヒープを設定する
     ID3D12DescriptorHeap* descriptorHeaps[] = { graphicsDevice_->GetSrvManager()->GetSRVHeap() };
     graphicsDevice_->GetCommandList()->SetDescriptorHeaps(1, descriptorHeaps);
 
     {
-        PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::Scene, "SceneBegin(Clear)");
+        PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::kScene, "SceneBegin(Clear)");
         // クリア
         sceneRenderManager_->Begin();
     }
@@ -53,7 +53,7 @@ void RenderPipeline::BeginFrame() {
 void RenderPipeline::EndFrame(ImGuiManager* imGuiManager) {
 
     {
-        PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::Scene, "SceneRender");
+        PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::kScene, "SceneRender");
         ScopedGpuTimer gpuTimer(graphicsDevice_->GetCommandList(), "Scene");
         // ポストエフェクトグラフのSceneノードで調整したシーン描画の設定を渡す
         sceneRenderManager_->SetRtaoSettings(postEffectManager_->GetGraph().sceneRtao);
@@ -65,7 +65,7 @@ void RenderPipeline::EndFrame(ImGuiManager* imGuiManager) {
     }
 
     {
-        PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::PostEffect, "PostEffect");
+        PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::kPostEffect, "PostEffect");
         ScopedGpuTimer gpuTimer(graphicsDevice_->GetCommandList(), "PostEffect");
         // ポストエフェクトを実行
         postEffectManager_->Execute();
@@ -75,7 +75,7 @@ void RenderPipeline::EndFrame(ImGuiManager* imGuiManager) {
     renderPassController_->CloseAllPixEvents();
 
     {
-        PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::Present, "PresentPass");
+        PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::kPresent, "PresentPass");
         ScopedGpuTimer gpuTimer(graphicsDevice_->GetCommandList(), "Present");
 
         /// 最終結果を描画する
@@ -94,7 +94,7 @@ void RenderPipeline::EndFrame(ImGuiManager* imGuiManager) {
 
 #ifdef USE_IMGUI
         {
-            PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::UI, "ImGui");
+            PIX_SCOPED_EVENT(graphicsDevice_->GetCommandList(), PixColor::kUI, "ImGui");
             ScopedGpuTimer imguiTimer(graphicsDevice_->GetCommandList(), "ImGui");
             // ImGuiを描画
             imGuiManager->Draw();

@@ -19,7 +19,7 @@ namespace GameEngine {
 		~RefBuffer() {
 			// bufferRefの解放
 			if (isCreated_) {
-				bufferRefManager_->ReleaseIndex(refIndex_);
+				sBufferRefManager->ReleaseIndex(refIndex_);
 			}
 		}
 
@@ -29,8 +29,8 @@ namespace GameEngine {
 		/// <param name="type">バッファのタイプを設定</param>
 		void Create() {
 			// 参照用データを作成
-			refIndex_ = bufferRefManager_->AllocateIndex();
-			refData_ = bufferRefManager_->GetBufferRef(refIndex_);
+			refIndex_ = sBufferRefManager->AllocateIndex();
+			refData_ = sBufferRefManager->GetBufferRef(refIndex_);
 			isCreated_ = true;
 		}
 

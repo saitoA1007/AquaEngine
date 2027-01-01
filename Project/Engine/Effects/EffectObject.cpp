@@ -2,7 +2,7 @@
 #include "Effects/EffectObject.h"
 #include <algorithm>
 #include "3D/Model/ModelManager.h"
-#include "Common/FPSCounter.h"
+#include "Common/FpsCounter.h"
 #include "Common/LogManager.h"
 
 using namespace GameEngine;

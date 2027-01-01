@@ -5,7 +5,7 @@
 #include "Application/UI/Managers/PlayUIManager.h"
 #include "Application/Stage/StageManager.h"
 #include "Application/UI/Managers/ScreenFadeUIManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "EasingManager.h"
 // 各フェーズ
 #include "Phase/ScenePhase.h"
@@ -22,7 +22,7 @@ GamePhaseManager::GamePhaseManager(GameEngine::InputCommand* inputCommand, Playe
 	SetUpdateOrder(0);
 
 	commonData_.inputCommand = inputCommand;
-	commonData_.timeController_ = &timeController_;
+	commonData_.timeController = &timeController_;
 
 	// プレイヤーの攻撃時のヒットストップに使う
 	player->SetTimeController(&timeController_);

@@ -83,7 +83,7 @@ enum class EaseType {
 
 	kMaxCount
 };
-inline constexpr const char* EaseTypeNames[] = {
+inline constexpr const char* kEaseTypeNames[] = {
 	// Linear
 "Linear",
 

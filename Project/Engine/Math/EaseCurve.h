@@ -13,7 +13,7 @@ namespace GameEngine {
 
 		kMaxCount
 	};
-	inline constexpr const char* TangentModeNames[] = {
+	inline constexpr const char* kTangentModeNames[] = {
 		"Auto",
 		"Free",
 		"Broken",

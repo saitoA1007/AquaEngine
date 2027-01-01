@@ -72,7 +72,7 @@ namespace GameEngine {
 		uint32_t consecutiveRefitCount_ = 0;
 
 		// リフィットを連続で許可する上限
-		uint32_t kMaxConsecutiveRefits_ = 4;
+		static constexpr uint32_t kMaxConsecutiveRefits = 4;
 
 		// SRVインデックス
 		uint32_t srvIndex_ = 0;

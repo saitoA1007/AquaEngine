@@ -1,11 +1,11 @@
 #include "pch.h"
 #include "Math/RandomGenerator.h"
 
-std::mt19937 RandomGenerator::randomEngine_;
+std::mt19937 RandomGenerator::sRandomEngine;
 
 void RandomGenerator::Initialize() {
     std::random_device rd;
-    randomEngine_ = std::mt19937(rd());
+    sRandomEngine = std::mt19937(rd());
 }
 
 // Vector3 専用

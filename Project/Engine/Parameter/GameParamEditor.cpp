@@ -133,7 +133,7 @@ void GameParamEditor::DeserializeGroupFromJson(Group& group, const json& node) {
 				EmitterShape shape{};
 				std::string typeStr = itItem->at("_ShapeType").get<std::string>();
 				for (int i = 0; i < kEmitShapeTypeCount; ++i) {
-					if (typeStr == EmitShapeTypeNames[i]) {
+					if (typeStr == kEmitShapeTypeNames[i]) {
 						shape.type = static_cast<EmitShapeType>(i);
 						break;
 					}
@@ -150,7 +150,7 @@ void GameParamEditor::DeserializeGroupFromJson(Group& group, const json& node) {
 				ColliderShapeData data;
 				std::string typeStr = itItem->at("_ColliderShapeType").get<std::string>();
 				for (int i = 0; i < static_cast<int>(ShapeType::kMaxCount); ++i) {
-					if (typeStr == ShapeTypeNames[i]) {
+					if (typeStr == kShapeTypeNames[i]) {
 						data.type = static_cast<ShapeType>(i);
 						break;
 					}
@@ -174,7 +174,7 @@ void GameParamEditor::DeserializeGroupFromJson(Group& group, const json& node) {
 				EaseType data;
 				std::string typeStr = itItem->at("_EaseType").get<std::string>();
 				for (int i = 0; i < static_cast<int>(EaseType::kMaxCount); ++i) {
-					if (typeStr == EaseTypeNames[i]) {
+					if (typeStr == kEaseTypeNames[i]) {
 						data = static_cast<EaseType>(i);
 						break;
 					}
@@ -188,9 +188,9 @@ void GameParamEditor::DeserializeGroupFromJson(Group& group, const json& node) {
 					key.value = keyJson.value("value", 0.0f);
 					key.inTangent = keyJson.value("inTangent", 0.0f);
 					key.outTangent = keyJson.value("outTangent", 0.0f);
-					std::string modeStr = keyJson.value("mode", std::string(TangentModeNames[0]));
+					std::string modeStr = keyJson.value("mode", std::string(kTangentModeNames[0]));
 					for (int i = 0; i < static_cast<int>(TangentMode::kMaxCount); ++i) {
-						if (modeStr == TangentModeNames[i]) {
+						if (modeStr == kTangentModeNames[i]) {
 							key.mode = static_cast<TangentMode>(i);
 							break;
 						}

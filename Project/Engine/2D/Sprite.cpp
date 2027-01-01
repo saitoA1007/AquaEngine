@@ -3,7 +3,7 @@
 #include "Math/MyMath.h"
 using namespace GameEngine;
 
-Matrix4x4 Sprite::orthoMatrix_;
+Matrix4x4 Sprite::sOrthoMatrix;
 
 Sprite::Sprite(const Vector2& position, const Vector2& size, const Vector2& anchorPoint, const Vector4& color,
 	const Vector2& leftTop, const Vector2& textureSize, const Vector2& textureMaxSize) {
@@ -32,7 +32,7 @@ Sprite::~Sprite() {
 }
 
 void Sprite::StaticInitialize(int32_t width, int32_t height) {
-	orthoMatrix_ = Matrix4x4::MakeIdentity() * Matrix4x4::MakeOrthographicMatrix(0.0f, 0.0f, static_cast<float>(width), static_cast<float>(height), 0.0f, 100.0f);
+	sOrthoMatrix = Matrix4x4::MakeIdentity() * Matrix4x4::MakeOrthographicMatrix(0.0f, 0.0f, static_cast<float>(width), static_cast<float>(height), 0.0f, 100.0f);
 }
 
 void Sprite::Update() {
@@ -52,7 +52,7 @@ void Sprite::Update() {
 		worldMatrix_ *= parent_->GetWorldMatrix();
 	}
 	// 座標を適用 
-	constBufferData_->WVP = worldMatrix_ * orthoMatrix_;
+	constBufferData_->wvp = worldMatrix_ * sOrthoMatrix;
 }
 
 void Sprite::SetPosition(const Vector2& position) {
@@ -63,7 +63,7 @@ void Sprite::SetPosition(const Vector2& position) {
 		worldMatrix_ *= parent_->GetWorldMatrix();
 	}
 	// 座標を適用 
-	constBufferData_->WVP = worldMatrix_ * orthoMatrix_;
+	constBufferData_->wvp = worldMatrix_ * sOrthoMatrix;
 }
 
 void Sprite::SetSize(const Vector2& size) {
@@ -139,7 +139,7 @@ void Sprite::CreateConstBufferData(const Vector4& color) {
 	// UVTransform行列を初期化
 	constBufferData_->uvTransform = Matrix4x4::MakeIdentity();
 	// wvp行列を初期化
-	constBufferData_->WVP = worldMatrix_ * orthoMatrix_;
+	constBufferData_->wvp = worldMatrix_ * sOrthoMatrix;
 	// テクスチャ
 	constBufferData_->textureHandle = 0;
 }

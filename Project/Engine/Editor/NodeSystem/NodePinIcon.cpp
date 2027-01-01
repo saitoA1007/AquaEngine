@@ -8,14 +8,14 @@ namespace GameEngine::NodeUI {
         ImDrawList* dl = ImGui::GetWindowDrawList();
 
         switch (type) {
-        case PinIconType::Circle: {
+        case PinIconType::kCircle: {
             ImVec2 c(p.x + size * 0.5f, p.y + size * 0.5f);
             float r = size * 0.32f;
             if (connected) dl->AddCircleFilled(c, r, color, 16);
             else dl->AddCircle(c, r, color, 16, 2.0f);
             break;
         }
-        case PinIconType::Data: {
+        case PinIconType::kData: {
             ImVec2 c(p.x + size * 0.42f, p.y + size * 0.5f);
             float r = size * 0.22f;
             if (connected) dl->AddCircleFilled(c, r, color, 24);
@@ -25,7 +25,7 @@ namespace GameEngine::NodeUI {
             dl->AddTriangleFilled(ImVec2(tx, c.y - 3.5f), ImVec2(tx, c.y + 3.5f), ImVec2(tx + 5.0f, c.y), color);
             break;
         }
-        case PinIconType::Flow: {
+        case PinIconType::kFlow: {
             const float l = p.x + size * 0.20f, mid = p.x + size * 0.55f, r = p.x + size * 0.90f;
             const float t = p.y + size * 0.20f, b = p.y + size * 0.80f, cy = p.y + size * 0.50f;
             ImVec2 pts[5] = { {l, t}, {mid, t}, {r, cy}, {mid, b}, {l, b} };

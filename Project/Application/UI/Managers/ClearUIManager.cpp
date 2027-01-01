@@ -2,7 +2,7 @@
 #include "ClearUIManager.h"
 #include "TextureManager.h"
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "ScreenSize.h"
 using namespace GameEngine;
 
@@ -90,7 +90,7 @@ void ClearUIManager::Draw() {
 
 void ClearUIManager::EnterAnimation() {
 
-	timer_ += FpsCounter::GetGameDeltaTime() / kEnterMaxTime_;
+	timer_ += FpsCounter::GetGameDeltaTime() / kEnterMaxTime;
 
 	if (timer_ <= 0.2f) {
 		// 背景で覆う

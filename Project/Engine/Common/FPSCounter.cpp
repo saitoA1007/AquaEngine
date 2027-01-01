@@ -1,14 +1,14 @@
 #include "pch.h"
-#include"Common/FPSCounter.h"
+#include"Common/FpsCounter.h"
 #include <algorithm>
 using namespace GameEngine;
 
-float FpsCounter::deltaTime_ = FpsCounter::kFixedDeltaTime;
-float FpsCounter::gameDeltaTime_ = FpsCounter::kFixedDeltaTime;
-float FpsCounter::timeScale_ = 1.0f;
-float FpsCounter::fps_ = FpsCounter::kTargetFps;
-float FpsCounter::measuredDeltaTime_ = FpsCounter::kFixedDeltaTime;
-int FpsCounter::frameCount_ = 0;
+float FpsCounter::sDeltaTime = FpsCounter::kFixedDeltaTime;
+float FpsCounter::sGameDeltaTime = FpsCounter::kFixedDeltaTime;
+float FpsCounter::sTimeScale = 1.0f;
+float FpsCounter::sFps = FpsCounter::kTargetFps;
+float FpsCounter::sMeasuredDeltaTime = FpsCounter::kFixedDeltaTime;
+int FpsCounter::sFrameCount = 0;
 
 void FpsCounter::Initialize() {
 	preTime_ = std::chrono::high_resolution_clock::now();
@@ -16,10 +16,10 @@ void FpsCounter::Initialize() {
 
 void FpsCounter::Update() {
 	// デルタ時間は固定で1/60秒進める
-	deltaTime_ = kFixedDeltaTime;
+	sDeltaTime = kFixedDeltaTime;
 
 	// ゲーム用のデルタ時間はタイムスケールを反映して毎フレーム更新する
-	gameDeltaTime_ = deltaTime_ * timeScale_;
+	sGameDeltaTime = sDeltaTime * sTimeScale;
 
 	/// FPSの計測
 	// 現在時刻を取得
@@ -28,22 +28,22 @@ void FpsCounter::Update() {
 	// 前のフレームとの経過時間を求める
 	std::chrono::duration<float> delta = currentTime_ - preTime_;
 	preTime_ = currentTime_;
-	measuredDeltaTime_ = delta.count();
+	sMeasuredDeltaTime = delta.count();
 
 	// 秒数を累積
-	elapsedTime_ += measuredDeltaTime_;
-	frameCount_++;
+	elapsedTime_ += sMeasuredDeltaTime;
+	sFrameCount++;
 
 	// 1秒ごとにFPSを更新
 	if (elapsedTime_ >= 1.0f) {
-		fps_ = static_cast<float>(frameCount_) / elapsedTime_;
+		sFps = static_cast<float>(sFrameCount) / elapsedTime_;
 		elapsedTime_ = 0.0f;
-		frameCount_ = 0;
+		sFrameCount = 0;
 	}
 }
 
 void FpsCounter::SetTimeScale(float timeScale) {
-	timeScale_ = std::max(timeScale, 0.0f);
+	sTimeScale = std::max(timeScale, 0.0f);
 	// このフレームの途中で設定された場合もすぐに反映する
-	gameDeltaTime_ = deltaTime_ * timeScale_;
+	sGameDeltaTime = sDeltaTime * sTimeScale;
 }

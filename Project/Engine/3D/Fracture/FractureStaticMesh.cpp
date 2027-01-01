@@ -2,7 +2,7 @@
 #include "3D/Fracture/FractureStaticMesh.h"
 using namespace GameEngine;
 
-ID3D12GraphicsCommandList4* FractureStaticMesh::commandList_ = nullptr;
+ID3D12GraphicsCommandList4* FractureStaticMesh::sCommandList = nullptr;
 
 void FractureStaticMesh::Initialize(const PackedGeometryBuffer* geometryBuffer) {
 	geometryBuffer_ = geometryBuffer;
@@ -34,7 +34,7 @@ void FractureStaticMesh::FlushIfDirty() {
 
 	// 頂点はPackedGeometryBuffer全体を共有し、インデックス側で静的なチャンクの三角形だけを参照する
 	blas_ = std::make_unique<BLAS>();
-	blas_->Create(commandList_, geometryBuffer_->GetVertexBufferView(), indexBuffer_->GetView(),
+	blas_->Create(sCommandList, geometryBuffer_->GetVertexBufferView(), indexBuffer_->GetView(),
 		geometryBuffer_->GetTotalVertices(), indexCount_, false);
 
 	// インデックスは頂点バッファ全体を基準にしているので、オフセットは0

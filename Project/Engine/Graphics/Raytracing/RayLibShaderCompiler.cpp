@@ -23,7 +23,7 @@ LibraryResult RayLibShaderCompiler::CompileShader(const std::wstring& hlslPath) 
     }
     // なければ、または読み込みに失敗したらコンパイルして保存
     if (!result.blob) {
-        result.blob = dxc_->CompileShader(hlslPath, kLibProfile_.c_str(), L"");
+        result.blob = dxc_->CompileShader(hlslPath, kLibProfile.c_str(), L"");
         SaveCso(csoPath, result.blob.Get());
     }
 

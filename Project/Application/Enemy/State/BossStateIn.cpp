@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "BossStateIn.h"
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "MyMath.h"
 using namespace GameEngine;
 

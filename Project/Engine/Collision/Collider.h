@@ -20,7 +20,7 @@ namespace GameEngine {
 		virtual ~Collider();
 
 		// 当たり判定管理クラスを取得
-		static void StaticInitialize(CollisionManager* manager) { collisionManager_ = manager; }
+		static void StaticInitialize(CollisionManager* manager) { sCollisionManager = manager; }
 
 		// 衝突形状を取得
 		virtual CollisionData GetCollisionData() const = 0;
@@ -86,7 +86,7 @@ namespace GameEngine {
 
 	protected:
 		// 当たり判定管理
-		static CollisionManager* collisionManager_;
+		static CollisionManager* sCollisionManager;
 
 		// 衝突属性(自分)
 		uint32_t collisionAttribute_ = 0xffffffff;

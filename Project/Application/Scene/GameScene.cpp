@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "GameScene.h"
-#include "ImguiManager.h"
+#include "ImGuiManager.h"
 #include "ScreenSize.h"
 using namespace GameEngine;
 

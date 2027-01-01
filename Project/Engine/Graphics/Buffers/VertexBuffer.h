@@ -22,11 +22,11 @@ namespace GameEngine {
 				}
 				vertexData_ = nullptr;
 				// SRV,UAVインデックス解放
-				if (srvManager_) {
-					srvManager_->ReleaseIndex(srvIndex_);
+				if (sSrvManager) {
+					sSrvManager->ReleaseIndex(srvIndex_);
 
 					if (enableUAV_) {
-						srvManager_->ReleaseIndex(uavIndex_);
+						sSrvManager->ReleaseIndex(uavIndex_);
 					}
 				}
 				isCreated_ = false;
@@ -38,7 +38,7 @@ namespace GameEngine {
 			totalVertices_ = static_cast<uint32_t>(vertices.size());
 
 			// 頂点バッファを作成
-			resource_ = CreateBufferResource(device_, sizeof(T) * totalVertices_);
+			resource_ = CreateBufferResource(sDevice, sizeof(T) * totalVertices_);
 			// リソースの先頭のアドレスから使う
 			vertexBufferView_.BufferLocation = resource_->GetGPUVirtualAddress();
 			// 使用するリソースのサイズは頂点3つ分のサイズ
@@ -52,7 +52,7 @@ namespace GameEngine {
 			std::memcpy(vertexData_, vertices.data(), sizeof(T) * totalVertices_);
 
 			/// SRVの作成
-			CreateStructuredSrv(totalVertices_, sizeof(T), SrvHeapType::Buffer);
+			CreateStructuredSrv(totalVertices_, sizeof(T), SrvHeapType::kBuffer);
 
 			isCreated_ = true;
 		}
@@ -78,7 +78,7 @@ namespace GameEngine {
 			std::ranges::copy(vertices, data.begin());
 
 			/// SRVの作成
-			CreateStructuredSrv(totalVertices_, sizeof(T), SrvHeapType::Buffer);
+			CreateStructuredSrv(totalVertices_, sizeof(T), SrvHeapType::kBuffer);
 
 			isCreated_ = true;
 		}
@@ -108,11 +108,11 @@ namespace GameEngine {
 			vertexBufferView_.StrideInBytes = sizeof(T);
 
 			/// SRVの作成
-			CreateStructuredSrv(totalVertices_, sizeof(T), SrvHeapType::Buffer);
+			CreateStructuredSrv(totalVertices_, sizeof(T), SrvHeapType::kBuffer);
 
 			/// UAVの作成
-			uavIndex_ = CreateStructuredUav(totalVertices_, sizeof(T), SrvHeapType::Buffer);
-			uavGpuHandle_ = srvManager_->GetGPUHandle(uavIndex_);
+			uavIndex_ = CreateStructuredUav(totalVertices_, sizeof(T), SrvHeapType::kBuffer);
+			uavGpuHandle_ = sSrvManager->GetGPUHandle(uavIndex_);
 
 			isCreated_ = true;
 			enableUAV_ = true;
@@ -130,7 +130,7 @@ namespace GameEngine {
 
 			// DEFAULTヒープのリソースを作成(SRVとして読める状態で開始)
 			resource_ = CreateBufferResource(
-				device_,
+				sDevice,
 				sizeInBytes,
 				D3D12_HEAP_TYPE_DEFAULT,
 				D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE,
@@ -143,11 +143,11 @@ namespace GameEngine {
 			vertexBufferView_.StrideInBytes = sizeof(T);
 
 			/// SRVの作成
-			CreateStructuredSrv(totalVertices_, sizeof(T), SrvHeapType::Buffer);
+			CreateStructuredSrv(totalVertices_, sizeof(T), SrvHeapType::kBuffer);
 
 			/// UAVの作成
-			uavIndex_ = CreateStructuredUav(totalVertices_, sizeof(T), SrvHeapType::Buffer);
-			uavGpuHandle_ = srvManager_->GetGPUHandle(uavIndex_);
+			uavIndex_ = CreateStructuredUav(totalVertices_, sizeof(T), SrvHeapType::kBuffer);
+			uavGpuHandle_ = sSrvManager->GetGPUHandle(uavIndex_);
 
 			isCreated_ = true;
 			enableUAV_ = true;

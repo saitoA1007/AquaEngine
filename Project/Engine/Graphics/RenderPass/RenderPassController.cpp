@@ -110,7 +110,7 @@ void RenderPassController::BeginPixEvent(const std::string& name) {
 		if (openName == name) { return; }
 	}
 
-	PixBeginEvent(commandList_, PixColor::Pass, name.c_str());
+	PixBeginEvent(commandList_, PixColor::kPass, name.c_str());
 	openPixEvents_.push_back(name);
 }
 

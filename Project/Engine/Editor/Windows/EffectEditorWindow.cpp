@@ -7,7 +7,7 @@
 #include "3D/Model/ModelManager.h"
 #include "Parameter/GameParamEditor.h"
 #include "Common/JsonSerializer.h"
-#include "Common/FPSCounter.h"
+#include "Common/FpsCounter.h"
 #include "Effects/EffectsManager.h"
 
 using namespace GameEngine;

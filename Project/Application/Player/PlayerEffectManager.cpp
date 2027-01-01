@@ -2,7 +2,7 @@
 #include "PlayerEffectManager.h"
 #include "Effect/ShockWave.h"
 #include "Effect/ShockFloor.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "MyMath.h"
 using namespace GameEngine;
 

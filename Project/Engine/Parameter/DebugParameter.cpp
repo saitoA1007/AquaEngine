@@ -5,7 +5,7 @@
 #include "2D/Text.h"
 using namespace GameEngine;
 
-GameParamEditor* DebugParameter::gameParamEditor_ = nullptr;
+GameParamEditor* DebugParameter::sGameParamEditor = nullptr;
 
 DebugParameter::DebugParameter(const std::string& rootGroupName) {
 	rootGroupName_ = rootGroupName;
@@ -128,7 +128,7 @@ void DebugParameter::RemoveGroup(const std::string& subGroupName) {
     }
 
     // グループの登録を解除する
-    gameParamEditor_->RemoveGroup(path);
+    sGameParamEditor->RemoveGroup(path);
 
     // グループの値を削除する
     auto it = std::remove_if(bindings_.begin(), bindings_.end(), [&](const std::unique_ptr<IParamBinding>& binding) {

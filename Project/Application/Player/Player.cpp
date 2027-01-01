@@ -3,7 +3,7 @@
 #include "Player.h"
 #include "LogManager.h"
 #include "MyMath.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "Model.h"
 #include "Application/CollisionConfig.h"
 #include "Application/Enemy/RangedAttack/IceFall.h"
@@ -34,7 +34,7 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 
 	// アニメーション管理
 	animator_ = std::make_unique<PlayerAnimator>(model, animationManager);
-	commonData_.animator_ = animator_.get();
+	commonData_.animator = animator_.get();
 
 	// パラメータ機能
 	debugParame_ = std::make_unique<DebugParameter>("Player");
@@ -88,7 +88,7 @@ Player::Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model,
 		});
 
 	// 演出管理
-	commonData_.effectManager_ = effectManager;
+	commonData_.effectManager = effectManager;
 	effectManager_ = effectManager;
 
 	// 各アクションを初期化
@@ -112,8 +112,8 @@ Player::~Player() {
 void Player::Initialize() {
 	// ステータスを初期化
 	commonData_ = PlayerCommonData{};
-	commonData_.animator_ = animator_.get();
-	commonData_.effectManager_ = effectManager_;
+	commonData_.animator = animator_.get();
+	commonData_.effectManager = effectManager_;
 	commonData_.currentYaw = std::atan2f(commonData_.currentDir.x, commonData_.currentDir.z);
 
 	// 位置を初期化
@@ -239,8 +239,8 @@ void Player::UpdateRotation() {
 		float targetYaw = std::atan2f(targetDir.x, targetDir.z);
 
 		// 最短経路で角度補間をして現在の角度を求める
-		float kRotationLerpSpeed_ = 10.0f;
-		float maxStep = kRotationLerpSpeed_ * FpsCounter::GetGameDeltaTime();
+		constexpr float kRotationLerpSpeed = 10.0f;
+		float maxStep = kRotationLerpSpeed * FpsCounter::GetGameDeltaTime();
 		commonData_.currentYaw = Math::LerpShortAngle(commonData_.currentYaw, targetYaw, maxStep);
 
 		// ヨー角をワールドトランスフォームに反映
@@ -320,13 +320,13 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 			commonData_.velocity.y = 0.0f;
 
 			// 空中浮遊状態なら歩き状態へ
-			if (commonData_.animator_->GetCurrentType() == PlayerAnimationType::kAirMove) {
-				commonData_.animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+			if (commonData_.animator->GetCurrentType() == PlayerAnimationType::kAirMove) {
+				commonData_.animator->StartAnimation(PlayerAnimationType::kWalk, "歩き");
 			}
 
 			if (commonData_.state == PlayerState::kAttackDown) {
 				// 地面破壊スタート
-				commonData_.effectManager_->StartShockWave(Vector3(worldTransform_.transform_.translate.x, 1.0f, worldTransform_.transform_.translate.z));
+				commonData_.effectManager->StartShockWave(Vector3(worldTransform_.transform_.translate.x, 1.0f, worldTransform_.transform_.translate.z));
 
 				// 着地した位置の床の上層部を壊す
 				//if (Floor* floor = result.userData.As<Floor>()) {
@@ -356,7 +356,7 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 			// 地面に接触状態
 			if (commonData_.state == PlayerState::kJump) {
 				commonData_.state = PlayerState::kNone;
-				commonData_.animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+				commonData_.animator->StartAnimation(PlayerAnimationType::kWalk, "歩き");
 				// 空中の移動音を止めて、着地する音を鳴らす
 				AudioManager::GetInstance().Stop(airMotionSH_);
 				AudioManager::GetInstance().Play(landingSH_, 1.0f, false, "SE");

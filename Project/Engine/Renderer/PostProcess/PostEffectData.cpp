@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "Renderer/PostProcess/PostEffectData.h"
-#include "Common/FPSCounter.h"
+#include "Common/FpsCounter.h"
 #include "Graphics/ImGui/ImGuiManager.h"
 using namespace GameEngine;
 
@@ -288,7 +288,7 @@ Fog::Fog() {
 }
 
 void Fog::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {
-    buffer_.GetData()->depthTextureHandle = depthTextureIndex_;
+    buffer_.GetData()->depthTextureHandle = sDepthTextureIndex;
     DrawFullScreen(commandList, srvManager, buffer_.GetGpuVirtualAddress());
 }
 

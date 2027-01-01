@@ -36,9 +36,9 @@ namespace GameEngine {
 	struct DebugParameterVisitor {
 		const std::string& itemName;
 		bool& isDirty;
-		TextureManager* textureManager_;
-		explicit DebugParameterVisitor(const std::string& name,bool& dirty, TextureManager* textureManager)
-			: itemName(name), isDirty(dirty), textureManager_(textureManager) {}
+		TextureManager* textureManager;
+		explicit DebugParameterVisitor(const std::string& name,bool& dirty, TextureManager* manager)
+			: itemName(name), isDirty(dirty), textureManager(manager) {}
 
 		// ## 付きのIDを生成するヘルパー
 		std::string HiddenLabel() const {
@@ -108,20 +108,20 @@ namespace GameEngine {
 
 				// 形状選択
 				int typeIdx = static_cast<int>(value.type);
-				if (ImGui::Combo("Shape", &typeIdx, EmitShapeTypeNames, kEmitShapeTypeCount)) {
+				if (ImGui::Combo("Shape", &typeIdx, kEmitShapeTypeNames, kEmitShapeTypeCount)) {
 					value.type = static_cast<EmitShapeType>(typeIdx);
 					isDirty = true;
 				}
 
 				// 形状ごとのパラメータ
 				switch (value.type) {
-				case EmitShapeType::Point:
+				case EmitShapeType::kPoint:
 					ImGui::TextDisabled("No parameters");
 					break;
 
-				case EmitShapeType::Sphere:
-				case EmitShapeType::Hemisphere:
-				case EmitShapeType::Circle:
+				case EmitShapeType::kSphere:
+				case EmitShapeType::kHemisphere:
+				case EmitShapeType::kCircle:
 					if (ImGui::DragFloat("Radius", &value.radius, 0.01f, 0.0f, FLT_MAX)) {
 						isDirty = true;
 					}
@@ -130,7 +130,7 @@ namespace GameEngine {
 					}
 					break;
 
-				case EmitShapeType::Box:
+				case EmitShapeType::kBox:
 					if (GameEngine::DrawFloat3Control("BoxSize", reinterpret_cast<float*>(&value.boxSize))) {
 						isDirty = true;
 					}
@@ -145,8 +145,8 @@ namespace GameEngine {
 
 		void operator()(TextureData& value) const {
 			// 名前からハンドルを解決する
-			if (textureManager_ && !value.name.empty()) {
-				value.handle = textureManager_->GetHandleByName(value.name);
+			if (textureManager && !value.name.empty()) {
+				value.handle = textureManager->GetHandleByName(value.name);
 			}
 
 			ImGui::Text("%s", itemName.c_str());
@@ -154,12 +154,12 @@ namespace GameEngine {
 			// コンボボックスでテクスチャを選択
 			const char* comboLabel = value.name.empty() ? "None" : value.name.c_str();
 			if (ImGui::BeginCombo(HiddenLabel().c_str(), comboLabel)) {
-				if (textureManager_) {
-					for (const auto& texName : textureManager_->GetRegisteredTextureNames()) {
+				if (textureManager) {
+					for (const auto& texName : textureManager->GetRegisteredTextureNames()) {
 						bool isSelected = (texName == value.name);
 						if (ImGui::Selectable(texName.c_str(), isSelected)) {
 							value.name = texName;
-							value.handle = textureManager_->GetHandleByName(texName);
+							value.handle = textureManager->GetHandleByName(texName);
 							isDirty = true;
 						}
 						if (isSelected) {
@@ -171,8 +171,8 @@ namespace GameEngine {
 			}
 
 			// プレビュー表示
-			if (textureManager_ && !value.name.empty()) {
-				D3D12_GPU_DESCRIPTOR_HANDLE gpuHandle = textureManager_->GetTextureSrvHandlesGPU(value.handle);
+			if (textureManager && !value.name.empty()) {
+				D3D12_GPU_DESCRIPTOR_HANDLE gpuHandle = textureManager->GetTextureSrvHandlesGPU(value.handle);
 				ImGui::Image((ImTextureID)gpuHandle.ptr, ImVec2(64, 64));
 			}
 
@@ -185,11 +185,11 @@ namespace GameEngine {
 							std::string fileName = path.filename().string();
 
 							// 登録済みテクスチャのみ受け付ける
-							if (textureManager_) {
-								const auto& names = textureManager_->GetRegisteredTextureNames();
+							if (textureManager) {
+								const auto& names = textureManager->GetRegisteredTextureNames();
 								if (std::find(names.begin(), names.end(), fileName) != names.end()) {
 									value.name = fileName;
-									value.handle = textureManager_->GetHandleByName(fileName);
+									value.handle = textureManager->GetHandleByName(fileName);
 									isDirty = true;
 								}
 							}
@@ -205,7 +205,7 @@ namespace GameEngine {
 
 				// 形状選択
 				int typeIdx = static_cast<int>(value.type);
-				if (ImGui::Combo("Shape", &typeIdx, ShapeTypeNames, static_cast<int>(ShapeType::kMaxCount))) {
+				if (ImGui::Combo("Shape", &typeIdx, kShapeTypeNames, static_cast<int>(ShapeType::kMaxCount))) {
 					value.type = static_cast<ShapeType>(typeIdx);
 					isDirty = true;
 				}
@@ -251,7 +251,7 @@ namespace GameEngine {
 		void operator()(EaseType& value) const {
 			// 種類を選択
 			int typeIdx = static_cast<int>(value);
-			if (ImGui::Combo("EaseType", &typeIdx, EaseTypeNames, static_cast<int>(EaseType::kMaxCount))) {
+			if (ImGui::Combo("EaseType", &typeIdx, kEaseTypeNames, static_cast<int>(EaseType::kMaxCount))) {
 				value = static_cast<EaseType>(typeIdx);
 				isDirty = true;
 			}

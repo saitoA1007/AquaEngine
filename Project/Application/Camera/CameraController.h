@@ -34,7 +34,7 @@ public:
 	/// <param name="state">状態</param>
 	void SetChangeState(CameraState state) {
 		if (states_.GetCurrentKey() == state) { return; }
-		requestState = state;
+		requestState_ = state;
 	}
 
 	Matrix4x4 GetWorldMatrix() const { return camera_->GetWorldMatrix(); }
@@ -92,7 +92,7 @@ private:
 	bool isInvertY_ = false;
 
 	// 外部からのカメラの遷移切り替え
-	std::optional<CameraState> requestState = std::nullopt;
+	std::optional<CameraState> requestState_ = std::nullopt;
 
 	// 各カメラの状態
 	StateMachine<CameraState, CameraStateBase> states_;

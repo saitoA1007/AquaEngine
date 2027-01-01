@@ -9,11 +9,11 @@ namespace GameEngine {
 
 		// コンパイルするシェーダータイプ
 		enum class Type {
-			VS,
-			PS,
-			Cs,
+			kVS,
+			kPS,
+			kCS,
 
-			Count
+			kCount
 		};
 
 		/// <summary>
@@ -33,7 +33,7 @@ namespace GameEngine {
 		DXC* dxc_ = nullptr;
 
 		// コンパイルタイプ
-		std::wstring compileTypes[static_cast<size_t>(Type::Count)] = {
+		std::wstring compileTypes_[static_cast<size_t>(Type::kCount)] = {
 			L"vs_6_6",
 			L"ps_6_6",
 			L"cs_6_6",

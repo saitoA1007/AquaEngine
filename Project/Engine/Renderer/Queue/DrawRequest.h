@@ -16,44 +16,44 @@ namespace GameEngine {
 
     // 描画レイヤー（実行優先順位。数値が小さいほど先に描画）
     enum class RenderLayer : uint32_t {
-        Shadow = 0,
-        Skybox = 10,
-        Grid = 20,
-        Opaque = 30,
-        Animation = 40,
-        Translucent = 100,
-        Debug = 200,
-        Sprite = 250,
+        kShadow = 0,
+        kSkybox = 10,
+        kGrid = 20,
+        kOpaque = 30,
+        kAnimation = 40,
+        kTranslucent = 100,
+        kDebug = 200,
+        kSprite = 250,
     };
 
     // 3D描画のモード
     enum class Draw3dType {
-        Default,        // 通常モデルを描画用
-        DefaultAdd,
-        Instancing,     // インスタンシング描画用
-        InstancingAdd,
-        InstancingWboit,
-        ParticleCS,     // GPUパーティクル
-        Animation,      // アニメーション描画用
-        Skybox,         // スカイボックスの描画用
-        ShadowMap,      // シャドウマップ用
-        Grid,           // デバックのグリッド描画用
-        DebugLine,      // デバックのライン描画用
-        Fracture,       // 破片の描画
-        RuntimeCutFragments, // 動的な破片
-        RuntimeCutIceFragments, // 氷の動的な破片
+        kDefault,        // 通常モデルを描画用
+        kDefaultAdd,
+        kInstancing,     // インスタンシング描画用
+        kInstancingAdd,
+        kInstancingWboit,
+        kParticleCS,     // GPUパーティクル
+        kAnimation,      // アニメーション描画用
+        kSkybox,         // スカイボックスの描画用
+        kShadowMap,      // シャドウマップ用
+        kGrid,           // デバックのグリッド描画用
+        kDebugLine,      // デバックのライン描画用
+        kFracture,       // 破片の描画
+        kRuntimeCutFragments, // 動的な破片
+        kRuntimeCutIceFragments, // 氷の動的な破片
     };
 
     enum class Draw2dType {
-        Normal,
-        Add,
-        Text,
+        kNormal,
+        kAdd,
+        kText,
     };
 
     // 描画に使用するリソース
     struct Draw3dRequest {
-        Draw3dType type = Draw3dType::Default;
-        RenderLayer layer = RenderLayer::Opaque;
+        Draw3dType type = Draw3dType::kDefault;
+        RenderLayer layer = RenderLayer::kOpaque;
         std::string passName = "DefaultPass";
 
         const Model* model = nullptr;
@@ -75,13 +75,13 @@ namespace GameEngine {
         const SrvResource* particleCsResource = nullptr;
 
         // デバック用のラインデータ
-        const DebugRenderer* debugRenderer_ = nullptr;
+        const DebugRenderer* debugRenderer = nullptr;
     };
 
     // 2D描画に使用するリソース
     struct Draw2dRequest {
-        Draw2dType type = Draw2dType::Normal;
-        RenderLayer layer = RenderLayer::Sprite;
+        Draw2dType type = Draw2dType::kNormal;
+        RenderLayer layer = RenderLayer::kSprite;
         std::string passName = "DefaultPass";
 
         const Sprite* sprite = nullptr;

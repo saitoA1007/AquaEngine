@@ -280,12 +280,12 @@ void IceSdfVolume::Bake(const std::vector<Vector3>& positions, const std::vector
 		for (int dk = -1; dk <= 1; dk += 2) {
 			for (int dj = -1; dj <= 1; dj += 2) {
 				for (int di = -1; di <= 1; di += 2) {
-					int iStart = di > 0 ? 1 : nx_ - 2, iEnd = di > 0 ? nx_ : -1;
-					int jStart = dj > 0 ? 1 : ny_ - 2, jEnd = dj > 0 ? ny_ : -1;
-					int kStart = dk > 0 ? 1 : nz_ - 2, kEnd = dk > 0 ? nz_ : -1;
-					for (int k = kStart; k != kEnd; k += dk) {
-						for (int j = jStart; j != jEnd; j += dj) {
-							for (int i = iStart; i != iEnd; i += di) {
+					int startI = di > 0 ? 1 : nx_ - 2, endI = di > 0 ? nx_ : -1;
+					int startJ = dj > 0 ? 1 : ny_ - 2, endJ = dj > 0 ? ny_ : -1;
+					int startK = dk > 0 ? 1 : nz_ - 2, endK = dk > 0 ? nz_ : -1;
+					for (int k = startK; k != endK; k += dk) {
+						for (int j = startJ; j != endJ; j += dj) {
+							for (int i = startI; i != endI; i += di) {
 								int index = Index(i, j, k);
 								Vector3 p = GridPosition(static_cast<float>(i), static_cast<float>(j), static_cast<float>(k));
 								// 進んできた側の7個の隣を調べる

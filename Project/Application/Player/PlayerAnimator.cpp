@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <numbers>
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "DebugParameter.h"
 using namespace GameEngine;
 

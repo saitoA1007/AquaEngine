@@ -308,8 +308,8 @@ void AddObjectBar::AddObjectFromPath(const std::string& filePath) {
     std::string modelName = path.filename().string();
 
     // 同じモデルを複数配置してもオブジェクト名が重複しないように番号を振る
-    static int objectCount = 0;
-    std::string objectName = modelName + "_" + std::to_string(objectCount++);
+    static int sObjectCount = 0;
+    std::string objectName = modelName + "_" + std::to_string(sObjectCount++);
 
     // オブジェクトの追加コマンドを実行
     commandHistory_.Execute(std::make_unique<AddObjectCommand>(staticObjectManager_, objectName, modelName));

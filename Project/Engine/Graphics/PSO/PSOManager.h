@@ -15,7 +15,7 @@
 
 #include "Graphics/DirectX/Memory/DescriptorCounts.h"
 
-#include "Graphics/PSO/DrawPSOData.h"
+#include "Graphics/PSO/DrawPsoData.h"
 #include "Graphics/RenderPass/RenderFormat.h"
 
 #include <json.hpp>
@@ -33,7 +33,7 @@ namespace GameEngine {
 			std::wstring vsPath = L"vsPath"; // 頂点シェーダーのパス
 			std::wstring psPath = L"psPath"; // ピクセルシェーダーのパス
 			std::wstring csPath = L"csPath"; // コンピュートシェーダーのパス
-			DrawModel drawMode = DrawModel::FillFront; // 描画モード
+			DrawModel drawMode = DrawModel::kFillFront; // 描画モード
 			std::vector<BlendMode> blendMode = { BlendMode::kBlendModeNormal }; // ブレンドモード
 			bool isDepthEnable = true; // 深度の使用
 			D3D12_DEPTH_WRITE_MASK depthMask = D3D12_DEPTH_WRITE_MASK::D3D12_DEPTH_WRITE_MASK_ALL; // 深度の書き込み
@@ -130,7 +130,7 @@ namespace GameEngine {
 		ID3D12RootSignature* GetRootSignature(const std::string& name);
 		ID3D12PipelineState* GetPSO(const std::string& name);
 
-		DrawPsoData GetDrawPsoData(const std::string& PsoName) const;
+		DrawPsoData GetDrawPsoData(const std::string& psoName) const;
 
 	private:
 

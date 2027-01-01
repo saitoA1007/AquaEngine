@@ -17,7 +17,7 @@ namespace GameEngine {
 		~FractureStaticMesh() = default;
 
 		// BLASの構築に使うコマンドリストを設定
-		static void StaticInitialize(ID3D12GraphicsCommandList4* commandList) { commandList_ = commandList; }
+		static void StaticInitialize(ID3D12GraphicsCommandList4* commandList) { sCommandList = commandList; }
 
 		// 頂点を共有するPackedGeometryBufferを設定
 		void Initialize(const PackedGeometryBuffer* geometryBuffer);
@@ -51,7 +51,7 @@ namespace GameEngine {
 		FractureStaticMesh(const FractureStaticMesh&) = delete;
 		FractureStaticMesh& operator=(const FractureStaticMesh&) = delete;
 
-		static ID3D12GraphicsCommandList4* commandList_;
+		static ID3D12GraphicsCommandList4* sCommandList;
 
 		// 頂点を共有する破壊グループのバッファ
 		const PackedGeometryBuffer* geometryBuffer_ = nullptr;

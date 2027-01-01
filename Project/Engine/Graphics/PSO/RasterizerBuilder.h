@@ -19,7 +19,7 @@ namespace GameEngine {
 
 	private:
 
-		D3D12_RASTERIZER_DESC rasterizerDesc[DrawModel::kCountOfDrawMode]{};
+		D3D12_RASTERIZER_DESC rasterizerDesc_[DrawModel::kCountOfDrawMode]{};
 	};
 }
 

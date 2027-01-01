@@ -54,7 +54,7 @@ Microsoft::WRL::ComPtr<IDxcBlob> ShaderCompiler::CompileMaterialHlsl(const std::
 	WriteGeneratedHlsl(hlslPath, hlslSource);
 
 	// コンパイルする
-	return CompileShader(Type::PS, hlslPath);
+	return CompileShader(Type::kPS, hlslPath);
 #else
 	return nullptr;
 #endif
@@ -124,7 +124,7 @@ void ShaderCompiler::SaveCsoFile(const std::wstring& csoPath, IDxcBlob* blob) {
 
 Microsoft::WRL::ComPtr<IDxcBlob> ShaderCompiler::CompileAndSave(Type type, const std::wstring& hlslPath) {
 	// HLSLをコンパイル
-	Microsoft::WRL::ComPtr<IDxcBlob> shaderBlob = dxc_->CompileShader(hlslPath,compileTypes[static_cast<size_t>(type)].c_str());
+	Microsoft::WRL::ComPtr<IDxcBlob> shaderBlob = dxc_->CompileShader(hlslPath,compileTypes_[static_cast<size_t>(type)].c_str());
 
 	assert(shaderBlob != nullptr && "Shader compilation failed");
 

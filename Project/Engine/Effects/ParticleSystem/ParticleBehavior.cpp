@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "Effects/ParticleSystem/ParticleBehavior.h"
-#include "Common/FPSCounter.h"
+#include "Common/FpsCounter.h"
 #include "Math/MyMath.h"
 #include "Effects/ParticleSystem/ParticleEmitModules.h"
 #include <algorithm>
@@ -67,7 +67,7 @@ ParticleBehavior::ParticleBehavior(const std::string& name, uint32_t maxNum, Tex
     debugParame_->Register("SpawnCoolTime", main_.spawnCoolTime, index++, subGroup);
     debugParame_->Register("IsLoop", main_.isLoop, index++, subGroup);
     debugParame_->Register("IsBillBoard", main_.isBillBoard, index++, subGroup);
-    debugParame_->Register("IsActiveBlendAdd", main_.isActiveBlendAdd_, index++, subGroup);
+    debugParame_->Register("IsActiveBlendAdd", main_.isActiveBlendAdd, index++, subGroup);
     debugParame_->Register("IsEmitByDistance", main_.isEmitByDistance, index++, subGroup);
     debugParame_->Register("SpawnDistance", main_.spawnDistance, index++, subGroup);
     subGroup += "/Defalut";
@@ -133,7 +133,7 @@ void ParticleBehavior::Update(float deltaTime) {
 
 void ParticleBehavior::Draw() {
 
-    BlendMode blendMode = main_.isActiveBlendAdd_ ? BlendMode::kBlendModeAdd : BlendMode::kBlendModeNormal;
+    BlendMode blendMode = main_.isActiveBlendAdd ? BlendMode::kBlendModeAdd : BlendMode::kBlendModeNormal;
     GetRenderQueue()->SubmitInstancing(model_, currentNumInstance_, *worldTransforms_, 0.0f, blendMode, nullptr, "WBOITAccumulatePass");
 
     // トレイル

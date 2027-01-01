@@ -1,8 +1,8 @@
 #include "pch.h"
 #include "AODemoScene.h"
 #include <cmath>
-#include "ImguiManager.h"
-#include "FPSCounter.h"
+#include "ImGuiManager.h"
+#include "FpsCounter.h"
 #include "ScreenSize.h"
 using namespace GameEngine;
 

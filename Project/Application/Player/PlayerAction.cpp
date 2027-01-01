@@ -4,7 +4,7 @@
 #include <algorithm>
 #include "InputCommand.h"
 #include "MyMath.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "DebugParameter.h"
 #include "EasingManager.h"
 #include "LogManager.h"
@@ -61,13 +61,13 @@ bool PlayerStatus::IsBlinkHidden() const {
 
 void PlayerPhysics::Update() {
 	// 重力を適応
-	GetCommonData()->velocity.y += kFallAcceleration_ * FpsCounter::GetGameDeltaTime();
+	GetCommonData()->velocity.y += fallAcceleration_ * FpsCounter::GetGameDeltaTime();
 
 	if (GetCommonData()->state == PlayerState::kJump) {
 		if (GetCommonData()->velocity.y <= 12.0f) {
-			if (GetCommonData()->animator_->GetCurrentType() != PlayerAnimationType::kAirMove) {
+			if (GetCommonData()->animator->GetCurrentType() != PlayerAnimationType::kAirMove) {
 				// 空中アニメーション
-				GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kAirMove, "AirMove", 0.1f);
+				GetCommonData()->animator->StartAnimation(PlayerAnimationType::kAirMove, "AirMove", 0.1f);
 			}
 		}
 	}
@@ -77,7 +77,7 @@ void PlayerPhysics::RegisterParameter(GameEngine::DebugParameter* param) {
 	std::string subGroup = "Physics";
 	int index = 0;
 
-	param->Register("FallAcceleration", kFallAcceleration_, index++, subGroup);
+	param->Register("FallAcceleration", fallAcceleration_, index++, subGroup);
 }
 
 //======================================================
@@ -117,7 +117,7 @@ void PlayerMoveAction::ProcessInput() {
 			dir.Normalize();
 
 			// 最大移動速度を受け取る
-			const float maxSpeed = isJump ? kAirMaxMoveSpeed_ : kGroundMaxMoveSpeed_;
+			const float maxSpeed = isJump ? airMaxMoveSpeed_ : groundMaxMoveSpeed_;
 			// 目標速度を設定
 			desiredVelocityXZ = dir * maxSpeed;
 		}
@@ -128,11 +128,11 @@ void PlayerMoveAction::ProcessInput() {
 	float deltaSpeed = 0.0f;
 	if (desiredVelocityXZ.x == 0.0f && desiredVelocityXZ.z == 0.0f) {
 		// 減速
-		const float deceleration = isJump ? kAirDeceleration_ : kGroundDeceleration_;
+		const float deceleration = isJump ? airDeceleration_ : groundDeceleration_;
 		deltaSpeed = deceleration * FpsCounter::GetGameDeltaTime();
 	} else {
 		// 加速
-		const float acceleration = isJump ? kAirAcceleration_ : kGroundAcceleration_;
+		const float acceleration = isJump ? airAcceleration_ : groundAcceleration_;
 		deltaSpeed = acceleration * FpsCounter::GetGameDeltaTime();
 		target = desiredVelocityXZ;
 	}
@@ -182,12 +182,12 @@ float PlayerMoveAction::MoveTowards(float current, float target, float maxDelta)
 void PlayerMoveAction::RegisterParameter(GameEngine::DebugParameter* param) {
 	std::string subGroup = "Move";
 	int index = 0;
-	param->Register("GroundMaxMoveSpeed", kGroundMaxMoveSpeed_, index++, subGroup);
-	param->Register("AirMaxMoveSpeed", kAirMaxMoveSpeed_, index++, subGroup);
-	param->Register("GroundAcceleration", kGroundAcceleration_, index++, subGroup);
-	param->Register("AirAcceleration", kAirAcceleration_, index++, subGroup);
-	param->Register("GroundDeceleration", kGroundDeceleration_, index++, subGroup);
-	param->Register("AirDeceleration", kAirDeceleration_, index++, subGroup);
+	param->Register("GroundMaxMoveSpeed", groundMaxMoveSpeed_, index++, subGroup);
+	param->Register("AirMaxMoveSpeed", airMaxMoveSpeed_, index++, subGroup);
+	param->Register("GroundAcceleration", groundAcceleration_, index++, subGroup);
+	param->Register("AirAcceleration", airAcceleration_, index++, subGroup);
+	param->Register("GroundDeceleration", groundDeceleration_, index++, subGroup);
+	param->Register("AirDeceleration", airDeceleration_, index++, subGroup);
 }
 
 //=======================================================
@@ -218,7 +218,7 @@ void PlayerAttackRushAction::ProcessInput() {
 			// 現在の状態
 			GetCommonData()->state = PlayerState::kCharging;
 			// 溜めアニメーション
-			GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_Prepare", kRushChargeMaxTime_, false);
+			GetCommonData()->animator->StartAnimation(PlayerAnimationType::kRushAttack, "突進_Prepare", rushChargeMaxTime_, false);
 			// チャージする音
 			PlayPlayerSE(rushChargeSH_);
 			Log("Player start charge");
@@ -243,27 +243,27 @@ void PlayerAttackRushAction::ProcessInput() {
 			float levelMultiplier = 1.0f;
 			uint32_t rushSH = rushLv1SH_;
 			switch (rushChargeLevel_) {
-			case AttackLevel::kLevel1: levelMultiplier = kRushStrengthLevel1_; rushSH = rushLv1SH_; break;
-			case AttackLevel::kLevel2: levelMultiplier = kRushStrengthLevel2_; rushSH = rushLv2SH_; break;
-			case AttackLevel::kLevel3: levelMultiplier = kRushStrengthLevel3_; rushSH = rushLv3SH_; break;
-			default: levelMultiplier = kRushStrengthLevel1_; rushSH = rushLv1SH_; break;
+			case AttackLevel::kLevel1: levelMultiplier = rushStrengthLevel1_; rushSH = rushLv1SH_; break;
+			case AttackLevel::kLevel2: levelMultiplier = rushStrengthLevel2_; rushSH = rushLv2SH_; break;
+			case AttackLevel::kLevel3: levelMultiplier = rushStrengthLevel3_; rushSH = rushLv3SH_; break;
+			default: levelMultiplier = rushStrengthLevel1_; rushSH = rushLv1SH_; break;
 			}
 
 			// チャージする音を止めて、溜めのレベルに応じた突進する音を鳴らす
 			AudioManager::GetInstance().Stop(rushChargeSH_);
 			PlayPlayerSE(rushSH);
-			float rushSpeed = kRushMaxSpeed_ * levelMultiplier;
+			float rushSpeed = rushMaxSpeed_ * levelMultiplier;
 			Vector3 initVel = rushDirection_ * rushSpeed;
 			GetCommonData()->velocity.x = initVel.x;
 			GetCommonData()->velocity.z = initVel.z;
 			// 現在の状態
 			GetCommonData()->state = PlayerState::kAttackRush;
 			// 突進アニメーション
-			GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_Main", 0.2f, false);
+			GetCommonData()->animator->StartAnimation(PlayerAnimationType::kRushAttack, "突進_Main", 0.2f, false);
 			// 突進の強さに応じて縦長に拡縮する
-			GetCommonData()->animator_->StartScaleAnimation(PlayerScaleAnimationType::kStretch, rushChargeLevel_);
+			GetCommonData()->animator->StartScaleAnimation(PlayerScaleAnimationType::kStretch, rushChargeLevel_);
 			// チャージエフェクトを無効
-			GetCommonData()->effectManager_->StartChargeEffect({}, {}, false);
+			GetCommonData()->effectManager->StartChargeEffect({}, {}, false);
 			Log("Player start attackRush");
 		}
 	}
@@ -273,36 +273,36 @@ void PlayerAttackRushAction::Update() {
 
 	// ため時間計測
 	if (GetCommonData()->state == PlayerState::kCharging) {
-		chargeTimer_ += FpsCounter::GetGameDeltaTime() / kRushChargeMaxTime_;
+		chargeTimer_ += FpsCounter::GetGameDeltaTime() / rushChargeMaxTime_;
 
 		// 溜め比率に応じてレベル決定
 		rushChargeLevel_ = CalcChargeLevel();
 
 		// チャージ演出
 		const Vector4& color = kRushChargeColors[ToAttackLevelIndex(rushChargeLevel_)];
-		GetCommonData()->effectManager_->StartChargeEffect(GetCommonData()->transform.translate, color, true);
+		GetCommonData()->effectManager->StartChargeEffect(GetCommonData()->transform.translate, color, true);
 	}
 
 	// 突進
 	if (GetCommonData()->state == PlayerState::kAttackRush) {
-		rushTimer_ += FpsCounter::GetGameDeltaTime() / kRushMaxTime_;
+		rushTimer_ += FpsCounter::GetGameDeltaTime() / rushMaxTime_;
 
 		// 水平方向の速度がなくなったら通常状態に戻る
 		Vector3 horizontalVelocity = { GetCommonData()->velocity.x, 0.0f, GetCommonData()->velocity.z };
-		if (horizontalVelocity.Length() <= kRushStopSpeed_) {
+		if (horizontalVelocity.Length() <= rushStopSpeed_) {
 			Log("Player stop attackRush");
 			GetCommonData()->state = PlayerState::kNone;
-			GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+			GetCommonData()->animator->StartAnimation(PlayerAnimationType::kWalk, "歩き");
 		} else if (rushTimer_ >= 1.0f) {
 			Log("Player end attackRush");
 			GetCommonData()->state = PlayerState::kStiffness;
-			GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+			GetCommonData()->animator->StartAnimation(PlayerAnimationType::kWalk, "歩き");
 		}
 	}
 
 	// 突進硬直のクールタイム
 	if (GetCommonData()->state == PlayerState::kStiffness) {
-		coolTime_ += FpsCounter::GetGameDeltaTime() / kRushCooldownTime_;
+		coolTime_ += FpsCounter::GetGameDeltaTime() / rushCooldownTime_;
 
 		if (coolTime_ >= 1.0f) {
 			GetCommonData()->state = PlayerState::kNone;
@@ -313,9 +313,9 @@ void PlayerAttackRushAction::Update() {
 
 AttackLevel PlayerAttackRushAction::CalcChargeLevel() const {
 	float chargeRatio = std::clamp(chargeTimer_, 0.0f, 1.0f);
-	if (chargeRatio < kRushChargeLevel2Ratio_) {
+	if (chargeRatio < rushChargeLevel2Ratio_) {
 		return AttackLevel::kLevel1;
-	} else if (chargeRatio < kRushChargeLevel3Ratio_) {
+	} else if (chargeRatio < rushChargeLevel3Ratio_) {
 		return AttackLevel::kLevel2;
 	}
 	return AttackLevel::kLevel3;
@@ -324,20 +324,20 @@ AttackLevel PlayerAttackRushAction::CalcChargeLevel() const {
 void PlayerAttackRushAction::RegisterParameter(GameEngine::DebugParameter* param) {
 	std::string subGroup = "AttackRush";
 	int index = 0;
-	param->Register("RushMaxSpeed", kRushMaxSpeed_, index++, subGroup);
-	param->Register("RushChargeMaxTime", kRushChargeMaxTime_, index++, subGroup);
+	param->Register("RushMaxSpeed", rushMaxSpeed_, index++, subGroup);
+	param->Register("RushChargeMaxTime", rushChargeMaxTime_, index++, subGroup);
 
-	param->Register("RushChargeLevel2Ratio", kRushChargeLevel2Ratio_, index++, subGroup);
-	param->Register("RushChargeLevel3Ratio", kRushChargeLevel3Ratio_, index++, subGroup);
+	param->Register("RushChargeLevel2Ratio", rushChargeLevel2Ratio_, index++, subGroup);
+	param->Register("RushChargeLevel3Ratio", rushChargeLevel3Ratio_, index++, subGroup);
 
-	param->Register("RushCooldownTime", kRushCooldownTime_, index++, subGroup);
+	param->Register("RushCooldownTime", rushCooldownTime_, index++, subGroup);
 
-	param->Register("RushStrengthLevel1", kRushStrengthLevel1_, index++, subGroup);
-	param->Register("RushStrengthLevel2", kRushStrengthLevel2_, index++, subGroup);
-	param->Register("RushStrengthLevel3", kRushStrengthLevel3_, index++, subGroup);
+	param->Register("RushStrengthLevel1", rushStrengthLevel1_, index++, subGroup);
+	param->Register("RushStrengthLevel2", rushStrengthLevel2_, index++, subGroup);
+	param->Register("RushStrengthLevel3", rushStrengthLevel3_, index++, subGroup);
 
-	param->Register("RushMaxTime", kRushMaxTime_, index++, subGroup);
-	param->Register("RushStopSpeed", kRushStopSpeed_, index++, subGroup);
+	param->Register("RushMaxTime", rushMaxTime_, index++, subGroup);
+	param->Register("RushStopSpeed", rushStopSpeed_, index++, subGroup);
 }
 
 //=======================================================
@@ -364,7 +364,7 @@ void PlayerBounceAction::Reset() {
 	isBounceRising_ = false;
 }
 
-void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection, const float& penetrationDepth, const float kRushMaxSpeed, bool canBounceUp) {
+void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection, const float& penetrationDepth, const float rushMaxSpeed, bool canBounceUp) {
 
 	// ラッシュ状態からの突進で、壁が存在していれば上に飛ぶ
 	if (GetCommonData()->state == PlayerState::kAttackRush && canBounceUp) {
@@ -373,24 +373,24 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 		isHitWall_ = true;
 
 		// 跳ね返りアニメーション
-		GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kRushAttack, "突進_End", 1.0f, false);
+		GetCommonData()->animator->StartAnimation(PlayerAnimationType::kRushAttack, "突進_End", 1.0f, false);
 
 		Vector3 prevHoriz = { GetCommonData()->velocity.x, 0.0f, GetCommonData()->velocity.z };
 		float prevSpeed = prevHoriz.Length();
 		// 速度比を計算
 		float speedRatio = 0.0f;
-		if (kRushMaxSpeed > 0.00001f) {
-			speedRatio = std::clamp(prevSpeed / kRushMaxSpeed, 0.0f, 1.0f);
+		if (rushMaxSpeed > 0.00001f) {
+			speedRatio = std::clamp(prevSpeed / rushMaxSpeed, 0.0f, 1.0f);
 		}
 		// 跳ね返りで速度が変わる前の速さの割合を保存する
 		hitSpeedRatio_ = speedRatio;
 		// 高さ倍率を決定
-		float heightMultiplier = Lerp(kWallBounceMinSpeedFactor_, kWallBounceMaxSpeedFactor_, speedRatio);
+		float heightMultiplier = Lerp(wallBounceMinSpeedFactor_, wallBounceMaxSpeedFactor_, speedRatio);
 
 		// 水平方向の反発速度は従来通り
-		GetCommonData()->velocity = bounceDirection * (kWallBounceAwaySpeed_ * kWallBounceReflectFactor_);
+		GetCommonData()->velocity = bounceDirection * (wallBounceAwaySpeed_ * wallBounceReflectFactor_);
 		// 上方向速度は強さと速度倍率に応じて変化
-		GetCommonData()->velocity.y = kWallBounceUpSpeed_ * kWallBounceReflectFactor_ * heightMultiplier;
+		GetCommonData()->velocity.y = wallBounceUpSpeed_ * wallBounceReflectFactor_ * heightMultiplier;
 
 		GetCommonData()->state = PlayerState::kJump;
 
@@ -420,8 +420,8 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 				0.0f,
 				velocityXZ.z - 2.0f * dot * dirXZ.z
 			};
-			GetCommonData()->velocity.x = reflected.x * kWallHitReflectFactor_;
-			GetCommonData()->velocity.z = reflected.z * kWallHitReflectFactor_;
+			GetCommonData()->velocity.x = reflected.x * wallHitReflectFactor_;
+			GetCommonData()->velocity.z = reflected.z * wallHitReflectFactor_;
 			Vector3 newDir = { reflected.x, 0.0f, reflected.z };
 			float len = newDir.Length();
 			if (len > 0.00001f) {
@@ -434,14 +434,14 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 void PlayerBounceAction::RegisterParameter(GameEngine::DebugParameter* param) {
 	std::string subGroup = "Bounce";
 	int index = 0;
-	param->Register("WallBounceUpSpeed", kWallBounceUpSpeed_, index++, subGroup);
-	param->Register("WallBounceAwaySpeed", kWallBounceAwaySpeed_, index++, subGroup);
+	param->Register("WallBounceUpSpeed", wallBounceUpSpeed_, index++, subGroup);
+	param->Register("WallBounceAwaySpeed", wallBounceAwaySpeed_, index++, subGroup);
 
-	param->Register("WallBounceMinSpeedFactor", kWallBounceMinSpeedFactor_, index++, subGroup);
-	param->Register("WallBounceMaxSpeedFactor", kWallBounceMaxSpeedFactor_, index++, subGroup);
+	param->Register("WallBounceMinSpeedFactor", wallBounceMinSpeedFactor_, index++, subGroup);
+	param->Register("WallBounceMaxSpeedFactor", wallBounceMaxSpeedFactor_, index++, subGroup);
 
-	param->Register("WallBounceReflectFactor", kWallBounceReflectFactor_, index++, subGroup);
-	param->Register("WallHitReflectFactor", kWallHitReflectFactor_, index++, subGroup);
+	param->Register("WallBounceReflectFactor", wallBounceReflectFactor_, index++, subGroup);
+	param->Register("WallHitReflectFactor", wallHitReflectFactor_, index++, subGroup);
 }
 
 //=======================================================
@@ -468,10 +468,10 @@ void PlayerAttackDownAction::ProcessInput() {
 			float fallDistance = GetCommonData()->transform.translate.y;
 			if (fallDistance < 0.0f) fallDistance = 0.0f;
 			float ratio = 0.0f;
-			if (kAttackDownDistanceToMax_ > 0.00001f) {
-				ratio = std::clamp(fallDistance / kAttackDownDistanceToMax_, 0.0f, 1.0f);
+			if (attackDownDistanceToMax_ > 0.00001f) {
+				ratio = std::clamp(fallDistance / attackDownDistanceToMax_, 0.0f, 1.0f);
 			}
-			attackDownPower_ = Lerp(kAttackDownMinPower_, kAttackDownMaxPower_, ratio);
+			attackDownPower_ = Lerp(attackDownMinPower_, attackDownMaxPower_, ratio);
 
 			GetCommonData()->state = PlayerState::kAttackDown;
 
@@ -479,7 +479,7 @@ void PlayerAttackDownAction::ProcessInput() {
 			AudioManager::GetInstance().Stop(airMotionSH_);
 
 			// 落下攻撃アニメーション
-			GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kDownAttack, "DownAttack_Prepare", 1.0f, false);
+			GetCommonData()->animator->StartAnimation(PlayerAnimationType::kDownAttack, "DownAttack_Prepare", 1.0f, false);
 
 			Log("Player start attackDown");
 		}
@@ -492,39 +492,39 @@ void PlayerAttackDownAction::Update() {
 
 		if (isAttackDownPrepping_) {
 
-			attackDownPrepareTimer_ += FpsCounter::GetGameDeltaTime() / kAttackPreDownTime_;
+			attackDownPrepareTimer_ += FpsCounter::GetGameDeltaTime() / attackPreDownTime_;
 
-			GetCommonData()->velocity.y += kAttackDownPrepareRise_ * FpsCounter::GetGameDeltaTime();
+			GetCommonData()->velocity.y += attackDownPrepareRise_ * FpsCounter::GetGameDeltaTime();
 
 			if (attackDownPrepareTimer_ >= 1.0f) {
 				isAttackDownPrepping_ = false;
 				// 落下中は攻撃の強さに応じて縦長にする
-				GetCommonData()->animator_->StartScaleAnimation(PlayerScaleAnimationType::kFallStretch, GetPowerLevel());
+				GetCommonData()->animator->StartScaleAnimation(PlayerScaleAnimationType::kFallStretch, GetPowerLevel());
 			}
 
 		} else {
 			// 下への加速度
-			GetCommonData()->velocity.y += kAttackDownAcceleration_ * FpsCounter::GetGameDeltaTime();
+			GetCommonData()->velocity.y += attackDownAcceleration_ * FpsCounter::GetGameDeltaTime();
 
 			// 落下エフェクトを再生
-			GetCommonData()->effectManager_->StartDownAttackEffect(GetCommonData()->transform.translate, true);
+			GetCommonData()->effectManager->StartDownAttackEffect(GetCommonData()->transform.translate, true);
 		}
 	} else {
 		// 槍が地面に刺さっている間は落下攻撃のポーズのまま止まり、時間が経ったら通常に戻る
 		if (GetCommonData()->state == PlayerState::kAttackDownLand) {
 			landStuckTimer_ += FpsCounter::GetGameDeltaTime();
-			if (landStuckTimer_ >= kAttackDownLandStuckTime_) {
+			if (landStuckTimer_ >= attackDownLandStuckTime_) {
 				GetCommonData()->state = PlayerState::kNone;
-				GetCommonData()->animator_->StartAnimation(PlayerAnimationType::kWalk, "歩き");
+				GetCommonData()->animator->StartAnimation(PlayerAnimationType::kWalk, "歩き");
 			}
 		}
 
 		// 落下エフェクトの停止
-		GetCommonData()->effectManager_->StartDownAttackEffect({}, false);
+		GetCommonData()->effectManager->StartDownAttackEffect({}, false);
 
 		// 着地以外で落下攻撃が終わった時に縦長のまま残らないように戻す
-		if (GetCommonData()->animator_->GetScaleAnimationType() == PlayerScaleAnimationType::kFallStretch) {
-			GetCommonData()->animator_->StopScaleAnimation();
+		if (GetCommonData()->animator->GetScaleAnimationType() == PlayerScaleAnimationType::kFallStretch) {
+			GetCommonData()->animator->StopScaleAnimation();
 		}
 	}
 }
@@ -544,12 +544,12 @@ void PlayerAttackDownAction::RegisterParameter(GameEngine::DebugParameter* param
 	std::string subGroup = "AttackDown";
 	int index = 0;
 
-	param->Register("AttackPreDownTime", kAttackPreDownTime_, index++, subGroup);
-	param->Register("AttackDownMaxSpeed", kAttackDownMaxSpeed_, index++, subGroup);
-	param->Register("AttackDownMinPower", kAttackDownMinPower_, index++, subGroup);
-	param->Register("AttackDownMaxPower", kAttackDownMaxPower_, index++, subGroup);
-	param->Register("AttackDownDistanceToMax", kAttackDownDistanceToMax_, index++, subGroup);
-	param->Register("AttackDownPrepareRise", kAttackDownPrepareRise_, index++, subGroup);
-	param->Register("AttackDownAcceleration", kAttackDownAcceleration_, index++, subGroup);
-	param->Register("AttackDownLandStuckTime", kAttackDownLandStuckTime_, index++, subGroup);
+	param->Register("AttackPreDownTime", attackPreDownTime_, index++, subGroup);
+	param->Register("AttackDownMaxSpeed", attackDownMaxSpeed_, index++, subGroup);
+	param->Register("AttackDownMinPower", attackDownMinPower_, index++, subGroup);
+	param->Register("AttackDownMaxPower", attackDownMaxPower_, index++, subGroup);
+	param->Register("AttackDownDistanceToMax", attackDownDistanceToMax_, index++, subGroup);
+	param->Register("AttackDownPrepareRise", attackDownPrepareRise_, index++, subGroup);
+	param->Register("AttackDownAcceleration", attackDownAcceleration_, index++, subGroup);
+	param->Register("AttackDownLandStuckTime", attackDownLandStuckTime_, index++, subGroup);
 }

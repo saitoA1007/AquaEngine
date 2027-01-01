@@ -36,8 +36,8 @@ namespace {
 }
 
 AudioManager& AudioManager::GetInstance() {
-	static AudioManager instance;
-	return instance;
+	static AudioManager sInstance;
+	return sInstance;
 }
 
 void AudioManager::Finalize() {
@@ -194,7 +194,7 @@ AudioManager::SoundData AudioManager::SoundLoadWave(const std::string& filename)
 	soundData.bufferSize = static_cast<unsigned int>(waveData.size());
 	soundData.pBuffer = std::move(waveData);
 	soundData.name = filename;
-	soundData.type = WAV;
+	soundData.type = kWAV;
 
 	return soundData;
 }
@@ -237,7 +237,7 @@ AudioManager::SoundData AudioManager::SoundLoadMp3(const std::wstring& path) {
 	SoundData soundData = {};
 
 	// 音声データを登録
-	soundData.type = MP3;
+	soundData.type = kMP3;
 	soundData.name = ConvertString(path);
 
 	// ソースリーダーの作成

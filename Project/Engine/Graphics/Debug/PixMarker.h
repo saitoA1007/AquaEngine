@@ -21,14 +21,14 @@ namespace GameEngine {
 			return 0xff000000ull | ((r & 0xff) << 16) | ((g & 0xff) << 8) | (b & 0xff);
 		}
 
-		inline constexpr unsigned long long Frame = MakeColor(200, 200, 200);   // フレーム全体
-		inline constexpr unsigned long long Scene = MakeColor(100, 180, 255);   // シーン描画
-		inline constexpr unsigned long long Pass = MakeColor(120, 220, 160);   // レンダーパス
-		inline constexpr unsigned long long PostEffect = MakeColor(255, 190, 100);   // ポストエフェクト
-		inline constexpr unsigned long long Raytracing = MakeColor(220, 130, 255);   // レイトレーシング
-		inline constexpr unsigned long long Compute = MakeColor(255, 130, 130);   // コンピュート
-		inline constexpr unsigned long long UI = MakeColor(180, 180, 255);   // ImGui/UI
-		inline constexpr unsigned long long Present = MakeColor(255, 255, 255);   // Present
+		inline constexpr unsigned long long kFrame = MakeColor(200, 200, 200);   // フレーム全体
+		inline constexpr unsigned long long kScene = MakeColor(100, 180, 255);   // シーン描画
+		inline constexpr unsigned long long kPass = MakeColor(120, 220, 160);   // レンダーパス
+		inline constexpr unsigned long long kPostEffect = MakeColor(255, 190, 100);   // ポストエフェクト
+		inline constexpr unsigned long long kRaytracing = MakeColor(220, 130, 255);   // レイトレーシング
+		inline constexpr unsigned long long kCompute = MakeColor(255, 130, 130);   // コンピュート
+		inline constexpr unsigned long long kUI = MakeColor(180, 180, 255);   // ImGui/UI
+		inline constexpr unsigned long long kPresent = MakeColor(255, 255, 255);   // Present
 	}
 
 	//==========================================================================

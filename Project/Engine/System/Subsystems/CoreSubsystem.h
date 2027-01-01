@@ -1,7 +1,7 @@
 #pragma once
 #include "System/Base/IEngineSubsystem.h"
 #include "Window/WindowsApp.h"
-#include "Common/FPSCounter.h"
+#include "Common/FpsCounter.h"
 
 namespace GameEngine {
 

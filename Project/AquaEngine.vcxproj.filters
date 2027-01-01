@@ -491,7 +491,7 @@
     <ClCompile Include="Engine\Common\FatalError.cpp">
       <Filter>Engine\Common</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Common\FPSCounter.cpp">
+    <ClCompile Include="Engine\Common\FpsCounter.cpp">
       <Filter>Engine\Common</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Common\JsonSerializer.cpp">
@@ -1253,7 +1253,7 @@
     <ClInclude Include="Engine\Common\FileUtils.h">
       <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Common\FPSCounter.h">
+    <ClInclude Include="Engine\Common\FpsCounter.h">
       <Filter>Engine\Common</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Common\ScreenSize.h">
@@ -1505,7 +1505,7 @@
     <ClInclude Include="Engine\Graphics\PSO\CopyPSO.h">
       <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\DrawPSOData.h">
+    <ClInclude Include="Engine\Graphics\PSO\DrawPsoData.h">
       <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\PSO\DXC.h">
@@ -1914,7 +1914,7 @@
     <FxCompile Include="Resources\Shaders\Raytracing\ChsIceObject.hlsl">
       <Filter>Resources\Shaders\Raytracing</Filter>
     </FxCompile>
-    <FxCompile Include="Resources\Shaders\Raytracing\chsObject.hlsl">
+    <FxCompile Include="Resources\Shaders\Raytracing\ChsObject.hlsl">
       <Filter>Resources\Shaders\Raytracing</Filter>
     </FxCompile>
     <FxCompile Include="Resources\Shaders\Raytracing\Miss.hlsl">

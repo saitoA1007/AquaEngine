@@ -12,12 +12,12 @@ namespace GameEngine {
 	class FrameContext {
 	public:
 		// 現在のフレームスロットを取得
-		static uint32_t GetFrameIndex() { return frameIndex_; }
+		static uint32_t GetFrameIndex() { return sFrameIndex; }
 
 		// フレームスロットを設定
-		static void SetFrameIndex(uint32_t frameIndex) { frameIndex_ = frameIndex; }
+		static void SetFrameIndex(uint32_t frameIndex) { sFrameIndex = frameIndex; }
 
 	private:
-		static inline uint32_t frameIndex_ = 0;
+		static inline uint32_t sFrameIndex = 0;
 	};
 }

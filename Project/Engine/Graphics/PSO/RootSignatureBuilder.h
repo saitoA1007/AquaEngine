@@ -10,10 +10,10 @@ namespace GameEngine {
 
 	// パラメータタイプを設定した
 	enum class ParameterType {
-		CBV,
-		SRV,
-		UAV,
-		RootConstant,
+		kCBV,
+		kSRV,
+		kUAV,
+		kRootConstant,
 	};
 
 	// パラメータの情報を保持するデータ

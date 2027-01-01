@@ -65,7 +65,7 @@ struct ModelData {
 	std::vector<LoadMaterialData> materials;
 	Node rootNode;
 	std::vector<std::unordered_map<std::string, JointWeightData>> skinClusterData;
-	bool isAnimation_ = false;
+	bool isAnimation = false;
 	bool isSkeleton = false;
 };
 

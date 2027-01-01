@@ -19,7 +19,7 @@ namespace GameEngine {
 		void Initialize(RenderTextureManager* renderTextureManager, ID3D12GraphicsCommandList* commandList);
 
 		// パスを作成する
-		void AddPass(const std::string& name, RenderTextureMode mode = RenderTextureMode::RtvAndDsv,uint32_t wid = kRenderWidth, uint32_t hei = kRenderHeight,
+		void AddPass(const std::string& name, RenderTextureMode mode = RenderTextureMode::kRtvAndDsv,uint32_t wid = kRenderWidth, uint32_t hei = kRenderHeight,
 			const Vector4& clearColor = { 0.2f,0.2f,0.2f,1.0f }, DXGI_FORMAT colorFormat = kSceneColorFormat);
 
 		// 描画前に呼び出す

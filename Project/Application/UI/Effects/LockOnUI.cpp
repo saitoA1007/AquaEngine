@@ -2,7 +2,7 @@
 #include "LockOnUI.h"
 #include <numbers>
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "MyMath.h"
 #include "WindowsApp.h"
 using namespace GameEngine;

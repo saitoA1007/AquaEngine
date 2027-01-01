@@ -59,12 +59,12 @@ namespace GameEngine {
 		Vector3 emitPos_ = { 0.0f,0.0f,0.0f };
 
 	private:
-		static ID3D12GraphicsCommandList4* commandList_;
-		static ID3D12RootSignature* emitRootSignature_;
-		static ID3D12PipelineState* emitPipelineState_;
+		static ID3D12GraphicsCommandList4* sCommandList;
+		static ID3D12RootSignature* sEmitRootSignature;
+		static ID3D12PipelineState* sEmitPipelineState;
 
-		static ID3D12RootSignature* updateRootSignature_;
-		static ID3D12PipelineState* updatePipelineState_;
+		static ID3D12RootSignature* sUpdateRootSignature;
+		static ID3D12PipelineState* sUpdatePipelineState;
 
 		// パーティクルの名前
 		std::string name_;
@@ -76,9 +76,9 @@ namespace GameEngine {
 		// パーティクルデータ
 		StructuredBuffer<ParticleCS> particleBuffer_;
 
-		StructuredBuffer<FreeListIndex> gFreeListIndexBuffer_;
+		StructuredBuffer<FreeListIndex> freeListIndexBuffer_;
 
-		StructuredBuffer<FreeList> gFreeListBuffer_;
+		StructuredBuffer<FreeList> freeListBuffer_;
 
 		// エミッター
 		ConstantBuffer<EmitterSphere> emitterSphere_;

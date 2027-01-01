@@ -31,10 +31,10 @@ namespace GameEngine {
     };
 
     enum DrawModel {
-        FillFront, // 中身を描画
-        FrameFront, // フレームを描画
-        FrameBack, // 後ろ側を描画
-        None, // 両面描画
+        kFillFront, // 中身を描画
+        kFrameFront, // フレームを描画
+        kFrameBack, // 後ろ側を描画
+        kNone, // 両面描画
 
         kCountOfDrawMode,
     };

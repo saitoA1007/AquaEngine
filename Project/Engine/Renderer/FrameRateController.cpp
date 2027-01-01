@@ -1,6 +1,6 @@
 #include "pch.h"
 #include"Renderer/FrameRateController.h"
-#include "Common/FPSCounter.h"
+#include "Common/FpsCounter.h"
 
 void FrameRateController::InitializeFixFPS() {
 	// 現在の時間を記録する

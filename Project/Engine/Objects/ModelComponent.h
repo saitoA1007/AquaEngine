@@ -23,7 +23,7 @@ namespace GameEngine {
 		void Update();
 
 		// 描画処理
-		void Draw(RenderQueue* renderQueue, const Draw3dType& drawType = Draw3dType::Default, const std::string& passName = "DefaultPass");
+		void Draw(RenderQueue* renderQueue, const Draw3dType& drawType = Draw3dType::kDefault, const std::string& passName = "DefaultPass");
 
 		// レイトレによる描画
 		void DrawRaytracing(RenderQueue* renderQueue);

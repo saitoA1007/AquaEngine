@@ -93,7 +93,7 @@ int32_t StaticGameObjectManager::SelectObject(Vector2 mousePos, const Matrix4x4&
 }
 
 void StaticGameObjectManager::LoadSceneObject(const std::string& sceneName, bool isClear) {
-	std::string path = kDirectoryPath_ + sceneName + filePath_;
+	std::string path = kDirectoryPath + sceneName + filePath_;
 
 	// ファイルがなければ早期リターン
 	if (!JsonSerializer::FileExists(path)) {
@@ -170,7 +170,7 @@ void StaticGameObjectManager::SaveSceneObject(const std::string& sceneName) {
 	}
 
 	// ファイルに保存
-	std::string path = kDirectoryPath_ + sceneName + filePath_;
+	std::string path = kDirectoryPath + sceneName + filePath_;
 	JsonSerializer::SaveToFile(path, root);
 }
 

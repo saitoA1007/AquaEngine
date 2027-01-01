@@ -33,8 +33,8 @@ private:
 	BossStateCommonData& stateCommonData_;
 
 	float timer_ = 0.0f;
-	float InmaxTime_ = 4.0f;
-	float FadeMaxTime_ = 2.0f;
+	float inMaxTime_ = 4.0f;
+	float fadeMaxTime_ = 2.0f;
 
 	// 高さ
 	float startPosY_ = 0.0f;

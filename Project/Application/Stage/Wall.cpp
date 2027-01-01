@@ -2,7 +2,7 @@
 #define NOMINMAX
 #include <algorithm>
 #include "Wall.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "Application/CollisionConfig.h"
 #include "Application/Player/Player.h"
 #include "Application/Enemy/BossEnemy.h"

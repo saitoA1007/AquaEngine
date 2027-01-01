@@ -46,7 +46,7 @@ namespace GameEngine {
 		ModelManager* modelManager_ = nullptr;
 
 		// ディレクトリ
-		const std::string kDirectoryPath_ = "Resources/Json/GameData/StaticObjectData/";
+		const std::string kDirectoryPath = "Resources/Json/GameData/StaticObjectData/";
 		std::string filePath_ = "StaticObjectData.json";
 
 		// オブジェクト

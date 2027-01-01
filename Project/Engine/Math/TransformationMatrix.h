@@ -5,12 +5,12 @@
 #include<cstdint>
 
 struct TransformationMatrix {
-	Matrix4x4 World;
+	Matrix4x4 world;
 	Matrix4x4 worldInverseTranspose;
 };
 
 struct alignas(16) ParticleForGPU {
-	Matrix4x4 World;
+	Matrix4x4 world;
 	Vector4 color;
 	uint32_t textureHandle;
 	float padding[3];

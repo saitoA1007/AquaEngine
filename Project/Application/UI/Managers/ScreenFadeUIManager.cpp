@@ -2,7 +2,7 @@
 #include "ScreenFadeUIManager.h"
 #include "TextureManager.h"
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "ScreenSize.h"
 using namespace GameEngine;
 

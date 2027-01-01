@@ -35,11 +35,11 @@ void BLAS::Create(ID3D12GraphicsCommandList4* cmdList,
 
     // 必要なバッファサイズをGPUに計算させる
     D3D12_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO prebuildInfo{};
-    device_->GetRaytracingAccelerationStructurePrebuildInfo(&inputs_, &prebuildInfo);
+    sDevice->GetRaytracingAccelerationStructurePrebuildInfo(&inputs_, &prebuildInfo);
 
     // BLASのデータリソース
     resource_ = CreateBufferResource(
-        device_,
+        sDevice,
         prebuildInfo.ResultDataMaxSizeInBytes,
         D3D12_HEAP_TYPE_DEFAULT,                                       
         D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE, // DXR専用ステート  
@@ -51,7 +51,7 @@ void BLAS::Create(ID3D12GraphicsCommandList4* cmdList,
 
     // 構築に使用する作業メモリ
     scratchBuffer_ = CreateBufferResource(
-        device_,
+        sDevice,
         scratchSize,
         D3D12_HEAP_TYPE_DEFAULT,                                    
         D3D12_RESOURCE_STATE_UNORDERED_ACCESS, // UAVステート              

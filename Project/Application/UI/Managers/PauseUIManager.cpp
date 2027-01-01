@@ -3,7 +3,7 @@
 #include "TextureManager.h"
 #include "FontManager.h"
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 using namespace GameEngine;
 
 namespace {
@@ -117,7 +117,7 @@ void PauseUIManager::Animation() {
 	switch (phase_)
 	{
 	case PauseUIManager::Phase::kIn:
-		timer_ += FpsCounter::GetDeltaTime() / kInMaxTime_;
+		timer_ += FpsCounter::GetDeltaTime() / kInMaxTime;
 
 		// 背景の表示
 		if (timer_ <= 0.5f) {
@@ -157,7 +157,7 @@ void PauseUIManager::Animation() {
 		break;
 
 	case PauseUIManager::Phase::kOut:
-		timer_ += FpsCounter::GetDeltaTime() / kOutMaxTime_;
+		timer_ += FpsCounter::GetDeltaTime() / kOutMaxTime;
 
 		// 背景の表示
 		bgSprite_.color_.w = Lerp(bgEndAlpha_, 0.0f, timer_);

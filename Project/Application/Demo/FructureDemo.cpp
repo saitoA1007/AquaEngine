@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "FructureDemo.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "Application/CollisionConfig.h"
 using namespace GameEngine;
 

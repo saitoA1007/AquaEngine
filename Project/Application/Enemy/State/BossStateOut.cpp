@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "BossStateOut.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "EasingManager.h"
 #include "AudioManager.h"
 using namespace GameEngine;
@@ -16,8 +16,8 @@ BossStateOut::BossStateOut(BossStateCommonData& commonData) : stateCommonData_(c
 
 	std::string subGroup = "StateOutAnimation";
 	int index = 0;
-	stateCommonData_.debugParame->Register("InMaxTime", InmaxTime_, index++, subGroup);
-	stateCommonData_.debugParame->Register("FadeMaxTime", FadeMaxTime_, index++, subGroup);
+	stateCommonData_.debugParame->Register("InMaxTime", inMaxTime_, index++, subGroup);
+	stateCommonData_.debugParame->Register("FadeMaxTime", fadeMaxTime_, index++, subGroup);
 	stateCommonData_.debugParame->Register("StartPosY", startPosY_, index++, subGroup);
 	stateCommonData_.debugParame->Register("EndPosY", endPosY_, index++, subGroup);
 	stateCommonData_.debugParame->Register("SwaySpeed", swaySpeed_, index++, subGroup);
@@ -66,7 +66,7 @@ void BossStateOut::Update() {
 		break;
 
 	case BossStateOut::Phase::kIn: {
-		timer_ += FpsCounter::GetGameDeltaTime() / InmaxTime_;
+		timer_ += FpsCounter::GetGameDeltaTime() / inMaxTime_;
 
 		float swayFade = 1.0f - timer_;
 
@@ -105,7 +105,7 @@ void BossStateOut::Update() {
 
 	case BossStateOut::Phase::kFade: {
 
-		timer_ += FpsCounter::GetGameDeltaTime() / FadeMaxTime_;
+		timer_ += FpsCounter::GetGameDeltaTime() / fadeMaxTime_;
 
 		if (timer_ >= 1.0f) {
 			// ボスの全ての処理が終了したので撃破ムービーの終了を知らせる

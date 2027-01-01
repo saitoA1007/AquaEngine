@@ -13,7 +13,7 @@ namespace GameEngine {
 
 		kMaxCount
 	};
-	inline constexpr const char* ShapeTypeNames[] = {
+	inline constexpr const char* kShapeTypeNames[] = {
 		"Sphere", "AABB", "OBB", "Segment"
 	};
 

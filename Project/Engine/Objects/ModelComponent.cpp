@@ -41,26 +41,26 @@ void ModelComponent::Draw(RenderQueue* renderQueue, const Draw3dType& drawType, 
 
 	switch (drawType)
 	{
-	case GameEngine::Draw3dType::Default:
+	case GameEngine::Draw3dType::kDefault:
 		renderQueue->SubmitModel(model_, worldTransform_, materialData_->color.w, &defaultMaterials_[0].GetMaterialBuffer(), passName);
 		break;
 
-	case GameEngine::Draw3dType::DefaultAdd:
+	case GameEngine::Draw3dType::kDefaultAdd:
 		renderQueue->SubmitAddModel(model_, worldTransform_, materialData_->color.w, &defaultMaterials_[0].GetMaterialBuffer(), passName);
 		break;
 
-	case GameEngine::Draw3dType::Animation:
+	case GameEngine::Draw3dType::kAnimation:
 		renderQueue->SubmitAnimation(model_, worldTransform_, materialData_->color.w, &defaultMaterials_[0].GetMaterialBuffer(), passName, animator_);
 		break;
 
-	case GameEngine::Draw3dType::ShadowMap:
+	case GameEngine::Draw3dType::kShadowMap:
 		renderQueue->SubmitShadowMap(model_, worldTransform_);
 		break;
 
-	case GameEngine::Draw3dType::Instancing:
-	case GameEngine::Draw3dType::InstancingAdd:
-	case GameEngine::Draw3dType::Grid:
-	case GameEngine::Draw3dType::Skybox:
+	case GameEngine::Draw3dType::kInstancing:
+	case GameEngine::Draw3dType::kInstancingAdd:
+	case GameEngine::Draw3dType::kGrid:
+	case GameEngine::Draw3dType::kSkybox:
 	default:
 		break;
 	}

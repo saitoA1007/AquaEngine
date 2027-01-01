@@ -26,11 +26,11 @@ void ImGuiManager::Initialize([[maybe_unused]]ID3D12Device* device, [[maybe_unus
 	// フォントをビルド
 	io.Fonts->Build();
 
-	D3D12_RENDER_TARGET_VIEW_DESC rtvDesc_ = {};
-	rtvDesc_.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
-	rtvDesc_.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2D;
+	D3D12_RENDER_TARGET_VIEW_DESC rtvDesc = {};
+	rtvDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
+	rtvDesc.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2D;
 
-	uint32_t index = srvManager_->AllocateSrvIndex(SrvHeapType::Other);
+	uint32_t index = srvManager_->AllocateSrvIndex(SrvHeapType::kOther);
 	D3D12_CPU_DESCRIPTOR_HANDLE cpuHandle = srvManager_->GetCPUHandle(index);
 	D3D12_GPU_DESCRIPTOR_HANDLE gpuHandle = srvManager_->GetGPUHandle(index);
 
@@ -39,7 +39,7 @@ void ImGuiManager::Initialize([[maybe_unused]]ID3D12Device* device, [[maybe_unus
 	ImGui_ImplWin32_Init(windowsApp_->GetHwnd());
 	ImGui_ImplDX12_Init(device,
 		swapChainDesc.BufferCount,
-		rtvDesc_.Format,
+		rtvDesc.Format,
 		srvManager_->GetSRVHeap(),
 		cpuHandle,
 		gpuHandle);
@@ -121,87 +121,87 @@ void ImGuiManager::ApplyStyle() {
     style.TabBorderSize = 1.0f;
 
     /// カラーパレット定義
-    ImVec4 c_black = ImVec4(0.03f, 0.03f, 0.03f, 1.00f);
-    ImVec4 c_darker = ImVec4(0.06f, 0.06f, 0.06f, 1.00f);
-    ImVec4 c_dark = ImVec4(0.10f, 0.10f, 0.10f, 1.00f);
+    ImVec4 colorBlack = ImVec4(0.03f, 0.03f, 0.03f, 1.00f);
+    ImVec4 colorDarker = ImVec4(0.06f, 0.06f, 0.06f, 1.00f);
+    ImVec4 colorDark = ImVec4(0.10f, 0.10f, 0.10f, 1.00f);
     // ボタン・フレームの調整
-    ImVec4 c_mid = ImVec4(0.20f, 0.20f, 0.20f, 1.00f);
-    ImVec4 c_light = ImVec4(0.28f, 0.28f, 0.28f, 1.00f);
-    ImVec4 c_lighter = ImVec4(0.38f, 0.38f, 0.38f, 1.00f);
+    ImVec4 colorMid = ImVec4(0.20f, 0.20f, 0.20f, 1.00f);
+    ImVec4 colorLight = ImVec4(0.28f, 0.28f, 0.28f, 1.00f);
+    ImVec4 colorLighter = ImVec4(0.38f, 0.38f, 0.38f, 1.00f);
     // 通常時の境界線
-    ImVec4 c_border = ImVec4(0.18f, 0.18f, 0.18f, 1.00f);
+    ImVec4 colorBorder = ImVec4(0.18f, 0.18f, 0.18f, 1.00f);
     // アクティブ強調カラー
-    ImVec4 c_active_blue = ImVec4(0.00f, 0.15f, 0.45f, 1.00f);
-    ImVec4 c_active_hover = ImVec4(0.15f, 0.45f, 0.85f, 1.00f);
-    ImVec4 c_active_dark = ImVec4(0.00f, 0.10f, 0.40f, 1.00f);
+    ImVec4 colorActiveBlue = ImVec4(0.00f, 0.15f, 0.45f, 1.00f);
+    ImVec4 colorActiveHover = ImVec4(0.15f, 0.45f, 0.85f, 1.00f);
+    ImVec4 colorActiveDark = ImVec4(0.00f, 0.10f, 0.40f, 1.00f);
     // 文字
-    ImVec4 c_text = ImVec4(0.88f, 0.88f, 0.88f, 1.00f);
-    ImVec4 c_text_disabled = ImVec4(0.45f, 0.45f, 0.45f, 1.00f);
+    ImVec4 colorText = ImVec4(0.88f, 0.88f, 0.88f, 1.00f);
+    ImVec4 colorTextDisabled = ImVec4(0.45f, 0.45f, 0.45f, 1.00f);
 
-    colors[ImGuiCol_Text] = c_text;
-    colors[ImGuiCol_TextDisabled] = c_text_disabled;
+    colors[ImGuiCol_Text] = colorText;
+    colors[ImGuiCol_TextDisabled] = colorTextDisabled;
     // ウィンドウ背景
-    colors[ImGuiCol_WindowBg] = c_darker;
-    colors[ImGuiCol_ChildBg] = c_dark;
-    colors[ImGuiCol_PopupBg] = c_dark;
+    colors[ImGuiCol_WindowBg] = colorDarker;
+    colors[ImGuiCol_ChildBg] = colorDark;
+    colors[ImGuiCol_PopupBg] = colorDark;
     // 枠線
-    colors[ImGuiCol_Border] = c_border;
+    colors[ImGuiCol_Border] = colorBorder;
     colors[ImGuiCol_BorderShadow] = ImVec4(0, 0, 0, 0);
     // 通常のフレーム背景
-    colors[ImGuiCol_FrameBg] = c_black;
-    colors[ImGuiCol_FrameBgHovered] = c_mid;
-    colors[ImGuiCol_FrameBgActive] = c_light;
+    colors[ImGuiCol_FrameBg] = colorBlack;
+    colors[ImGuiCol_FrameBgHovered] = colorMid;
+    colors[ImGuiCol_FrameBgActive] = colorLight;
     // タイトルバー
-    colors[ImGuiCol_TitleBg] = c_black;
-    colors[ImGuiCol_TitleBgActive] = c_active_dark;
-    colors[ImGuiCol_TitleBgCollapsed] = c_black;
+    colors[ImGuiCol_TitleBg] = colorBlack;
+    colors[ImGuiCol_TitleBgActive] = colorActiveDark;
+    colors[ImGuiCol_TitleBgCollapsed] = colorBlack;
     // メニューバー
     colors[ImGuiCol_MenuBarBg] = ImVec4(0.05f, 0.05f, 0.05f, 1.00f);;
     // スクロールバー
-    colors[ImGuiCol_ScrollbarBg] = c_black;
-    colors[ImGuiCol_ScrollbarGrab] = c_mid;
-    colors[ImGuiCol_ScrollbarGrabHovered] = c_light;
-    colors[ImGuiCol_ScrollbarGrabActive] = c_active_blue;
+    colors[ImGuiCol_ScrollbarBg] = colorBlack;
+    colors[ImGuiCol_ScrollbarGrab] = colorMid;
+    colors[ImGuiCol_ScrollbarGrabHovered] = colorLight;
+    colors[ImGuiCol_ScrollbarGrabActive] = colorActiveBlue;
     // チェックボックスのチェックマーク
-    colors[ImGuiCol_CheckMark] = c_active_blue;
+    colors[ImGuiCol_CheckMark] = colorActiveBlue;
     // スライダーなどのつまみ
-    colors[ImGuiCol_SliderGrab] = c_mid;
-    colors[ImGuiCol_SliderGrabActive] = c_active_blue;
+    colors[ImGuiCol_SliderGrab] = colorMid;
+    colors[ImGuiCol_SliderGrabActive] = colorActiveBlue;
     // ボタン
-    colors[ImGuiCol_Button] = c_mid;
-    colors[ImGuiCol_ButtonHovered] = c_light;
-    colors[ImGuiCol_ButtonActive] = c_active_blue;
+    colors[ImGuiCol_Button] = colorMid;
+    colors[ImGuiCol_ButtonHovered] = colorLight;
+    colors[ImGuiCol_ButtonActive] = colorActiveBlue;
     // ヘッダー
-    colors[ImGuiCol_Header] = c_active_blue;
-    colors[ImGuiCol_HeaderHovered] = c_active_hover;
-    colors[ImGuiCol_HeaderActive] = c_active_dark;
+    colors[ImGuiCol_Header] = colorActiveBlue;
+    colors[ImGuiCol_HeaderHovered] = colorActiveHover;
+    colors[ImGuiCol_HeaderActive] = colorActiveDark;
     // セパレーター
-    colors[ImGuiCol_Separator] = c_border;
-    colors[ImGuiCol_SeparatorHovered] = c_active_blue;
-    colors[ImGuiCol_SeparatorActive] = c_active_hover;
+    colors[ImGuiCol_Separator] = colorBorder;
+    colors[ImGuiCol_SeparatorHovered] = colorActiveBlue;
+    colors[ImGuiCol_SeparatorActive] = colorActiveHover;
     // サイズ変更ハンドル
     colors[ImGuiCol_ResizeGrip] = ImVec4(0, 0, 0, 0);
-    colors[ImGuiCol_ResizeGripHovered] = c_light;
-    colors[ImGuiCol_ResizeGripActive] = c_active_blue;
+    colors[ImGuiCol_ResizeGripHovered] = colorLight;
+    colors[ImGuiCol_ResizeGripActive] = colorActiveBlue;
     // 選択中のタブ
-    colors[ImGuiCol_Tab] = c_dark;
-    colors[ImGuiCol_TabHovered] = c_light;
+    colors[ImGuiCol_Tab] = colorDark;
+    colors[ImGuiCol_TabHovered] = colorLight;
     colors[ImGuiCol_TabActive] = ImVec4(0.03f, 0.03f, 0.03f, 1.00f);
-    colors[ImGuiCol_TabUnfocused] = c_dark;
-    colors[ImGuiCol_TabUnfocusedActive] = c_mid;
+    colors[ImGuiCol_TabUnfocused] = colorDark;
+    colors[ImGuiCol_TabUnfocusedActive] = colorMid;
     // ドッキングのプレビュー
     colors[ImGuiCol_DockingPreview] = ImVec4(0.00f, 0.45f, 0.85f, 0.60f);
-    colors[ImGuiCol_DockingEmptyBg] = c_black;
+    colors[ImGuiCol_DockingEmptyBg] = colorBlack;
     // テーブルの背景
-    colors[ImGuiCol_TableHeaderBg] = c_mid;
-    colors[ImGuiCol_TableBorderStrong] = c_border;
-    colors[ImGuiCol_TableBorderLight] = c_border;
-    colors[ImGuiCol_TableRowBg] = c_darker;
-    colors[ImGuiCol_TableRowBgAlt] = c_dark;
+    colors[ImGuiCol_TableHeaderBg] = colorMid;
+    colors[ImGuiCol_TableBorderStrong] = colorBorder;
+    colors[ImGuiCol_TableBorderLight] = colorBorder;
+    colors[ImGuiCol_TableRowBg] = colorDarker;
+    colors[ImGuiCol_TableRowBgAlt] = colorDark;
     // テキスト選択時の背景色
     colors[ImGuiCol_TextSelectedBg] = ImVec4(0.00f, 0.45f, 0.85f, 0.40f);
-    colors[ImGuiCol_DragDropTarget] = c_active_hover;
-    colors[ImGuiCol_NavHighlight] = c_active_blue;
+    colors[ImGuiCol_DragDropTarget] = colorActiveHover;
+    colors[ImGuiCol_NavHighlight] = colorActiveBlue;
 #endif
 }
 

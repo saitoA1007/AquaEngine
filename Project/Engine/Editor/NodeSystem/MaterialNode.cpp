@@ -23,8 +23,8 @@ MathNode::MathNode(MaterialGraph& g)
 }
 
 void MathNode::DrawNodeUI() {
-    static const char* operationNames[] = { "Add", "Subtract", "Multiply", "Divide" };
-    const char* currentLabel = operationNames[static_cast<int>(operation_)];
+    static constexpr const char* kOperationNames[] = { "Add", "Subtract", "Multiply", "Divide" };
+    const char* currentLabel = kOperationNames[static_cast<int>(operation_)];
 
     // ノード単位でIDが衝突しないよう固定IDにする
     std::string buttonId = std::format("{}###MathOpBtn{}", currentLabel, GetId());
@@ -42,9 +42,9 @@ void MathNode::DrawNodeUI() {
     // ポップアップの実描画はSuspendしている間に行う
     ax::NodeEditor::Suspend();
     if (ImGui::BeginPopup(popupId.c_str())) {
-        for (int i = 0; i < IM_ARRAYSIZE(operationNames); ++i) {
+        for (int i = 0; i < IM_ARRAYSIZE(kOperationNames); ++i) {
             bool isSelected = (i == static_cast<int>(operation_));
-            if (ImGui::Selectable(operationNames[i], isSelected)) {
+            if (ImGui::Selectable(kOperationNames[i], isSelected)) {
                 operation_ = static_cast<MathOperation>(i);
             }
         }
@@ -144,7 +144,7 @@ TextureSampleNode::TextureSampleNode(MaterialGraph& g)
     GetOutputs().push_back({ g.GetNextId(), "RGBA", PinType::kFloat4, PinKind::kOutput, GetId() });
     GetOutputs().push_back({ g.GetNextId(), "RGB",  PinType::kFloat3, PinKind::kOutput, GetId() });
     GetOutputs().push_back({ g.GetNextId(), "A",    PinType::kFloat,  PinKind::kOutput, GetId() });
-    textureName = "tex_" + std::to_string(GetId());
+    textureName_ = "tex_" + std::to_string(GetId());
 }
 
 std::string TextureSampleNode::GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const {
@@ -249,8 +249,8 @@ LightNode::LightNode(MaterialGraph& g)
 }
 
 void LightNode::DrawNodeUI() {
-    static const char* lightTypeNames[] = { "Directional", "Point", "Spot" };
-    const char* currentLabel = lightTypeNames[static_cast<int>(lightType_)];
+    static constexpr const char* kLightTypeNames[] = { "Directional", "Point", "Spot" };
+    const char* currentLabel = kLightTypeNames[static_cast<int>(lightType_)];
 
     std::string buttonId = std::format("{}###LightTypeBtn{}", currentLabel, GetId());
     std::string popupId = std::format("LightTypePopup{}", GetId());
@@ -264,9 +264,9 @@ void LightNode::DrawNodeUI() {
 
     ax::NodeEditor::Suspend();
     if (ImGui::BeginPopup(popupId.c_str())) {
-        for (int i = 0; i < IM_ARRAYSIZE(lightTypeNames); ++i) {
+        for (int i = 0; i < IM_ARRAYSIZE(kLightTypeNames); ++i) {
             bool isSelected = (i == static_cast<int>(lightType_));
-            if (ImGui::Selectable(lightTypeNames[i], isSelected)) {
+            if (ImGui::Selectable(kLightTypeNames[i], isSelected)) {
                 lightType_ = static_cast<LightType>(i);
             }
         }

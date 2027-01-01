@@ -41,7 +41,7 @@ void RaytracingPipeline::CreateGlobalRootsignature() {
 void RaytracingPipeline::CreateStateObject() {
 	LibraryResult raygenResult = rayLibShaderCompiler_.CompileShader(L"Resources/Shaders/Raytracing/RayGen.hlsl");
 	LibraryResult missResult = rayLibShaderCompiler_.CompileShader(L"Resources/Shaders/Raytracing/Miss.hlsl");
-	LibraryResult objectResult = rayLibShaderCompiler_.CompileShader(L"Resources/Shaders/Raytracing/chsObject.hlsl");
+	LibraryResult objectResult = rayLibShaderCompiler_.CompileShader(L"Resources/Shaders/Raytracing/ChsObject.hlsl");
 	LibraryResult iceObjectResult = rayLibShaderCompiler_.CompileShader(L"Resources/Shaders/Raytracing/ChsIceObject.hlsl");
 
 	// 初期化処理
@@ -54,13 +54,13 @@ void RaytracingPipeline::CreateStateObject() {
 	stateObjectBuilder_.AddDXILLibrary(iceObjectResult.blob.Get(), iceObjectResult.exportNames);
 
 	// ヒットグループを設定
-	stateObjectBuilder_.AddHitGroup(AppHitGroups::DefaultModel, L"MainObjectCHS");
-	stateObjectBuilder_.AddHitGroup(AppHitGroups::IceModel, L"MainIceObjectCHS");
+	stateObjectBuilder_.AddHitGroup(AppHitGroups::kDefaultModel, L"MainObjectCHS");
+	stateObjectBuilder_.AddHitGroup(AppHitGroups::kIceModel, L"MainIceObjectCHS");
 
 	// シェーダー設定
-	const uint32_t MaxPayloadSize = sizeof(float) * 3 + sizeof(uint32_t) + sizeof(float);
-	const uint32_t MaxAttributeSize = sizeof(float) * 2;
-	stateObjectBuilder_.SetShaderConfig(MaxPayloadSize, MaxAttributeSize);
+	const uint32_t kMaxPayloadSize = sizeof(float) * 3 + sizeof(uint32_t) + sizeof(float);
+	const uint32_t kMaxAttributeSize = sizeof(float) * 2;
+	stateObjectBuilder_.SetShaderConfig(kMaxPayloadSize, kMaxAttributeSize);
 	stateObjectBuilder_.SetPipelineConfig(RAY_MAX_RECURSION);
 
 	// グローバルルートシグネチャを設定
@@ -111,7 +111,7 @@ void RaytracingPipeline::CreateShaderTable() {
 	// 追加する順番はHitGroupIndexと揃える
 	{
 		// デフォルト
-		auto id = rtsoProps->GetShaderIdentifier(AppHitGroups::DefaultModel.c_str());
+		auto id = rtsoProps->GetShaderIdentifier(AppHitGroups::kDefaultModel.c_str());
 		if (id == nullptr) {
 			assert(false && "Not found ShaderIdentifier");
 		}
@@ -120,7 +120,7 @@ void RaytracingPipeline::CreateShaderTable() {
 		shaderTableBuilder_.HitGroup().AddRecord(std::move(record));
 
 		// 氷
-		auto iceId = rtsoProps->GetShaderIdentifier(AppHitGroups::IceModel.c_str());
+		auto iceId = rtsoProps->GetShaderIdentifier(AppHitGroups::kIceModel.c_str());
 		if (iceId == nullptr) {
 			assert(false && "Not found ShaderIdentifier");
 		}

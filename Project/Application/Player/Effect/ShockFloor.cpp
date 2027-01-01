@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "ShockFloor.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "EasingManager.h"
 using namespace GameEngine;
 
@@ -41,6 +41,6 @@ void ShockFloor::Update() {
 
 void ShockFloor::Draw() {
 	// 描画
-	//floorModelComponent_.Draw(GetRenderQueue(), Draw3dType::DefaultAdd);
-	modelComponent_.Draw(GetRenderQueue(), Draw3dType::DefaultAdd);
+	//floorModelComponent_.Draw(GetRenderQueue(), Draw3dType::kDefaultAdd);
+	modelComponent_.Draw(GetRenderQueue(), Draw3dType::kDefaultAdd);
 }

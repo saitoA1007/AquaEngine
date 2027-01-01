@@ -2,7 +2,7 @@
 #include "IceFall.h"
 #include "HealingHeart.h"
 #include "Application/CollisionConfig.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "EasingManager.h"
 using namespace GameEngine;
 

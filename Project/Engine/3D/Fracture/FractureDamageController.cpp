@@ -4,7 +4,7 @@
 #include <queue>
 #include "3D/Fracture/FractureDamageController.h"
 #include "Math/RandomGenerator.h"
-#include "Common/FPSCounter.h"
+#include "Common/FpsCounter.h"
 #include "Math/MyMath.h"
 #include "Common/LogManager.h"
 using namespace GameEngine;
@@ -120,18 +120,18 @@ bool FractureDamageController::SimulateReassemblySpring(FractureInstance& instan
 	for (auto& state : transforms) {
 		// 目標からのズレは、現在の位置、回転そのもの
 		Vector3 displacement = state.transform.translate;
-		Vector3 accel = displacement * -kReassemblySpringStiffness_ - state.crackVelocity * kReassemblyDamping_;
+		Vector3 accel = displacement * -kReassemblySpringStiffness - state.crackVelocity * kReassemblyDamping;
 		state.crackVelocity += accel * deltaTime;
 		state.transform.translate += state.crackVelocity * deltaTime;
 
-		Vector3 rotAccel = state.transform.rotate * -kReassemblyAngularSpringStiffness_ - state.crackAngularVelocity * kReassemblyAngularDamping_;
+		Vector3 rotAccel = state.transform.rotate * -kReassemblyAngularSpringStiffness - state.crackAngularVelocity * kReassemblyAngularDamping;
 		state.crackAngularVelocity += rotAccel * deltaTime;
 		state.transform.rotate += state.crackAngularVelocity * deltaTime;
 
-		bool settled = displacement.Length() < kReassemblySettleThreshold_
-			&& state.crackVelocity.Length() < kReassemblySettleThreshold_
-			&& state.transform.rotate.Length() < kReassemblySettleThreshold_
-			&& state.crackAngularVelocity.Length() < kReassemblySettleThreshold_;
+		bool settled = displacement.Length() < kReassemblySettleThreshold
+			&& state.crackVelocity.Length() < kReassemblySettleThreshold
+			&& state.transform.rotate.Length() < kReassemblySettleThreshold
+			&& state.crackAngularVelocity.Length() < kReassemblySettleThreshold;
 		if (settled) {
 			// 収束済みなら完全に原点へスナップして、揺れ戻りを防ぐ
 			state.transform.translate = { 0.0f, 0.0f, 0.0f };
@@ -166,13 +166,13 @@ void FractureDamageController::ApplyChipDamage(const Vector3& impactPos, float d
 	float& accumulated = chunkDamage_[chunkId];
 	accumulated += damageAmount;
 
-	float ratio = std::min(accumulated / kBreakThreshold_, 1.0f);
+	float ratio = std::min(accumulated / breakThreshold_, 1.0f);
 
-	if (accumulated >= kBreakThreshold_) {
+	if (accumulated >= breakThreshold_) {
 		chunkDamage_.erase(chunkId);
 		// 切り離すので、付着したまま凹んでいた表示があれば不要になる
 		breakState_.RemoveDentedChunk(chunkId);
-		ApplyDamage(impactPos, kBreakDetachRadius_, craterRadius, craterPlaneCount, impactDirection, penetrationDepth);
+		ApplyDamage(impactPos, breakDetachRadius_, craterRadius, craterPlaneCount, impactDirection, penetrationDepth);
 		return;
 	}
 
@@ -186,13 +186,13 @@ void FractureDamageController::ApplyChipDamage(const Vector3& impactPos, float d
 		crackTargets.push_back({ chunkId, 1.0f });
 	}
 	// 隣接チャンクにも弱めのひびを波及させる
-	if (kNeighborCrackFactor_ > 0.0f) {
+	if (neighborCrackFactor_ > 0.0f) {
 		auto it = chunksById_.find(chunkId);
 		if (it != chunksById_.end()) {
 			for (uint32_t neighborId : it->second->info.neighborChunkIds) {
 				if (destroyedChunkIds_.count(neighborId)) continue;
 				if (breakState_.HasDentedChunk(neighborId)) continue;
-				crackTargets.push_back({ neighborId, kNeighborCrackFactor_ });
+				crackTargets.push_back({ neighborId, neighborCrackFactor_ });
 			}
 		}
 	}
@@ -223,13 +223,13 @@ void FractureDamageController::CarveAttachedDent(uint32_t chunkId, const Vector3
 	Fragment chunkFragment = buffer->ExtractChunk(chunkId);
 
 	// ダメージが浅いうちは小さく、蓄積するほど大きく凹ませる
-	float dentRadius = (craterRadius + penetrationDepth) * std::max(damageRatio, kMinDentRatio_);
+	float dentRadius = (craterRadius + penetrationDepth) * std::max(damageRatio, minDentRatio_);
 
 	// チャンク自身のAABBから半径の上限を求めてクランプする
 	Vector3 chunkExtent = chunkIt->second->info.aabb.max - chunkIt->second->info.aabb.min;
 	float chunkRadius = chunkExtent.Length() * 0.5f;
 	if (chunkRadius > 1e-4f) {
-		dentRadius = std::min(dentRadius, chunkRadius * kMaxDentRadiusToChunkRatio_);
+		dentRadius = std::min(dentRadius, chunkRadius * maxDentRadiusToChunkRatio_);
 	}
 
 	Vector3 dentCenter = ComputeDentCenter(impactPos, impactDirection, dentRadius);
@@ -259,7 +259,7 @@ Vector3 FractureDamageController::ComputeDentCenter(const Vector3& impactPos, co
 	if (dirLength > 1e-4f) {
 		Vector3 dir = impactDirection / dirLength;
 		// 衝突方向と逆側へ球の中心を押し込み、攻撃側の表面が開いた噛み跡のような形にする
-		dentCenter -= dir * (dentRadius * kDentInwardBiasRatio_);
+		dentCenter -= dir * (dentRadius * dentInwardBiasRatio_);
 	}
 	return dentCenter;
 }
@@ -358,7 +358,7 @@ void FractureDamageController::ApplyDamage(const Vector3& impactPos, float damag
 		ApplyExplosionImpulse(macroBatch, macroIds, impactPos, damageRadius);
 		ApplyDebrisSpin(macroBatch, true);
 
-		breakState_.TrimMacroDebrisBatches(kMaxDebrisBatchesPerType_);
+		breakState_.TrimMacroDebrisBatches(kMaxDebrisBatchesPerType);
 	}
 
 	// チャンクを取得
@@ -381,7 +381,7 @@ void FractureDamageController::ApplyDamage(const Vector3& impactPos, float damag
 
 	Log("microDebris numInstance = " + std::to_string(microBatch.GetNumInstance()));
 
-	breakState_.TrimMicroDebrisBatches(kMaxDebrisBatchesPerType_);
+	breakState_.TrimMicroDebrisBatches(kMaxDebrisBatchesPerType);
 
 	// 切り離したチャンクを記録する
 	for (uint32_t id : detachedIds) {
@@ -461,7 +461,7 @@ void FractureDamageController::CollapseUnsupportedChunks() {
 	ApplyChunkPivots(collapseBatch, unsupportedIds);
 	ApplyCollapseImpulse(collapseBatch);
 	ApplyDebrisSpin(collapseBatch, false);
-	breakState_.TrimMacroDebrisBatches(kMaxDebrisBatchesPerType_);
+	breakState_.TrimMacroDebrisBatches(kMaxDebrisBatchesPerType);
 
 	for (uint32_t id : unsupportedIds) {
 		destroyedChunkIds_.insert(id);
@@ -546,7 +546,7 @@ void FractureDamageController::SimulateFallingDebris(FractureInstance& instance,
 		// 地面の上で止まった破片は動かさない
 		if (state.isSleeping) { continue; }
 
-		state.velocity.y -= kDebrisGravity_ * deltaTime;
+		state.velocity.y -= debrisGravity_ * deltaTime;
 		state.transform.translate += state.velocity * deltaTime;
 		state.transform.rotate += state.angularVelocity * deltaTime;
 
@@ -577,22 +577,22 @@ void FractureDamageController::ResolveGroundBounce(FractureChunkState& state, fl
 
 	if (state.velocity.y < 0.0f) {
 		// 跳ね返る。水平方向と回転は地面との摩擦で弱める
-		state.velocity.y = -state.velocity.y * kBounceRestitution_;
-		state.velocity.x *= kBounceFriction_;
-		state.velocity.z *= kBounceFriction_;
-		state.angularVelocity *= kBounceFriction_;
+		state.velocity.y = -state.velocity.y * bounceRestitution_;
+		state.velocity.x *= bounceFriction_;
+		state.velocity.z *= bounceFriction_;
+		state.angularVelocity *= bounceFriction_;
 	}
 
 	// 跳ねる力が弱くなったら、地面を滑らせる
-	if (state.velocity.y < kSleepSpeed_) {
+	if (state.velocity.y < sleepSpeed_) {
 		state.velocity.y = 0.0f;
-		float drag = std::max(0.0f, 1.0f - kGroundDrag_ * deltaTime);
+		float drag = std::max(0.0f, 1.0f - groundDrag_ * deltaTime);
 		state.velocity.x *= drag;
 		state.velocity.z *= drag;
 		state.angularVelocity *= drag;
 
 		// 十分遅くなったら止める
-		if (state.velocity.Length() < kSleepSpeed_) {
+		if (state.velocity.Length() < sleepSpeed_) {
 			state.velocity = { 0.0f, 0.0f, 0.0f };
 			state.angularVelocity = { 0.0f, 0.0f, 0.0f };
 			state.isSleeping = true;
@@ -612,11 +612,11 @@ void FractureDamageController::ApplyChunkPivots(FractureInstance& instance, cons
 void FractureDamageController::ApplyDebrisSpin(FractureInstance& instance, bool isLaunch) const {
 	auto& transforms = instance.GetTransformDatas();
 	for (auto& state : transforms) {
-		state.angularVelocity = RandomGenerator::GetVector3(-kDebrisAngularSpeed_, kDebrisAngularSpeed_);
+		state.angularVelocity = RandomGenerator::GetVector3(-debrisAngularSpeed_, debrisAngularSpeed_);
 
 		// 地面がある時は、下に飛ぶ破片も上向きに飛ばして地面の上で跳ねるようにする
 		if (useGround_ && isLaunch) {
-			state.velocity.y = std::max(std::fabs(state.velocity.y), kDebrisMinUpSpeed_);
+			state.velocity.y = std::max(std::fabs(state.velocity.y), debrisMinUpSpeed_);
 		}
 	}
 }
@@ -686,12 +686,12 @@ void FractureDamageController::UpdateCrackVisual(uint32_t chunkId, float ratio, 
 	FractureChunkState& state = transforms[indexIt->second];
 
 	// ダメージが蓄積するほど外側に押し出された位置になる
-	state.crackRestOffset = dir * (ratio * kMaxCrackOffset_);
+	state.crackRestOffset = dir * (ratio * maxCrackOffset_);
 
 	// 衝撃の瞬間速度インパルス
-	float impulse = kCrackImpulseStrength_ * damageDelta;
+	float impulse = crackImpulseStrength_ * damageDelta;
 	state.crackVelocity += dir * impulse;
-	state.crackAngularVelocity += RandomGenerator::GetVector3(-1.0f, 1.0f) * impulse * kMaxCrackRotate_;
+	state.crackAngularVelocity += RandomGenerator::GetVector3(-1.0f, 1.0f) * impulse * maxCrackRotate_;
 
 	// このチャンクは以後、毎フレームのばねシミュレーション対象にする
 	crackActiveChunkIds_.insert(chunkId);
@@ -730,12 +730,12 @@ void FractureDamageController::SimulateCrackPhysics() {
 
 		// 位置のばね
 		Vector3 displacement = state.transform.translate - state.crackRestOffset;
-		Vector3 accel = displacement * -kCrackSpringStiffness_ - state.crackVelocity * kCrackDamping_;
+		Vector3 accel = displacement * -crackSpringStiffness_ - state.crackVelocity * crackDamping_;
 		state.crackVelocity += accel * FpsCounter::GetGameDeltaTime();
 		state.transform.translate += state.crackVelocity * FpsCounter::GetGameDeltaTime();
 
 		// 回転のばね
-		Vector3 rotAccel = state.transform.rotate * -kCrackAngularSpringStiffness_ - state.crackAngularVelocity * kCrackAngularDamping_;
+		Vector3 rotAccel = state.transform.rotate * -crackAngularSpringStiffness_ - state.crackAngularVelocity * crackAngularDamping_;
 		state.crackAngularVelocity += rotAccel * FpsCounter::GetGameDeltaTime();
 		state.transform.rotate += state.crackAngularVelocity * FpsCounter::GetGameDeltaTime();
 

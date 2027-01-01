@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "Timer.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 using namespace GameEngine;
 
 void Timer::Start() {

@@ -63,5 +63,5 @@ private:
 	bool isActiveFadeOut_ = false;
 
 	float timer_ = 0.0f;
-	float kFadeOutMaxTime_ = 1.0f;
+	static constexpr float kFadeOutMaxTime = 1.0f;
 };

@@ -9,10 +9,10 @@ WorldTransforms::~WorldTransforms() {
 
 	transformDatas_.clear();
 }
-void WorldTransforms::Initialize(const uint32_t& kNumInstance, const Transform& transform) {
+void WorldTransforms::Initialize(const uint32_t& numInstance, const Transform& transform) {
 
 	TransformData transformData;
-	for (uint32_t i = 0; i < kNumInstance; ++i) {
+	for (uint32_t i = 0; i < numInstance; ++i) {
 		transformData.transform = transform;
 		transformData.worldMatrix = Matrix4x4::MakeAffineMatrix(transformData.transform.scale, transformData.transform.rotate, transformData.transform.translate);
 		transformData.color = { 1.0f,1.0f,1.0f,1.0f };
@@ -21,7 +21,7 @@ void WorldTransforms::Initialize(const uint32_t& kNumInstance, const Transform& 
 	}
 
 	// 頂点数を設定
-	numInstance_ = kNumInstance;
+	numInstance_ = numInstance;
 
 	// リソース作成
 	buffer_.Create(numInstance_);
@@ -29,7 +29,7 @@ void WorldTransforms::Initialize(const uint32_t& kNumInstance, const Transform& 
 	instancingData_ = buffer_.GetData();
 	// 単位行列を書き込んでおく
 	for (uint32_t index = 0; index < numInstance_; ++index) {
-		instancingData_[index].World = Matrix4x4::MakeIdentity();
+		instancingData_[index].world = Matrix4x4::MakeIdentity();
 		instancingData_[index].color = { 1.0f,1.0f,1.0f,1.0f };
 		instancingData_[index].textureHandle = 0;
 	}
@@ -45,7 +45,7 @@ void WorldTransforms::UpdateTransformMatrix(const uint32_t& numInstance) {
 void WorldTransforms::SetWVPMatrix(const uint32_t& numInstance) {
 	// 数によって更新を変える
 	for (uint32_t i = 0; i < numInstance; ++i) {
-		instancingData_[i].World = transformDatas_[i].worldMatrix;
+		instancingData_[i].world = transformDatas_[i].worldMatrix;
 		instancingData_[i].color = transformDatas_[i].color;
 		instancingData_[i].textureHandle = transformDatas_[i].textureHandle;
 	}
@@ -55,7 +55,7 @@ void WorldTransforms::SetWVPMatrix(const uint32_t& numInstance, const Matrix4x4&
 
 	// 数によって更新を変える
 	for (uint32_t i = 0; i < numInstance; ++i) {
-		instancingData_[i].World = localMatrix * transformDatas_[i].worldMatrix;
+		instancingData_[i].world = localMatrix * transformDatas_[i].worldMatrix;
 		instancingData_[i].color = transformDatas_[i].color;
 		instancingData_[i].textureHandle = transformDatas_[i].textureHandle;
 	}

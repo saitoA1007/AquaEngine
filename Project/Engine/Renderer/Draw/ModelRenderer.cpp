@@ -5,19 +5,19 @@
 
 using namespace GameEngine;
 
-ID3D12GraphicsCommandList* ModelRenderer::commandList_ = nullptr;
-D3D12_GPU_VIRTUAL_ADDRESS ModelRenderer::cameraAddress_ = 0;
-SrvManager* ModelRenderer::srvManager_ = nullptr;
-FrameUploader* ModelRenderer::frameUploader_ = nullptr;
+ID3D12GraphicsCommandList* ModelRenderer::sCommandList = nullptr;
+D3D12_GPU_VIRTUAL_ADDRESS ModelRenderer::sCameraAddress = 0;
+SrvManager* ModelRenderer::sSrvManager = nullptr;
+FrameUploader* ModelRenderer::sFrameUploader = nullptr;
 
 void ModelRenderer::StaticInitialize(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager, FrameUploader* frameUploader) {
-	commandList_ = commandList;
-	srvManager_ = srvManager;
-	frameUploader_ = frameUploader;
+	sCommandList = commandList;
+	sSrvManager = srvManager;
+	sFrameUploader = frameUploader;
 }
 
 void ModelRenderer::SetCamera(D3D12_GPU_VIRTUAL_ADDRESS cameraAddress) {
-	cameraAddress_ = cameraAddress;
+	sCameraAddress = cameraAddress;
 }
 
 void ModelRenderer::Draw(const Model* model, WorldTransform& worldTransform, const GpuResource* material, const Matrix4x4* localMatrix) {
@@ -35,9 +35,9 @@ void ModelRenderer::Draw(const Model* model, WorldTransform& worldTransform, con
 		BindMesh(*meshes[i]);
 
 		BindMaterial(0, model, meshes[i]->GetMaterialName(), material);
-		commandList_->SetGraphicsRootConstantBufferView(1, frameUploader_->UploadConstant(worldTransform.GetGpuData()));
-		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-		commandList_->SetGraphicsRootConstantBufferView(3, cameraAddress_);
+		sCommandList->SetGraphicsRootConstantBufferView(1, sFrameUploader->UploadConstant(worldTransform.GetGpuData()));
+		sCommandList->SetGraphicsRootDescriptorTable(2, sSrvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+		sCommandList->SetGraphicsRootConstantBufferView(3, sCameraAddress);
 
 		DrawMesh(*meshes[i], 1);
 	}
@@ -63,9 +63,9 @@ void ModelRenderer::DrawInstancing(const Model* model, const uint32_t& numInstan
 
 		BindMaterial(0, model, meshes[i]->GetMaterialName(), material);
 
-		commandList_->SetGraphicsRootDescriptorTable(1, worldTransforms.GetInstancingSrvGPU());
-		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-		commandList_->SetGraphicsRootConstantBufferView(3, cameraAddress_);
+		sCommandList->SetGraphicsRootDescriptorTable(1, worldTransforms.GetInstancingSrvGPU());
+		sCommandList->SetGraphicsRootDescriptorTable(2, sSrvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+		sCommandList->SetGraphicsRootConstantBufferView(3, sCameraAddress);
 
 		DrawMesh(*meshes[i], numInstance);
 	}
@@ -88,10 +88,10 @@ void ModelRenderer::DrawWboitInstancing(const Model* model, const uint32_t& numI
 	for (uint32_t i = 0; i < meshes.size(); ++i) {
 		BindMesh(*meshes[i]);
 
-		commandList_->SetGraphicsRootConstantBufferView(0, cameraAddress_);
-		commandList_->SetGraphicsRootDescriptorTable(1, worldTransforms.GetInstancingSrvGPU());
-		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-		commandList_->SetGraphicsRootConstantBufferView(3, wboit->GetGpuVirtualAddress());
+		sCommandList->SetGraphicsRootConstantBufferView(0, sCameraAddress);
+		sCommandList->SetGraphicsRootDescriptorTable(1, worldTransforms.GetInstancingSrvGPU());
+		sCommandList->SetGraphicsRootDescriptorTable(2, sSrvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+		sCommandList->SetGraphicsRootConstantBufferView(3, wboit->GetGpuVirtualAddress());
 
 		BindMaterial(4, model, meshes[i]->GetMaterialName(), material);
 		
@@ -109,13 +109,13 @@ void ModelRenderer::DrawParticleCS(const Model* model, const uint32_t& numInstan
 	for (uint32_t i = 0; i < meshes.size(); ++i) {
 		BindMesh(*meshes[i]);
 
-		commandList_->SetGraphicsRootDescriptorTable(0, particle->GetSrvGpuHandle());
-		commandList_->SetGraphicsRootConstantBufferView(1, camera->GetGpuVirtualAddress());
-		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+		sCommandList->SetGraphicsRootDescriptorTable(0, particle->GetSrvGpuHandle());
+		sCommandList->SetGraphicsRootConstantBufferView(1, camera->GetGpuVirtualAddress());
+		sCommandList->SetGraphicsRootDescriptorTable(2, sSrvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
 
 		// マテリアルを設定
 		//const Material* drawMaterial = model->GetMaterial(meshes[i]->GetMaterialName());
-		//commandList_->SetGraphicsRootConstantBufferView(4, drawMaterial->GetGpuVirtualAddress());
+		//sCommandList->SetGraphicsRootConstantBufferView(4, drawMaterial->GetGpuVirtualAddress());
 
 		DrawMesh(*meshes[i], numInstance);
 	}
@@ -129,18 +129,18 @@ void ModelRenderer::DrawFracture(const Model* model, FractureInstance& fractureI
 		// 破片の頂点とインスタンス番号
 		D3D12_VERTEX_BUFFER_VIEW vbViews[2] = { buffer->GetVertexBufferView(), fractureInstance.GetInstanceIndexBufferView() };
 		auto ibView = buffer->GetIndexBufferView();
-		commandList_->IASetVertexBuffers(0, 2, vbViews);
-		commandList_->IASetIndexBuffer(&ibView);
-		commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		sCommandList->IASetVertexBuffers(0, 2, vbViews);
+		sCommandList->IASetIndexBuffer(&ibView);
+		sCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
 		BindMaterial(0, model, chunks.begin()->materialName, material);
 
-		commandList_->SetGraphicsRootDescriptorTable(1, fractureInstance.GetInstancingSrvGPU());
-		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-		commandList_->SetGraphicsRootConstantBufferView(3, cameraAddress_);
-		commandList_->SetGraphicsRootConstantBufferView(4, lightGroupResource->GetGpuVirtualAddress());
+		sCommandList->SetGraphicsRootDescriptorTable(1, fractureInstance.GetInstancingSrvGPU());
+		sCommandList->SetGraphicsRootDescriptorTable(2, sSrvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+		sCommandList->SetGraphicsRootConstantBufferView(3, sCameraAddress);
+		sCommandList->SetGraphicsRootConstantBufferView(4, lightGroupResource->GetGpuVirtualAddress());
 
-		commandList_->ExecuteIndirect(
+		sCommandList->ExecuteIndirect(
 			sig, // コマンドシグネチャ
 			fractureInstance.GetNumInstance(),
 			fractureInstance.GetArgumentBuffer().GetResource(),
@@ -155,17 +155,17 @@ void ModelRenderer::DrawRuntimeCutFragments(FractureInstance& fractureInstance, 
 
 	// 破片の頂点とインスタンス番号
 	D3D12_VERTEX_BUFFER_VIEW vbViews[2] = { fractureInstance.GetRuntimeVertexBufferView(), fractureInstance.GetInstanceIndexBufferView() };
-	commandList_->IASetVertexBuffers(0, 2, vbViews);
-	commandList_->IASetIndexBuffer(&fractureInstance.GetRuntimeIndexBufferView());
-	commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+	sCommandList->IASetVertexBuffers(0, 2, vbViews);
+	sCommandList->IASetIndexBuffer(&fractureInstance.GetRuntimeIndexBufferView());
+	sCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-	commandList_->SetGraphicsRootConstantBufferView(0, material->GetGpuVirtualAddress());
-	commandList_->SetGraphicsRootDescriptorTable(1, fractureInstance.GetInstancingSrvGPU());
-	commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-	commandList_->SetGraphicsRootConstantBufferView(3, cameraAddress_);
-	commandList_->SetGraphicsRootConstantBufferView(4, lightGroupResource->GetGpuVirtualAddress());
+	sCommandList->SetGraphicsRootConstantBufferView(0, material->GetGpuVirtualAddress());
+	sCommandList->SetGraphicsRootDescriptorTable(1, fractureInstance.GetInstancingSrvGPU());
+	sCommandList->SetGraphicsRootDescriptorTable(2, sSrvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+	sCommandList->SetGraphicsRootConstantBufferView(3, sCameraAddress);
+	sCommandList->SetGraphicsRootConstantBufferView(4, lightGroupResource->GetGpuVirtualAddress());
 
-	commandList_->ExecuteIndirect(
+	sCommandList->ExecuteIndirect(
 		sig, fractureInstance.GetNumInstance(),
 		fractureInstance.GetArgumentBuffer().GetResource(), 0, nullptr, 0);
 }
@@ -188,20 +188,20 @@ void ModelRenderer::DrawAnimation(const Model* model, WorldTransform& worldTrans
 			skeleton->GetInfluenceBufferData(i)->GetView()
 		};
 
-		commandList_->IASetVertexBuffers(0, 2, vbvs);
-		commandList_->IASetIndexBuffer(&meshes[i]->GetIndexBufferView());
-		commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		sCommandList->IASetVertexBuffers(0, 2, vbvs);
+		sCommandList->IASetIndexBuffer(&meshes[i]->GetIndexBufferView());
+		sCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
 		BindMaterial(0, model, meshes[i]->GetMaterialName(), material);
-		commandList_->SetGraphicsRootConstantBufferView(1, frameUploader_->UploadConstant(worldTransform.GetGpuData()));
-		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+		sCommandList->SetGraphicsRootConstantBufferView(1, sFrameUploader->UploadConstant(worldTransform.GetGpuData()));
+		sCommandList->SetGraphicsRootDescriptorTable(2, sSrvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
 
-		commandList_->SetGraphicsRootDescriptorTable(3, skinCluster->wellBuffer.GetSrvGpuHandle());
-		commandList_->SetGraphicsRootConstantBufferView(4, cameraAddress_);
+		sCommandList->SetGraphicsRootDescriptorTable(3, skinCluster->wellBuffer.GetSrvGpuHandle());
+		sCommandList->SetGraphicsRootConstantBufferView(4, sCameraAddress);
 
-		commandList_->SetGraphicsRootConstantBufferView(5, lightGroupResource->GetGpuVirtualAddress());
-		commandList_->SetGraphicsRootDescriptorTable(6, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-		commandList_->SetGraphicsRootDescriptorTable(7, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+		sCommandList->SetGraphicsRootConstantBufferView(5, lightGroupResource->GetGpuVirtualAddress());
+		sCommandList->SetGraphicsRootDescriptorTable(6, sSrvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+		sCommandList->SetGraphicsRootDescriptorTable(7, sSrvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
 
 		DrawMesh(*meshes[i], 1);
 	}
@@ -213,18 +213,18 @@ void ModelRenderer::DrawGrid(const Model* model, WorldTransform& worldTransform)
 	const std::vector<std::unique_ptr<Mesh>>& meshes = model->GetMeshes();
 
 	BindMesh(*meshes[0]);
-	commandList_->SetGraphicsRootConstantBufferView(0, frameUploader_->UploadConstant(worldTransform.GetGpuData()));
-	commandList_->SetGraphicsRootConstantBufferView(1, cameraAddress_);
-	commandList_->DrawIndexedInstanced(meshes[0]->GetTotalIndices(), 1, 0, 0, 0);
+	sCommandList->SetGraphicsRootConstantBufferView(0, sFrameUploader->UploadConstant(worldTransform.GetGpuData()));
+	sCommandList->SetGraphicsRootConstantBufferView(1, sCameraAddress);
+	sCommandList->DrawIndexedInstanced(meshes[0]->GetTotalIndices(), 1, 0, 0, 0);
 }
 
 void ModelRenderer::DrawDebugLine(const D3D12_VERTEX_BUFFER_VIEW& vertexView, const uint32_t& totalVertices) {
 	if (totalVertices < 2) { return; }
 	// 頂点バッファを設定
-	commandList_->IASetVertexBuffers(0, 1, &vertexView);
-	commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_LINELIST);
-	commandList_->SetGraphicsRootConstantBufferView(0, cameraAddress_);
-	commandList_->DrawInstanced(totalVertices, 1, 0, 0);
+	sCommandList->IASetVertexBuffers(0, 1, &vertexView);
+	sCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_LINELIST);
+	sCommandList->SetGraphicsRootConstantBufferView(0, sCameraAddress);
+	sCommandList->DrawInstanced(totalVertices, 1, 0, 0);
 }
 
 void ModelRenderer::DrawSkybox(const Model* model, WorldTransform& worldTransform, const GpuResource* material) {
@@ -240,9 +240,9 @@ void ModelRenderer::DrawSkybox(const Model* model, WorldTransform& worldTransfor
 		BindMesh(*meshes[i]);
 
 		BindMaterial(0, model, meshes[i]->GetMaterialName(), material);
-		commandList_->SetGraphicsRootDescriptorTable(2, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-		commandList_->SetGraphicsRootConstantBufferView(1, frameUploader_->UploadConstant(worldTransform.GetGpuData()));
-		commandList_->SetGraphicsRootConstantBufferView(3, cameraAddress_);
+		sCommandList->SetGraphicsRootDescriptorTable(2, sSrvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+		sCommandList->SetGraphicsRootConstantBufferView(1, sFrameUploader->UploadConstant(worldTransform.GetGpuData()));
+		sCommandList->SetGraphicsRootConstantBufferView(3, sCameraAddress);
 
 		DrawMesh(*meshes[i], 1);
 	}
@@ -260,17 +260,17 @@ void ModelRenderer::DrawShadowMap(const Model* model, WorldTransform& worldTrans
 	for (uint32_t i = 0; i < meshes.size(); ++i) {
 		BindMesh(*meshes[i]);
 
-		commandList_->SetGraphicsRootConstantBufferView(0, frameUploader_->UploadConstant(worldTransform.GetGpuData()));
-		commandList_->SetGraphicsRootConstantBufferView(1, cameraAddress_);
+		sCommandList->SetGraphicsRootConstantBufferView(0, sFrameUploader->UploadConstant(worldTransform.GetGpuData()));
+		sCommandList->SetGraphicsRootConstantBufferView(1, sCameraAddress);
 
 		DrawMesh(*meshes[i], 1);
 	}
 }
 
 void ModelRenderer::DrawLight(GpuResource* lightGroupResource) {
-	commandList_->SetGraphicsRootConstantBufferView(4, lightGroupResource->GetGpuVirtualAddress());
-	commandList_->SetGraphicsRootDescriptorTable(5, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
-	commandList_->SetGraphicsRootDescriptorTable(6, srvManager_->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+	sCommandList->SetGraphicsRootConstantBufferView(4, lightGroupResource->GetGpuVirtualAddress());
+	sCommandList->SetGraphicsRootDescriptorTable(5, sSrvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
+	sCommandList->SetGraphicsRootDescriptorTable(6, sSrvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
 }
 
 void ModelRenderer::DrawRaytracing(const Model* model, WorldTransform& worldTransform) {
@@ -284,16 +284,16 @@ void ModelRenderer::DrawRaytracing(const Model* model, WorldTransform& worldTran
 }
 
 void ModelRenderer::BindMesh(const Mesh& mesh) {
-	commandList_->IASetVertexBuffers(0, 1, &mesh.GetVertexBufferView());
-	commandList_->IASetIndexBuffer(&mesh.GetIndexBufferView());
-	commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+	sCommandList->IASetVertexBuffers(0, 1, &mesh.GetVertexBufferView());
+	sCommandList->IASetIndexBuffer(&mesh.GetIndexBufferView());
+	sCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 }
 
 void ModelRenderer::DrawMesh(const Mesh& mesh, uint32_t instanceCount) {
 	if (mesh.GetTotalIndices() != 0) {
-		commandList_->DrawIndexedInstanced(mesh.GetTotalIndices(), instanceCount, 0, 0, 0);
+		sCommandList->DrawIndexedInstanced(mesh.GetTotalIndices(), instanceCount, 0, 0, 0);
 	} else {
-		commandList_->DrawInstanced(mesh.GetTotalVertices(), instanceCount, 0, 0);
+		sCommandList->DrawInstanced(mesh.GetTotalVertices(), instanceCount, 0, 0);
 	}
 }
 
@@ -301,8 +301,8 @@ void ModelRenderer::BindMaterial(uint32_t rootIndex, const Model* model, const s
 	// マテリアルが設定されていなければデフォルトのマテリアルを使う
 	if (material == nullptr) {
 		const Material* drawMaterial = model->GetMaterial(materialName);
-		commandList_->SetGraphicsRootConstantBufferView(rootIndex, drawMaterial->GetGpuVirtualAddress());
+		sCommandList->SetGraphicsRootConstantBufferView(rootIndex, drawMaterial->GetGpuVirtualAddress());
 	} else {
-		commandList_->SetGraphicsRootConstantBufferView(rootIndex, material->GetGpuVirtualAddress());
+		sCommandList->SetGraphicsRootConstantBufferView(rootIndex, material->GetGpuVirtualAddress());
 	}
 }

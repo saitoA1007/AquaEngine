@@ -27,7 +27,7 @@ void RootSignatureBuilder::AddCBVParameter(uint32_t shaderRegister, D3D12_SHADER
 	param.Descriptor.ShaderRegister = shaderRegister;
     param.Descriptor.RegisterSpace = space;
 	rootParameters_.push_back(param);
-    parameterTypes_.push_back(ParameterType::CBV);
+    parameterTypes_.push_back(ParameterType::kCBV);
 }
 
 void RootSignatureBuilder::AddRootSRVParameter(uint32_t shaderRegister, D3D12_SHADER_VISIBILITY visibility, uint32_t space) {
@@ -37,17 +37,17 @@ void RootSignatureBuilder::AddRootSRVParameter(uint32_t shaderRegister, D3D12_SH
     param.Descriptor.ShaderRegister = shaderRegister;
     param.Descriptor.RegisterSpace = space;
     rootParameters_.push_back(param);
-    parameterTypes_.push_back(ParameterType::SRV);
+    parameterTypes_.push_back(ParameterType::kSRV);
 }
 
 void RootSignatureBuilder::AddSRVDescriptorTable(uint32_t shaderRegister, uint32_t arrayNum, uint32_t spaceNum, 
     D3D12_SHADER_VISIBILITY visibility, uint32_t startNum) {
-    AddDescriptorTable(ParameterType::SRV, shaderRegister, startNum, arrayNum, spaceNum, D3D12_DESCRIPTOR_RANGE_TYPE_SRV, visibility);
+    AddDescriptorTable(ParameterType::kSRV, shaderRegister, startNum, arrayNum, spaceNum, D3D12_DESCRIPTOR_RANGE_TYPE_SRV, visibility);
 }
 
 void RootSignatureBuilder::AddUAVDescriptorTable(uint32_t shaderRegister, uint32_t arrayNum, uint32_t spaceNum,
     D3D12_SHADER_VISIBILITY visibility, uint32_t startNum) {
-    AddDescriptorTable(ParameterType::UAV, shaderRegister, startNum, arrayNum, spaceNum, D3D12_DESCRIPTOR_RANGE_TYPE_UAV, visibility);
+    AddDescriptorTable(ParameterType::kUAV, shaderRegister, startNum, arrayNum, spaceNum, D3D12_DESCRIPTOR_RANGE_TYPE_UAV, visibility);
 }
 
 void RootSignatureBuilder::AddSampler(uint32_t shaderRegister, D3D12_FILTER filter, D3D12_TEXTURE_ADDRESS_MODE texAddress, D3D12_SHADER_VISIBILITY visibility, D3D12_COMPARISON_FUNC func) {
@@ -73,7 +73,7 @@ void RootSignatureBuilder::Add32BitConstantsParameter(uint32_t num32BitValues, u
     param.Constants.RegisterSpace = space;
 
     rootParameters_.push_back(param);
-    parameterTypes_.push_back(ParameterType::RootConstant);
+    parameterTypes_.push_back(ParameterType::kRootConstant);
 }
 
 void RootSignatureBuilder::CreateRootSignature(D3D12_ROOT_SIGNATURE_FLAGS flags) {

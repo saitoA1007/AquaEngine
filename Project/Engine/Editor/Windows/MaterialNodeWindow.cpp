@@ -170,8 +170,8 @@ void MaterialNodeWindow::Render(MaterialGraph& graph) {
     if (ImGui::IsItemActive()) {
         leftPanelWidth_ += ImGui::GetIO().MouseDelta.x;
         // 最小・最大幅を超えないように制限
-        if (leftPanelWidth_ < kMinPanelWidth_) { leftPanelWidth_ = kMinPanelWidth_; }
-        if (leftPanelWidth_ > kMaxPanelWidth_) { leftPanelWidth_ = kMaxPanelWidth_; }
+        if (leftPanelWidth_ < kMinPanelWidth) { leftPanelWidth_ = kMinPanelWidth; }
+        if (leftPanelWidth_ > kMaxPanelWidth) { leftPanelWidth_ = kMaxPanelWidth; }
     }
     if (ImGui::IsItemHovered()) {
         ImGui::SetMouseCursor(ImGuiMouseCursor_ResizeEW);
@@ -211,14 +211,14 @@ void MaterialNodeWindow::HandleLinkCreation(MaterialGraph& graph) {
         if (ned::QueryNewLink(&startPinId, &endPinId)) {
             if (CanConnect(graph, static_cast<int>(startPinId.Get()), static_cast<int>(endPinId.Get()))) {
                 if (ned::AcceptNewItem(ImVec4(0, 1, 0, 1), 2.0f)) {
-                    int sId = static_cast<int>(startPinId.Get());
-                    int eId = static_cast<int>(endPinId.Get());
+                    int startId = static_cast<int>(startPinId.Get());
+                    int endId = static_cast<int>(endPinId.Get());
 
-                    graph.links.push_back({ graph.GetNextId(), sId, eId });
+                    graph.links.push_back({ graph.GetNextId(), startId, endId });
                     dirtyFlag_ = true;
 
-                    const Pin* startPin = graph.FindPin(sId);
-                    const Pin* endPin = graph.FindPin(eId);
+                    const Pin* startPin = graph.FindPin(startId);
+                    const Pin* endPin = graph.FindPin(endId);
                     if (startPin && endPin) {
                         MaterialNodeBase* startNode = graph.FindNode(startPin->parentNodeId);
                         MaterialNodeBase* endNode = graph.FindNode(endPin->parentNodeId);
@@ -292,12 +292,12 @@ void MaterialNodeWindow::DrawNode(MaterialGraph& graph, MaterialNodeBase& node) 
         const Pin* out = i < outs.size() ? &outs[i] : nullptr;
 
         if (in && out) {
-            nb.PinPair(ned::PinId(in->id), in->name, NodeUI::PinIconType::Data, NodeUI::PinTypeColor(in->pinType), graph.IsPinLinked(in->id),
-                ned::PinId(out->id), out->name, NodeUI::PinIconType::Data, NodeUI::PinTypeColor(out->pinType), graph.IsPinLinked(out->id));
+            nb.PinPair(ned::PinId(in->id), in->name, NodeUI::PinIconType::kData, NodeUI::PinTypeColor(in->pinType), graph.IsPinLinked(in->id),
+                ned::PinId(out->id), out->name, NodeUI::PinIconType::kData, NodeUI::PinTypeColor(out->pinType), graph.IsPinLinked(out->id));
         } else if (in) {
-            nb.InputPin(ned::PinId(in->id), in->name, NodeUI::PinIconType::Data, NodeUI::PinTypeColor(in->pinType), graph.IsPinLinked(in->id));
+            nb.InputPin(ned::PinId(in->id), in->name, NodeUI::PinIconType::kData, NodeUI::PinTypeColor(in->pinType), graph.IsPinLinked(in->id));
         } else if (out) {
-            nb.OutputPin(ned::PinId(out->id), out->name, NodeUI::PinIconType::Data, NodeUI::PinTypeColor(out->pinType), graph.IsPinLinked(out->id));
+            nb.OutputPin(ned::PinId(out->id), out->name, NodeUI::PinIconType::kData, NodeUI::PinTypeColor(out->pinType), graph.IsPinLinked(out->id));
         }
     }
 
@@ -337,10 +337,10 @@ void MaterialNodeWindow::DrawMaterialToolbar() {
 
     // 新規作成ポップアップ
     if (ImGui::BeginPopup("NewMaterialPopup")) {
-        static char newMatName[64] = "NewMaterial";
-        ImGui::InputText("Name", newMatName, IM_ARRAYSIZE(newMatName));
+        static char sNewMatName[64] = "NewMaterial";
+        ImGui::InputText("Name", sNewMatName, IM_ARRAYSIZE(sNewMatName));
         if (ImGui::Button("Create", ImVec2(120, 0))) {
-            CreateNewMaterial(newMatName);
+            CreateNewMaterial(sNewMatName);
             ImGui::CloseCurrentPopup();
         }
         ImGui::EndPopup();

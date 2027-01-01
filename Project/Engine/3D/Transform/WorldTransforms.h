@@ -30,7 +30,7 @@ namespace GameEngine {
 		/// 初期化
 		/// </summary>
 		/// <param name="transform"></param>
-		void Initialize(const uint32_t& kNumInstance, const Transform& transform);
+		void Initialize(const uint32_t& numInstance, const Transform& transform);
 
 		/// <summary>
 		/// SRTを適応

@@ -24,7 +24,7 @@ namespace GameEngine {
 		struct ConstBufferData {
 			Vector4 color;
 			Matrix4x4 uvTransform;
-			Matrix4x4 WVP;
+			Matrix4x4 wvp;
 			uint32_t textureHandle;
 		};
 
@@ -42,7 +42,7 @@ namespace GameEngine {
 		static void StaticInitialize(int32_t width, int32_t height);
 
 		// 2D描画用の射影行列を取得
-		static const Matrix4x4& GetOrthoMatrix() { return orthoMatrix_; }
+		static const Matrix4x4& GetOrthoMatrix() { return sOrthoMatrix; }
 
 	public:
 
@@ -118,7 +118,7 @@ namespace GameEngine {
 	private:
 
 		// 射影行列
-		static Matrix4x4 orthoMatrix_;
+		static Matrix4x4 sOrthoMatrix;
 
 		// 親
 		WorldTransform* parent_ = nullptr;

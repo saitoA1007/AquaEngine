@@ -25,7 +25,7 @@ namespace {
 	void SplitStraddlingTriangle(const VertexData v[3], const float d[3],
 		ClipResult& result, std::vector<std::pair<VertexData, VertexData>>& cutEdges) {
 
-		auto Lerp = [](const VertexData& a, const VertexData& b, float t) {
+		auto lerp = [](const VertexData& a, const VertexData& b, float t) {
 			VertexData r;
 			r.position = a.position + (b.position - a.position) * t;
 			r.normal = Vector3::Normalize(a.normal + (b.normal - a.normal) * t);
@@ -53,8 +53,8 @@ namespace {
 
 		float tAB = d[a] / (d[a] - d[b]);
 		float tAC = d[a] / (d[a] - d[c]);
-		VertexData pAB = Lerp(v[a], v[b], tAB);
-		VertexData pAC = Lerp(v[a], v[c], tAC);
+		VertexData pAB = lerp(v[a], v[b], tAB);
+		VertexData pAC = lerp(v[a], v[c], tAC);
 
 		VertexData loneTri[3] = { v[a], pAB, pAC };
 		VertexData quad1[3] = { pAB, v[b], v[c] };
@@ -136,15 +136,15 @@ namespace {
 		// キャッピング用の切断エッジ
 		std::vector<std::pair<VertexData, VertexData>> cutEdges;
 
-		auto SignedDist = [&](const Vector3& p) {
+		auto signedDist = [&](const Vector3& p) {
 			return planeNormal.Dot(p) - planeDist;
 			};
 
 		for (size_t i = 0; i < indices.size(); i += 3) {
 			VertexData v[3] = { verts[indices[i]], verts[indices[i + 1]], verts[indices[i + 2]] };
-			float d[3] = { SignedDist(Vector3(v[0].position.x, v[0].position.y, v[0].position.z)),
-				SignedDist(Vector3(v[1].position.x, v[1].position.y, v[1].position.z)),
-				SignedDist(Vector3(v[2].position.x, v[2].position.y, v[2].position.z)) };
+			float d[3] = { signedDist(Vector3(v[0].position.x, v[0].position.y, v[0].position.z)),
+				signedDist(Vector3(v[1].position.x, v[1].position.y, v[1].position.z)),
+				signedDist(Vector3(v[2].position.x, v[2].position.y, v[2].position.z)) };
 
 			// 3頂点が全部同じ側であればそのまま片方に追加
 			if (d[0] >= 0 && d[1] >= 0 && d[2] >= 0) {

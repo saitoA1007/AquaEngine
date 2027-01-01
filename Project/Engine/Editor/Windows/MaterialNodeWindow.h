@@ -53,9 +53,9 @@ namespace GameEngine {
 		// 左側の表示範囲
 		float leftPanelWidth_ = 240.0f;
 		// 最小幅
-		const float kMinPanelWidth_ = 150.0f;  
+		const float kMinPanelWidth = 150.0f;  
 		// 最大幅
-		const float kMaxPanelWidth_ = 600.0f;  
+		const float kMaxPanelWidth = 600.0f;  
 
 	private:
 

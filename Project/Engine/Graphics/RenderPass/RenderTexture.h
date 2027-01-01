@@ -11,20 +11,20 @@ namespace GameEngine {
 
 	// 描画タイプ
 	enum class RenderTextureMode {
-		RtvOnly,    // RTVのみ
-		DsvOnly,    // Dsvのみ
-		RtvAndDsv,  // RTVとDSV
-		UavOnly,    // ComputeShader/Raytracing用
-		RtvAndUav,  // 描画情報とUav両方
+		kRtvOnly,    // RTVのみ
+		kDsvOnly,    // Dsvのみ
+		kRtvAndDsv,  // RTVとDSV
+		kUavOnly,    // ComputeShader/Raytracing用
+		kRtvAndUav,  // 描画情報とUav両方
 
-		MaxCount
+		kMaxCount
 	};
 
 	// リソースの現在の状態を追跡する列挙型
 	enum class ColorResourceState {
-		ShaderResource,   // D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE
-		RenderTarget,     // D3D12_RESOURCE_STATE_RENDER_TARGET
-		UnorderedAccess,  // D3D12_RESOURCE_STATE_UNORDERED_ACCESS
+		kShaderResource,   // D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE
+		kRenderTarget,     // D3D12_RESOURCE_STATE_RENDER_TARGET
+		kUnorderedAccess,  // D3D12_RESOURCE_STATE_UNORDERED_ACCESS
 	};
 
 	class RenderTexture : public SrvResource {
@@ -33,13 +33,13 @@ namespace GameEngine {
 		~RenderTexture();
 
 		static void StaticInitialize(RtvManager* rtvManager, DsvManager* dsvManager) {
-			rtvManager_ = rtvManager;
-			dsvManager_ = dsvManager;
+			sRtvManager = rtvManager;
+			sDsvManager = dsvManager;
 		}
 
 		void Create(
 			uint32_t width, uint32_t height,
-			RenderTextureMode mode = RenderTextureMode::RtvAndDsv,
+			RenderTextureMode mode = RenderTextureMode::kRtvAndDsv,
 			DXGI_FORMAT colorFormat = kSceneColorFormat,
 			const Vector4& clearColor = {0.2f,0.2f,0.2f,1.0f}
 		);
@@ -82,8 +82,8 @@ namespace GameEngine {
 		RenderTexture(RenderTexture&&) = delete;
 		RenderTexture& operator=(RenderTexture&&) = delete;
 
-		static RtvManager* rtvManager_;
-		static DsvManager* dsvManager_;
+		static RtvManager* sRtvManager;
+		static DsvManager* sDsvManager;
 
 		// カラーリソース
 		uint32_t rtvIndex_ = 0;
@@ -111,8 +111,8 @@ namespace GameEngine {
 		uint32_t width_ = 0;
 		uint32_t height_ = 0;
 		// 通常描画
-		RenderTextureMode mode_ = RenderTextureMode::RtvAndDsv;
-		ColorResourceState colorState_ = ColorResourceState::ShaderResource;
+		RenderTextureMode mode_ = RenderTextureMode::kRtvAndDsv;
+		ColorResourceState colorState_ = ColorResourceState::kShaderResource;
 		// 深度リソース用の状態フラグ
 		bool isDepthTarget_ = false;
 	private:

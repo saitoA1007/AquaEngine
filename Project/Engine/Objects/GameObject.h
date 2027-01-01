@@ -12,7 +12,7 @@ namespace GameEngine {
 	public:
 		// 静的初期化
 		static void StaticInitialize(RenderQueue* renderQueue) {
-			renderQueue_ = renderQueue;
+			sRenderQueue = renderQueue;
 		}
 
 		void Initialize() override {}
@@ -35,11 +35,11 @@ namespace GameEngine {
 
 	protected:
 		// 描画機能
-		static RenderQueue* GetRenderQueue() { return renderQueue_; }
+		static RenderQueue* GetRenderQueue() { return sRenderQueue; }
 
 	private:
 		// 描画機能
-		static RenderQueue* renderQueue_;
+		static RenderQueue* sRenderQueue;
 
 		// 更新処理順
 		int32_t updateOrder_ = 1;

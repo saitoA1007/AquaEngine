@@ -81,7 +81,7 @@ std::unique_ptr<Model> ModelLoader::CreateCylinder(uint32_t cylinderDivide, floa
 }
 
 std::unique_ptr<ModelData> ModelLoader::ParseModel(const std::string& objFilename, const std::string& filename) {
-	return std::make_unique<ModelData>(LoadModelFile(kDirectoryPath_, objFilename, filename));
+	return std::make_unique<ModelData>(LoadModelFile(kDirectoryPath, objFilename, filename));
 }
 
 std::unique_ptr<Model> ModelLoader::BuildModel(const std::string& objFilename, std::unique_ptr<ModelData> parsed) {
@@ -278,7 +278,7 @@ ModelData ModelLoader::LoadModelFile(const std::string& directoryPath, const std
 	}
 
 	// アニメーションデータの確認をする
-	modelData.isAnimation_ = (scene->mNumAnimations != 0) ? true : false;
+	modelData.isAnimation = (scene->mNumAnimations != 0) ? true : false;
 	uint32_t isSkeleton = false;
 
 	// Material解析
@@ -539,7 +539,7 @@ void ModelLoader::DetectFractureChunks(aiNode* node, const aiMatrix4x4& parentTr
 [[nodiscard]]
 bool ModelLoader::TryExtractFractureGroupName(const std::string& nodeName, std::string& outGroupName) {
 	// _cellを含むノードだけを破壊チャンクと判断
-	size_t pos = nodeName.find(kFractureChunkMarker_);
+	size_t pos = nodeName.find(kFractureChunkMarker);
 	if (pos == std::string::npos) {
 		return false;
 	}
@@ -581,7 +581,7 @@ void ModelLoader::BuildFractureAdjacency(ModelData& modelData, float threshold) 
 		}
 		const HeightRange& range = heightRangeByGroup[meshData.fractureInfo->groupName];
 		float groupHeight = range.maxY - range.minY;
-		float anchorThreshold = range.minY + groupHeight * kFractureAnchorHeightRatio_;
+		float anchorThreshold = range.minY + groupHeight * kFractureAnchorHeightRatio;
 		meshData.fractureInfo->isAnchored = (meshData.fractureInfo->aabb.min.y <= anchorThreshold);
 	}
 

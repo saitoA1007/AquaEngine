@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "BossBattleAction.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "MyMath.h"
 #include "EasingManager.h"
 #include "RandomGenerator.h"

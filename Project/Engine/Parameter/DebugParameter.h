@@ -16,7 +16,7 @@ namespace GameEngine {
 		DebugParameter(const std::string& rootGroupName);
 
         static void StaticInitialize(GameParamEditor* gameParamEditor) {
-            gameParamEditor_ = gameParamEditor;
+            sGameParamEditor = gameParamEditor;
         }
 
 		template<typename T>
@@ -40,10 +40,10 @@ namespace GameEngine {
             }
 
             // 値を登録する
-            gameParamEditor_->AddItem(path, key, valueRef, priority);
+            sGameParamEditor->AddItem(path, key, valueRef, priority);
 
             // 登録されたデータのポインタを取得する
-            GameParamEditor::Item* itemPtr = gameParamEditor_->FindItemMutable(path, key);
+            GameParamEditor::Item* itemPtr = sGameParamEditor->FindItemMutable(path, key);
 
             // 値を保持
             bindings_.push_back(std::make_unique<ParamBinding<T>>(path, subGroupName, key, valueRef, itemPtr));
@@ -109,7 +109,7 @@ namespace GameEngine {
             }
 
             void Remove() override {
-                gameParamEditor_->RemoveItem(groupName, key);
+                sGameParamEditor->RemoveItem(groupName, key);
             }
 
             std::string GetGroupName() const override { return groupName; }
@@ -117,7 +117,7 @@ namespace GameEngine {
         };
 
     private:
-        static GameParamEditor* gameParamEditor_;
+        static GameParamEditor* sGameParamEditor;
         std::string rootGroupName_;
         std::vector<std::unique_ptr<IParamBinding>> bindings_;
 	};

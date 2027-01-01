@@ -17,7 +17,7 @@ namespace {
 
 bool PostEffectGraphSerializer::Save(const std::string& filePath, const PostEffectGraph& graph, const PostEffectRegistry& registry) {
     // 未登録のエフェクトは保存しない
-    auto IsSaved = [&](const PostEffectNode& n) {
+    auto isSaved = [&](const PostEffectNode& n) {
         return n.kind != PostEffectNodeKind::kEffect || registry.Owns(n.name, n.effect);
         };
 
@@ -28,7 +28,7 @@ bool PostEffectGraphSerializer::Save(const std::string& filePath, const PostEffe
 
     for (const auto& up : graph.nodes) {
         const PostEffectNode& node = *up;
-        if (!IsSaved(node)) { continue; }
+        if (!isSaved(node)) { continue; }
 
         nlohmann::json n;
         n["id"] = node.id;
@@ -94,7 +94,7 @@ bool PostEffectGraphSerializer::Save(const std::string& filePath, const PostEffe
     for (const Link& l : graph.links) {
         const PostEffectNode* from = graph.FindNodeByPin(l.startPinId);
         const PostEffectNode* to = graph.FindNodeByPin(l.endPinId);
-        if (!from || !to || !IsSaved(*from) || !IsSaved(*to)) { continue; }
+        if (!from || !to || !isSaved(*from) || !isSaved(*to)) { continue; }
 
         const int slot = FindInputSlot(*to, l.endPinId);
         if (slot < 0) { continue; }

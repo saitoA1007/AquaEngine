@@ -2,10 +2,10 @@
 #include"Common/LogManager.h"
 #include<format>
 
-std::ofstream LogManager::logStream_;
+std::ofstream LogManager::sLogStream;
 
 void LogManager::Log(const std::string& message) {
-	logStream_ << message << std::endl;
+	sLogStream << message << std::endl;
 	OutputDebugStringA(message.c_str());
 }
 
@@ -27,7 +27,7 @@ void LogManager::Create() {
 	// 時刻を使ってファイル名を決定
 	std::string logFilePath = std::string("logs/") + dateString + ".log";
 	// ファイルを作って書き込み準備
-	logStream_.open(logFilePath);
+	sLogStream.open(logFilePath);
 
 	// ゲームで使用するログを書き込んだファイルを使用する
 	if (!std::filesystem::exists("logs")) {
@@ -39,7 +39,7 @@ void LogManager::Create() {
 void LogManager::Log(const std::string& message, const std::string& groupName) {
 
 	// ログをファイルに保存
-	logStream_ << message << std::endl;
+	sLogStream << message << std::endl;
 	OutputDebugStringA(message.c_str());
 
 	// ログを保存

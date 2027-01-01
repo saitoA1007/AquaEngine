@@ -31,8 +31,8 @@ namespace GameEngine {
 		/// ウィンドウの作成
 		/// </summary>
 		/// <param name="title">ウィンドウタイトル</param>
-		/// <param name="kClientWidth">ウィンドウのクライアント領域の横幅</param>
-		/// <param name="kClientHeight">ウィンドウのクライアント領域の縦幅</param>
+		/// <param name="clientWidth">ウィンドウのクライアント領域の横幅</param>
+		/// <param name="clientHeight">ウィンドウのクライアント領域の縦幅</param>
 		void CreateGameWindow(const std::wstring& title, int32_t clientWidth = kWindowWidth, int32_t clientHeight = kWindowHeight);
 
 		/// <summary>

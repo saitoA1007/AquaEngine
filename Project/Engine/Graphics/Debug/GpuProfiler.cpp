@@ -4,8 +4,8 @@
 using namespace GameEngine;
 
 GpuProfiler& GpuProfiler::GetInstance() {
-	static GpuProfiler instance;
-	return instance;
+	static GpuProfiler sInstance;
+	return sInstance;
 }
 
 void GpuProfiler::Initialize(ID3D12Device* device, ID3D12CommandQueue* queue) {

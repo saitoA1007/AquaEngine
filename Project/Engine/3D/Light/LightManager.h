@@ -11,9 +11,9 @@ namespace GameEngine {
     public:
         // 定数バッファ
         struct LightGroupData {
-            DirectionalLight::DirectionalLightData directionalLightData_;
-            PointLight::PointLightData pointLightData_;
-            SpotLight::SpotLightData spotLightData_;
+            DirectionalLight::DirectionalLightData directionalLightData;
+            PointLight::PointLightData pointLightData;
+            SpotLight::SpotLightData spotLightData;
             uint32_t environmentTexture = 0;
             int32_t isActiveEnvironment = false;
             float padding[2];

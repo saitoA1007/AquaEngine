@@ -147,9 +147,9 @@ namespace GameEngine {
 		RefBuffer* GetRefBuffer(uint32_t meshIndex) const { return refBuffers_[meshIndex].get(); }
 
 	private:
-		static ID3D12GraphicsCommandList4* commandList_;
-		static ID3D12RootSignature* rootSignature_;
-		static ID3D12PipelineState* pipelineState_;
+		static ID3D12GraphicsCommandList4* sCommandList;
+		static ID3D12RootSignature* sRootSignature;
+		static ID3D12PipelineState* sPipelineState;
 
 		// ループの管理
 		bool isLoop_ = true;

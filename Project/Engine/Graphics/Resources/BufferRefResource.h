@@ -8,10 +8,10 @@ namespace GameEngine {
 		virtual ~BufferRefResource() = default;
 
 		static void StaticInitialize(BufferRefManager* bufferRefManager) {
-			bufferRefManager_ = bufferRefManager;
+			sBufferRefManager = bufferRefManager;
 		}
 
 	protected:
-		static BufferRefManager* bufferRefManager_;
+		static BufferRefManager* sBufferRefManager;
 	};
 }

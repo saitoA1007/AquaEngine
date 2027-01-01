@@ -3,7 +3,7 @@
 #include "TextureManager.h"
 #include "FontManager.h"
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "ScreenSize.h"
 using namespace GameEngine;
 
@@ -46,7 +46,7 @@ void TitleUIManager::Update() {
 	debugParame_->ApplyIfDirty();
 
 	if (!isDraw_ && isActiveFadeOut_) {
-		timer_ += FpsCounter::GetGameDeltaTime() / kFadeOutMaxTime_;
+		timer_ += FpsCounter::GetGameDeltaTime() / kFadeOutMaxTime;
 
 		// 透明にする
 		float alpha = Lerp(1.0f, 0.0f, timer_);

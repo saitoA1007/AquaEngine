@@ -2,7 +2,7 @@
 #include "GameOverUIManager.h"
 #include "TextureManager.h"
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 using namespace GameEngine;
 
 GameOverUIManager::GameOverUIManager(GameEngine::TextureManager* textureManager) {
@@ -85,7 +85,7 @@ void GameOverUIManager::Draw() {
 }
 
 void GameOverUIManager::EnterAnimation() {
-	timer_ += FpsCounter::GetGameDeltaTime() / kEnterMaxTime_;
+	timer_ += FpsCounter::GetGameDeltaTime() / kEnterMaxTime;
 
 	// 透明度
 	float alpha = Lerp(0.0f, 1.0f, timer_);

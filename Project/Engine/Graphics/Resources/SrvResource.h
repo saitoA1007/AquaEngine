@@ -16,7 +16,7 @@ namespace GameEngine {
         /// 静的初期化
         /// </summary>
         static void StaticInitialize(SrvManager* srvManager) {
-            srvManager_ = srvManager;
+            sSrvManager = srvManager;
         }
 
         uint32_t GetSrvIndex() const { return srvIndex_; }
@@ -53,7 +53,7 @@ namespace GameEngine {
 
     protected:
         // srvManager
-        static SrvManager* srvManager_;
+        static SrvManager* sSrvManager;
 
         uint32_t srvIndex_ = 0;
 
