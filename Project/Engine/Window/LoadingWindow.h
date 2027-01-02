@@ -15,6 +15,10 @@ namespace GameEngine {
 	class LoadingWindow final {
 	public:
 		LoadingWindow() = default;
+
+		/// <summary>
+		/// ウィンドウが残っていれば閉じる
+		/// </summary>
 		~LoadingWindow();
 	
 		/// <summary>
@@ -64,6 +68,13 @@ namespace GameEngine {
 
 	private:
 
+		/// <summary>
+		/// ロードウィンドウのウィンドウプロシージャ
+		/// </summary>
+		/// <param name="hwnd">ウィンドウハンドル</param>
+		/// <param name="message">メッセージの種類</param>
+		/// <param name="wparam">メッセージの付加情報</param>
+		/// <param name="lparam">メッセージの付加情報</param>
 		static LRESULT CALLBACK WindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam);
 
 		// ウィンドウスレッドの処理

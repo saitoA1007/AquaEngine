@@ -22,7 +22,14 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// 戦闘中に使うデータを受け取り、各行動と行動の選択確率を登録する
+	/// </summary>
+	/// <param name="commonData">共有するデータ</param>
+	/// <param name="playerPos">プレイヤーの位置</param>
+	/// <param name="rangedAttackManager">遠距離攻撃の管理機能</param>
 	BossStateBattle(BossStateCommonData& commonData, Vector3* playerPos, BossRangedAttackManager* rangedAttackManager);
+
 	~BossStateBattle() = default;
 
 	/// <summary>

@@ -23,6 +23,9 @@ namespace GameEngine {
         // DispatchRaysDescを生成
         D3D12_DISPATCH_RAYS_DESC CreateDispatchRaysDesc(UINT width, UINT height) const;
 
+        /// <summary>
+        /// シェーダーテーブルのバッファを取得
+        /// </summary>
         ID3D12Resource* GetBuffer() const { return shaderTable_.Get(); }
 
     private:
@@ -38,10 +41,20 @@ namespace GameEngine {
         static constexpr UINT kTableAlign =
             D3D12_RAYTRACING_SHADER_TABLE_BYTE_ALIGNMENT;
 
+        /// <summary>
+        /// alignmentの倍数になるように値を切り上げる
+        /// </summary>
+        /// <param name="size">切り上げる値</param>
+        /// <param name="alignment">揃える単位</param>
         static UINT Align(UINT size, UINT alignment) {
             return (size + alignment - 1) & ~(alignment - 1);
         }
 
+        /// <summary>
+        /// シェーダーテーブルを書き込むアップロードバッファを作成する
+        /// </summary>
+        /// <param name="device">デバイス</param>
+        /// <param name="size">バッファのバイト数</param>
         static Microsoft::WRL::ComPtr<ID3D12Resource> CreateUploadBuffer(
             ID3D12Device* device, UINT size)
         {

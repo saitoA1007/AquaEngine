@@ -75,6 +75,10 @@ namespace GameEngine {
     bool DrawInt2Control(const char* l, int* v, float w = 0.0f);
     bool DrawInt3Control(const char* l, int* v, float w = 0.0f);
 
+    /// <summary>
+    /// ラベルの表示部分の終わりとして、"##"の手前を探す
+    /// </summary>
+    /// <param name="label">ImGuiのラベル</param>
     static const char* FindLabelEnd(const char* label)
     {
         const char* p = label;

@@ -6,6 +6,10 @@ using namespace GameEngine;
 
 namespace {
 
+	/// <summary>
+	/// BC7の圧縮フォーマットを、sRGBかリニアかに合わせて選ぶ
+	/// </summary>
+	/// <param name="isSRGB">sRGBとして扱うか</param>
 	DXGI_FORMAT SelectCompressFormat(bool isSRGB) {
 		return isSRGB ? DXGI_FORMAT_BC7_UNORM_SRGB : DXGI_FORMAT_BC7_UNORM;
 	}

@@ -15,6 +15,9 @@ namespace GameEngine {
     /// </summary>
     class GpuResource {
     public:
+        /// <summary>
+        /// リソースを、GPUが参照し終わってから破棄する
+        /// </summary>
         virtual ~GpuResource() {
             // GPUが前のフレームで参照している可能性があるため、実行完了後に破棄する
             if (resource_) {

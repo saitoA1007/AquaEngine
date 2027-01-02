@@ -17,6 +17,10 @@ namespace GameEngine {
 	class SceneManager {
 	public:
 		SceneManager() = default;
+
+		/// <summary>
+		/// 現在のシーンを破棄する
+		/// </summary>
 		~SceneManager();
 
 		/// <summary>

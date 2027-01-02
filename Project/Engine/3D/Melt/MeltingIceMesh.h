@@ -37,8 +37,19 @@ namespace GameEngine {
 		// 描画する三角形を持っているか
 		bool HasGeometry() const { return blas_ != nullptr && indexCount_ > 0; }
 
+		/// <summary>
+		/// 溶ける氷のBLASを取得
+		/// </summary>
 		BLAS* GetBLAS() const { return blas_.get(); }
+
+		/// <summary>
+		/// レイトレの参照用データのインデックスを取得
+		/// </summary>
 		uint32_t GetRefIndex() const { return refBuffer_.GetRefIndex(); }
+
+		/// <summary>
+		/// レイトレのインスタンスマスクを取得
+		/// </summary>
 		uint32_t GetInstanceMask() const { return refBuffer_.GetInstanceMask(); }
 
 		// 今の三角形の数

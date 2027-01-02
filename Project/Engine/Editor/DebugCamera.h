@@ -12,7 +12,15 @@ namespace GameEngine {
 	/// </summary>
 	class DebugCamera {
 	public:
+		/// <summary>
+		/// 入力機能を受け取る
+		/// </summary>
+		/// <param name="input">入力機能</param>
 		DebugCamera(Input* input);
+
+		/// <summary>
+		/// デストラクタ
+		/// </summary>
 		~DebugCamera();
 
 		/// <summary>
@@ -30,16 +38,34 @@ namespace GameEngine {
 
 	public:
 
+		/// <summary>
+		/// ビュープロジェクション行列を取得
+		/// </summary>
 		Matrix4x4 GetVPMatrix();
 
+		/// <summary>
+		/// ビュー行列を取得
+		/// </summary>
 		Matrix4x4 GetViewMatrix() { return viewMatrix_; }
 
+		/// <summary>
+		/// 射影行列を取得
+		/// </summary>
 		Matrix4x4 GetProjectionMatrix() { return projectionMatrix_; }
 
+		/// <summary>
+		/// 回転行列を取得
+		/// </summary>
 		Matrix4x4 GetRotateMatrix();
 
+		/// <summary>
+		/// ワールド行列を取得
+		/// </summary>
 		Matrix4x4 GetWorldMatrix() const { return worldMatrix_; }
 
+		/// <summary>
+		/// ワールド座標を取得
+		/// </summary>
 		Vector3 GetWorldPosition();
 
 		/// <summary>

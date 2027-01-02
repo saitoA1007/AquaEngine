@@ -16,22 +16,60 @@ namespace GameEngine {
     /// </summary>
     class ResourceSubsystem : public EngineSubsystemBase {
     public:
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         ResourceSubsystem();
+
+        /// <summary>
+        /// デストラクタ
+        /// </summary>
         ~ResourceSubsystem();
 
+        /// <summary>
+        /// テクスチャやモデルなど、リソースの管理機能を作成する
+        /// </summary>
         void Initialize() override;
+
+        /// <summary>
+        /// 音声、フォント、テクスチャの管理機能を終了する
+        /// </summary>
         void Finalize()   override;
 
 
         /// リソースの一括ロード
         void LoadAllResources();
 
+        /// <summary>
+        /// テクスチャ管理を取得
+        /// </summary>
         TextureManager* GetTextureManager()   const { return textureManager_.get(); }
+
+        /// <summary>
+        /// フォント管理を取得
+        /// </summary>
         FontManager* GetFontManager()         const { return fontManager_.get(); }
+
+        /// <summary>
+        /// モデル管理を取得
+        /// </summary>
         ModelManager* GetModelManager()     const { return modelManager_.get(); }
+
+        /// <summary>
+        /// アニメーション管理を取得
+        /// </summary>
         AnimationManager* GetAnimationManager() const { return animationManager_.get(); }
+
+        /// <summary>
+        /// パラメータ管理を取得
+        /// </summary>
         GameParamEditor* GetGameParamEditor() const { return gameParamEditor_.get(); }
+
+        /// <summary>
+        /// エフェクト管理を取得
+        /// </summary>
         EffectsManager* GetEffectsManager() const { return effectsManager_.get(); }
+
     private:
 
         // 画像データ管理

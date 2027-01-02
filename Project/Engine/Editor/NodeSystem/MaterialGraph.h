@@ -41,18 +41,47 @@ namespace GameEngine {
 
 	public:
 
+		/// <summary>
+		/// ノードのIDを取得
+		/// </summary>
 		int GetId() const { return id_; }
 
+		/// <summary>
+		/// ノードの表示名を取得
+		/// </summary>
 		const std::string& GetLabel() const { return label_; }
 
+		/// <summary>
+		/// 入力ピンの一覧を取得
+		/// </summary>
 		std::vector<Pin>& GetInputs() { return inputs_; }
+
+		/// <summary>
+		/// 出力ピンの一覧を取得
+		/// </summary>
 		std::vector<Pin>& GetOutputs() { return outputs_; }
+
+		/// <summary>
+		/// 入力ピンの一覧を読み取り専用で取得
+		/// </summary>
 		const std::vector<Pin>& GetInputs() const { return inputs_; }
+
+		/// <summary>
+		/// 出力ピンの一覧を読み取り専用で取得
+		/// </summary>
 		const std::vector<Pin>& GetOutputs() const { return outputs_; }
 
 	protected:
+		/// <summary>
+		/// ノードのIDと表示名を設定する
+		/// </summary>
+		/// <param name="id">ノードのID</param>
+		/// <param name="label">ノードの表示名</param>
 		MaterialNodeBase(int id, std::string label) : id_(id), label_(std::move(label)) {}
 
+		/// <summary>
+		/// テクスチャ管理を取得
+		/// </summary>
 		TextureManager* GetTextureManager() const { return textureManager_; }
 
 	private:
@@ -69,6 +98,9 @@ namespace GameEngine {
 		std::vector<Link> links;
 		int nextId = 1;
 
+		/// <summary>
+		/// ノード、ピン、リンクに割り当てる新しいIDを発行する
+		/// </summary>
 		int GetNextId() { return nextId++; }
 
 		// ピンIDからピン情報を検索
@@ -77,6 +109,11 @@ namespace GameEngine {
 		// ノードIDからノードを検索
 		MaterialNodeBase* FindNode(int nodeId) const;
 
+		/// <summary>
+		/// 指定したピンにリンクが繋がっているか
+		/// </summary>
+		/// <param name="pinId">ピンのID</param>
+		/// <returns>繋がっていればtrue</returns>
 		bool IsPinLinked(int pinId) const;
 	};
 }

@@ -12,6 +12,10 @@ namespace GameEngine {
 	class AnimationManager final {
 	public:
 		AnimationManager() = default;
+
+		/// <summary>
+		/// 登録しているアニメーションを全て破棄する
+		/// </summary>
 		~AnimationManager();
 
 		/// <summary>

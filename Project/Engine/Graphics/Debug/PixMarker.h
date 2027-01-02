@@ -38,6 +38,12 @@ namespace GameEngine {
 	public:
 
 #if defined(USE_PIX)
+		/// <summary>
+		/// PIXのイベントを開始する
+		/// </summary>
+		/// <param name="commandList">コマンドリスト</param>
+		/// <param name="color">PIX上で表示する色</param>
+		/// <param name="name">イベント名</param>
 		ScopedPixEvent(ID3D12GraphicsCommandList* commandList, UINT64 color, const char* name)
 			: commandList_(commandList) {
 			// name に % が含まれていても壊れないよう "%s" 経由で渡す
@@ -48,12 +54,19 @@ namespace GameEngine {
 			: ScopedPixEvent(commandList, color, name.c_str()) {
 		}
 
+		/// <summary>
+		/// PIXのイベントを終了する
+		/// </summary>
 		~ScopedPixEvent() {
 			PIXEndEvent(commandList_);
 		}
 #else
+		/// <summary>
+		/// USE_PIXが無い場合に使う、何もしないコンストラクタ
+		/// </summary>
 		ScopedPixEvent(ID3D12GraphicsCommandList*, unsigned long long, const char*) {}
 		ScopedPixEvent(ID3D12GraphicsCommandList*, unsigned long long, const std::string&) {}
+
 		~ScopedPixEvent() = default;
 #endif
 
@@ -77,6 +90,10 @@ namespace GameEngine {
 #endif
 	}
 
+	/// <summary>
+	/// PixBeginEventで始めた、コマンドリストのイベントを終了する
+	/// </summary>
+	/// <param name="commandList">コマンドリスト</param>
 	inline void PixEndEvent(ID3D12GraphicsCommandList* commandList) {
 #if defined(USE_PIX)
 		PIXEndEvent(commandList);
@@ -103,6 +120,10 @@ namespace GameEngine {
 #endif
 	}
 
+	/// <summary>
+	/// PixBeginEventで始めた、コマンドキューのイベントを終了する
+	/// </summary>
+	/// <param name="commandQueue">コマンドキュー</param>
 	inline void PixEndEvent(ID3D12CommandQueue* commandQueue) {
 #if defined(USE_PIX)
 		PIXEndEvent(commandQueue);

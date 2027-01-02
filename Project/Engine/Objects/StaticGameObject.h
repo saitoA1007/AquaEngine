@@ -12,12 +12,31 @@ namespace GameEngine {
 	/// </summary>
 	class StaticGameObject : public GameObject {
 	public:
+		/// <summary>
+		/// オブジェクト名とモデルを受け取り、パラメータを登録する
+		/// </summary>
+		/// <param name="name">オブジェクト名</param>
+		/// <param name="modelName">モデル名</param>
+		/// <param name="model">使用するモデル</param>
 		StaticGameObject(const std::string& name, const std::string& modelName, Model* model);
+
 		~StaticGameObject() = default;
 
 		//void Initialize() override;
+
+		/// <summary>
+		/// 更新処理
+		/// </summary>
 		void Update() override;
+
+		/// <summary>
+		/// デバック中も通常と同じ更新をおこなう
+		/// </summary>
 		void DebugUpdate() override;
+
+		/// <summary>
+		/// 描画処理
+		/// </summary>
 		void Draw() override;
 
 	public:
@@ -32,6 +51,10 @@ namespace GameEngine {
 		// オブジェクト選択用のAABBの当たり判定
 		AABB GetSelectObjectAABB() const;
 
+		/// <summary>
+		/// 有効状態を設定し、パラメータの登録と解除を切り替える
+		/// </summary>
+		/// <param name="active">有効にするか</param>
 		void SetActive(bool active) override {
 			GameObject::SetActive(active);
 
@@ -63,6 +86,9 @@ namespace GameEngine {
 
 	private:
 
+		/// <summary>
+		/// 設定した形状に合わせて、当たり判定を作成、破棄する
+		/// </summary>
 		void SetCollider();
 	};
 }

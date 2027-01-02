@@ -27,6 +27,11 @@ namespace GameEngine {
 
 		// 静的な破片を元の位置へ戻し、無傷の状態へ戻すアニメーションを開始する。
 		void BeginReassembly();
+
+		/// <summary>
+		/// 元に戻るアニメーションを再生中か
+		/// </summary>
+		/// <returns>再生中ならtrue</returns>
 		bool IsReassembling() const { return isReassembling_; }
 
 		// 破片を全て消し、アニメーションせずにすぐ無傷の状態へ戻す
@@ -47,8 +52,15 @@ namespace GameEngine {
 			return static_cast<float>(destroyedChunkIds_.size()) / static_cast<float>(chunksById_.size());
 		}
 
+		/// <summary>
+		/// 破壊オブジェクトのワールド行列を設定
+		/// </summary>
+		/// <param name="worldMatrix">設定するワールド行列</param>
 		void SetWorldMatrix(const Matrix4x4& worldMatrix) { worldMatrix_ = worldMatrix; }
 
+		/// <summary>
+		/// チャンクと破片の破壊状態を取得
+		/// </summary>
 		FractureBreakState& GetBreakState() { return breakState_; }
 		const FractureBreakState& GetBreakState() const { return breakState_; }
 
@@ -203,14 +215,33 @@ namespace GameEngine {
 		void ApplyExplosionImpulse(FractureInstance& instance,
 			const std::vector<uint32_t>& chunkIds, const Vector3& impactPos, float damageRadius);
 
+		/// <summary>
+		/// 個別の重心を持たないランタイムカットの破片を、ランダムな方向へ飛ばす
+		/// </summary>
+		/// <param name="instance">飛ばす破片</param>
+		/// <param name="strength">飛ばす強さ</param>
 		void ApplyExplosionImpulseUniform(FractureInstance& instance, float strength);
 
 		// 崩落する破片に、爆発ではなく重力で崩れ落ちるような弱い初速を与える
 		void ApplyCollapseImpulse(FractureInstance& instance);
 
+		/// <summary>
+		/// 蓄積したダメージの割合に応じて、ひび割れたチャンクの見た目を更新する
+		/// </summary>
+		/// <param name="chunkId">チャンクのID</param>
+		/// <param name="ratio">蓄積したダメージの割合</param>
+		/// <param name="damageDelta">今回受けたダメージの量</param>
 		void UpdateCrackVisual(uint32_t chunkId, float ratio, float damageDelta);
+
+		/// <summary>
+		/// チャンクのIDから無傷のインスタンスの番号を引く表を作り直す
+		/// </summary>
+		/// <param name="ids">無傷のインスタンスに並んでいる順のチャンクのID</param>
 		void RebuildIntactIndexMap(const std::vector<uint32_t>& ids);
 
+		/// <summary>
+		/// ダメージで揺れているチャンクのバネの動きを更新する
+		/// </summary>
 		void SimulateCrackPhysics();
 
 		// 再構築中のマクロ破片を全て原点へバネで収束させ、全チャンクが収束済みなら無傷状態へ復元する

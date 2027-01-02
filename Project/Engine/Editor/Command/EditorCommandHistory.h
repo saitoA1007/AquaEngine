@@ -23,6 +23,9 @@ namespace GameEngine {
 			}
 		}
 
+		/// <summary>
+		/// 直前の操作を取り消す。Redoでは取り消した操作をやり直す
+		/// </summary>
 		void Undo() {
 			if (undoStack_.empty()) {
 				return;
@@ -43,6 +46,10 @@ namespace GameEngine {
 			undoStack_.push_back(std::move(command));
 		}
 
+		/// <summary>
+		/// 取り消し、やり直しができるか
+		/// </summary>
+		/// <returns>実行できる操作があればtrue</returns>
 		bool CanUndo() const { return !undoStack_.empty(); }
 		bool CanRedo() const { return !redoStack_.empty(); }
 

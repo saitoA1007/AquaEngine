@@ -15,6 +15,9 @@ namespace GameEngine {
 	public:
 		StructuredBuffer() = default;
 
+		/// <summary>
+		/// SRVとUAVのインデックスを解放する
+		/// </summary>
 		~StructuredBuffer() {
 			if (isCreated_) {
 				data_ = nullptr;
@@ -48,6 +51,11 @@ namespace GameEngine {
 			isCreated_ = true;
 		}
 
+		/// <summary>
+		/// ByteAddressBuffer用の型を持たないバッファを、要素数を指定して作成
+		/// </summary>
+		/// <param name="numElements">要素数</param>
+		/// <param name="type">ヒープの種類</param>
 		void CreateTypeless(uint32_t numElements = 1, SrvHeapType type = SrvHeapType::kBuffer) {
 			if (isCreated_) { return; }
 
@@ -78,6 +86,12 @@ namespace GameEngine {
 			isCreated_ = true;
 		}
 
+		/// <summary>
+		/// 初期データを転送して、GPU専用のバッファを作成
+		/// </summary>
+		/// <param name="cmdList">コマンドリスト</param>
+		/// <param name="data">転送する初期データ</param>
+		/// <param name="type">ヒープの種類</param>
 		void Create(ID3D12GraphicsCommandList4* cmdList, const std::vector<T>& data, SrvHeapType type = SrvHeapType::kBuffer) {
 			if (isCreated_) { return; }
 
@@ -99,6 +113,11 @@ namespace GameEngine {
 			isSrvState_ = true;
 		}
 
+		/// <summary>
+		/// コンピュートシェーダーで書き込むためのバッファを作成
+		/// </summary>
+		/// <param name="numElements">要素数</param>
+		/// <param name="type">ヒープの種類</param>
 		void CreateForUAV(uint32_t numElements, SrvHeapType type = SrvHeapType::kBuffer) {
 			if (isCreated_) { return; }
 
@@ -147,7 +166,14 @@ namespace GameEngine {
 			isCreated_ = false;
 		}
 
+		/// <summary>
+		/// CPUから書き込むデータの先頭を取得
+		/// </summary>
 		T* GetData() const { return data_; }
+
+		/// <summary>
+		/// 要素数を取得
+		/// </summary>
 		uint32_t GetNumElements() const { return numElements_; }
 
 		// uav

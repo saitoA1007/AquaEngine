@@ -14,7 +14,14 @@
 /// </summary>
 class CameraController : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// カメラの生成と、パラメータと各状態の登録をおこなう
+	/// </summary>
+	/// <param name="inputCommand">入力コマンド</param>
+	/// <param name="targetWorld">注視対象のワールド行列</param>
+	/// <param name="playerWorld">プレイヤーのワールド行列</param>
 	CameraController(GameEngine::InputCommand* inputCommand, const GameEngine::WorldTransform* targetWorld, const GameEngine::WorldTransform* playerWorld);
+
 	~CameraController() = default;
 
 	// 初期化処理
@@ -40,12 +47,29 @@ public:
 		requestState_ = state;
 	}
 
+	/// <summary>
+	/// カメラのワールド行列を取得
+	/// </summary>
 	Matrix4x4 GetWorldMatrix() const { return camera_->GetWorldMatrix(); }
 
+	/// <summary>
+	/// 入力機能を取得
+	/// </summary>
 	GameEngine::InputCommand* GetInputCommand() const { return inputCommand_; }
+
+	/// <summary>
+	/// 注視対象のワールド行列を取得
+	/// </summary>
 	const GameEngine::WorldTransform* GetTargetWorld() const { return targetWorld_; }
+
+	/// <summary>
+	/// プレイヤーのワールド行列を取得
+	/// </summary>
 	const GameEngine::WorldTransform* GetPlayerWorld() const { return playerWorld_; }
 
+	/// <summary>
+	/// 視点操作による回転角度への参照を取得
+	/// </summary>
 	Vector2& GetRotateMove() { return rotateMove_; }
 
 	// 黒帯を表示させるか

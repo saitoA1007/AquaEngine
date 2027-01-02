@@ -39,10 +39,25 @@ namespace GameEngine {
 		};
 
 	public:
+		/// <summary>
+		/// エフェクトの編集に使う機能を受け取り、アイコンを取得する
+		/// </summary>
+		/// <param name="textureManager">テクスチャの管理機能</param>
+		/// <param name="modelManager">モデルの管理機能</param>
+		/// <param name="gameParamEditor">パラメータの管理機能</param>
+		/// <param name="effectsManager">エフェクトの管理機能</param>
 		EffectEditorWindow(TextureManager* textureManager, ModelManager* modelManager, GameParamEditor* gameParamEditor,
 			EffectsManager* effectsManager);
 
+		/// <summary>
+		/// エフェクトを編集するウィンドウを描画する
+		/// </summary>
+		/// <param name="isOpen">ウィンドウの表示状態。閉じるボタンが押されるとfalseになる</param>
 		void Draw(bool& isOpen) override;
+
+		/// <summary>
+		/// ウィンドウ名を取得する
+		/// </summary>
 		std::string GetName() const override { return "EffectEditor"; }
 
 		/// <summary>
@@ -195,7 +210,15 @@ namespace GameEngine {
 
 		// 変更を記録する
 		void MarkDirty() { isDirty_ = true; hasPendingChange_ = true; }
+
+		/// <summary>
+		/// 長さや開始時間など、タイミングの反映だけで済む変更を記録する
+		/// </summary>
 		void MarkTimingChanged() { MarkDirty(); needsApplyTiming_ = true; }
+
+		/// <summary>
+		/// トラックの増減など、プレビューの作り直しが必要な変更を記録する
+		/// </summary>
 		void MarkStructureChanged() { MarkDirty(); needsRebuild_ = true; }
 	};
 }

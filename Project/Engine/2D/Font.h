@@ -45,11 +45,30 @@ namespace GameEngine {
 		/// </summary>
 		float GetKerning(char32_t left, char32_t right) const;
 
+		/// <summary>
+		/// フォントのアトラス画像のSRVインデックスを取得
+		/// </summary>
 		uint32_t GetTextureHandle() const { return texture_->GetSrvIndex(); }
+
+		/// <summary>
+		/// MSDFの距離の範囲を取得
+		/// </summary>
 		float GetDistanceRange() const { return distanceRange_; }
+
+		/// <summary>
+		/// アトラス画像の幅と高さを取得
+		/// </summary>
 		float GetAtlasWidth() const { return atlasWidth_; }
 		float GetAtlasHeight() const { return atlasHeight_; }
+
+		/// <summary>
+		/// 1行の高さを取得
+		/// </summary>
 		float GetLineHeight() const { return lineHeight_; }
+
+		/// <summary>
+		/// ベースラインから文字の上端、下端までの高さを取得
+		/// </summary>
 		float GetAscender() const { return ascender_; }
 		float GetDescender() const { return descender_; }
 

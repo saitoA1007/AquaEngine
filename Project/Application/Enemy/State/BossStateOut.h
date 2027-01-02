@@ -14,7 +14,12 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// ボスの状態で共有するデータを受け取り、退場演出のパラメータを登録する
+	/// </summary>
+	/// <param name="commonData">共有するデータ</param>
 	BossStateOut(BossStateCommonData& commonData);
+
 	~BossStateOut() = default;
 
 	/// <summary>

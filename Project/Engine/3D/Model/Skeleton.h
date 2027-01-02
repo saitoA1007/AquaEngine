@@ -23,8 +23,14 @@ namespace GameEngine {
 		/// <param name="modelData"></param>
 		void Create(ID3D12GraphicsCommandList4* cmdList, const SkeletonData& skeletonData,const ModelData& modelData);
 
+		/// <summary>
+		/// ボーンの階層と姿勢のデータを取得
+		/// </summary>
 		SkeletonData* GetSkeletonData() { return &skeletonData_; }
 
+		/// <summary>
+		/// スキニングに使う骨行列パレットのデータを取得
+		/// </summary>
 		SkinCluster* GetSkinCluster() { return &skinCluster_; }
 		const SkinCluster* GetSkinClusterData() const { return &skinCluster_; }
 

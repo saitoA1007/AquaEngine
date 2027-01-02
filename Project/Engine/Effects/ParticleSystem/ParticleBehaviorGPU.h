@@ -44,7 +44,14 @@ namespace GameEngine {
 	/// </summary>
 	class ParticleBehaviorGPU : public GameObject {
 	public:
+		/// <summary>
+		/// コンピュートシェーダーで使うバッファを作成する。maxNumはシェーダーの最大数と合わせる
+		/// </summary>
+		/// <param name="name">パーティクルの名前</param>
+		/// <param name="maxNum">パーティクルの最大数</param>
+		/// <param name="model">使用するモデル</param>
 		ParticleBehaviorGPU(const std::string& name, uint32_t maxNum, Model* model);
+
 		~ParticleBehaviorGPU() = default;
 
 		/// <summary>
@@ -97,10 +104,19 @@ namespace GameEngine {
 
 	private:
 
+		/// <summary>
+		/// パーティクルを発生させるコンピュートシェーダーを実行する
+		/// </summary>
 		void EmitParticleDispatch();
 
+		/// <summary>
+		/// パーティクルを更新するコンピュートシェーダーを実行する
+		/// </summary>
 		void UpdateParticleDispatch();
 
+		/// <summary>
+		/// バッファの状態を遷移させながら、発生と更新を順番に実行する
+		/// </summary>
 		void UpdateCompute();
 
 	};

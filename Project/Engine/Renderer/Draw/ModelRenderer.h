@@ -54,12 +54,35 @@ namespace GameEngine {
 		/// <param name="material"></param>
 		static void DrawInstancing(const Model* model, const uint32_t& numInstance, WorldTransforms& worldTransforms, const GpuResource* material = nullptr);
 
+		/// <summary>
+		/// WBOITを使って、複数の半透明モデルを描画
+		/// </summary>
+		/// <param name="model">描画するモデル</param>
+		/// <param name="numInstance">描画する数</param>
+		/// <param name="worldTransforms">描画する全てのワールド行列</param>
+		/// <param name="wboit">WBOITの定数バッファ</param>
+		/// <param name="material">使用するマテリアルのバッファ。nullptrの場合はモデルのマテリアルを使う</param>
 		static void DrawWboitInstancing(const Model* model, const uint32_t& numInstance, WorldTransforms& worldTransforms, const GpuResource* wboit,const GpuResource* material = nullptr);
 
+		/// <summary>
+		/// コンピュートシェーダーで更新したパーティクルを描画
+		/// </summary>
+		/// <param name="model">描画するモデル</param>
+		/// <param name="numInstance">描画する数</param>
+		/// <param name="particle">パーティクルのデータ</param>
+		/// <param name="camera">カメラの定数バッファ</param>
 		static void DrawParticleCS(const Model* model, const uint32_t& numInstance, const SrvResource* particle, const GpuResource* camera);
 
 		// 破片を描画
 		static void DrawFracture(const Model* model, FractureInstance& fractureInstance, ID3D12CommandSignature* sig, GpuResource* lightGroupResource, const GpuResource* material = nullptr);
+
+		/// <summary>
+		/// ランタイムカットで作った破片をExecuteIndirectで描画
+		/// </summary>
+		/// <param name="fractureInstance">描画する破片</param>
+		/// <param name="sig">ExecuteIndirectで使うコマンドシグネチャ</param>
+		/// <param name="lightGroupResource">ライトの定数バッファ</param>
+		/// <param name="material">使用するマテリアルのバッファ</param>
 		static void DrawRuntimeCutFragments(FractureInstance& fractureInstance, ID3D12CommandSignature* sig, GpuResource* lightGroupResource, const GpuResource* material);
 
 		/// <summary>

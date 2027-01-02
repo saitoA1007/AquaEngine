@@ -14,7 +14,14 @@ namespace GameEngine {
 	/// </summary>
 	class EffectObject {
 	public:
+		/// <summary>
+		/// エフェクトの定義データから、トラックごとのパーティクルを生成する
+		/// </summary>
+		/// <param name="asset">エフェクトの定義データ</param>
+		/// <param name="textureManager">テクスチャの管理機能</param>
+		/// <param name="modelManager">モデルの管理機能</param>
 		EffectObject(const EffectAsset& asset, TextureManager* textureManager, ModelManager* modelManager);
+
 		~EffectObject() = default;
 
 		// 更新処理

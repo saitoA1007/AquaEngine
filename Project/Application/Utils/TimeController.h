@@ -3,6 +3,9 @@
 // 時間を管理する
 class TimeController {
 public:
+	/// <summary>
+	/// コンストラクタ
+	/// </summary>
 	TimeController();
 
 	// 更新処理

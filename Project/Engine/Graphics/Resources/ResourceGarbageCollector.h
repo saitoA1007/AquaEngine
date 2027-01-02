@@ -14,12 +14,15 @@ namespace GameEngine {
 	/// </summary>
 	class ResourceGarbageCollector {
 	public:
+		/// <summary>
+		/// インスタンスを取得
+		/// </summary>
 		static ResourceGarbageCollector& GetInstance() {
 			static ResourceGarbageCollector sInstance;
 			return sInstance;
 		}
 
-        // フェンス機能を取得。nullptrを設定すると以降は即時破棄になる
+        // フェンス機能を設定。nullptrを設定すると以降は即時破棄になる
         void SetFence(DXFence* fence) {
             fence_ = fence;
         }

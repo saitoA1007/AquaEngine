@@ -16,7 +16,13 @@ namespace GameEngine {
 /// </summary>
 class PlayUIManager : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// 使用するテクスチャを取得し、プレイ中のUIを生成する
+	/// </summary>
+	/// <param name="textureManager">テクスチャの管理機能</param>
+	/// <param name="planeModel">平面モデル</param>
 	PlayUIManager(GameEngine::TextureManager* textureManager, GameEngine::Model* planeModel);
+
 	~PlayUIManager() = default;
 
 	// 初期化処理
@@ -30,22 +36,42 @@ public:
 
 public:
 
+	/// <summary>
+	/// ボスの現在のHpを設定
+	/// </summary>
+	/// <param name="hp">設定するHp</param>
 	void SetCurrentBossHp(int32_t hp) {
 		bossHpBarUI_->SetCurrentHp(hp);
 	}
 
+	/// <summary>
+	/// ボスの最大Hpを設定
+	/// </summary>
+	/// <param name="hp">設定するHp</param>
 	void SetMaxBossHp(int32_t hp) {
 		bossHpBarUI_->SetMaxHp(hp);
 	}
 
+	/// <summary>
+	/// プレイヤーの現在のHpを設定
+	/// </summary>
+	/// <param name="hp">設定するHp</param>
 	void SetCurrentPlayerHp(int32_t hp) {
 		playerHpUI_->SetCurrentHp(hp);
 	}
 
+	/// <summary>
+	/// プレイヤーの最大Hpを設定
+	/// </summary>
+	/// <param name="hp">設定するHp</param>
 	void SetMaxPlayerHp(int32_t hp) {
 		playerHpUI_->SetMaxHp(hp);
 	}
 
+	/// <summary>
+	/// 黒帯の表示の有効を設定
+	/// </summary>
+	/// <param name="isActive">有効にするか</param>
 	void SetBarActive(bool isActive) {
 		letterBoxUI_->SetBarActive(isActive);
 	}

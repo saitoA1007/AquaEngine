@@ -32,8 +32,22 @@ namespace GameEngine {
 		};
 
 	public:
+		/// <summary>
+		/// 座標、大きさ、アンカーポイント、色を設定し、描画用のバッファを作成する
+		/// </summary>
+		/// <param name="position">座標</param>
+		/// <param name="size">大きさ</param>
+		/// <param name="anchorPoint">アンカーポイント</param>
+		/// <param name="color">色</param>
+		/// <param name="leftTop">テクスチャの切り出しを始める左上の座標</param>
+		/// <param name="textureSize">切り出すテクスチャの大きさ</param>
+		/// <param name="textureMaxSize">テクスチャ全体の大きさ</param>
 		Sprite(const Vector2& position = {0.0f,0.0f}, const Vector2& size = {64.0f,64.0f}, const Vector2& anchorPoint = {0.0f,0.0f}, const Vector4& color = {1, 1, 1, 1},
 			const Vector2& leftTop = { 0.0f,0.0f }, const Vector2& textureSize = { 1.0f,1.0f }, const Vector2& textureMaxSize = { 1.0f,1.0f });
+
+		/// <summary>
+		/// デストラクタ
+		/// </summary>
 		~Sprite();
 
 		/// <summary>
@@ -84,9 +98,19 @@ namespace GameEngine {
 		/// <param name="transform"></param>
 		void SetUvMatrix(const Transform& transform);
 
+		/// <summary>
+		/// 頂点バッファビューを取得
+		/// </summary>
 		const D3D12_VERTEX_BUFFER_VIEW& GetVertexBufferView() const { return vertexBuffer_.GetView(); }
+
+		/// <summary>
+		/// インデックスバッファビューを取得
+		/// </summary>
 		const D3D12_INDEX_BUFFER_VIEW& GetIndexBufferView() const { return indexBuffer_.GetView(); }
 
+		/// <summary>
+		/// 描画に使う定数バッファのリソースを取得
+		/// </summary>
 		ID3D12Resource* GetResource() const { return constBuffer_.GetResource(); }
 
 		// 親を設定

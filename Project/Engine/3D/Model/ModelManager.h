@@ -28,8 +28,18 @@ namespace GameEngine {
 	public:
 
 		ModelManager() = default;
+
+		/// <summary>
+		/// 読み込み中のスレッドの完了を待ってから、全てのモデルを破棄する
+		/// </summary>
 		~ModelManager();
 
+		/// <summary>
+		/// モデルの読み込みに使う機能を受け取り、初期化する
+		/// </summary>
+		/// <param name="cmdList">コマンドリスト</param>
+		/// <param name="textureManager">テクスチャの管理機能</param>
+		/// <param name="srvManager">SRVの管理機能</param>
 		void Initialize(ID3D12GraphicsCommandList4* cmdList, TextureManager* textureManager, SrvManager* srvManager);
 
 		/// <summary>
@@ -43,9 +53,9 @@ namespace GameEngine {
 		void FinishLoadAllModel();
 
 		/// <summary>
-		/// マテリアルで使用するテクスチャのハンドルを取得する
+		/// 全てのモデルのマテリアルに、テクスチャのハンドルを設定する
 		/// </summary>
-		/// <param name="textureManager"></param>
+		/// <param name="textureManager">テクスチャの管理機能</param>
 		void ApplyTexutre(TextureManager* textureManager);
 
 		/// <summary>
@@ -56,11 +66,10 @@ namespace GameEngine {
 		void RegisterModel(const std::string& modelName, std::unique_ptr<Model> model);
 
 		/// <summary>
-		/// 
-		/// 辻褄合わせで作ったので後で削除するように
-		/// 
+		/// グリッド平面のモデルを登録。辻褄合わせで作ったので後で削除するように
 		/// </summary>
-		/// <param name="modelName"></param>
+		/// <param name="modelName">登録したいモデル名</param>
+		/// <param name="size">平面の大きさ</param>
 		void RegisterGridPlaneModel(const std::string& modelName,const Vector2& size);
 
 		/// <summary>

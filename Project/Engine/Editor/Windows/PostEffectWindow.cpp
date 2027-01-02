@@ -200,6 +200,11 @@ namespace {
         }
     }
 
+    /// <summary>
+    /// テクスチャのハンドルを、ImGuiで表示するIDに変換する
+    /// </summary>
+    /// <param name="tm">テクスチャの管理機能</param>
+    /// <param name="handle">テクスチャのハンドル</param>
     static ImTextureID ToImTex(TextureManager* tm, uint32_t handle) {
         D3D12_GPU_DESCRIPTOR_HANDLE h = tm->GetTextureSrvHandlesGPU(handle);
         return (ImTextureID)h.ptr;

@@ -31,10 +31,21 @@ namespace GameEngine {
 /// </summary>
 class PlayerAnimator {
 public:
+	/// <summary>
+	/// プレイヤーのモデルと、種類ごとのアニメーションを設定する
+	/// </summary>
+	/// <param name="model">使用するモデル</param>
+	/// <param name="animationManager">アニメーションの管理機能</param>
 	PlayerAnimator(GameEngine::Model* model, GameEngine::AnimationManager* animationManager);
 
+	/// <summary>
+	/// 歩きのアニメーションを再生し、拡縮アニメーションを初期値に戻す
+	/// </summary>
 	void Initialize();
 
+	/// <summary>
+	/// アニメーションの再生と、拡縮アニメーションを進める
+	/// </summary>
 	void Update();
 
 public:

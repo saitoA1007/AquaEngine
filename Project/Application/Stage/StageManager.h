@@ -19,7 +19,15 @@ class Floor;
 /// </summary>
 class StageManager : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// 必要なリソースを受け取り、床、壁、背景を生成する
+	/// </summary>
+	/// <param name="objectManager">ゲームオブジェクトの管理機能</param>
+	/// <param name="modelManager">モデルの管理機能</param>
+	/// <param name="textureManager">テクスチャの管理機能</param>
+	/// <param name="camera">カメラの管理機能</param>
 	StageManager(GameEngine::GameObjectManager* objectManager, GameEngine::ModelManager* modelManager, GameEngine::TextureManager* textureManager, CameraController* camera);
+
 	~StageManager() = default;
 
 	// 初期化処理

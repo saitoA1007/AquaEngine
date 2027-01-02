@@ -112,6 +112,10 @@ namespace {
 	};
 	constexpr int kFloorColorPresetCount = static_cast<int>(std::size(kFloorColorPresets));
 
+	/// <summary>
+	/// 有効、無効を操作説明に表示する文字に変換する
+	/// </summary>
+	/// <param name="value">有効か</param>
 	const char* OnOff(bool value) { return value ? "オン" : "オフ"; }
 }
 

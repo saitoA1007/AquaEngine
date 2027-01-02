@@ -31,6 +31,10 @@ namespace {
 
 	// MFCreateWaveFormatExFromMFMediaType が確保したメモリを解放する
 	struct CoTaskMemDeleter {
+		/// <summary>
+		/// COMが確保したメモリを解放する
+		/// </summary>
+		/// <param name="p">解放するメモリ</param>
 		void operator()(void* p) const { CoTaskMemFree(p); }
 	};
 }

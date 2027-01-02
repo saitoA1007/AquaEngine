@@ -28,7 +28,14 @@ public:
 	}
 
 	static Vector3 GetVector3(float min, float max);
+
+	/// <summary>
+	/// 成分ごとに異なる範囲を指定して、Vector3のランダム値を取得
+	/// </summary>
+	/// <param name="min">成分ごとの最小値</param>
+	/// <param name="max">成分ごとの最大値</param>
 	static Vector3 GetVector3(const Vector3& min, const Vector3& max);
+
 private:
 
 	static std::mt19937 sRandomEngine;

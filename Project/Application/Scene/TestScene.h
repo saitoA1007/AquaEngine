@@ -21,7 +21,15 @@
 /// </summary>
 class TestScene : public GameEngine::SceneBase {
 public:
+	/// <summary>
+	/// 入力コマンドを登録し、動作確認用のオブジェクトを生成する
+	/// </summary>
+	/// <param name="context">シーンで使うエンジン機能</param>
 	explicit TestScene(const GameEngine::SceneContext& context);
+
+	/// <summary>
+	/// デストラクタ
+	/// </summary>
 	~TestScene();
 
 	/// <summary>

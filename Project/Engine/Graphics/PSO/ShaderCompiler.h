@@ -25,7 +25,7 @@ namespace GameEngine {
 		/// <param name="dxc"></param>
 		void Initialize(DXC* dxc);
 
-		// コンパイルするシェーダー
+		// シェーダーをコンパイルする
 		Microsoft::WRL::ComPtr<IDxcBlob> CompileShader(Type type, const std::wstring& path);
 
 		// マテリアル用に生成したhlslをファイルに書き出してコンパイルする

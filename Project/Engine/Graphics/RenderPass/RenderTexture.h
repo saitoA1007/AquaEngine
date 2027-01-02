@@ -33,13 +33,30 @@ namespace GameEngine {
 	class RenderTexture : public SrvResource {
 	public:
 		RenderTexture() = default;
+
+		/// <summary>
+		/// 深度リソースの破棄と、RTV、SRV、DSV、UAVのインデックスの解放をおこなう
+		/// </summary>
 		~RenderTexture();
 
+		/// <summary>
+		/// RTVとDSVの管理機能を設定する
+		/// </summary>
+		/// <param name="rtvManager">RTVの管理機能</param>
+		/// <param name="dsvManager">DSVの管理機能</param>
 		static void StaticInitialize(RtvManager* rtvManager, DsvManager* dsvManager) {
 			sRtvManager = rtvManager;
 			sDsvManager = dsvManager;
 		}
 
+		/// <summary>
+		/// モードに合わせて、カラー、深度、UAVのリソースを作成する
+		/// </summary>
+		/// <param name="width">幅</param>
+		/// <param name="height">高さ</param>
+		/// <param name="mode">作成するリソースの種類</param>
+		/// <param name="colorFormat">カラーのフォーマット</param>
+		/// <param name="clearColor">クリアする色</param>
 		void Create(
 			uint32_t width, uint32_t height,
 			RenderTextureMode mode = RenderTextureMode::kRtvAndDsv,
@@ -57,21 +74,61 @@ namespace GameEngine {
 		// UAV書き込み後にGPU側の書き込みを完了させるバリアを挿入する
 		void InsertUavBarrier(ID3D12GraphicsCommandList* commandList);
 
+		/// <summary>
+		/// RTVハンドルを取得
+		/// </summary>
 		D3D12_CPU_DESCRIPTOR_HANDLE& GetRtvHandle() { return rtvHandle_; }
+
+		/// <summary>
+		/// カラーのGPU用SRVハンドルを取得
+		/// </summary>
 		CD3DX12_GPU_DESCRIPTOR_HANDLE GetSrvGpuHandle() { return srvGpuHandle_; }
+
+		/// <summary>
+		/// DSVハンドルを取得
+		/// </summary>
 		D3D12_CPU_DESCRIPTOR_HANDLE& GetDsvHandle() { return dsvHandle_; }
+
+		/// <summary>
+		/// カラーの、GPU用とCPU用のUAVハンドルを取得
+		/// </summary>
 		CD3DX12_GPU_DESCRIPTOR_HANDLE GetUavGpuHandle() const { return uavGpuHandle_; }
 		D3D12_CPU_DESCRIPTOR_HANDLE GetUavCpuHandle() const { return uavCpuHandle_; }
 
+		/// <summary>
+		/// RTVインデックスを取得
+		/// </summary>
 		uint32_t GetRtvIndex() const { return rtvIndex_; }
+
+		/// <summary>
+		/// カラーのSRVインデックスを取得
+		/// </summary>
 		uint32_t GetSrvIndex() { return srvIndex_; }
+
+		/// <summary>
+		/// カラーのUAVインデックスを取得
+		/// </summary>
 		uint32_t GetUavIndex() const { return uavIndex_; }
+
+		/// <summary>
+		/// 深度のSRVインデックスを取得
+		/// </summary>
 		uint32_t GetDepthSrvIndex() const { return depthSrvIndex_; }
 
+		/// <summary>
+		/// テクスチャの幅と高さを取得
+		/// </summary>
 		uint32_t GetWidth() const { return width_; }
 		uint32_t GetHeight() const { return height_; }
 
+		/// <summary>
+		/// 作成したリソースの種類を表すモードを取得
+		/// </summary>
 		RenderTextureMode GetMode() const { return mode_; }
+
+		/// <summary>
+		/// カラーリソースの現在の状態を取得
+		/// </summary>
 		ColorResourceState GetColorState() const { return colorState_; }
 
 		/// <summary>

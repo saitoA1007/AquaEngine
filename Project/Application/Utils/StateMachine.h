@@ -93,13 +93,29 @@ public:
         }
     }
 
+    /// <summary>
+    /// キーに対応する状態を取得。登録されていない場合はnullptr
+    /// </summary>
+    /// <param name="key">状態のキー</param>
     State* Get(Key key) const {
         auto it = states_.find(key);
         return (it != states_.end()) ? it->second.get() : nullptr;
     }
 
+    /// <summary>
+    /// 現在の状態を取得。状態が無い場合はnullptr
+    /// </summary>
     State* GetCurrent() const { return current_; }
+
+    /// <summary>
+    /// 現在の状態のキーを取得
+    /// </summary>
     Key GetCurrentKey() const { return currentKey_; }
+
+    /// <summary>
+    /// 状態が設定されているか
+    /// </summary>
+    /// <returns>設定されていればtrue</returns>
     bool IsRunning() const { return current_ != nullptr; }
 
 private:

@@ -7,14 +7,25 @@
 struct Vector2 {
 	float x, y;
 
+	/// <summary>
+	/// ベクトル同士の成分ごとの四則演算
+	/// </summary>
 	Vector2 operator+(const Vector2& other) const { return { x + other.x, y + other.y }; }
 	Vector2 operator-(const Vector2& other) const { return { x - other.x, y - other.y }; }
 	Vector2 operator*(const Vector2& other) const { return { x * other.x, y * other.y }; }
 	Vector2 operator/(const Vector2& other) const { return { x / other.x, y / other.y }; }
+
+	/// <summary>
+	/// ベクトル同士の成分ごとの複合代入
+	/// </summary>
 	Vector2 operator+=(const Vector2& other) { return { x += other.x, y += other.y }; }
 	Vector2 operator-=(const Vector2& other) { return { x -= other.x, y -= other.y }; }
 	Vector2 operator*=(const Vector2& other) { return { x *= other.x, y *= other.y }; }
 	Vector2 operator/=(const Vector2& other) { return { x /= other.x, y /= other.y }; }
+
+	/// <summary>
+	/// 全ての成分とスカラーの四則演算
+	/// </summary>
 	Vector2 operator+(const float& other) const { return { x + other, y + other }; }
 	Vector2 operator-(const float& other) const { return { x - other, y - other }; }
 	Vector2 operator*(const float& other) const { return { x * other, y * other }; }

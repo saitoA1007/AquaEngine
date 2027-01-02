@@ -7,6 +7,10 @@
 using namespace GameEngine;
 
 namespace {
+	/// <summary>
+	/// 開始時刻からの経過時間をミリ秒で取得する
+	/// </summary>
+	/// <param name="start">計測の開始時刻</param>
 	float ElapsedMilliseconds(std::chrono::steady_clock::time_point start) {
 		return std::chrono::duration<float, std::milli>(std::chrono::steady_clock::now() - start).count();
 	}

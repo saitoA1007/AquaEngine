@@ -15,7 +15,15 @@ namespace GameEngine {
 	/// </summary>
 	class DestructibleObject : public GameObject {
 	public:
+		/// <summary>
+		/// モデルと当たり判定の種類を受け取り、破壊の管理とパラメータを設定する
+		/// </summary>
+		/// <param name="name">オブジェクト名</param>
+		/// <param name="model">破壊用に分割したモデル</param>
+		/// <param name="colliderId">当たり判定の種類のID</param>
+		/// <param name="colliderAttribute">当たり判定の属性</param>
 		DestructibleObject(const std::string& name, Model* model, uint32_t colliderId, uint32_t colliderAttribute);
+
 		~DestructibleObject() = default;
 
 		// 初期化処理

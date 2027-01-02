@@ -8,7 +8,14 @@
 /// </summary>
 class ArrowUI : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// 矢印のテクスチャとモデルを受け取り、マテリアルを設定する
+	/// </summary>
+	/// <param name="name">パラメータのグループ名</param>
+	/// <param name="texture">使用するテクスチャのハンドル</param>
+	/// <param name="model">使用するモデル</param>
 	ArrowUI(std::string name, uint32_t texture, GameEngine::Model* model);
+
 	~ArrowUI() = default;
 
 	// 初期化処理

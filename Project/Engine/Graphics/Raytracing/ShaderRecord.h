@@ -41,6 +41,11 @@ namespace GameEngine {
     private:
         std::vector<uint8_t> data_;
 
+        /// <summary>
+        /// バイト列を末尾に追記する共通処理。先にSetIdentifierを呼ぶこと
+        /// </summary>
+        /// <param name="src">追記するデータの先頭</param>
+        /// <param name="size">追記するバイト数</param>
         void AppendRaw(const void* src, size_t size) {
             if (data_.size() < D3D12_SHADER_IDENTIFIER_SIZE_IN_BYTES) {
                 assert(false && "ShaderRecord: Call SetIdentifier() before appending data");

@@ -32,7 +32,13 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// パラメータを登録し、設定画面のUIを生成する
+	/// </summary>
+	/// <param name="textureManager">テクスチャの管理機能</param>
+	/// <param name="fontManager">フォントの管理機能</param>
 	OptionUIManager(GameEngine::TextureManager* textureManager, GameEngine::FontManager* fontManager);
+
 	~OptionUIManager() = default;
 
 	// 初期化処理

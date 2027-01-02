@@ -8,6 +8,9 @@
 /// 破棄される時に、解放されていないDirectXのリソースを報告する
 /// </summary>
 struct D3DResourceLeakChecker {
+	/// <summary>
+	/// 解放されていないDirectXのリソースを、デバッグ出力に表示する
+	/// </summary>
 	~D3DResourceLeakChecker() {
 		// リソースリークチェック
 		Microsoft::WRL::ComPtr<IDXGIDebug1> debug;

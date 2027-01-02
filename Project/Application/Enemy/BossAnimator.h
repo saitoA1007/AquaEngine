@@ -19,10 +19,21 @@ enum class BossAnimationType {
 /// </summary>
 class BossAnimator {
 public:
+	/// <summary>
+	/// ボスのモデルと、種類ごとのアニメーションを設定する
+	/// </summary>
+	/// <param name="model">使用するモデル</param>
+	/// <param name="animationManager">アニメーションの管理機能</param>
 	BossAnimator(GameEngine::Model* model, GameEngine::AnimationManager* animationManager);
 
+	/// <summary>
+	/// 基本移動のアニメーションから再生を始める
+	/// </summary>
 	void Initialize();
 
+	/// <summary>
+	/// アニメーションの再生を進める
+	/// </summary>
 	void Update();
 
 public:

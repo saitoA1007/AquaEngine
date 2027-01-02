@@ -9,7 +9,14 @@
 /// </summary>
 class DimmerUI : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// 名前を受け取り、親のパラメータ機能に調整値を登録する
+	/// </summary>
+	/// <param name="name">パラメータのサブグループ名</param>
+	/// <param name="debugParame">パラメータの登録先</param>
+	/// <param name="isFrameActive">枠の画像を表示するか</param>
 	DimmerUI(std::string name, GameEngine::DebugParameter* debugParame, bool isFrameActive = false);
+
 	~DimmerUI() = default;
 
 	// 初期化処理
@@ -38,6 +45,10 @@ public:
 		sprite_.color_ = color;
 	}
 
+	/// <summary>
+	/// 透明度を設定
+	/// </summary>
+	/// <param name="alpha">透明度</param>
 	void SetAlpha(float alpha) {
 		sprite_.color_.w = alpha;
 	}

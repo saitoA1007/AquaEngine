@@ -10,7 +10,14 @@ struct Quaternion {
 	float z;
 	float w;
 
+	/// <summary>
+	/// クォータニオンの加算
+	/// </summary>
 	Quaternion operator+(const Quaternion& other) { return { x + other.x, y + other.y, z + other.z, w + other.w }; }
+
+	/// <summary>
+	/// クォータニオンの積とスカラー倍
+	/// </summary>
 	Quaternion operator*(const Quaternion& other) const {
 		return {
 			w * other.x + x * other.w + y * other.z - z * other.y,
@@ -21,12 +28,23 @@ struct Quaternion {
 	}
 	Quaternion operator*(const float& other) { return { x * other, y * other, z * other, w * other }; }
 	friend Quaternion operator*(float other, const Quaternion& q) { return { q.x * other, q.y * other, q.z * other, q.w * other }; }
+
+	/// <summary>
+	/// 全ての成分の符号を反転する
+	/// </summary>
 	Quaternion operator-() const { return { -x, -y, -z,-w }; }
+
+	/// <summary>
+	/// クォータニオンの積を求めて、自身に代入する
+	/// </summary>
 	Quaternion& operator*=(const Quaternion& other) { *this = *this * other; return *this; }
 
 	// ベクトルの長さ
 	float Norm() const;
 
+	/// <summary>
+	/// クォータニオンの長さの2乗
+	/// </summary>
 	float NormSquared() const {
 		return x * x + y * y + z * z + w * w;
 	}
@@ -57,7 +75,7 @@ struct Quaternion {
 		z *= -1.0f;
 	}
 
-	// 初期化
+	// 単位クォータニオンを返す
 	static Quaternion Identity() {
 		return { 0.0f, 0.0f, 0.0f, 1.0f };
 	}
@@ -76,6 +94,6 @@ struct Quaternion {
 	static Vector3 RotateVector(const Vector3& vector, const Quaternion& quaternion);
 	// オイラー角からQuaternionを作成(回転順序ZYX)
 	static Quaternion MakeEulerQuaternion(float pitch, float yaw, float roll);
-	// 目標ベクトルへへ最短回転
+	// 目標ベクトルへ最短回転
 	static Quaternion DirectionToQuaternion(const Vector3& direction, const Vector3& up = { 0.0f, 1.0f, 0.0f });
 };

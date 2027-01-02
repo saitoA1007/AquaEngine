@@ -9,6 +9,10 @@
 #include <format>
 
 namespace {
+	/// <summary>
+	/// SRVヒープの種類を、ログに出力する名前に変換する
+	/// </summary>
+	/// <param name="type">SRVヒープの種類</param>
 	const char* ToString(GameEngine::SrvHeapType type) {
 		switch (type) {
 		case GameEngine::SrvHeapType::kTexture:    return "Texture";

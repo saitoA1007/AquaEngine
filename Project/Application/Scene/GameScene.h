@@ -12,7 +12,15 @@
 /// </summary>
 class GameScene : public GameEngine::SceneBase {
 public:
+	/// <summary>
+	/// 入力コマンドと音量グループを登録し、ゲームに必要なオブジェクトを生成する
+	/// </summary>
+	/// <param name="context">シーンで使うエンジン機能</param>
 	explicit GameScene(const GameEngine::SceneContext& context);
+
+	/// <summary>
+	/// デストラクタ
+	/// </summary>
 	~GameScene();
 
 	/// <summary>

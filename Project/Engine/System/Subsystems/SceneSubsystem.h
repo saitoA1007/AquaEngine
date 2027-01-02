@@ -16,10 +16,24 @@ namespace GameEngine {
     /// </summary>
     class SceneSubsystem : public EngineSubsystemBase {
     public:
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         SceneSubsystem();
+
+        /// <summary>
+        /// デストラクタ
+        /// </summary>
         ~SceneSubsystem();
 
+        /// <summary>
+        /// 当たり判定、オブジェクト、シーンの管理機能を作成する
+        /// </summary>
         void Initialize() override;
+
+        /// <summary>
+        /// シーンを破棄する
+        /// </summary>
         void Finalize() override;
 
 
@@ -41,14 +55,41 @@ namespace GameEngine {
         // シーンを初期化
         void SceneInitialize();
 
+        /// <summary>
+        /// 現在のシーン名を取得
+        /// </summary>
         std::string GetCurrentSceneName() const;
 
+        /// <summary>
+        /// シーン管理を取得
+        /// </summary>
         SceneManager* GetSceneManager() const { return sceneManager_.get(); }
+
+        /// <summary>
+        /// シーンの登録先を取得
+        /// </summary>
         SceneRegistry* GetSceneRegistry() const { return sceneRegistry_.get(); }
+
+        /// <summary>
+        /// シーン切り替えのリクエスト先を取得
+        /// </summary>
         SceneChangeRequest* GetSceneChangeRequest() const { return sceneChangeRequest_.get(); }
+
+        /// <summary>
+        /// ゲームオブジェクト管理を取得
+        /// </summary>
         GameObjectManager* GetGameObjectManager() const { return gameObjectManager_.get(); }
+
+        /// <summary>
+        /// 当たり判定管理を取得
+        /// </summary>
         CollisionManager* GetCollisionManager() const { return collisionManager_.get(); }
+
+        /// <summary>
+        /// 静的オブジェクト管理を取得
+        /// </summary>
         StaticGameObjectManager* GetStaticObjectManager() const { return staticObjectManager_.get(); }
+
     private:
  
         std::unique_ptr<SceneManager> sceneManager_;

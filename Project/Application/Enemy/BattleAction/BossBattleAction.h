@@ -14,13 +14,33 @@ public:
     };
 
 public:
+    /// <summary>
+    /// 共通データを受け取り、突進の音を取得する
+    /// </summary>
+    /// <param name="commonData">共有するデータ</param>
     BossRushAttackAction(BossBattleStateCommonData& commonData);
+
     ~BossRushAttackAction() = default;
 
+    /// <summary>
+    /// 回り込む角度と移動時間を求め、突進を始める準備をする
+    /// </summary>
     void Enter() override;
+
+    /// <summary>
+    /// 突進の段階に応じて、回り込みと突進を進める
+    /// </summary>
     void Update() override;
+
+    /// <summary>
+    /// 途中で中断された場合も含め、突進エフェクトを無効にする
+    /// </summary>
     void Exit() override;
 
+    /// <summary>
+    /// 突進のパラメータを登録する
+    /// </summary>
+    /// <param name="param">パラメータの登録先</param>
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
 private:
@@ -74,8 +94,14 @@ private:
 
 private:
 
+    /// <summary>
+    /// 突進を始める位置まで、円を描くように回り込む
+    /// </summary>
     void RotateMove();
 
+    /// <summary>
+    /// 開始位置から終了位置まで、高さを変えながら突進する
+    /// </summary>
     void RushAttack();
 
 };
@@ -83,13 +109,33 @@ private:
 // 待機
 class BossWaitAction : public BossBattleActionBase {
 public:
+    /// <summary>
+    /// 共通データを受け取る
+    /// </summary>
+    /// <param name="commonData">共有するデータ</param>
     BossWaitAction(BossBattleStateCommonData& commonData);
+
     ~BossWaitAction() = default;
 
+    /// <summary>
+    /// 待機時間を初期化する
+    /// </summary>
     void Enter() override;
+
+    /// <summary>
+    /// 待機時間を計測し、経過したら完了にする
+    /// </summary>
     void Update() override;
+
+    /// <summary>
+    /// 待機の終了処理
+    /// </summary>
     void Exit() override;
 
+    /// <summary>
+    /// 待機のパラメータを登録する
+    /// </summary>
+    /// <param name="param">パラメータの登録先</param>
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
 private:
@@ -113,13 +159,33 @@ public:
     };
 
 public:
+    /// <summary>
+    /// 共通データを受け取る
+    /// </summary>
+    /// <param name="commonData">共有するデータ</param>
     BossCrossMoveAction(BossBattleStateCommonData& commonData);
+
     ~BossCrossMoveAction() = default;
 
+    /// <summary>
+    /// 横断移動の開始位置と終了位置を決める
+    /// </summary>
     void Enter() override;
+
+    /// <summary>
+    /// 上下に揺れながら、ステージを横断する
+    /// </summary>
     void Update() override;
+
+    /// <summary>
+    /// 横断移動の終了処理。現在は処理なし
+    /// </summary>
     void Exit() override;
 
+    /// <summary>
+    /// 横断移動のパラメータを登録する
+    /// </summary>
+    /// <param name="param">パラメータの登録先</param>
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
 private:
@@ -155,13 +221,33 @@ private:
 // ステージに沿って移動
 class RotateMoveAction : public BossBattleActionBase {
 public:
+    /// <summary>
+    /// 共通データを受け取る
+    /// </summary>
+    /// <param name="commonData">共有するデータ</param>
     RotateMoveAction(BossBattleStateCommonData& commonData);
+
     ~RotateMoveAction() = default;
 
+    /// <summary>
+    /// 旋回する方向と終了角度を決める
+    /// </summary>
     void Enter() override;
+
+    /// <summary>
+    /// 上下に揺れながら、ステージの外周に沿って旋回する
+    /// </summary>
     void Update() override;
+
+    /// <summary>
+    /// 旋回移動の終了処理
+    /// </summary>
     void Exit() override;
 
+    /// <summary>
+    /// 旋回移動のパラメータを登録する
+    /// </summary>
+    /// <param name="param">パラメータの登録先</param>
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
 private:
@@ -196,13 +282,33 @@ private:
 // 氷柱攻撃
 class IceFallAttackAction : public BossBattleActionBase {
 public:
+    /// <summary>
+    /// 共通データを受け取り、叫び声の音を取得する
+    /// </summary>
+    /// <param name="commonData">共有するデータ</param>
     IceFallAttackAction(BossBattleStateCommonData& commonData);
+
     ~IceFallAttackAction() = default;
 
+    /// <summary>
+    /// 叫ぶアニメーションを再生し、氷柱攻撃を開始する
+    /// </summary>
     void Enter() override;
+
+    /// <summary>
+    /// 叫び終わるまでの時間を計測し、経過したら完了にする
+    /// </summary>
     void Update() override;
+
+    /// <summary>
+    /// 氷柱攻撃の終了処理。現在は処理なし
+    /// </summary>
     void Exit() override;
 
+    /// <summary>
+    /// 氷柱攻撃のパラメータを登録する
+    /// </summary>
+    /// <param name="param">パラメータの登録先</param>
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
 private:
@@ -242,13 +348,33 @@ public:
     };
 
 public:
+    /// <summary>
+    /// 共通データを受け取り、氷の息の音を取得する
+    /// </summary>
+    /// <param name="commonData">共有するデータ</param>
     WindAttackAction(BossBattleStateCommonData& commonData);
+
     ~WindAttackAction() = default;
 
+    /// <summary>
+    /// 風を振る方向を求め、氷の息の準備アニメーションを再生する
+    /// </summary>
     void Enter() override;
+
+    /// <summary>
+    /// 段階に応じて、向きを変えながら風攻撃を進める
+    /// </summary>
     void Update() override;
+
+    /// <summary>
+    /// 風攻撃の終了処理
+    /// </summary>
     void Exit() override;
 
+    /// <summary>
+    /// 風攻撃のパラメータを登録する
+    /// </summary>
+    /// <param name="param">パラメータの登録先</param>
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
 private:
@@ -290,13 +416,33 @@ public:
     };
 
 public:
+    /// <summary>
+    /// 共通データを受け取る
+    /// </summary>
+    /// <param name="commonData">共有するデータ</param>
     ResetAction(BossBattleStateCommonData& commonData);
+
     ~ResetAction() = default;
 
+    /// <summary>
+    /// 戻る位置と移動時間を求める
+    /// </summary>
     void Enter() override;
+
+    /// <summary>
+    /// 段階に応じて向きを変え、元の位置へ移動する
+    /// </summary>
     void Update() override;
+
+    /// <summary>
+    /// 元の位置に戻る動作の終了処理
+    /// </summary>
     void Exit() override;
 
+    /// <summary>
+    /// 元の位置に戻る動作のパラメータを登録する
+    /// </summary>
+    /// <param name="param">パラメータの登録先</param>
     void RegisterParameter(GameEngine::DebugParameter* param) override;
 
 private:

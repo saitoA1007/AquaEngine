@@ -11,7 +11,14 @@ namespace GameEngine {
     public:
         ~EngineSubsystemBase() override = default;
 
+        /// <summary>
+        /// 更新処理。必要なサブシステムだけオーバーライドする
+        /// </summary>
         void Update() override {}
+
+        /// <summary>
+        /// 終了処理。必要なサブシステムだけオーバーライドする
+        /// </summary>
         void Finalize() override {}
 
         // コンテキストを設定
@@ -20,6 +27,9 @@ namespace GameEngine {
     protected:
         EngineSubsystemBase() = default;
 
+        /// <summary>
+        /// エンジン機能をまとめたコンテキストを取得
+        /// </summary>
         const EngineContext& GetContext() const { return context_; }
 
     private:

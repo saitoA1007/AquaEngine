@@ -12,7 +12,17 @@
 /// </summary>
 class Floor : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// モデルとテクスチャを受け取り、氷のマテリアルと当たり判定を設定する
+	/// </summary>
+	/// <param name="model">床のモデル</param>
+	/// <param name="fractureModel">破壊用に分割したモデル</param>
+	/// <param name="iceNormalGH">氷の法線マップのハンドル</param>
+	/// <param name="iceHeightGH">氷の高さマップのハンドル</param>
+	/// <param name="terrainGH">地面のテクスチャのハンドル</param>
+	/// <param name="terrainNormalGH">地面の法線マップのハンドル</param>
 	Floor(GameEngine::Model* model, GameEngine::Model* fractureModel, uint32_t iceNormalGH, uint32_t iceHeightGH, uint32_t terrainGH, uint32_t terrainNormalGH);
+
 	~Floor() = default;
 
 	// 初期化

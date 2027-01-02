@@ -47,8 +47,20 @@ public:
         return true;
     }
 
+    /// <summary>
+    /// 現在のHpを取得
+    /// </summary>
     int32_t GetCurrentHp() const { return currentHp_; }
+
+    /// <summary>
+    /// 最大Hpを取得
+    /// </summary>
     int32_t GetMaxHp() const { return maxHp_; }
+
+    /// <summary>
+    /// Hpが0になったか
+    /// </summary>
+    /// <returns>Hpが0ならtrue</returns>
     bool IsDead() const { return currentHp_ <= 0; }
 
     // ダメージ後の無敵時間中か

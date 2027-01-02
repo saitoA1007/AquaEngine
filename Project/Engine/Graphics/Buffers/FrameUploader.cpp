@@ -7,6 +7,11 @@
 using namespace GameEngine;
 
 namespace {
+	/// <summary>
+	/// alignmentの倍数になるように値を切り上げる
+	/// </summary>
+	/// <param name="value">切り上げる値</param>
+	/// <param name="alignment">揃える単位</param>
 	size_t AlignUp(size_t value, size_t alignment) {
 		return (value + alignment - 1) & ~(alignment - 1);
 	}

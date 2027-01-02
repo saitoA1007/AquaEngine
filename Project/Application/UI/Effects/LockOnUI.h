@@ -9,7 +9,13 @@
 /// </summary>
 class LockOnUI : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// ロックオンの矢印のテクスチャを受け取り、パラメータを登録する
+	/// </summary>
+	/// <param name="name">パラメータのグループ名</param>
+	/// <param name="lockOnUIGH">ロックオンの矢印のテクスチャのハンドル</param>
 	LockOnUI(std::string name,uint32_t lockOnUIGH);
+
 	~LockOnUI() = default;
 
 	// 初期化処理

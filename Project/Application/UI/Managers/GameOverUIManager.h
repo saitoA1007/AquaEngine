@@ -23,7 +23,12 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// 使用するテクスチャを取得し、ゲームオーバー画面のUIを生成する
+	/// </summary>
+	/// <param name="textureManager">テクスチャの管理機能</param>
 	GameOverUIManager(GameEngine::TextureManager* textureManager);
+
 	~GameOverUIManager() = default;
 
 	// 初期化処理

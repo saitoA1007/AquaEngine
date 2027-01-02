@@ -103,6 +103,10 @@ namespace GameEngine {
 		/// <param name="inputLayout"></param>
 		void RegisterShadowMapPSO(const std::string& name, const CreatePSOData& psoData, RootSignatureBuilder* rootSignature, InputLayoutBuilder* inputLayout);
 
+		/// <summary>
+		/// jsonファイルからPSOの設定を読み込んで登録する
+		/// </summary>
+		/// <param name="filePath">jsonファイルのパス</param>
 		void LoadFromJson(const std::string& filePath);
 
 		/// <summary>
@@ -125,14 +129,27 @@ namespace GameEngine {
 		/// </summary>
 		void RegisterCommandSignature(const std::string& name, ID3D12CommandSignature* commandSignature);
 
-		// ゲッターの追加
+		// 名前からコマンドシグネチャを取得
 		ID3D12CommandSignature* GetCommandSignature(const std::string& name);
 
 	public:
 
+		/// <summary>
+		/// 名前からルートシグネチャを取得
+		/// </summary>
+		/// <param name="name">ルートシグネチャの名前</param>
 		ID3D12RootSignature* GetRootSignature(const std::string& name);
+
+		/// <summary>
+		/// 名前からPSOを取得
+		/// </summary>
+		/// <param name="name">PSOの名前</param>
 		ID3D12PipelineState* GetPSO(const std::string& name);
 
+		/// <summary>
+		/// PSOの名前から、描画に使うPSOとルートシグネチャの組を取得
+		/// </summary>
+		/// <param name="psoName">PSOの名前</param>
 		DrawPsoData GetDrawPsoData(const std::string& psoName) const;
 
 	private:

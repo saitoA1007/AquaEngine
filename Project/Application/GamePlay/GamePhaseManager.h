@@ -29,12 +29,33 @@ class ScreenFadeUIManager;
 /// </summary>
 class GamePhaseManager : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// ゲームで使う機能を受け取り、各フェーズを登録する
+	/// </summary>
+	/// <param name="inputCommand">入力コマンド</param>
+	/// <param name="player">プレイヤー</param>
+	/// <param name="bossEnemy">ボス</param>
+	/// <param name="titleUIManager">タイトルのUI</param>
+	/// <param name="playUIManager">プレイ中のUI</param>
+	/// <param name="gameOverUIManager">ゲームオーバーのUI</param>
+	/// <param name="clearUIManager">クリア画面のUI</param>
+	/// <param name="pauseUIManager">ポーズ画面のUI</param>
+	/// <param name="cameraController">カメラの管理機能</param>
+	/// <param name="dissolve">画面遷移に使うディゾルブ</param>
+	/// <param name="stageManager">ステージの管理機能</param>
+	/// <param name="enterMovieUIManager">ボス登場ムービーのUI</param>
+	/// <param name="optionUIManager">設定画面のUI</param>
+	/// <param name="screenFadeUIManager">画面を覆うフェードのUI</param>
 	GamePhaseManager(GameEngine::InputCommand* inputCommand, Player* player, BossEnemy* bossEnemy,
 		TitleUIManager* titleUIManager, PlayUIManager* playUIManager, GameOverUIManager* gameOverUIManager, ClearUIManager* clearUIManager,
 		PauseUIManager* pauseUIManager,CameraController* cameraController, GameEngine::Dissolve* dissolve, StageManager* stageManager,
 		EnterMovieUIManager* enterMovieUIManager, OptionUIManager* optionUIManager, ScreenFadeUIManager* screenFadeUIManager);
+
 	~GamePhaseManager() = default;
 
+	/// <summary>
+	/// タイトルのフェーズから開始する
+	/// </summary>
 	void Initialize() override;
 
 	// 更新処理

@@ -7,7 +7,12 @@
 class BossStateIn : public IState<> {
 
 public:
+	/// <summary>
+	/// ボスの状態で共有するデータを受け取る
+	/// </summary>
+	/// <param name="commonData">共有するデータ</param>
 	BossStateIn(BossStateCommonData& commonData);
+
 	~BossStateIn() = default;
 
 	/// <summary>

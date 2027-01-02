@@ -19,17 +19,47 @@ namespace GameEngine {
     /// </summary>
     class EditorSubsystem : public EngineSubsystemBase {
     public:
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         EditorSubsystem();
+
+        /// <summary>
+        /// デストラクタ
+        /// </summary>
         ~EditorSubsystem();
 
+        /// <summary>
+        /// エディタのメニューとウィンドウを作成する
+        /// </summary>
         void Initialize() override;
+
+        /// <summary>
+        /// エディタのメニューとウィンドウを描画する
+        /// </summary>
         void Update()     override;
+
+        /// <summary>
+        /// ウィンドウの表示状態を保存する
+        /// </summary>
         void Finalize()   override;
 
 
+        /// <summary>
+        /// ゲームの更新を実行する状態か
+        /// </summary>
+        /// <returns>更新を実行する状態ならtrue</returns>
         bool IsActiveUpdate() const;
+
+        /// <summary>
+        /// 一時停止中か
+        /// </summary>
+        /// <returns>一時停止中ならtrue</returns>
         bool IsPause() const;
 
+        /// <summary>
+        /// シーンの切り替え時に、操作の履歴をリセットする
+        /// </summary>
         void SceneReset();
 
     private:

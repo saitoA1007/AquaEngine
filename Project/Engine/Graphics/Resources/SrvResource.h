@@ -19,8 +19,14 @@ namespace GameEngine {
             sSrvManager = srvManager;
         }
 
+        /// <summary>
+        /// SRVインデックスを取得
+        /// </summary>
         uint32_t GetSrvIndex() const { return srvIndex_; }
 
+        /// <summary>
+        /// CPU用とGPU用のSRVハンドルを取得
+        /// </summary>
         CD3DX12_CPU_DESCRIPTOR_HANDLE GetSrvCpuHandle() const { return srvCpuHandle_; }
         CD3DX12_GPU_DESCRIPTOR_HANDLE GetSrvGpuHandle() const { return srvGpuHandle_; }
 

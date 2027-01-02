@@ -51,6 +51,11 @@ namespace GameEngine {
 
     private:
 
+        /// <summary>
+        /// alignmentの倍数になるように値を切り上げる
+        /// </summary>
+        /// <param name="size">切り上げる値</param>
+        /// <param name="alignment">揃える単位</param>
         static UINT Align(UINT size, UINT alignment) {
             return (size + alignment - 1) & ~(alignment - 1);
         }

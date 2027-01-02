@@ -10,6 +10,9 @@ namespace GameEngine {
 	/// </summary>
 	class PixCapture final {
 	public:
+		/// <summary>
+		/// インスタンスを取得
+		/// </summary>
 		static PixCapture& GetInstance();
 
 		/// <summary>

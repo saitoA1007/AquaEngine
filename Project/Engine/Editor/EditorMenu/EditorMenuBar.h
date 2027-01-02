@@ -9,6 +9,10 @@ namespace GameEngine {
 	class EditorMenuBar {
 	public:
 
+		/// <summary>
+		/// 編集とウィンドウの表示切り替えのメニューを描画する
+		/// </summary>
+		/// <param name="windowManager">エディタウィンドウの管理機能</param>
 		void Run(EditorWindowManager* windowManager);
 	};
 }

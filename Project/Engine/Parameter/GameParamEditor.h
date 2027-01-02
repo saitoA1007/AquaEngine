@@ -287,8 +287,17 @@ namespace GameEngine {
 		// jsonファイルに値を保存するためのビジター
 		struct JsonSaveVisitor {
 			nlohmann::json& jsonData;
+
+			/// <summary>
+			/// 値の書き込み先のjsonノードを受け取る
+			/// </summary>
+			/// <param name="jsonNode">書き込み先のjsonノード</param>
 			explicit JsonSaveVisitor(nlohmann::json& jsonNode) : jsonData(jsonNode) {}
 
+			/// <summary>
+			/// 値の型に合わせた形式でjsonに書き込む
+			/// </summary>
+			/// <param name="value">書き込む値</param>
 			void operator()(const Range3& value) const {
 				jsonData = nlohmann::json::object({
 					{ "_Min", nlohmann::json::array({ value.min.x, value.min.y, value.min.z }) },
@@ -426,7 +435,7 @@ namespace GameEngine {
 		void DeserializeGroupFromJson(Group& group, const nlohmann::json& node);
 
 		/// <summary>
-		/// 外部ファイルから値を取得する
+		/// 外部ファイルから読み込んだ値を項目に設定する
 		/// </summary>
 		/// <typeparam name="T"></typeparam>
 		/// <param name="groupName"></param>

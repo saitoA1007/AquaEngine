@@ -25,7 +25,13 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// ボスの名前を表示する画像と文字を生成する
+	/// </summary>
+	/// <param name="fontManager">フォントの管理機能</param>
+	/// <param name="textureManager">テクスチャの管理機能</param>
 	EnterMovieUIManager(GameEngine::FontManager* fontManager, GameEngine::TextureManager* textureManager);
+
 	~EnterMovieUIManager() = default;
 
 	// 初期化処理

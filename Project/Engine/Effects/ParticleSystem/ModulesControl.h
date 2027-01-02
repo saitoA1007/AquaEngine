@@ -24,6 +24,10 @@ namespace GameEngine {
 		};
 
 	public:
+		/// <summary>
+		/// パーティクルで使う全てのモジュールを登録する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		ModulesControl(DebugParameter* param);
 
 		/// <summary>

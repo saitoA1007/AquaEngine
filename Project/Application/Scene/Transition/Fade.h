@@ -17,7 +17,7 @@ public:
     // 描画処理
     void Draw() override;
 
-    // 中間を追加
+    // 遷移の中間地点に到達したか
     bool IsMidTransition(float timer) const override;
 
     // 遷移する時間

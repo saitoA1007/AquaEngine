@@ -167,6 +167,12 @@ namespace {
 		return result;
 	}
 
+	/// <summary>
+	/// 範囲内にボロノイ分割の母点を作る。衝撃点に近いほど密に配置する
+	/// </summary>
+	/// <param name="bounds">母点を作る範囲</param>
+	/// <param name="impactPos">衝撃点</param>
+	/// <param name="numSites">母点の数</param>
 	std::vector<Vector3> GenerateVoronoiSites(const AABB& bounds, const Vector3& impactPos, int numSites) {
 		std::vector<Vector3> sites;
 		sites.reserve(numSites);
@@ -194,6 +200,14 @@ namespace {
 		return sites;
 	}
 
+	/// <summary>
+	/// ボロノイ分割でメッシュを断片に分ける。母点が1つ以下の場合は分割しない
+	/// </summary>
+	/// <param name="verts">分割する頂点</param>
+	/// <param name="indices">分割するインデックス</param>
+	/// <param name="impactPos">衝撃点</param>
+	/// <param name="numSites">母点の数</param>
+	/// <param name="outFragments">分割した断片の出力先</param>
 	void VoronoiFracture(const std::vector<VertexData>& verts, const std::vector<uint32_t>& indices,
 		const Vector3& impactPos, int numSites, std::vector<Fragment>& outFragments) {
 
@@ -237,6 +251,10 @@ namespace {
 		}
 	}
 
+	/// <summary>
+	/// 球面上に均等に並んだ、平面の法線を作る
+	/// </summary>
+	/// <param name="count">法線の数</param>
 	std::vector<Vector3> GenerateSpherePlaneNormals(int count) {
 		std::vector<Vector3> normals;
 		normals.reserve(count);

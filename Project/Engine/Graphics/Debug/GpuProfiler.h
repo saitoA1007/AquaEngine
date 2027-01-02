@@ -27,6 +27,9 @@ namespace GameEngine {
 		static constexpr uint32_t kHistorySize = 240;
 
 	public:
+		/// <summary>
+		/// インスタンスを取得
+		/// </summary>
 		static GpuProfiler& GetInstance();
 
 		// 初期化。queueは計測するコマンドを実行するキュー
@@ -128,12 +131,21 @@ namespace GameEngine {
 	/// </summary>
 	class ScopedGpuTimer final {
 	public:
+		/// <summary>
+		/// 区間の計測を始める。スコープを抜けると自動で計測を終える
+		/// </summary>
+		/// <param name="cmdList">コマンドリスト</param>
+		/// <param name="name">計測する区間の名前</param>
 		ScopedGpuTimer(ID3D12GraphicsCommandList* cmdList, const char* name)
 			: cmdList_(cmdList), scope_(GpuProfiler::GetInstance().BeginScope(cmdList, name)) {
 		}
 		ScopedGpuTimer(ID3D12GraphicsCommandList* cmdList, const std::string& name)
 			: ScopedGpuTimer(cmdList, name.c_str()) {
 		}
+
+		/// <summary>
+		/// 区間の計測を終える
+		/// </summary>
 		~ScopedGpuTimer() { GpuProfiler::GetInstance().EndScope(cmdList_, scope_); }
 
 		ScopedGpuTimer(const ScopedGpuTimer&) = delete;

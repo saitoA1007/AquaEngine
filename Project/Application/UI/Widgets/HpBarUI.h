@@ -22,7 +22,12 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// バーの位置や色などのパラメータを登録する
+	/// </summary>
+	/// <param name="name">パラメータのグループ名</param>
 	HpBarUI(std::string name);
+
 	~HpBarUI() = default;
 
 	// 初期化処理
@@ -36,6 +41,10 @@ public:
 
 public:
 
+	/// <summary>
+	/// 現在のhpを設定する
+	/// </summary>
+	/// <param name="hp">設定するHp</param>
 	void SetCurrentHp(int32_t hp) { currentHp_ = hp; }
 
 	// 最大hpを設定する

@@ -29,7 +29,15 @@ namespace GameEngine{
 	/// </summary>
 	class ParticleBehavior : public GameObject {
 	public:
+		/// <summary>
+		/// 最大数ぶんのパーティクルを確保し、モジュールとパラメータを登録する
+		/// </summary>
+		/// <param name="name">パーティクルの名前</param>
+		/// <param name="maxNum">パーティクルの最大数</param>
+		/// <param name="textureManager">テクスチャの管理機能</param>
+		/// <param name="model">使用するモデル</param>
 		ParticleBehavior(const std::string& name, uint32_t maxNum, TextureManager* textureManager, Model* model);
+
 		~ParticleBehavior() = default;
 
 		// 初期化処理
@@ -76,7 +84,7 @@ namespace GameEngine{
 			isSetEmitPos_ = true;
 		}
 
-		// ターゲット位置を取得
+		// 吸引の目標の位置を設定
 		void SetAttractionTarget(const Vector3& targetPos) {
 			if (auto* attraction = modulesControl_->GetModule<AttractionModule>("Attraction")) {
 				attraction->SetTargetPosition(targetPos);
@@ -108,6 +116,10 @@ namespace GameEngine{
 			}
 		}
 
+		/// <summary>
+		/// ループして発生させるかを設定
+		/// </summary>
+		/// <param name="isLoop">ループさせるか</param>
 		void SetIsLoop(bool isLoop) {
 			main_.isLoop = isLoop;
 		}
@@ -126,6 +138,10 @@ namespace GameEngine{
 			}
 		}
 
+		/// <summary>
+		/// ループして発生させるかを取得
+		/// </summary>
+		/// <returns>ループする場合はtrue</returns>
 		bool IsLoop() const { return main_.isLoop; }
 
 		/// <summary>
@@ -263,8 +279,24 @@ namespace GameEngine{
 		/// </summary>
 		/// <returns></returns>
 		ParticleData MakeNewParticle(const Vector3& offset = Vector3{});
+
+		/// <summary>
+		/// 親の動きも含めた、発生位置のワールド座標を取得
+		/// </summary>
 		Vector3 GetEmitterWorldPos() const;
+
+		/// <summary>
+		/// 発生位置の移動距離に応じてパーティクルを発生させる
+		/// </summary>
+		/// <param name="canSpawn">発生できるか。falseの場合は位置の記録だけをおこなう</param>
 		void UpdateDistanceEmit(bool canSpawn);
+
+		/// <summary>
+		/// 空いている枠に指定した数だけパーティクルを生成し、実際に生成できた数を返す
+		/// </summary>
+		/// <param name="count">生成する数</param>
+		/// <param name="offset">発生位置からのずれ</param>
+		/// <returns>実際に生成できた数</returns>
 		uint32_t SpawnParticles(uint32_t count, const Vector3& offset);
 
 		/// <summary>

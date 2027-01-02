@@ -24,10 +24,24 @@ namespace GameEngine {
     /// </summary>
     class GraphicsSubsystem : public EngineSubsystemBase {
     public:
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         GraphicsSubsystem();
+
+        /// <summary>
+        /// デストラクタ
+        /// </summary>
         ~GraphicsSubsystem();
 
+        /// <summary>
+        /// DirectXと描画に使う機能を作成する
+        /// </summary>
         void Initialize() override;
+
+        /// <summary>
+        /// GPUの完了を待ってから、描画機能を終了する
+        /// </summary>
         void Finalize()   override;
 
 
@@ -39,15 +53,55 @@ namespace GameEngine {
 
         /// アクセサ
         GraphicsDevice* GetGraphicsDevice() const { return graphicsDevice_.get(); }
+
+        /// <summary>
+        /// シェーダーのコンパイル機能を取得
+        /// </summary>
         DXC* GetDXC() const { return dxc_.get(); }
+
+        /// <summary>
+        /// PSO管理を取得
+        /// </summary>
         PSOManager* GetPSOManager() const { return psoManager_.get(); }
+
+        /// <summary>
+        /// レンダリングパイプラインを取得
+        /// </summary>
         RenderPipeline* GetRenderPipeline() const { return renderPipeline_.get(); }
+
+        /// <summary>
+        /// レンダーパス管理を取得
+        /// </summary>
         RenderPassController* GetRenderPassCtrl() const { return renderPassController_.get(); }
+
+        /// <summary>
+        /// 描画の登録先を取得
+        /// </summary>
         RenderQueue* GetRenderQueue() const { return renderQueue_.get(); }
+
+        /// <summary>
+        /// デバック描画を取得
+        /// </summary>
         DebugRenderer* GetDebugRenderer() const { return debugRenderer_.get(); }
+
+        /// <summary>
+        /// ImGui管理を取得
+        /// </summary>
         ImGuiManager* GetImGuiManager() const { return imGuiManager_.get(); }
+
+        /// <summary>
+        /// ポストエフェクト管理を取得
+        /// </summary>
         PostEffectManager* GetPostEffectManager() const { return postEffectManager_.get(); }
+
+        /// <summary>
+        /// DXRのレイトレーシングのパイプラインを取得
+        /// </summary>
         RaytracingPipeline* GetRaytracingPipeline() const { return raytracingPipeline_.get(); }
+
+        /// <summary>
+        /// RayQueryのレイトレーシングのパイプラインを取得
+        /// </summary>
         RayQueryPipeline* GetRayQueryPipeline() const { return rayQueryPipeline_.get(); }
 
     private:
@@ -84,6 +138,9 @@ namespace GameEngine {
         std::unique_ptr<CopyPSO> copyPSO_;
 
     private:
+        /// <summary>
+        /// 画面へのコピーに使うPSOを作成する
+        /// </summary>
         void InitializePSO();
     };
 }

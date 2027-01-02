@@ -10,7 +10,15 @@ namespace GameEngine {
 	/// </summary>
 	class WorldTransform {
 	public:
+		/// <summary>
+		/// SRTを設定し、ワールド行列を作成する
+		/// </summary>
+		/// <param name="transform">拡縮、回転、位置</param>
 		WorldTransform(const Transform& transform = {{1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,0.0f}});
+
+		/// <summary>
+		/// デストラクタ
+		/// </summary>
 		~WorldTransform();
 
 		/// <summary>
@@ -24,6 +32,10 @@ namespace GameEngine {
 		/// </summary>
 		void UpdateTransformMatrix();
 
+		/// <summary>
+		/// 外部で作成した行列をワールド行列に設定する。親があれば親の行列を掛ける
+		/// </summary>
+		/// <param name="worldMatrix">設定する行列</param>
 		void UpdateWorldMatrix(const Matrix4x4& worldMatrix);
 
 	public:

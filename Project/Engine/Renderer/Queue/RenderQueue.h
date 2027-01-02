@@ -48,16 +48,27 @@ namespace GameEngine {
         };
 
     public:
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         RenderQueue();
+
         ~RenderQueue() = default;
 
         // 初期化処理
         void Initialize();
 
+        /// <summary>
+        /// 使用するカメラのデータとライトを更新する
+        /// </summary>
         void Update();
      
     public:
 
+        /// <summary>
+        /// 描画に使うカメラを設定する
+        /// </summary>
+        /// <param name="camera">使用するカメラ</param>
         void SetCamera(Camera* camera) {
             cameraPtr_ = camera;
         }
@@ -67,6 +78,12 @@ namespace GameEngine {
             debugCameraData_ = cameraData;
         }
 
+        /// <summary>
+        /// デバックカメラを使うかを設定
+        /// </summary>
+        /// <param name="useDebugCamera">デバックカメラを使うか</param>
+        /// <param name="vpMatrix4x4">デバックカメラのビュープロジェクション行列</param>
+        /// <param name="worldMatrix">デバックカメラのワールド行列</param>
         void SetUseDebugCamera(const bool& useDebugCamera,const Matrix4x4& vpMatrix4x4, const Matrix4x4& worldMatrix) {
             useDebugCamera_ = useDebugCamera;
 
@@ -91,6 +108,10 @@ namespace GameEngine {
             return perViewData->billboardMatrix;
         }
 
+        /// <summary>
+        /// デバックカメラを使うかを取得
+        /// </summary>
+        /// <returns>デバックカメラを使う場合はtrue</returns>
         const bool& GetUseDebugCamera() const { return useDebugCamera_; }
 
         // レイトレーシングをRayQueryで行うか
@@ -124,6 +145,9 @@ namespace GameEngine {
             lightManager_.SetEnvironmentTexture(texture);
         }
 
+        /// <summary>
+        /// 背景画像のハンドルを取得
+        /// </summary>
         const uint32_t& GetSkyboxTexture() const { return skyboxTextureIndex_; }
 
     public:
@@ -136,11 +160,28 @@ namespace GameEngine {
 
         /// 通常モデル（ライトあり）
         void SubmitModel(const Model* model,WorldTransform& worldTransform,const float& alpha = 1.0f, const GpuResource* material = nullptr, const std::string& passName = "DefaultPass");
+
+        /// <summary>
+        /// 加算ブレンドのモデル
+        /// </summary>
+        /// <param name="model">描画するモデル</param>
+        /// <param name="worldTransform">ワールド行列</param>
+        /// <param name="alpha">透明度</param>
+        /// <param name="material">使用するマテリアルのバッファ。nullptrの場合はモデルのマテリアルを使う</param>
+        /// <param name="passName">描画するパスの名前</param>
         void SubmitAddModel(const Model* model,WorldTransform& worldTransform,const float& alpha = 1.0f, const GpuResource* material = nullptr, const std::string& passName = "DefaultPass");
 
         /// インスタンシング描画
         void SubmitInstancing(const Model* model,uint32_t numInstances, WorldTransforms& worldTransforms, const float& alpha = 1.0f, BlendMode blendMode = BlendMode::kBlendModeNormal, const GpuResource* material = nullptr, const std::string& passName = "DefaultPass");
 
+        /// <summary>
+        /// コンピュートシェーダーで更新したパーティクル
+        /// </summary>
+        /// <param name="model">描画するモデル</param>
+        /// <param name="numInstances">描画する数</param>
+        /// <param name="particle">パーティクルのデータ</param>
+        /// <param name="alpha">透明度</param>
+        /// <param name="passName">描画するパスの名前</param>
         void SubmitParticleCS(const Model* model, uint32_t numInstances, SrvResource* particle, const float& alpha = 1.0f, const std::string& passName = "DefaultPass");
 
         /// スケルタルアニメーション
@@ -173,8 +214,22 @@ namespace GameEngine {
         // 溶けて形が変わる氷のメッシュをレイトレで描画
         void SubmitRaytracingMeltingIce(const MeltingIceMesh& mesh, WorldTransform& worldTransform);
 
+        /// <summary>
+        /// ランタイムカットで作った破片の描画
+        /// </summary>
+        /// <param name="fractureInstance">描画する破片</param>
+        /// <param name="material">使用するマテリアルのバッファ</param>
+        /// <param name="alpha">透明度</param>
+        /// <param name="passName">描画するパスの名前</param>
         void SubmitRuntimeCutFragments(FractureInstance& fractureInstance, const GpuResource* material, const float& alpha = 1.0f, const std::string& passName = "DefaultPass");
 
+        /// <summary>
+        /// ランタイムカットで作った氷の破片の描画
+        /// </summary>
+        /// <param name="fractureInstance">描画する破片</param>
+        /// <param name="material">使用するマテリアルのバッファ</param>
+        /// <param name="alpha">透明度</param>
+        /// <param name="passName">描画するパスの名前</param>
         void SubmitRuntimeCutIceFragments(FractureInstance& fractureInstance, const GpuResource* material, const float& alpha = 1.0f, const std::string& passName = "DefaultPass");
 
         // psoの名前を取得
@@ -189,9 +244,24 @@ namespace GameEngine {
             raytracingDrawQueueList_.clear();
         }
 
+        /// <summary>
+        /// 3D描画のキューを取得
+        /// </summary>
         const std::map<std::string, std::map<RenderLayer, std::unordered_map<std::string, std::vector<Draw3dRequest>>>>& GetDraw3dQueue() const { return draw3dQueueList_; }
+
+        /// <summary>
+        /// 半透明描画のキューを取得
+        /// </summary>
         const std::map<std::string, std::vector<Draw3dRequest>>& GetTranslucentQueue() const { return translucentDrawQueueList_; }
+
+        /// <summary>
+        /// 2D描画のキューを取得
+        /// </summary>
         const std::map<std::string, std::map<RenderLayer, std::unordered_map<std::string, std::vector<Draw2dRequest>>>>& GetDraw2dQueue() const { return draw2dQueueList_; }
+
+        /// <summary>
+        /// レイトレーシングのキューを取得
+        /// </summary>
         const std::vector<TLASInstanceData>& GetRaytracingQueue()  const { return raytracingDrawQueueList_; }
 
         /// レイトレーシングに積まれた描画コマンドが存在するか

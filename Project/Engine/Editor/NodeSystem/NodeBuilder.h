@@ -24,8 +24,16 @@ namespace GameEngine::NodeUI {
     /// </summary>
     class NodeBuilder {
     public:
+        /// <summary>
+        /// ノードの見た目の設定を受け取る
+        /// </summary>
+        /// <param name="style">ノードの見た目の設定</param>
         explicit NodeBuilder(const NodeStyle& style = {});
 
+        /// <summary>
+        /// ノードの描画を開始する。Endと必ずペアで呼ぶ
+        /// </summary>
+        /// <param name="id">ノードのID</param>
         void Begin(ned::NodeId id);
 
         // ヘッダー。タイトルだけなら Header()、中にウィジェットを足すなら Begin/End を使う
@@ -33,8 +41,30 @@ namespace GameEngine::NodeUI {
         void BeginHeader(const std::string& title, ImU32 tint);
         void EndHeader();
 
+        /// <summary>
+        /// 入力ピン、出力ピンを描画する。出力ピンはノードの右端に揃える
+        /// </summary>
+        /// <param name="id">ピンのID</param>
+        /// <param name="name">ピンの表示名</param>
+        /// <param name="icon">ピンのアイコンの種類</param>
+        /// <param name="color">色</param>
+        /// <param name="connected">リンクが繋がっているか</param>
         void InputPin(ned::PinId id, const std::string& name, PinIconType icon, ImU32 color, bool connected);
         void OutputPin(ned::PinId id, const std::string& name, PinIconType icon, ImU32 color, bool connected);
+
+        /// <summary>
+        /// 入力ピンと出力ピンを同じ行に描画する
+        /// </summary>
+        /// <param name="inId">入力ピンのID</param>
+        /// <param name="inName">入力ピンの表示名</param>
+        /// <param name="inIcon">入力ピンのアイコンの種類</param>
+        /// <param name="inColor">入力ピンの色</param>
+        /// <param name="inConnected">入力ピンにリンクが繋がっているか</param>
+        /// <param name="outId">出力ピンのID</param>
+        /// <param name="outName">出力ピンの表示名</param>
+        /// <param name="outIcon">出力ピンのアイコンの種類</param>
+        /// <param name="outColor">出力ピンの色</param>
+        /// <param name="outConnected">出力ピンにリンクが繋がっているか</param>
         void PinPair(ned::PinId inId, const std::string& inName, PinIconType inIcon, ImU32 inColor, bool inConnected,
             ned::PinId outId, const std::string& outName, PinIconType outIcon, ImU32 outColor, bool outConnected);
 

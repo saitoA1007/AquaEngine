@@ -93,6 +93,9 @@ namespace GameEngine {
 		/// <param name="pointLightData"></param>
 		void SetPointLightData(const PointLightData& pointLightData) { pointLightData_ = pointLightData; }
 
+		/// <summary>
+		/// GPUに送る点光源のデータを取得
+		/// </summary>
 		PointLightData& GetPointLightData() { return pointLightData_; }
 
 	private:

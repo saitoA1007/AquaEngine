@@ -22,7 +22,13 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// 数字のテクスチャを取得し、各桁の画像を生成する
+	/// </summary>
+	/// <param name="name">パラメータのグループ名</param>
+	/// <param name="textureManager">テクスチャの管理機能</param>
 	TimeUI(std::string name, GameEngine::TextureManager* textureManager);
+
 	~TimeUI() = default;
 
 	// 初期化処理
@@ -113,6 +119,6 @@ private:
 
 private:
 
-	// 数を適応する
+	// 時間を分と秒の各桁に分け、数字の画像に反映する
 	void CalculateTotalCount();
 };

@@ -8,14 +8,48 @@ using namespace GameEngine;
 
 namespace {
 
+	/// <summary>
+	/// ベクトルの内積
+	/// </summary>
+	/// <param name="a">1つ目のベクトル</param>
+	/// <param name="b">2つ目のベクトル</param>
 	float Dot(const Vector3& a, const Vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+
+	/// <summary>
+	/// ベクトルの外積
+	/// </summary>
+	/// <param name="a">1つ目のベクトル</param>
+	/// <param name="b">2つ目のベクトル</param>
 	Vector3 Cross(const Vector3& a, const Vector3& b) {
 		return { a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x };
 	}
+
+	/// <summary>
+	/// ベクトルの加算、減算
+	/// </summary>
+	/// <param name="a">1つ目のベクトル</param>
+	/// <param name="b">2つ目のベクトル</param>
 	Vector3 Add(const Vector3& a, const Vector3& b) { return { a.x + b.x, a.y + b.y, a.z + b.z }; }
 	Vector3 Sub(const Vector3& a, const Vector3& b) { return { a.x - b.x, a.y - b.y, a.z - b.z }; }
+
+	/// <summary>
+	/// ベクトルのスカラー倍
+	/// </summary>
+	/// <param name="a">ベクトル</param>
+	/// <param name="s">倍率</param>
 	Vector3 Scale(const Vector3& a, float s) { return { a.x * s, a.y * s, a.z * s }; }
+
+	/// <summary>
+	/// ベクトルの長さ
+	/// </summary>
+	/// <param name="a">ベクトル</param>
 	float Length(const Vector3& a) { return std::sqrt(Dot(a, a)); }
+
+	/// <summary>
+	/// 正規化する。長さがほぼ0の場合はfallbackを返す
+	/// </summary>
+	/// <param name="a">正規化するベクトル</param>
+	/// <param name="fallback">正規化できない時に返すベクトル</param>
 	Vector3 SafeNormalize(const Vector3& a, const Vector3& fallback) {
 		float len = Length(a);
 		return len > 1e-8f ? Scale(a, 1.0f / len) : fallback;
@@ -64,6 +98,13 @@ namespace {
 		return Add(a, Add(Scale(ab, v), Scale(ac, w)));
 	}
 
+	/// <summary>
+	/// 点から三角形までの最短距離
+	/// </summary>
+	/// <param name="p">点</param>
+	/// <param name="a">三角形の頂点</param>
+	/// <param name="b">三角形の頂点</param>
+	/// <param name="c">三角形の頂点</param>
 	float PointTriangleDistance(const Vector3& p, const Vector3& a, const Vector3& b, const Vector3& c) {
 		return Length(Sub(p, ClosestPointOnTriangle(p, a, b, c)));
 	}
@@ -90,6 +131,13 @@ namespace {
 			lerp(lerp(n(0, 0, 0), n(1, 0, 0), ux), lerp(n(0, 1, 0), n(1, 1, 0), ux), uy),
 			lerp(lerp(n(0, 0, 1), n(1, 0, 1), ux), lerp(n(0, 1, 1), n(1, 1, 1), ux), uy), uz);
 	}
+
+	/// <summary>
+	/// バリューノイズを2段階重ねたfBmノイズ。シェーダー側と計算を合わせる
+	/// </summary>
+	/// <param name="x">X座標</param>
+	/// <param name="y">Y座標</param>
+	/// <param name="z">Z座標</param>
 	float FBMNoise(float x, float y, float z) {
 		return (0.5f * ValueNoise3D(x, y, z) + 0.25f * ValueNoise3D(x * 2.0f, y * 2.0f, z * 2.0f)) / 0.75f;
 	}

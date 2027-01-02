@@ -34,6 +34,9 @@ namespace GameEngine {
 	/// </summary>
 	class EaseCurve {
 	public:
+		/// <summary>
+		/// 直線のカーブ、または指定したキーのカーブを作る
+		/// </summary>
 		EaseCurve();
 		explicit EaseCurve(const std::vector<EaseKey>& keys);
 
@@ -65,13 +68,23 @@ namespace GameEngine {
 		/// </summary>
 		void SetKeys(const std::vector<EaseKey>& keys);
 
+		/// <summary>
+		/// キーの一覧を取得
+		/// </summary>
 		const std::vector<EaseKey>& GetKeys() const { return keys_; }
 
 	private:
 		std::vector<EaseKey> keys_;
 
 	private:
+		/// <summary>
+		/// キーを時間の順に並べ替える
+		/// </summary>
 		void SortKeys();
+
+		/// <summary>
+		/// キーの接線モードに合わせて、全ての接線を計算し直す
+		/// </summary>
 		void UpdateTangents();
 	};
 }

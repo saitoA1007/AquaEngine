@@ -3,6 +3,12 @@
 #include<iostream>
 #include<wrl.h>
 
+/// <summary>
+/// ヒープの先頭からindex番目のディスクリプタの、CPU用とGPU用のハンドルを求める
+/// </summary>
+/// <param name="descriptorHeap">対象のディスクリプタヒープ</param>
+/// <param name="descriptorSize">ディスクリプタ1つ分のサイズ</param>
+/// <param name="index">先頭から数えた番号</param>
 inline D3D12_CPU_DESCRIPTOR_HANDLE GetCPUDescriptorHandle(ID3D12DescriptorHeap* descriptorHeap, uint32_t descriptorSize, uint32_t index)
 {
 	D3D12_CPU_DESCRIPTOR_HANDLE handleCPU = descriptorHeap->GetCPUDescriptorHandleForHeapStart();

@@ -18,12 +18,30 @@ namespace GameEngine {
 	/// </summary>
 	class MaterialNodeWindow : public IEditorWindow {
 	public:
+		/// <summary>
+		/// エディタの設定と、追加できるノードの登録をおこなう
+		/// </summary>
+		/// <param name="psoManager">PSOの管理機能</param>
+		/// <param name="textureManager">テクスチャの管理機能</param>
 		MaterialNodeWindow(PSOManager* psoManager, TextureManager* textureManager);
+
 		~MaterialNodeWindow() = default;
 
+		/// <summary>
+		/// マテリアルを編集するウィンドウを描画する
+		/// </summary>
+		/// <param name="isOpen">ウィンドウの表示状態。閉じるボタンが押されるとfalseになる</param>
 		void Draw(bool& isOpen) override;
+
+		/// <summary>
+		/// ウィンドウ名を取得する
+		/// </summary>
 		std::string GetName() const override { return "MaterialNodeWindow"; }
 
+		/// <summary>
+		/// ノードパレットとノードエディタを描画する
+		/// </summary>
+		/// <param name="graph">対象のグラフ</param>
 		void Render(MaterialGraph& graph);
 
 	private:
@@ -62,10 +80,17 @@ namespace GameEngine {
 
 	private:
 
+		/// <summary>
+		/// リンクの作成、削除の操作を処理する
+		/// </summary>
+		/// <param name="graph">対象のグラフ</param>
 		void HandleLinkCreation(MaterialGraph& graph);
-
 		void HandleLinkDeletion(MaterialGraph& graph);
 
+		/// <summary>
+		/// 右クリックのメニューからノードを追加する
+		/// </summary>
+		/// <param name="graph">対象のグラフ</param>
 		void HandleContextMenu(MaterialGraph& graph);
 
 		// ノードを描画
@@ -74,10 +99,31 @@ namespace GameEngine {
 		// マテリアルノード用のツールバー
 		void DrawMaterialToolbar();
 
+		/// <summary>
+		/// フォルダ内のマテリアルを一覧に登録する。現在はグラフの中身を復元しない
+		/// </summary>
 		void InitializeAndLoadAllMaterials();
+
+		/// <summary>
+		/// 表示用のマテリアル名の一覧を更新する
+		/// </summary>
 		void UpdateMaterialList();
+
+		/// <summary>
+		/// 新しいマテリアルを作成する。同じ名前がある場合は末尾に番号を付ける
+		/// </summary>
+		/// <param name="name">マテリアル名</param>
 		void CreateNewMaterial(const std::string& name);
+
+		/// <summary>
+		/// 編集するマテリアルを切り替える
+		/// </summary>
+		/// <param name="name">マテリアル名</param>
 		void SelectMaterial(const std::string& name);
+
+		/// <summary>
+		/// 編集中のマテリアルをjsonに保存する。現在はマテリアル名だけを書き出す
+		/// </summary>
 		void SaveCurrentMaterial();
 
 		// ノードを登録

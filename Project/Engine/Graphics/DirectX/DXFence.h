@@ -12,8 +12,16 @@ namespace GameEngine {
 	public:
 
 		DXFence() = default;
+
+		/// <summary>
+		/// GPUの完了を待つためのイベントを閉じる
+		/// </summary>
 		~DXFence();
 
+		/// <summary>
+		/// フェンスと、完了を待つためのイベントを作成する
+		/// </summary>
+		/// <param name="device">デバイス</param>
 		void Initialize(ID3D12Device* device);
 
 		// キューにSignalを積み、そのフェンス値を返す

@@ -51,9 +51,9 @@ public:
 	void ClearLogs();
 
 	/// <summary>
-	/// ログを保存したファイルを取得
+	/// 保存しているログの一覧を取得
 	/// </summary>
-	/// <returns></returns>
+	/// <returns>ログの一覧</returns>
 	const std::vector<LogData>& GetLogs() const { return logs_; }
 
 	/// <summary>

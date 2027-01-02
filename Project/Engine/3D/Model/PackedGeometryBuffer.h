@@ -115,7 +115,14 @@ namespace GameEngine {
 		const D3D12_VERTEX_BUFFER_VIEW& GetVertexBufferView() const { return vertexBuffer_.GetView(); }
 		const D3D12_INDEX_BUFFER_VIEW& GetIndexBufferView() const { return indexBuffer_.GetView(); }
 
+		/// <summary>
+		/// 頂点バッファのSRVインデックスを取得
+		/// </summary>
 		uint32_t GetVertexBufferSrvIndex() const { return vertexBuffer_.GetSrvIndex(); }
+
+		/// <summary>
+		/// インデックスバッファのSRVインデックスを取得
+		/// </summary>
 		uint32_t GetIndexBufferSrvIndex() const { return indexBuffer_.GetSrvIndex(); }
 
 		/// <summary>
@@ -145,13 +152,25 @@ namespace GameEngine {
 			blasBuilt_ = true;
 		}
 
+		/// <summary>
+		/// BLASが構築済みか
+		/// </summary>
+		/// <returns>構築済みならtrue</returns>
 		bool HasBLAS() const { return blasBuilt_; }
 
+		/// <summary>
+		/// 指定チャンクのBLASを取得
+		/// </summary>
+		/// <param name="chunkId">チャンクのID</param>
 		BLAS* GetChunkBLAS(uint32_t chunkId) const {
 			auto it = chunkBLAS_.find(chunkId);
 			return it != chunkBLAS_.end() ? it->second.get() : nullptr;
 		}
 
+		/// <summary>
+		/// 指定チャンクのレイトレ参照用データのインデックスを取得
+		/// </summary>
+		/// <param name="chunkId">チャンクのID</param>
 		uint32_t GetChunkRefIndex(uint32_t chunkId) const {
 			auto it = chunkRefBuffers_.find(chunkId);
 			assert(it != chunkRefBuffers_.end() && "指定chunkIdのRefBufferが見つかりません");
@@ -186,6 +205,12 @@ namespace GameEngine {
 
 	private:
 
+		/// <summary>
+		/// 頂点バッファビューから、指定した範囲だけを指すビューを作る
+		/// </summary>
+		/// <param name="base">元になる頂点バッファビュー</param>
+		/// <param name="vertexOffset">先頭の頂点の番号</param>
+		/// <param name="vertexCount">頂点の数</param>
 		static D3D12_VERTEX_BUFFER_VIEW MakeOffsetVBV(const D3D12_VERTEX_BUFFER_VIEW& base, uint32_t vertexOffset, uint32_t vertexCount) {
 			D3D12_VERTEX_BUFFER_VIEW view = base;
 			view.BufferLocation = base.BufferLocation + static_cast<UINT64>(vertexOffset) * base.StrideInBytes;
@@ -193,6 +218,12 @@ namespace GameEngine {
 			return view;
 		}
 
+		/// <summary>
+		/// インデックスバッファビューから、指定した範囲だけを指すビューを作る
+		/// </summary>
+		/// <param name="base">元になるインデックスバッファビュー</param>
+		/// <param name="indexOffset">先頭のインデックスの番号</param>
+		/// <param name="indexCount">インデックスの数</param>
 		static D3D12_INDEX_BUFFER_VIEW MakeOffsetIBV(const D3D12_INDEX_BUFFER_VIEW& base, uint32_t indexOffset, uint32_t indexCount) {
 			uint32_t strideBytes = (base.Format == DXGI_FORMAT_R32_UINT) ? 4 : 2;
 			D3D12_INDEX_BUFFER_VIEW view = base;

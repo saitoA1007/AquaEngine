@@ -16,7 +16,7 @@ namespace GameEngine {
 	/// </summary>
 	class ModelComponent {
 	public:
-		// モデルデータ
+		// モデルを受け取り、マテリアルと参照用データを作成する
 		ModelComponent(Model* model);
 
 		// 更新処理

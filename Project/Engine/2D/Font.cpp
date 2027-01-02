@@ -7,6 +7,11 @@
 using namespace GameEngine;
 
 namespace {
+	/// <summary>
+	/// 2文字の組からカーニングを検索するキーを作る
+	/// </summary>
+	/// <param name="left">左側の文字</param>
+	/// <param name="right">右側の文字</param>
 	uint64_t MakeKerningKey(char32_t left, char32_t right) {
 		return (static_cast<uint64_t>(left) << 32) | static_cast<uint64_t>(right);
 	}

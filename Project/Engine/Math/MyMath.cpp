@@ -166,6 +166,11 @@ namespace GameEngine {
 			return Vector4(std::min(v1.x, v2.x), std::min(v1.y, v2.y), std::min(v1.z, v2.z), std::min(v1.w, v2.w));
 		}
 
+		/// <summary>
+		/// 行列の積を求める
+		/// </summary>
+		/// <param name="matrix1">左側の行列</param>
+		/// <param name="matrix2">右側の行列</param>
 		Matrix4x4 Multiply(const Matrix4x4& matrix1, const Matrix4x4& matrix2) {
 			Matrix4x4 result;
 			for (int i = 0; i < 4; ++i) {

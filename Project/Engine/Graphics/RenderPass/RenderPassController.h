@@ -28,10 +28,26 @@ namespace GameEngine {
 		// 描画前に呼び出す
 		void PrePass(const std::string& name);
 		void PrePass(const std::vector<std::string>& names,const std::string& dsvName = "");
+
+		/// <summary>
+		/// 描画後に呼び出す。PrePassと必ずペアで使う
+		/// </summary>
+		/// <param name="name">パス名</param>
 		void PostPass(const std::string& name);
+
+		/// <summary>
+		/// 指定したパスを、描画後にUAVとして書き込める状態へ遷移する
+		/// </summary>
+		/// <param name="name">パス名</param>
 		void SwitchToUAV(const std::string& name);
+
+		/// <summary>
+		/// 指定したパスのUAVへの書き込みが終わるのを待つバリアを挿入する
+		/// </summary>
+		/// <param name="name">パス名</param>
 		void InsertUavBarrier(const std::string& name);
-		// 深度をコピーするため
+
+		// 指定したパスの深度だけを描画先に設定する。深度をコピーする時に使う
 		void SetOnlyDsvRenderTarget(const std::string& name);
 		// レンダーパスのクリアをおこなう
 		void ClearRenderPass(const std::string& name);
@@ -55,10 +71,34 @@ namespace GameEngine {
 		// 描画範囲を設定
 		void SetDrawRange(const std::string& name, const uint32_t& width, const uint32_t& height, const uint32_t& left = 0, const uint32_t& top = 0);
 
+		/// <summary>
+		/// 指定したパスのカラーのGPU用SRVハンドルを取得
+		/// </summary>
+		/// <param name="name">パス名</param>
 		CD3DX12_GPU_DESCRIPTOR_HANDLE GetSrvHandle(const std::string& name);
+
+		/// <summary>
+		/// 指定したパスのカラーのSRVインデックスを取得
+		/// </summary>
+		/// <param name="name">パス名</param>
 		uint32_t GetSrvIndex(const std::string& name);
+
+		/// <summary>
+		/// 指定したパスのカラーのUAVインデックスを取得
+		/// </summary>
+		/// <param name="name">パス名</param>
 		uint32_t GetUavIndex(const std::string& name);
+
+		/// <summary>
+		/// 指定したパスの深度のSRVインデックスを取得
+		/// </summary>
+		/// <param name="name">パス名</param>
 		uint32_t GetDepthSrvIndex(const std::string& name);
+
+		/// <summary>
+		/// 指定したパスのカラーのリソースを取得
+		/// </summary>
+		/// <param name="name">パス名</param>
 		ID3D12Resource* GetColorResource(const std::string& name);
 
 		/// <summary>

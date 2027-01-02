@@ -10,7 +10,15 @@ namespace GameEngine {
 	/// </summary>
 	class ConsoleWindow : public IEditorWindow {
 	public:
+		/// <summary>
+		/// ログを表示するウィンドウを描画する
+		/// </summary>
+		/// <param name="isOpen">ウィンドウの表示状態。閉じるボタンが押されるとfalseになる</param>
 		void Draw(bool& isOpen) override;
+
+		/// <summary>
+		/// ウィンドウ名を取得する
+		/// </summary>
 		std::string GetName() const override { return "Console"; };
 
 	private:

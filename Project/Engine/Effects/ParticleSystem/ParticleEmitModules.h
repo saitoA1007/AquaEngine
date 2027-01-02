@@ -11,6 +11,10 @@ namespace GameEngine {
 	public:
 		~TextureModule() = default;
 
+		/// <summary>
+		/// テクスチャのパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -22,6 +26,10 @@ namespace GameEngine {
 			param->RemoveItem("Texture", subGroup);
 		}
 
+		/// <summary>
+		/// 生成時に使用するテクスチャを設定する
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
 		void Create(ParticleData& particleData) override {
 			// テクスチャを設定
 			particleData.textureHandle = textureData_.handle;
@@ -39,6 +47,10 @@ namespace GameEngine {
 	public:
 		~VelocityEmitModule() = default;
 
+		/// <summary>
+		/// 初速のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -50,6 +62,10 @@ namespace GameEngine {
 			param->RemoveItem("RangeVelocity", subGroup);
 		}
 
+		/// <summary>
+		/// 生成時の速度を範囲内からランダムに決める
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
 		void Create(ParticleData& particleData) override;
 
 	private:
@@ -61,6 +77,10 @@ namespace GameEngine {
 	public:
 		~DirectionEmitModule() = default;
 
+		/// <summary>
+		/// 発生方向のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -78,6 +98,10 @@ namespace GameEngine {
 			param->RemoveItem("SpreadAngle", subGroup);
 		}
 
+		/// <summary>
+		/// 基準方向から広がり角度の範囲で、生成時の移動方向をランダムに決める
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
 		void Create(ParticleData& particleData) override;
 
 		// 外部から基準方向を設定する
@@ -98,6 +122,10 @@ namespace GameEngine {
 	public:
 		~RotateEmitModule() = default;
 
+		/// <summary>
+		/// 回転のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -109,6 +137,10 @@ namespace GameEngine {
 			param->RemoveItem("RangeRotate", subGroup);
 		}
 
+		/// <summary>
+		/// 生成時の回転を範囲内からランダムに決める
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
 		void Create(ParticleData& particleData) override;
 
 	private:
@@ -120,6 +152,10 @@ namespace GameEngine {
 	public:
 		~ScaleEmitModule() = default;
 
+		/// <summary>
+		/// 大きさのパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -133,6 +169,10 @@ namespace GameEngine {
 			param->RemoveItem("RangeScale", subGroup);
 		}
 
+		/// <summary>
+		/// 生成時の大きさを範囲内からランダムに決める
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
 		void Create(ParticleData& particleData) override;
 
 	private:
@@ -145,6 +185,10 @@ namespace GameEngine {
 	public:
 		~RotateVelocityEmitModule() = default;
 
+		/// <summary>
+		/// 回転速度のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -156,6 +200,10 @@ namespace GameEngine {
 			param->RemoveItem("RangeRotateVelocity", subGroup);
 		}
 
+		/// <summary>
+		/// 生成時の回転速度を範囲内からランダムに決める
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
 		void Create(ParticleData& particleData) override;
 
 	private:
@@ -165,6 +213,10 @@ namespace GameEngine {
 	// 発射形状
 	class ShapeEmitModule : public ParticleModuleBase {
 	public:
+		/// <summary>
+		/// 発生形状のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -176,8 +228,16 @@ namespace GameEngine {
 			param->RemoveItem("Shape", subGroup);
 		}
 
+		/// <summary>
+		/// 発生形状の中から、生成時の位置をランダムに決める
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
 		void Create(ParticleData& particleData) override;
 
+		/// <summary>
+		/// 外部から発生形状の半径を設定する
+		/// </summary>
+		/// <param name="radius">半径</param>
 		void SetRadius(float radius) {
 			emitterShape_.radius = radius;
 		}
@@ -192,6 +252,10 @@ namespace GameEngine {
 	public:
 		~ColorEmitModule() = default;
 
+		/// <summary>
+		/// 色のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -205,6 +269,10 @@ namespace GameEngine {
 			param->RemoveItem("MaxColor", subGroup);
 		}
 
+		/// <summary>
+		/// 生成時の色を、HSVの範囲内からランダムに決める
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
 		void Create(ParticleData& particleData) override;
 
 	private:
@@ -217,6 +285,10 @@ namespace GameEngine {
 	public:
 		~LifeTimeEmitModule() = default;
 
+		/// <summary>
+		/// 生存時間のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -230,6 +302,10 @@ namespace GameEngine {
 			param->RemoveItem("MaxLifeTime", subGroup);
 		}
 
+		/// <summary>
+		/// 生存時間を範囲内からランダムに決める
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
 		void Create(ParticleData& particleData) override;
 
 		// 外部から生存時間の範囲を設定する

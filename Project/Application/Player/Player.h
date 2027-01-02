@@ -25,7 +25,18 @@ public:
 	static constexpr Vector3 kBattleStartPosition = { 0.0f,2.0f,-10.0f };
 
 public:
+	/// <summary>
+	/// 使用する機能を受け取り、各アクション、当たり判定、パラメータを設定する
+	/// </summary>
+	/// <param name="inputCommand">入力コマンド</param>
+	/// <param name="model">使用するモデル</param>
+	/// <param name="animationManager">アニメーションの管理機能</param>
+	/// <param name="effectManager">プレイヤーのエフェクトの管理機能</param>
 	Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model, GameEngine::AnimationManager* animationManager, PlayerEffectManager* effectManager);
+
+	/// <summary>
+	/// 振動したまま終了しないように、コントローラーの振動を止める
+	/// </summary>
 	~Player();
 
 	// 初期化処理
@@ -61,7 +72,7 @@ public:
 		collider_.SetWorldPosition(worldTransform_.transform_.translate);
 	}
 
-	// カメラのワールド行列を取得
+	// カメラを設定
 	void SetCamera(CameraController* camera) {
 		camera_ = camera;
 	}
@@ -89,6 +100,10 @@ public:
 	// 速度を取得
 	Vector3 GetVelocity() const { return commonData_.velocity; }
 
+	/// <summary>
+	/// 壁に衝突したかのフラグを取得、設定
+	/// </summary>
+	/// <returns>壁に衝突していればtrue</returns>
 	bool IsHitWall() const { return bounceAction_.IsHitWall(); }
 	void SetIsHitWall(bool isHitWall) { bounceAction_.SetIsHitWall(isHitWall); }
 

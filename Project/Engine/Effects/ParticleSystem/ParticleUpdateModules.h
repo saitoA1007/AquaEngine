@@ -9,6 +9,10 @@ namespace GameEngine {
 	public:
 		~VelocityOverLifeTimeModule() = default;
 
+		/// <summary>
+		/// 速度変化のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -22,6 +26,11 @@ namespace GameEngine {
 			param->RemoveItem("EndVelocity", subGroup);
 		}
 
+		/// <summary>
+		/// 生成時の速度から最終的な速度へ、経過時間の割合で補間する
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
+		/// <param name="time">前のフレームからの経過秒数</param>
 		void Update(ParticleData& particleData, [[maybe_unused]] float time) override;
 
 	private:
@@ -34,6 +43,10 @@ namespace GameEngine {
 	public:
 		~SizeOverLifeTimeModule() = default;
 
+		/// <summary>
+		/// 大きさ変化のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -51,8 +64,17 @@ namespace GameEngine {
 			param->RemoveItem("SeparateAxes", subGroup);
 		}
 
+		/// <summary>
+		/// 生成時の大きさから最終的な大きさへ、経過時間の割合で補間する
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
+		/// <param name="time">前のフレームからの経過秒数</param>
 		void Update(ParticleData& particleData, [[maybe_unused]] float time) override;
 
+		/// <summary>
+		/// 外部から最終的な大きさを設定する
+		/// </summary>
+		/// <param name="scale">最終的な大きさ</param>
 		void SetEndScale(float scale) {
 			endSize_ = scale;
 		}
@@ -70,6 +92,10 @@ namespace GameEngine {
 	public:
 		~AlphaOverLifeTimeModule() = default;
 
+		/// <summary>
+		/// 透明度変化のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -83,6 +109,11 @@ namespace GameEngine {
 			param->RemoveItem("EndAlpha", subGroup);
 		}
 
+		/// <summary>
+		/// 生成時の透明度から最終的な透明度へ、経過時間の割合で補間する
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
+		/// <param name="time">前のフレームからの経過秒数</param>
 		void Update(ParticleData& particleData, [[maybe_unused]] float time) override;
 
 	private:
@@ -95,6 +126,10 @@ namespace GameEngine {
 	public:
 		~ColorOverLifeTimeModule() = default;
 
+		/// <summary>
+		/// 色変化のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -108,7 +143,17 @@ namespace GameEngine {
 			param->RemoveItem("EaseCurve", subGroup);
 		}
 
+		/// <summary>
+		/// 生成時の色をHSVに変換し、補間の開始の色にする
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
 		void Create(ParticleData& particleData) override;
+
+		/// <summary>
+		/// 開始の色から最終的な色へ、HSVで補間する
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
+		/// <param name="time">前のフレームからの経過秒数</param>
 		void Update(ParticleData& particleData, [[maybe_unused]] float time) override;
 
 		// 外部から色を設定する
@@ -128,6 +173,10 @@ namespace GameEngine {
 	public:
 		~AttractionModule() = default;
 
+		/// <summary>
+		/// 吸引のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -143,6 +192,11 @@ namespace GameEngine {
 			param->RemoveItem("Damping", subGroup);
 		}
 
+		/// <summary>
+		/// 目標の位置へ向かう加速度を速度に加える
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
+		/// <param name="time">前のフレームからの経過秒数</param>
 		void Update(ParticleData& particleData, float time) override;
 
 		// 目標の位置を設定
@@ -162,6 +216,10 @@ namespace GameEngine {
 	public:
 		~VortexModule() = default;
 
+		/// <summary>
+		/// 渦のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -179,6 +237,11 @@ namespace GameEngine {
 			param->RemoveItem("AxisSpeed", subGroup);
 		}
 
+		/// <summary>
+		/// 中心点の周りを回る力を速度に加える
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
+		/// <param name="time">前のフレームからの経過秒数</param>
 		void Update(ParticleData& particleData, float time) override;
 
 		// 外部から渦の中心を動かすためのセッター
@@ -200,6 +263,10 @@ namespace GameEngine {
 	public:
 		~GravityFieldModule() = default;
 
+		/// <summary>
+		/// 重力場のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -215,6 +282,11 @@ namespace GameEngine {
 			param->RemoveItem("MaxSpeed", subGroup);
 		}
 
+		/// <summary>
+		/// 重力の方向へ加速させる。強さがマイナスなら逆方向に働く
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
+		/// <param name="time">前のフレームからの経過秒数</param>
 		void Update(ParticleData& particleData, float time) override;
 
 		// 外部から重力の方向を設定する
@@ -237,10 +309,18 @@ namespace GameEngine {
 	public:
 		~RotationByVelocityModule() = default;
 
+		/// <summary>
+		/// 登録するパラメータが無いため、何もしない
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register([[maybe_unused]] DebugParameter* param) override {}
-
 		void Remove([[maybe_unused]] DebugParameter* param) override {}
 
+		/// <summary>
+		/// 進行方向を向くように回転させる。速度がほぼ0の時は直前の向きを保つ
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
+		/// <param name="time">前のフレームからの経過秒数</param>
 		void Update(ParticleData& particleData, [[maybe_unused]] float time) override;
 	};
 
@@ -249,6 +329,10 @@ namespace GameEngine {
 	public:
 		~TrailModule() = default;
 
+		/// <summary>
+		/// 軌跡のパラメータを登録、解除する
+		/// </summary>
+		/// <param name="param">パラメータの登録先</param>
 		void Register(DebugParameter* param) override {
 			int index = 1;
 			std::string subGroup = GetGroupName() + "/" + GetMainSubGroupName();
@@ -274,7 +358,17 @@ namespace GameEngine {
 			param->RemoveItem("EaseCurve", subGroup);
 		}
 
+		/// <summary>
+		/// 生成時に軌跡の記録をリセットする
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
 		void Create(ParticleData& particleData) override;
+
+		/// <summary>
+		/// 一定の間隔で現在の位置を軌跡に記録する
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
+		/// <param name="time">前のフレームからの経過秒数</param>
 		void Update(ParticleData& particleData, float time) override;
 
 		/// <summary>

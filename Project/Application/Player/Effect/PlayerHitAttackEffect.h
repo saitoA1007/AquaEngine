@@ -10,7 +10,13 @@
 /// </summary>
 class PlayerHitAttackEffect : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// テクスチャと平面モデルを受け取り、パラメータを登録する
+	/// </summary>
+	/// <param name="texture">エフェクトのテクスチャのハンドル</param>
+	/// <param name="planeModel">平面モデル</param>
 	PlayerHitAttackEffect(uint32_t texture, GameEngine::Model* planeModel);
+
 	~PlayerHitAttackEffect() = default;
 
 	// 初期化処理
@@ -24,6 +30,11 @@ public:
 
 public:
 
+	/// <summary>
+	/// 指定した位置でエフェクトを開始する。攻撃のレベルで大きさと色を変える
+	/// </summary>
+	/// <param name="pos">発生させる位置</param>
+	/// <param name="level">攻撃のレベル</param>
 	void Start(Vector3 pos, AttackLevel level) {
 		modelComponent_.worldTransform_.transform_.translate = pos;
 		timer_ = 0.0f;

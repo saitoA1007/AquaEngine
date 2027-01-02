@@ -32,6 +32,9 @@ namespace GameEngine {
 		};
 
 	public:
+		/// <summary>
+		/// フォントと文字列を設定し、最大文字数ぶんのバッファを作成する
+		/// </summary>
 		/// <param name="font">使用するフォント</param>
 		/// <param name="text">表示する文字列(UTF-8)</param>
 		/// <param name="maxLength">表示できる最大文字数</param>
@@ -55,6 +58,9 @@ namespace GameEngine {
 		/// </summary>
 		void SetFont(const Font* font);
 
+		/// <summary>
+		/// 表示している文字列を取得
+		/// </summary>
 		const std::string& GetText() const { return text_; }
 
 		/// <summary>
@@ -79,7 +85,15 @@ namespace GameEngine {
 
 		// 描画用
 		ID3D12Resource* GetResource() const { return constBuffer_.GetResource(); }
+
+		/// <summary>
+		/// 文字ごとの描画データのSRVハンドルを取得
+		/// </summary>
 		CD3DX12_GPU_DESCRIPTOR_HANDLE GetGlyphSrvHandle() const { return glyphBuffer_.GetSrvGpuHandle(); }
+
+		/// <summary>
+		/// 描画する文字数を取得
+		/// </summary>
 		uint32_t GetGlyphCount() const { return glyphCount_; }
 
 	public: // 変数

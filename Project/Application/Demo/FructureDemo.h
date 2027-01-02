@@ -12,7 +12,14 @@
 /// </summary>
 class FructureDemo : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// 入力機能とモデルを受け取り、当たり判定とパラメータを設定する
+	/// </summary>
+	/// <param name="name">パラメータのグループ名</param>
+	/// <param name="inputCommand">入力コマンド</param>
+	/// <param name="model">使用するモデル</param>
 	FructureDemo(std::string name, GameEngine::InputCommand* inputCommand, GameEngine::Model* model);
+
 	~FructureDemo() = default;
 
 	// 初期化処理
@@ -77,5 +84,8 @@ private:
 	// 移動
 	void Move();
 
+	/// <summary>
+	/// カメラの向きを基準にした移動方向のベクトルを更新する
+	/// </summary>
 	void UpdateCameraBasis();
 };

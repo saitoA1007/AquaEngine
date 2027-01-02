@@ -36,6 +36,10 @@ namespace GameEngine {
 	class FrameUploader {
 	public:
 		FrameUploader() = default;
+
+		/// <summary>
+		/// 全てのページのマッピングを解除する
+		/// </summary>
 		~FrameUploader();
 
 		// 初期化

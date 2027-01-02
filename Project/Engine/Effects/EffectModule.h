@@ -10,7 +10,14 @@ namespace GameEngine {
 	/// </summary>
 	class EffectModule {
 	public:
+		/// <summary>
+		/// トラックのデータからパーティクルを生成し、発生方法を反映する
+		/// </summary>
+		/// <param name="data">トラックのデータ</param>
+		/// <param name="textureManager">テクスチャの管理機能</param>
+		/// <param name="model">使用するモデル</param>
 		EffectModule(const EffectTrackData& data, TextureManager* textureManager, Model* model);
+
 		~EffectModule() = default;
 
 		/// <summary>

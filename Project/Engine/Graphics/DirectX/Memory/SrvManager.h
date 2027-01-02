@@ -22,6 +22,9 @@ namespace GameEngine {
 		/// <param name="device"></param>
 		void Initialize(ID3D12Device* device);
 
+		/// <summary>
+		/// SRV用のディスクリプタヒープを取得
+		/// </summary>
 		ID3D12DescriptorHeap* GetSRVHeap() const { return srvHeap_.Get(); }
 
 		/// <summary>

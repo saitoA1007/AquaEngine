@@ -36,22 +36,53 @@ namespace GameEngine {
                 return e;
                 };
         }
+
+        /// <summary>
+        /// 指定した種類が登録されているか
+        /// </summary>
+        /// <param name="typeName">エフェクトの種類の名前</param>
+        /// <returns>登録されていればtrue</returns>
         bool HasType(const std::string& typeName) const { return factories_.contains(typeName); }
+
+        /// <summary>
+        /// 登録されている種類の名前の一覧を取得
+        /// </summary>
         std::vector<std::string> GetTypeNames() const;
+
         // インスタンスを作るだけ (登録はしない)。未登録の種類ならnullptr
         std::unique_ptr<IPostEffect> CreateInstance(const std::string& typeName) const;
+
+        /// <summary>
+        /// 名前からPSOを探す。見つからない場合はnullptr
+        /// </summary>
+        /// <param name="psoName">PSOの名前</param>
         const DrawPsoData* FindPso(const std::string& psoName) const;
 
         // 作成
         IPostEffect* Create(const std::string& typeName, const std::string& baseName, std::string& outName);
+
+        /// <summary>
+        /// 名前から登録済みのエフェクトを探す。見つからない場合はnullptr
+        /// </summary>
+        /// <param name="name">エフェクトの名前</param>
         IPostEffect* Find(const std::string& name) const;
+
         // このノードのエフェクトが登録済みか
         bool Owns(const std::string& name, const IPostEffect* fx) const;
+
+        /// <summary>
+        /// 登録済みの全てのエフェクトを取得
+        /// </summary>
         const std::unordered_map<std::string, std::unique_ptr<IPostEffect>>& GetAll() const { return effects_; }
 
         // 遅延破棄へ送る
         void Destroy(const std::string& name);
+
+        /// <summary>
+        /// 登録済みの全てのエフェクトを遅延破棄へ送る
+        /// </summary>
         void RetireAll();
+
         // ロード結果で丸ごと入れ替える
         void Replace(std::unordered_map<std::string, std::unique_ptr<IPostEffect>>&& newEffects);
         // 毎フレーム呼ぶ。遅延破棄のカウントを進める

@@ -4,6 +4,10 @@
 #include<strsafe.h>
 #include <wrl.h>
 
+/// <summary>
+/// クラッシュ時に呼ばれ、日時を名前にしたダンプファイルをDumpsフォルダに出力する
+/// </summary>
+/// <param name="exception">例外の情報</param>
 static LONG WINAPI ExportDump(EXCEPTION_POINTERS* exception) {
 
 	// 時刻を取得して、時刻を名前に入れたファイルを作成。Dumpsディレクトリ以下に出力

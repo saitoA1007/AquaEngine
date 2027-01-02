@@ -9,7 +9,12 @@
 /// </summary>
 class LetterboxUI : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// 黒帯の位置などのパラメータを登録する
+	/// </summary>
+	/// <param name="name">パラメータのグループ名</param>
 	LetterboxUI(std::string name);
+
 	~LetterboxUI() = default;
 
 	// 初期化処理
@@ -67,5 +72,8 @@ private:
 
 private:
 
+	/// <summary>
+	/// 有効フラグに合わせて、上下の黒帯を出し入れする
+	/// </summary>
 	void BarAnimation();
 };

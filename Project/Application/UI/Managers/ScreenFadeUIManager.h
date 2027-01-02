@@ -15,7 +15,11 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// 画面を覆う色と時間のパラメータを登録する
+	/// </summary>
 	ScreenFadeUIManager();
+
 	~ScreenFadeUIManager() = default;
 
 	// 初期化処理

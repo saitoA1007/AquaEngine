@@ -14,6 +14,9 @@ namespace GameEngine {
 	template <typename T>
 	class VertexBuffer : public SrvResource {
 	public:
+		/// <summary>
+		/// マッピングを解除し、SRVとUAVのインデックスを解放する
+		/// </summary>
 		~VertexBuffer() {
 			if (isCreated_) {
 				// マッピングを解除する
@@ -33,6 +36,10 @@ namespace GameEngine {
 			}
 		}
 
+		/// <summary>
+		/// 頂点データから頂点バッファを作成する。CPUから書き込める
+		/// </summary>
+		/// <param name="vertices">頂点データ</param>
 		void Create(const std::vector<T>& vertices) {
 			// 頂点数を取得
 			totalVertices_ = static_cast<uint32_t>(vertices.size());
@@ -92,6 +99,11 @@ namespace GameEngine {
 			}
 		}
 
+		/// <summary>
+		/// 初期データを転送して、GPU専用の頂点バッファを作成する
+		/// </summary>
+		/// <param name="cmdList">コマンドリスト</param>
+		/// <param name="vertices">頂点データ</param>
 		void Create(ID3D12GraphicsCommandList4* cmdList, const std::vector<T>& vertices) {
 			// 頂点数を取得
 			totalVertices_ = static_cast<uint32_t>(vertices.size());
@@ -163,7 +175,14 @@ namespace GameEngine {
 		// 頂点数
 		uint32_t GetTotalVertices() const { return totalVertices_; }
 
+		/// <summary>
+		/// UAVのインデックスを取得
+		/// </summary>
 		uint32_t GetUAVIndex() const { return uavIndex_; }
+
+		/// <summary>
+		/// GPU用のUAVハンドルを取得
+		/// </summary>
 		CD3DX12_GPU_DESCRIPTOR_HANDLE GetUAVGpuHandle() const { return uavGpuHandle_; }
 
 		// uavにリソース状態を遷移

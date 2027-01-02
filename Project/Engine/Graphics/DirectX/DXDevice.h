@@ -13,9 +13,19 @@ namespace GameEngine {
 		DXDevice() = default;
 		~DXDevice() = default;
 
+		/// <summary>
+		/// ファクトリーとデバイスを作成する
+		/// </summary>
 		void Initialize();
 
+		/// <summary>
+		/// デバイスを取得
+		/// </summary>
 		ID3D12Device5* GetDevice() const { return device_.Get(); }
+
+		/// <summary>
+		/// DXGIファクトリーを取得
+		/// </summary>
 		IDXGIFactory7* GetFactory() const { return dxgiFactory_.Get(); }
 
 		// RayQueryが使用出来るか

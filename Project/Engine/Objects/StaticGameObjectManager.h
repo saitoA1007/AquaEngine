@@ -14,6 +14,11 @@ namespace GameEngine {
 		StaticGameObjectManager() = default;
 		~StaticGameObjectManager() = default;
 
+		/// <summary>
+		/// オブジェクトの生成に使う機能を受け取る
+		/// </summary>
+		/// <param name="objectManager">ゲームオブジェクトの管理機能</param>
+		/// <param name="modelManager">モデルの管理機能</param>
 		void Initialize(GameObjectManager* objectManager, ModelManager* modelManager);
 
 	public:

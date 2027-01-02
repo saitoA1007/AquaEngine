@@ -19,10 +19,19 @@ namespace {
 	/// </summary>
 	class EffectSnapshotCommand : public IEditorCommand {
 	public:
+		/// <summary>
+		/// 対象のウィンドウと、変更前後のエフェクトを受け取る
+		/// </summary>
+		/// <param name="window">対象のウィンドウ</param>
+		/// <param name="before">変更前のエフェクト</param>
+		/// <param name="after">変更後のエフェクト</param>
 		EffectSnapshotCommand(EffectEditorWindow* window, const EffectAsset& before, const EffectAsset& after)
 			: window_(window), before_(before), after_(after) {
 		}
 
+		/// <summary>
+		/// 変更後の状態を適応する。Undoでは変更前の状態に戻す
+		/// </summary>
 		void Execute() override { window_->ApplySnapshot(after_); }
 		void Undo() override { window_->ApplySnapshot(before_); }
 

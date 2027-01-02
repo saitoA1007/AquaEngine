@@ -75,6 +75,10 @@ namespace GameEngine {
 		/// <param name="active"></param>
 		void SetActive(const bool& active) { directionalLightData_.active = active; }
 
+		/// <summary>
+		/// シャドウマップに使う深度テクスチャのインデックスを設定
+		/// </summary>
+		/// <param name="index">深度テクスチャのSRVインデックス</param>
 		void SetDepthTexture(const uint32_t& index) { directionalLightData_.isDepthTexture = index; }
 
 		/// <summary>
@@ -83,6 +87,9 @@ namespace GameEngine {
 		/// <param name="directionalLightData"></param>
 		void SetDirectionalLightData(const DirectionalLightData& directionalLightData) { directionalLightData_ = directionalLightData; }
 
+		/// <summary>
+		/// GPUに送る平行光源のデータを取得
+		/// </summary>
 		DirectionalLightData& GetDirectionalLightData() { return directionalLightData_;}
 
 		// 行列を作成する

@@ -9,11 +9,20 @@
 using namespace GameEngine;
 
 namespace {
+    /// <summary>
+    /// テクスチャのハンドルを、ImGuiで表示するIDに変換する
+    /// </summary>
+    /// <param name="tm">テクスチャの管理機能</param>
+    /// <param name="handle">テクスチャのハンドル</param>
     static ImTextureID ToImTex(TextureManager* tm, uint32_t handle) {
         D3D12_GPU_DESCRIPTOR_HANDLE h = tm->GetTextureSrvHandlesGPU(handle);
         return (ImTextureID)h.ptr;
     }
 
+    /// <summary>
+    /// ノードの種類に応じたヘッダーの色を取得する
+    /// </summary>
+    /// <param name="node">対象のノード</param>
     static ImU32 HeaderTint(MaterialNodeBase& node) {
         if (uint32_t c = node.GetHeaderColor()) { return c; }
         if (node.GetOutputs().empty()) { return IM_COL32(248, 140, 120, 255); }  // 出力ノード

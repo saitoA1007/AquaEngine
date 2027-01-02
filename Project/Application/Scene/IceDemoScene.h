@@ -29,7 +29,15 @@ class FructureDemo;
 /// </summary>
 class IceDemoScene : public GameEngine::SceneBase {
 public:
+	/// <summary>
+	/// 操作方法を登録し、氷の各デモのオブジェクトを生成する
+	/// </summary>
+	/// <param name="context">シーンで使うエンジン機能</param>
 	explicit IceDemoScene(const GameEngine::SceneContext& context);
+
+	/// <summary>
+	/// デストラクタ
+	/// </summary>
 	~IceDemoScene();
 
 	/// <summary>

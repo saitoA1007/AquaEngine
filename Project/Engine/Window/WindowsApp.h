@@ -59,6 +59,9 @@ namespace GameEngine {
 		/// <returns></returns>
 		HWND GetHwnd() const { return hwnd_; }
 
+		/// <summary>
+		/// インスタンスハンドルを取得
+		/// </summary>
 		HINSTANCE GetHInstance() const { return wc_.hInstance; }
 
 		/// <summary>

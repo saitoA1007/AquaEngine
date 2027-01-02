@@ -24,6 +24,10 @@ namespace GameEngine {
 
     public:
         LightManager() = default;
+
+        /// <summary>
+        /// デストラクタ
+        /// </summary>
         ~LightManager();
 
         /// <summary>
@@ -45,6 +49,11 @@ namespace GameEngine {
         /// <param name="directionalData"></param>
         void SetDirectionalData(const DirectionalLight::DirectionalLightData& directionalData);
 
+        /// <summary>
+        /// 影を落とす範囲の中心と広さから、シャドウマップ用の行列を作成する
+        /// </summary>
+        /// <param name="targetCenter">影を落とす範囲の中心</param>
+        /// <param name="shadowRange">影を落とす範囲の広さ</param>
         void Setshadow(const Vector3& targetCenter, float shadowRange);
 
         /// <summary>
@@ -53,8 +62,16 @@ namespace GameEngine {
         /// <param name="lightdir"></param>
         void SetDirectionalDirction(const Vector3& lightdir);
 
+        /// <summary>
+        /// 平行光源の明度を設定
+        /// </summary>
+        /// <param name="intensity">明度</param>
         void SetDirectionalIntensity(const float& intensity);
 
+        /// <summary>
+        /// 平行光源の色を設定
+        /// </summary>
+        /// <param name="color">色</param>
         void SetDirectionalColor(const Vector4& color);
 
         /// <summary>
@@ -108,7 +125,14 @@ namespace GameEngine {
             lightGroupData_->isActiveEnvironment = true;
         }
 
+        /// <summary>
+        /// ライトの定数バッファのリソースを取得
+        /// </summary>
         ID3D12Resource* GetResource() const { return constBuffer_.GetResource(); }
+
+        /// <summary>
+        /// ライトの定数バッファを取得
+        /// </summary>
         ConstantBuffer<LightGroupData>* GetConstantBuffer() { return &constBuffer_; }
 
         std::unique_ptr<DirectionalLight> directionalLight_;

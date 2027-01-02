@@ -22,8 +22,14 @@ namespace GameEngine {
 
 		//void Apply(ID3D12GraphicsCommandList* commandList) const;
 
+		/// <summary>
+		/// ビューポートを取得
+		/// </summary>
 		const D3D12_VIEWPORT& GetViewport() const { return viewport_; }
 
+		/// <summary>
+		/// シザー矩形を取得
+		/// </summary>
 		const D3D12_RECT& GetScissorRect() const { return scissorRect_; }
 
 	private:

@@ -215,8 +215,17 @@ namespace GameEngine {
 		/// <param name="animationTime"></param>
 		static void ApplyAnimation(SkeletonData& skeleton, const AnimationData& animation, float animationTime);
 
+		/// <summary>
+		/// 全てのJointのローカル行列とスケルトン空間の行列を更新する
+		/// </summary>
+		/// <param name="skeleton">更新するスケルトン</param>
 		void SkeletonUpdate(SkeletonData& skeleton);
 
+		/// <summary>
+		/// スケルトンの姿勢から、GPUに送る骨行列パレットを更新する
+		/// </summary>
+		/// <param name="skinCluster">更新するスキンクラスター</param>
+		/// <param name="skeleton">参照するスケルトン</param>
 		void SkinClusterUpdate(SkinCluster& skinCluster, const SkeletonData& skeleton);
 
 		// コンピュートシェーダーを更新
@@ -225,6 +234,11 @@ namespace GameEngine {
 		// コンピュートシェーダー用の個体ごとのリソースを作成
 		void CreateComputeResources();
 
+		/// <summary>
+		/// 名前が一致するNodeを子も含めて探す。見つからない場合はnullptr
+		/// </summary>
+		/// <param name="node">探索を始めるNode</param>
+		/// <param name="name">探すNodeの名前</param>
 		static const Node* FindNode(const Node& node, const std::string& name);
 	};
 }

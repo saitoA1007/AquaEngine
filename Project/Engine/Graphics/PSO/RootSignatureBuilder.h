@@ -112,9 +112,19 @@ namespace GameEngine {
 		/// <param name="psBlob"></param>
 		void CreateRootSignatureFromReflection(IDxcUtils* utils,IDxcBlob* vsBlob, IDxcBlob* psBlob);
 
+		/// <summary>
+		/// 作成したルートシグネチャを取得
+		/// </summary>
 		ID3D12RootSignature* GetRootSignature() const { return rootSignature_.Get(); }
+
+		/// <summary>
+		/// ルートパラメータの種類の一覧を取得
+		/// </summary>
 		std::vector<ParameterType> GetParameterTypes() const { return parameterTypes_; }
 
+		/// <summary>
+		/// 作成したルートシグネチャの所有権を渡す
+		/// </summary>
 		Microsoft::WRL::ComPtr<ID3D12RootSignature> MoveOwnerRootSignature() { return std::move(rootSignature_); }
 
 		// リセット
@@ -136,9 +146,23 @@ namespace GameEngine {
 
 	private:
 
+		/// <summary>
+		/// SRVやUAVのディスクリプタテーブルを追加する共通処理
+		/// </summary>
+		/// <param name="paramType">ルートパラメータの種類</param>
+		/// <param name="shaderRegister">レジスタ番号</param>
+		/// <param name="startNum">テーブルの先頭からのオフセット</param>
+		/// <param name="arrayNum">ディスクリプタの数</param>
+		/// <param name="spaceNum">レジスタのスペース</param>
+		/// <param name="rangeType">ディスクリプタの種類</param>
+		/// <param name="visibility">参照できるシェーダーの範囲</param>
 		void AddDescriptorTable(ParameterType paramType,uint32_t shaderRegister, uint32_t startNum, uint32_t arrayNum, uint32_t spaceNum,
 			D3D12_DESCRIPTOR_RANGE_TYPE rangeType, D3D12_SHADER_VISIBILITY visibility);
 
+		/// <summary>
+		/// 登録したパラメータをシリアライズし、ルートシグネチャを作成する
+		/// </summary>
+		/// <param name="flags">ルートシグネチャのフラグ</param>
 		void SerializeAndCreate(D3D12_ROOT_SIGNATURE_FLAGS flags);
 
 		// hlslから使用するリソースを取得する
@@ -148,9 +172,23 @@ namespace GameEngine {
 		// リソースを適応させる
 		void CreateParametersFromMaps(const std::map<uint32_t, ResourceInfo>& cbvMap, const std::map<uint32_t, ResourceInfo>& srvMap, const std::map<uint32_t, ResourceInfo>& uavMap, const std::map<uint32_t, ResourceInfo>& samplerMap);
 
+		/// <summary>
+		/// 2つのシェーダーの可視範囲を1つにまとめる。異なる場合はALLになる
+		/// </summary>
+		/// <param name="v1">1つ目の可視範囲</param>
+		/// <param name="v2">2つ目の可視範囲</param>
 		D3D12_SHADER_VISIBILITY MergeVisibility(D3D12_SHADER_VISIBILITY v1, D3D12_SHADER_VISIBILITY v2);
 
+		/// <summary>
+		/// シェーダーの可視範囲を、ログに出力する文字列に変換する
+		/// </summary>
+		/// <param name="v">シェーダーの可視範囲</param>
 		std::string VisibilityToString(D3D12_SHADER_VISIBILITY v);
+
+		/// <summary>
+		/// ディスクリプタの種類を、ログに出力する文字列に変換する
+		/// </summary>
+		/// <param name="t">ディスクリプタの種類</param>
 		std::string RangeTypeToString(D3D12_DESCRIPTOR_RANGE_TYPE t);
 	};
 }

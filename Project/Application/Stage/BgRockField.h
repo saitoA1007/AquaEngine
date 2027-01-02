@@ -30,7 +30,13 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// モデルを受け取り、氷のマテリアルの初期値とパラメータを設定する
+	/// </summary>
+	/// <param name="iceRockModel">氷の岩のモデル</param>
+	/// <param name="rockModel">岩のモデル</param>
 	BgRockField(GameEngine::Model* iceRockModel, GameEngine::Model* rockModel);
+
 	~BgRockField() = default;
 
 	// 初期化
