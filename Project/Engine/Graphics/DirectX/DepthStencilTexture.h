@@ -4,6 +4,12 @@
 #include<wrl.h>
 #include<cassert>
 
+/// <summary>
+/// 深度バッファに使うテクスチャのリソースを作成する
+/// </summary>
+/// <param name="device">デバイス</param>
+/// <param name="width">幅</param>
+/// <param name="height">高さ</param>
 inline Microsoft::WRL::ComPtr<ID3D12Resource> CreateDepthStencilTextureResource(ID3D12Device* device, int32_t width, int32_t height) {
 	// 生成するResourceの設定
 	D3D12_RESOURCE_DESC resourceDesc{};

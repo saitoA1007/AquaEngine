@@ -9,6 +9,7 @@
 using namespace GameEngine;
 
 ModelManager::~ModelManager() {
+	// 背景での解析がメンバを参照しているため、終わるまで待ってから破棄する
 	if (parseFuture_.valid()) {
 		parseFuture_.wait();
 	}
@@ -44,6 +45,7 @@ void ModelManager::BeginLoadAllModel() {
 
 	// 背景でパース開始
 	parseFuture_ = std::async(std::launch::async, [this] {
+		// 例外が別スレッドから漏れないよう、失敗の理由を保存して後から報告する
 		ParallelFor(loadFiles_.size(), [this](size_t i) {
 			try {
 				parsedModels_[i] = loader_.ParseModel(loadFiles_[i].fileName, loadFiles_[i].folderPath);
@@ -204,6 +206,7 @@ Model* ModelManager::GetHandleByModel(uint32_t handle) const {
 
 [[nodiscard]]
 Model* ModelManager::GetNameByModel(const std::string& name) const {
+	// モデルが無いとゲームを続行できないので、エラーを表示して終了する
 	Model* model = FindModel(name);
 	if (!model) {
 		FatalError("モデル \"" + name + "\" が見つからないため続行できません。\n"
@@ -249,6 +252,7 @@ std::vector<ModelManager::ModelFile> ModelManager::EnumerateModelFiles() const {
 			}
 
 			std::string fileName = dirEntry.path().filename().string();
+			// 登録はファイル名だけでおこなうため、登録済みや同名のファイルは読み飛ばす
 			if (nameToHandles_.contains(fileName) || !seenNames.insert(fileName).second) {
 				continue;
 			}

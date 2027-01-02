@@ -60,6 +60,7 @@ json EffectAsset::ToJson() const {
 }
 
 EffectAsset EffectAsset::FromJson(const std::string& name, const json& root) {
+	// エフェクト全体の設定を読み込む。項目が無い場合は初期値を使う
 	EffectAsset asset;
 	asset.name = name;
 	asset.duration = root.value("Duration", asset.duration);
@@ -97,6 +98,7 @@ bool EffectAsset::Load(const std::string& name, EffectAsset& outAsset) {
 		return false;
 	}
 
+	// 壊れたファイルでもエディタが止まらないよう、例外を受け取って失敗として返す
 	try {
 		outAsset = FromJson(name, JsonSerializer::LoadFromFile(filePath));
 	} catch (const std::exception& e) {

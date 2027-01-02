@@ -31,6 +31,7 @@ float IceAbsorptionAtWavelength(float lambda)
 // 氷の中を距離distanceだけ進んだ白色光のRGB透過率
 float3 IceSpectralTransmittance(float absorpScale, float distance)
 {
+    // 波長ごとに減衰を計算し、重みを掛けてRGBに足し合わせる
     float3 t = float3(0.0f, 0.0f, 0.0f);
     [unroll]
     for (int i = 0; i < ICE_SPECTRAL_SAMPLE_COUNT; ++i)
@@ -332,6 +333,7 @@ inline float4 CalcHitAttribute4(float4 a[3], float2 barys)
 
 float3x3 Inverse3x3(float3x3 m)
 {
+    // 外積で余因子を求め、行列式で割って逆行列にする
     float3 c0 = cross(m[1], m[2]);
     float3 c1 = cross(m[2], m[0]);
     float3 c2 = cross(m[0], m[1]);
@@ -342,6 +344,7 @@ float3x3 Inverse3x3(float3x3 m)
 // オブジェクト->ワールドの行列をインスタンス情報から読む
 float3x4 LoadObjectToWorld(uint instanceIndex)
 {
+    // インスタンスの情報は1つ64バイトで、先頭の48バイトに3x4の行列が入っている
     uint base = instanceIndex * 64;
     float4 r0 = asfloat(gInstanceDescs.Load4(base + 0));
     float4 r1 = asfloat(gInstanceDescs.Load4(base + 16));
@@ -392,6 +395,7 @@ RayDesc GeneratePrimaryRay(uint2 pixel)
     float2 dims = float2(gIndices.width, gIndices.height);
     float2 d = (pixel + 0.5f) / dims * 2.0f - 1.0f;
 
+    // カメラの位置から、ピクセルを通る向きにレイを作る
     RayDesc ray;
     ray.Origin = mul(float4(0, 0, 0, 1), gCamera.mtxViewInv).xyz;
     float4 target = mul(float4(d.x, -d.y, 1, 1), gCamera.mtxProjInv);
@@ -440,6 +444,7 @@ bool TraceClosest(RayDesc ray, uint rayFlags, uint rayMask, out RQHit hit, out u
 // 影判定
 bool ShadowRayHit(float3 origin, float3 direction, uint rayMask)
 {
+    // 影は当たるかどうかだけ分かればよいので、最初のヒットで打ち切る
     RayQuery<RAY_FLAG_FORCE_OPAQUE | RAY_FLAG_SKIP_PROCEDURAL_PRIMITIVES | RAY_FLAG_ACCEPT_FIRST_HIT_AND_END_SEARCH> q;
     q.TraceRayInline(GetScene(), RAY_FLAG_NONE, rayMask, MakeRay(origin, direction));
     q.Proceed();
@@ -549,6 +554,7 @@ float3 EnvironmentDiffuse(float3 N)
     float3 T = normalize(cross(up, N));
     float3 B = cross(N, T);
 
+    // 黄金角で偏りなく並べたコサイン分布の8方向から、背景色を平均する
     static const uint kCount = 8;
     float3 sum = float3(0, 0, 0);
     [unroll]
@@ -583,6 +589,7 @@ float GetAO(uint2 pixel)
 // 整数ハッシュ
 uint PcgHash(uint v)
 {
+    // PCGハッシュ。整数を混ぜ合わせて、偏りの少ない乱数を作る
     uint state = v * 747796405u + 2891336453u;
     uint word = ((state >> ((state >> 28u) + 4u)) ^ state) * 277803737u;
     return (word >> 22u) ^ word;
@@ -591,6 +598,7 @@ uint PcgHash(uint v)
 // ピクセル、フレーム、サンプル番号から[0,1)の乱数を2つ作る
 float2 Random2(uint2 pixel, uint frame, uint sampleIndex)
 {
+    // ピクセル、フレーム、サンプルの番号から、0から1の乱数を2つ作る
     uint h = PcgHash(pixel.x + PcgHash(pixel.y + PcgHash(frame * 16u + sampleIndex)));
     uint h2 = PcgHash(h);
     return float2(h & 0xFFFFFF, h2 & 0xFFFFFF) / 16777216.0f;
@@ -716,6 +724,7 @@ TexLod MakePrimaryTexLod(TriangleWorld tri, float3 hitPosition, float4x4 uvTrans
 // 画面の1ピクセルが見込む角度
 float PixelSpreadAngle()
 {
+    // 画面の中央で隣り合うピクセルのレイの差を、1ピクセル分の広がりとする
     uint2 center = uint2(gIndices.width / 2, gIndices.height / 2);
     float3 d0 = GeneratePrimaryRay(center).Direction;
     float3 d1 = GeneratePrimaryRay(center + uint2(0, 1)).Direction;
@@ -725,6 +734,7 @@ float PixelSpreadAngle()
 // 2次以降のヒットのLOD。レイコーンの幅とUVの密度から、テクスチャの大きさを除いたミップレベルを求める
 TexLod MakeConeTexLod(TriangleWorld tri, float4x4 uvTransform, float coneWidth, float3 rayDir)
 {
+    // UV空間と、ワールド空間での三角形の面積を求める
     float2 uv0 = mul(float4(tri.uv0, 0.0f, 1.0f), uvTransform).xy;
     float2 uv1 = mul(float4(tri.uv1, 0.0f, 1.0f), uvTransform).xy;
     float2 uv2 = mul(float4(tri.uv2, 0.0f, 1.0f), uvTransform).xy;
@@ -737,6 +747,7 @@ TexLod MakeConeTexLod(TriangleWorld tri, float4x4 uvTransform, float coneWidth, 
     // 斜めから見るほど、面の上での円錐の幅は広がる
     float cosTheta = abs(dot(worldCross / max(worldArea, 1e-12f), rayDir));
 
+    // 面積の比と円錐の幅から、使うミップレベルを求める
     TexLod lod;
     lod.useGrad = false;
     lod.ddx = float2(0, 0);
@@ -970,6 +981,7 @@ float3 TraceRadiance(float3 origin, float3 direction, uint rayFlags, int recursi
     // 面での反射・屈折による広がりの変化は無視し、画面の1ピクセル分の広がりのまま進める
     float spreadAngle = PixelSpreadAngle();
 
+    // DXRの再帰の代わりに、ループで反射と屈折をたどる
     [loop]
     for (int bounce = recursive + 1; ; ++bounce)
     {
@@ -995,6 +1007,7 @@ float3 TraceRadiance(float3 origin, float3 direction, uint rayFlags, int recursi
             r = ShadeLiteDefault(s, hit, direction, coneWidth);
         }
 
+        // 光を足し、次のレイへ残る割合を掛ける。影響がほとんど無くなれば打ち切る
         radiance += throughput * r.emitted;
         throughput *= r.weight;
         if (MaxComponent(throughput) < 0.001f)
@@ -1022,6 +1035,7 @@ bool FetchShadePixel(uint threadIndex, uint materialType, out uint2 pixel, out R
     {
         return false;
     }
+    // ピクセルの座標は、上位と下位の16ビットにまとめて保存されている
     uint packed = GetPixelList()[materialType * GetPixelCount() + threadIndex];
     pixel = uint2(packed & 0xFFFF, packed >> 16);
     hit = GetHitBuffer()[pixel.y * gIndices.width + pixel.x];
@@ -1116,6 +1130,7 @@ float SpectralLobe(float x, float mean, float invSigmaLow, float invSigmaHigh)
 // CIE1931等色関数の解析近似
 float3 WavelengthToXYZ(float lambda)
 {
+    // 複数の山形の関数を足して、人の目の感度を表す等色関数を近似する
     float x = 0.362f * SpectralLobe(lambda, 442.0f, 0.0624f, 0.0374f)
             + 1.056f * SpectralLobe(lambda, 599.8f, 0.0264f, 0.0323f)
             - 0.065f * SpectralLobe(lambda, 501.1f, 0.0490f, 0.0382f);
@@ -1129,6 +1144,7 @@ float3 WavelengthToXYZ(float lambda)
 // 単一波長の光をリニアsRGBへ。sRGBの外の色は負の成分を捨てる
 float3 SpectralToRGB(float lambda)
 {
+    // XYZからsRGBの色に変換し、表せない負の値を0にする
     float3 xyz = WavelengthToXYZ(lambda);
     float3 rgb = float3(
         dot(float3(3.2404542f, -1.5371385f, -0.4985314f), xyz),

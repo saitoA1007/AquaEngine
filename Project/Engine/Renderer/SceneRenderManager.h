@@ -22,9 +22,24 @@ namespace GameEngine {
 	class RayQueryPipeline;
 	class FrameUploader;
 
+	/// <summary>
+	/// 溜めた描画コマンドを、レイトレ、ラスタライズ、半透明、2Dの順に実行してシーンを描画するクラス
+	/// </summary>
 	class SceneRenderManager {
 	public:
 
+		/// <summary>
+		/// 描画に使う機能を受け取り、描画パス、PSO、TLASを用意する
+		/// </summary>
+		/// <param name="commandList">コマンドリスト</param>
+		/// <param name="srvManager">SRVの管理機能</param>
+		/// <param name="psoManager">PSOの管理機能</param>
+		/// <param name="renderPassController">レンダーパスの管理機能</param>
+		/// <param name="raytracingPipeline">DXRのレイトレーシングのパイプライン</param>
+		/// <param name="rayQueryPipeline">RayQueryのレイトレーシングのパイプライン</param>
+		/// <param name="bufferRefManager">参照用データの管理機能</param>
+		/// <param name="renderQueue">描画の登録先</param>
+		/// <param name="frameUploader">フレームごとのデータの転送機能</param>
 		void Initialize(ID3D12GraphicsCommandList4* commandList, SrvManager* srvManager, PSOManager* psoManager, RenderPassController* renderPassController,
 			RaytracingPipeline* raytracingPipeline, RayQueryPipeline* rayQueryPipeline, BufferRefManager* bufferRefManager, RenderQueue* renderQueue, FrameUploader* frameUploader);
 
@@ -161,6 +176,9 @@ namespace GameEngine {
 		// 深度値をコピーする
 		void CopyRaytracingDepth();
 
+		/// <summary>
+		/// WBOITで描画した半透明を合成する
+		/// </summary>
 		void Composite();
 
 		// ヘルパー

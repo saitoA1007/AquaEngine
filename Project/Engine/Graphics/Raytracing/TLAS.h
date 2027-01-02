@@ -27,9 +27,16 @@ namespace GameEngine {
 		uint32_t instanceMask = static_cast<uint32_t>(RayInstanceMask::kRayMaskOpaque); // レイキャスト時のフィルタリング用マスク
 	};
 
+	/// <summary>
+	/// レイトレで使用する、シーン全体のインスタンスをまとめた加速構造
+	/// </summary>
 	class TLAS : public SrvResource {
 	public:
 		TLAS() = default;
+
+		/// <summary>
+		/// TLASのバッファを、GPUの実行が完了してから破棄する
+		/// </summary>
 		~TLAS();
 
 		/// <summary>
@@ -50,6 +57,10 @@ namespace GameEngine {
 
 		// このフレームのインスタンス情報のGPUアドレス
 		D3D12_GPU_VIRTUAL_ADDRESS GetInstanceDescAddress() const { return instanceDescAddress_; }
+
+		/// <summary>
+		/// TLASのGPU用SRVハンドルを取得
+		/// </summary>
 		const CD3DX12_GPU_DESCRIPTOR_HANDLE& GetSrvHandleGPU() const { return srvHandleGPU_; }
 	
 	private:

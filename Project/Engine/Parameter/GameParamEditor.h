@@ -17,6 +17,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 調整用のパラメータをグループごとに管理し、jsonファイルに保存、読み込みするクラス
+	/// </summary>
 	class GameParamEditor final {
 	public:
 
@@ -284,9 +287,19 @@ namespace GameEngine {
 		// jsonファイルに値を保存するためのビジター
 		struct JsonSaveVisitor {
 			nlohmann::json& jsonData;
+
+			/// <summary>
+			/// 値の書き込み先のjsonノードを受け取る
+			/// </summary>
+			/// <param name="jsonNode">書き込み先のjsonノード</param>
 			explicit JsonSaveVisitor(nlohmann::json& jsonNode) : jsonData(jsonNode) {}
 
+			/// <summary>
+			/// 値の型に合わせた形式でjsonに書き込む
+			/// </summary>
+			/// <param name="value">書き込む値</param>
 			void operator()(const Range3& value) const {
+				// 読み込む時に型が分かるよう、専用のキー名で最小値と最大値を保存
 				jsonData = nlohmann::json::object({
 					{ "_Min", nlohmann::json::array({ value.min.x, value.min.y, value.min.z }) },
 					{ "_Max", nlohmann::json::array({ value.max.x, value.max.y, value.max.z }) }
@@ -294,6 +307,7 @@ namespace GameEngine {
 			}
 
 			void operator()(const Range4& value) const {
+				// 読み込む時に型が分かるよう、専用のキー名で最小値と最大値を保存
 				jsonData = nlohmann::json::object({
 					{ "_Min", nlohmann::json::array({ value.min.x, value.min.y, value.min.z, value.min.w}) },
 					{ "_Max", nlohmann::json::array({ value.max.x, value.max.y, value.max.z, value.max.w}) }
@@ -375,6 +389,7 @@ namespace GameEngine {
 
 		/// パスをたどってGroupを取得する。存在しなければ作成する
 		Group& ResolveOrCreateGroup(const std::string& path) {
+			// 先頭から順にたどり、途中のグループが無ければ作成する
 			auto segments = SplitPath(path);
 			Group* current = &datas_[segments[0]];
 			for (size_t i = 1; i < segments.size(); ++i) {
@@ -423,7 +438,7 @@ namespace GameEngine {
 		void DeserializeGroupFromJson(Group& group, const nlohmann::json& node);
 
 		/// <summary>
-		/// 外部ファイルから値を取得する
+		/// 外部ファイルから読み込んだ値を項目に設定する
 		/// </summary>
 		/// <typeparam name="T"></typeparam>
 		/// <param name="groupName"></param>

@@ -11,6 +11,7 @@ namespace {
 
 	// HLSLと、そこからincludeしているファイルの中で最も新しい更新日時を取得
 	fs::file_time_type GetLatestWriteTime(const fs::path& path, std::set<fs::path>& visited) {
+		// 循環して読み込んでいても止まるよう、調べたファイルを記録しておく
 		auto latest = fs::last_write_time(path);
 		if (!visited.insert(fs::weakly_canonical(path)).second) {
 			return latest;
@@ -27,6 +28,7 @@ namespace {
 			const size_t end = line.find('"', begin + 1);
 			if (end == std::string::npos) { continue; }
 
+			// 読み込んでいるファイルも再帰的に調べ、一番新しい更新時刻を返す
 			const fs::path include = path.parent_path() / line.substr(begin + 1, end - begin - 1);
 			if (fs::exists(include)) {
 				latest = (std::max)(latest, GetLatestWriteTime(include, visited));

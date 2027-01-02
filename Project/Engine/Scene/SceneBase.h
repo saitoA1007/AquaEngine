@@ -23,6 +23,10 @@ namespace GameEngine {
 	/// </summary>
 	class SceneBase : public IScene {
 	public:
+		/// <summary>
+		/// シーンで使うエンジン機能を受け取る
+		/// </summary>
+		/// <param name="context">シーンで使うエンジン機能</param>
 		explicit SceneBase(const SceneContext& context) : context_(context) {}
 
 		/// <summary>
@@ -40,15 +44,43 @@ namespace GameEngine {
 
 		// リソース管理
 		TextureManager* GetTextureManager() const { return context_.textureManager; }
+
+		/// <summary>
+		/// フォント管理を取得
+		/// </summary>
 		FontManager* GetFontManager() const { return context_.fontManager; }
+
+		/// <summary>
+		/// モデル管理を取得
+		/// </summary>
 		ModelManager* GetModelManager() const { return context_.modelManager; }
+
+		/// <summary>
+		/// アニメーション管理を取得
+		/// </summary>
 		AnimationManager* GetAnimationManager() const { return context_.animationManager; }
+
+		/// <summary>
+		/// ゲームオブジェクト管理を取得
+		/// </summary>
 		GameObjectManager* GetGameObjectManager() const { return context_.gameObjectManager; }
+
+		/// <summary>
+		/// エフェクト管理を取得
+		/// </summary>
 		EffectsManager* GetEffectsManager() const { return context_.effectsManager; }
 
 		// 描画
 		RenderPassController* GetRenderPassController() const { return context_.renderPassController; }
+
+		/// <summary>
+		/// 描画の登録先を取得
+		/// </summary>
 		RenderQueue* GetRenderQueue() const { return context_.renderQueue; }
+
+		/// <summary>
+		/// ポストエフェクト管理を取得
+		/// </summary>
 		PostEffectManager* GetPostEffectManager() const { return context_.postEffectManager; }
 
 		// デバック

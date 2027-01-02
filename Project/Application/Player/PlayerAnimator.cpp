@@ -120,6 +120,7 @@ void PlayerAnimator::UpdateScaleAnimation() {
 	}
 	amount *= scaleAnimStrength_;
 
+	// 経過時間を0から1の割合にする。再生時間が0の場合は即座に終了させる
 	scaleAnimTimer_ += FpsCounter::GetGameDeltaTime();
 	float t = (duration > 0.0f) ? std::clamp(scaleAnimTimer_ / duration, 0.0f, 1.0f) : 1.0f;
 
@@ -137,6 +138,7 @@ void PlayerAnimator::UpdateScaleAnimation() {
 
 	// 拡縮変化
 	float sign = isStretch ? 1.0f : -1.0f;
+	// 体積が保たれて見えるよう、縦の伸縮と逆向きに横幅を変える
 	float scaleY = 1.0f + sign * amount * wave;
 	float scaleXZ = 1.0f - sign * amount * wave * 0.5f;
 

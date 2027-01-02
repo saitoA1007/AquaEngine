@@ -14,10 +14,12 @@ void main( uint3 DTid : SV_DispatchThreadID )
 {   
     if (gEmitter.emit != 0)
     {
+        // フレームごとに異なる乱数になるよう、時間を種に使う
         RandomGenerator generator;
         generator.seed = (DTid + gPerFrame.time) * gPerFrame.time;
         for (uint countIndex = 0; countIndex < gEmitter.count; ++countIndex)
         {  
+            // 空き番号リストの末尾から1つ取り出す
             int freeListIndex;
             InterlockedAdd(gFreeListIndex[0], -1, freeListIndex);
             if (0 <= freeListIndex && freeListIndex < kMaxParticles)
@@ -39,6 +41,7 @@ void main( uint3 DTid : SV_DispatchThreadID )
             }
             else
             {
+                // 空きが無いので、減らした分を戻して終了する
                 InterlockedAdd(gFreeListIndex[0], 1);
                 break;
             }

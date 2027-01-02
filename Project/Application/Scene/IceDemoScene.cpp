@@ -112,6 +112,10 @@ namespace {
 	};
 	constexpr int kFloorColorPresetCount = static_cast<int>(std::size(kFloorColorPresets));
 
+	/// <summary>
+	/// 有効、無効を操作説明に表示する文字に変換する
+	/// </summary>
+	/// <param name="value">有効か</param>
 	const char* OnOff(bool value) { return value ? "オン" : "オフ"; }
 }
 
@@ -256,6 +260,7 @@ void IceDemoScene::AddSampleSlab(const Vector3& frontCenter, size_t thicknessInd
 }
 
 void IceDemoScene::ApplySampleAbsorptionMode() {
+	// 比較が有効な時だけ、対象の板を以前のRGB方式の吸収に切り替える
 	for (size_t i = 0; i < sampleIceMaterials_.size(); ++i) {
 		const bool legacy = compareLegacy_ && sampleIsLegacy_[i];
 		sampleIceMaterials_[i]->materialData_->legacyRgbAbsorption = legacy ? 1u : 0u;
@@ -307,6 +312,7 @@ void IceDemoScene::BuildCausticLoadSample() {
 		return ice;
 	};
 
+	// 最大数だけ先に生成しておき、表示する数を変えて負荷を比べられるようにする
 	for (int i = 0; i < kMaxCausticIce; ++i) {
 		const Vector3 position = GetCausticIcePosition(static_cast<size_t>(i));
 		causticSpheres_.push_back(makeIce(sphereModel,
@@ -384,15 +390,18 @@ Vector3 IceDemoScene::GetCausticIcePosition(size_t index) const {
 		std::vector<int> cells(kMaxCausticIce);
 		for (int i = 0; i < kMaxCausticIce; ++i) { cells[i] = i; }
 		const float center = static_cast<float>(kCausticGridSize - 1) * 0.5f;
+		// 格子の中心からの距離の2乗
 		auto distance = [center](int cell) {
 			const float x = static_cast<float>(cell % kCausticGridSize) - center;
 			const float z = static_cast<float>(cell / kCausticGridSize) - center;
 			return x * x + z * z;
 		};
+		// 同じ距離のセルの順番が変わらないよう、安定ソートを使う
 		std::stable_sort(cells.begin(), cells.end(), [&](int a, int b) { return distance(a) < distance(b); });
 		return cells;
 	}();
 
+	// 1次元の番号を格子の列と行に分け、格子の中心が原点に来るように配置する
 	const int cell = kOrder[index];
 	const float center = static_cast<float>(kCausticGridSize - 1) * 0.5f;
 	const float x = (static_cast<float>(cell % kCausticGridSize) - center) * kCausticIceSpacing;
@@ -709,6 +718,7 @@ void IceDemoScene::UpdateFractureBall() {
 }
 
 void IceDemoScene::ApplyFractureMaterial() {
+	// 無効にした項目は強さを0にし、有効に戻した時は保存しておいた値に戻す
 	auto* data = fractureDemo_->GetIceMaterial().materialData_;
 	data->bubbleMaxDepth = fractureBubble_ ? fractureBubbleDepth_ : 0.0f;
 	data->chipStrength = fractureSurface_ ? fractureChipStrength_ : 0.0f;
@@ -844,6 +854,7 @@ void IceDemoScene::UpdateGuideStatus() {
 }
 
 void IceDemoScene::UpdateGuideLayout() {
+	// 上から順に文字を並べながら、一番長い幅と全体の高さを求める
 	const float left = kGuideMargin + kGuidePadding;
 	float y = kGuideMargin + kGuidePadding;
 	float width = 0.0f;
@@ -869,6 +880,7 @@ void IceDemoScene::UpdateGuideLayout() {
 		y += guideStatus_->GetSize().y;
 	}
 
+	// 並べた文字の大きさに合わせて、背景の板の大きさを決める
 	guidePanel_.position_ = { kGuideMargin, kGuideMargin };
 	guidePanel_.size_ = { width + kGuidePadding * 2.0f, y + kGuidePadding - kGuideMargin };
 	guidePanel_.Update();

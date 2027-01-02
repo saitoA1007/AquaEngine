@@ -33,6 +33,7 @@ void ScreenFadeUIManager::Initialize() {
 void ScreenFadeUIManager::Update() {
 	debugParame_->ApplyIfDirty();
 
+	// 画面を覆い、覆った状態を維持し、晴らす順に段階を進める。覆った状態は外部から晴らす指示があるまで続く
 	switch (phase_) {
 	case Phase::kNone:
 		return;

@@ -12,6 +12,10 @@ namespace GameEngine {
     class Texture : public SrvResource {
     public:
         Texture() = default;
+
+        /// <summary>
+        /// リソースとSRVのインデックスを解放する
+        /// </summary>
         ~Texture();
 
         // テクスチャの作成。読み込みに失敗した場合は false を返し、SRV は確保しない
@@ -20,7 +24,15 @@ namespace GameEngine {
        
         // ゲッター
         uint32_t GetSrvIndex() const { return srvIndex_; }
+
+        /// <summary>
+        /// テクスチャのファイル名を取得
+        /// </summary>
         const std::string& GetFileName() const { return fileName_; }
+
+        /// <summary>
+        /// GPU用とCPU用のSRVハンドルを取得
+        /// </summary>
         const CD3DX12_GPU_DESCRIPTOR_HANDLE& GetSrvHandleGPU()  const { return srvHandleGPU_; }
         const CD3DX12_CPU_DESCRIPTOR_HANDLE& GetSrvHandleCPU()  const { return srvHandleCPU_; }
 

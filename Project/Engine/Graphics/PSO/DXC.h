@@ -5,6 +5,9 @@
 #include <iostream>
 namespace GameEngine {
 
+	/// <summary>
+	/// DXCを使ってシェーダーをコンパイルするクラス
+	/// </summary>
 	class DXC final {
 	public:
 
@@ -13,6 +16,12 @@ namespace GameEngine {
 		/// </summary>
 		void Initialize();
 
+		/// <summary>
+		/// シェーダーファイルを、指定したプロファイルとエントリーポイントでコンパイルする
+		/// </summary>
+		/// <param name="filePath">シェーダーファイルのパス</param>
+		/// <param name="profile">シェーダーのプロファイル</param>
+		/// <param name="entryPoint">エントリーポイント名</param>
 		Microsoft::WRL::ComPtr<IDxcBlob> CompileShader(
 			// CompilerするShaderファイルへのパス
 			const std::wstring& filePath,
@@ -20,6 +29,9 @@ namespace GameEngine {
 			const wchar_t* profile,
 			const std::wstring& entryPoint = L"main");
 
+		/// <summary>
+		/// DXCのユーティリティを取得
+		/// </summary>
 		IDxcUtils* GetIDxcUtils() const { return dxcUtils_.Get(); }
 
 		Microsoft::WRL::ComPtr<IDxcUtils> dxcUtils_;

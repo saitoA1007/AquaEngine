@@ -2,9 +2,15 @@
 #include "Math/Vector3.h"
 #include "Math/Quaternion.h"
 
+/// <summary>
+/// 4x4行列
+/// </summary>
 struct Matrix4x4 {
 	float m[4][4];
 
+	/// <summary>
+	/// 行列の加算、減算
+	/// </summary>
 	Matrix4x4 operator+(const Matrix4x4& other) {
 		Matrix4x4 result;
 		for (int i = 0; i < 4; ++i) {
@@ -23,6 +29,10 @@ struct Matrix4x4 {
 		}
 		return result;
 	}
+
+	/// <summary>
+	/// 行列の積
+	/// </summary>
 	Matrix4x4 operator*(const Matrix4x4& other) const {
 		Matrix4x4 result;
 		for (int i = 0; i < 4; ++i) {
@@ -35,6 +45,10 @@ struct Matrix4x4 {
 		}
 		return result;
 	}
+
+	/// <summary>
+	/// 行列の成分ごとの除算。逆行列を掛ける処理ではない
+	/// </summary>
 	Matrix4x4 operator/(const Matrix4x4& other) {
 		Matrix4x4 result;
 		for (int i = 0; i < 4; ++i) {
@@ -45,12 +59,15 @@ struct Matrix4x4 {
 		return result;
 	}
 
+	/// <summary>
+	/// 行列の積を求めて、自身に代入する
+	/// </summary>
 	Matrix4x4& operator*=(const Matrix4x4& other) {
 		*this = *this * other;
 		return *this;
 	}
 
-	// 初期化
+	// 単位行列を作成
 	static Matrix4x4 MakeIdentity() {
 		Matrix4x4 matrix = {};
 		matrix.m[0][0] = 1.0f;

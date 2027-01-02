@@ -16,7 +16,12 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// モデルを受け取り、無効状態でパラメータと当たり判定を設定する
+	/// </summary>
+	/// <param name="model">使用するモデル</param>
 	HealingHeart(GameEngine::Model* model);
+
 	~HealingHeart() = default;
 
 	// 初期化

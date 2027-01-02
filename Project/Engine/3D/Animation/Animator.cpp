@@ -33,6 +33,7 @@ void Animator::Update() {
 
 	timer_ += FpsCounter::GetDeltaTime();
 
+	// ループする場合は先頭に戻し、しない場合は最後の姿勢で止める
 	if (isLoop_) {
 		timer_ = std::fmodf(timer_, animationData_->duration);
 	} else {
@@ -66,6 +67,7 @@ void Animator::Update(const float& time) {
 void Animator::ComputeUpdate() {
 	timer_ += FpsCounter::GetDeltaTime();
 
+	// ループする場合は先頭に戻し、しない場合は最後の姿勢で止める
 	if (isLoop_) {
 		timer_ = std::fmodf(timer_, animationData_->duration);
 	} else {
@@ -196,6 +198,7 @@ void Animator::SkeletonUpdate(SkeletonData& skeleton) {
 }
 
 void Animator::SkinClusterUpdate(SkinCluster& skinCluster, const SkeletonData& skeleton) {
+	// 基本姿勢から現在の姿勢への変換行列をジョイントごとに求める。法線用に逆転置行列も用意する
 	for (size_t jointIndex = 0; jointIndex < skeleton.joints.size(); ++jointIndex) {
 		assert(jointIndex < skinCluster.inverseBindPoseMatrices.size());
 		skinCluster.mappedPalette[jointIndex].skeletonSpaceMatrix = skinCluster.inverseBindPoseMatrices[jointIndex] * skeleton.joints[jointIndex].skeletonSpaceMatrix;
@@ -286,6 +289,7 @@ void Animator::UpdateCompute() {
 		sCommandList->SetComputeRootDescriptorTable(3, outputBuffer->GetUAVGpuHandle());
 		sCommandList->SetComputeRootConstantBufferView(4, skeleton->GetConstantBuffer(i)->GetGpuVirtualAddress());
 
+		// 全ての頂点を処理できるよう、グループ数を切り上げて実行
 		sCommandList->Dispatch(UINT(skeleton->GetVerticesNum(i) + SKINNING_GROUP_SIZE - 1) / SKINNING_GROUP_SIZE, 1, 1);
 
 		outputBuffer->TransitionSRV(sCommandList);
@@ -370,6 +374,7 @@ Vector3 Animator::GetNodeWorldPosition(const std::string& nodeName, const Matrix
 }
 
 const Node* Animator::FindNode(const Node& node, const std::string& name) {
+	// 自身から子へ、深さ優先で名前が一致するノードを探す
 	if (node.name == name) {
 		return &node;
 	}

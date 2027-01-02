@@ -8,6 +8,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// ブレンドモードごとのブレンド設定を作成するクラス
+	/// </summary>
 	class BlendBuilder {
 	public:
 
@@ -23,6 +26,10 @@ namespace GameEngine {
 		/// <returns></returns>
 		D3D12_BLEND_DESC GetBlendDesc(BlendMode blendMode);
 
+		/// <summary>
+		/// 描画先ごとに異なるブレンドモードを指定して、ブレンド設定を作成する
+		/// </summary>
+		/// <param name="blendModes">描画先ごとのブレンドモード</param>
 		D3D12_BLEND_DESC CreateBlendDesc(const std::vector<BlendMode>& blendModes);
 
 	private:

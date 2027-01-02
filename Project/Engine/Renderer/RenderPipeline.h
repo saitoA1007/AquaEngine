@@ -68,6 +68,11 @@ namespace GameEngine {
 
     private:
 
+        /// <summary>
+        /// 現在のバックバッファのリソースの状態を遷移する
+        /// </summary>
+        /// <param name="stateBefore">遷移前の状態</param>
+        /// <param name="stateAfter">遷移後の状態</param>
         void TransitionBackBuffer(D3D12_RESOURCE_STATES stateBefore, D3D12_RESOURCE_STATES stateAfter);
     };
 }

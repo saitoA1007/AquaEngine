@@ -371,6 +371,7 @@ ModelData ModelLoader::LoadModelFile(const std::string& directoryPath, const std
 				const aiMatrix4x4& nodeTransform = nodeTransformByMeshIndex[meshIndex].value();
 				position = nodeTransform * position;
 
+				// 法線は移動の影響を受けないよう、回転と拡縮だけの行列で変換する
 				aiMatrix3x3 normalMatrix(nodeTransform);
 				normal = normalMatrix * normal;
 				normal.Normalize();
@@ -395,6 +396,7 @@ ModelData ModelLoader::LoadModelFile(const std::string& directoryPath, const std
 				aiVector3D& aiTangent = mesh->mTangents[vertexIndex];
 				aiVector3D& aiBitangent = mesh->mBitangents[vertexIndex];
 
+				// 長さがほぼ0の壊れた接線は使わない
 				if (std::abs(aiTangent.x) > 0.0001f || std::abs(aiTangent.y) > 0.0001f || std::abs(aiTangent.z) > 0.0001f) {
 					Vector3 b = { -aiBitangent.x, aiBitangent.y, aiBitangent.z };
 					Vector3 t = { -aiTangent.x, aiTangent.y, aiTangent.z };
@@ -431,6 +433,7 @@ ModelData ModelLoader::LoadModelFile(const std::string& directoryPath, const std
 			JointWeightData& jointWeightData = meshSkinClusterData[jointName];
 			isSkeleton = true;
 
+			// 基本姿勢の行列を分解し、右手系から左手系に変換してから逆行列を作り直す
 			aiMatrix4x4 bindPoseMatrixAssimp = bone->mOffsetMatrix.Inverse();
 			aiVector3D scale, translate;
 			aiQuaternion rotate;
@@ -562,10 +565,14 @@ void ModelLoader::BuildFractureAdjacency(ModelData& modelData, float threshold) 
 	}
 
 	// グループごとの高さレンジから、最下層のチャンクを地面に固定されたアンカーとしてマークする
+	/// <summary>
+	/// 1グループ分の高さの範囲
+	/// </summary>
 	struct HeightRange {
 		float minY = FLT_MAX;
 		float maxY = -FLT_MAX;
 	};
+	// グループごとに全体の高さの範囲を求める
 	std::unordered_map<std::string, HeightRange> heightRangeByGroup;
 	for (auto& meshData : modelData.meshes) {
 		if (!meshData.fractureInfo.has_value()) {
@@ -575,6 +582,7 @@ void ModelLoader::BuildFractureAdjacency(ModelData& modelData, float threshold) 
 		range.minY = std::min(range.minY, meshData.fractureInfo->aabb.min.y);
 		range.maxY = std::max(range.maxY, meshData.fractureInfo->aabb.max.y);
 	}
+	// グループの底に近いチャンクを、地面に固定されるアンカーにする
 	for (auto& meshData : modelData.meshes) {
 		if (!meshData.fractureInfo.has_value()) {
 			continue;
@@ -635,6 +643,7 @@ void ModelLoader::ClassifyFractureFaces(ModelData& modelData, float threshold) {
 				const Vector4& pos = meshData.vertices[meshData.indices[t * 3 + i]].position;
 				tri.p[i] = Vector3(pos.x, pos.y, pos.z);
 			}
+			// 外積の長さがほぼ0の三角形は潰れているので、判定の対象から外す
 			Vector3 cross = Vector3::Cross(tri.p[1] - tri.p[0], tri.p[2] - tri.p[0]);
 			float length = cross.Length();
 			if (length < 1e-10f) {
@@ -668,6 +677,7 @@ void ModelLoader::ClassifyFractureFaces(ModelData& modelData, float threshold) {
 		return true;
 		};
 
+	// メッシュごとに独立して判定できるので並列で処理する
 	ParallelFor(modelData.meshes.size(), [&](size_t meshIndex) {
 		MeshData& meshData = modelData.meshes[meshIndex];
 		if (!meshData.fractureInfo.has_value()) {
@@ -677,8 +687,10 @@ void ModelLoader::ClassifyFractureFaces(ModelData& modelData, float threshold) {
 		const auto& chunkMeshes = meshIndicesByChunk.at(info.groupName);
 		const auto& triangles = trianglesByMesh[meshIndex];
 
+		// 全て外側の表面として初期化し、切断面だと分かったものだけを書き換える
 		info.triangleFacingChunkIds.assign(triangles.size(), kFractureExteriorFace);
 
+		// 切断面かどうかを、三角形ごとに調べる
 		for (size_t t = 0; t < triangles.size(); ++t) {
 			const TriangleGeometry& tri = triangles[t];
 			if (tri.isDegenerate) {

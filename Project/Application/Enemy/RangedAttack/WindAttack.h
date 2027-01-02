@@ -5,9 +5,18 @@
 #include "Collider.h"
 #include "ParticleBehavior.h"
 
+/// <summary>
+/// ボスの風攻撃。当たり判定と風のパーティクルを動かす
+/// </summary>
 class WindAttack : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// モデルと風のパーティクルを受け取り、待機位置と当たり判定を設定する
+	/// </summary>
+	/// <param name="model">使用するモデル</param>
+	/// <param name="windParticle">風の軌跡のパーティクル</param>
 	WindAttack(GameEngine::Model* model, GameEngine::ParticleBehavior* windParticle);
+
 	~WindAttack() = default;
 
 	// 初期化

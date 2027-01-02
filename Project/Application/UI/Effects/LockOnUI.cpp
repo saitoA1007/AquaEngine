@@ -105,6 +105,7 @@ void LockOnUI::UpdateArrowLayout(const Vector2& screenPos) {
 	world_.transform_.translate = { screenPos.x, screenPos.y, 0.0f };
 	world_.UpdateTransformMatrix();
 
+	// 矢印を円周上へ等間隔に並べる
 	const float startAngle = startAngleDeg_ * Math::kDegToRad;
 	for (uint32_t i = 0; i < kArrowNum; ++i) {
 		Sprite& sprite = arrowSprites_[i];

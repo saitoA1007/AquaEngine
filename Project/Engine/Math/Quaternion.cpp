@@ -38,6 +38,7 @@ Quaternion Quaternion::Inverse(const Quaternion& quaternion) {
 }
 
 Quaternion Quaternion::MakeRotateAxisAngleQuaternion(const Vector3& axis, float angle) {
+	// 四元数は両側から掛けて回転させるため、半分の角度で作る
 	float halfAngle = angle / 2.0f;
 	float sin = std::sin(halfAngle);
 	float cos = std::cos(halfAngle);

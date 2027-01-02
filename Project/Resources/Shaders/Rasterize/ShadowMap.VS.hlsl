@@ -28,6 +28,7 @@ struct VertexShaderOutput
 VertexShaderOutput main(VertexShaderInput input)
 {
     VertexShaderOutput output;
+    // ライトから見た深度を書き込むため、ライトの行列で変換する
     float32_t4 worldPos = mul(input.position, gTransformationMatrix.World);
     output.position = mul(worldPos, gLightCamera.vpMatrix);
     return output;

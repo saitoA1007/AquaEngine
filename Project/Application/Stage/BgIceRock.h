@@ -4,9 +4,17 @@
 #include "ModelComponent.h"
 #include "IceMaterial.h"
 
+/// <summary>
+/// 背景に配置する氷の岩
+/// </summary>
 class BgIceRock : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// モデルを受け取り、氷のマテリアルとパラメータを設定する
+	/// </summary>
+	/// <param name="model">使用するモデル</param>
 	BgIceRock(GameEngine::Model* model);
+
 	~BgIceRock() = default;
 
 	// 初期化

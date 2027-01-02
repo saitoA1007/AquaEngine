@@ -19,7 +19,14 @@ namespace GameEngine {
 	/// </summary>
 	class PBRDemo : public GameEngine::GameObject {
 	public:
+		/// <summary>
+		/// metallicとroughnessの段階数だけ球を生成する
+		/// </summary>
+		/// <param name="sphereModel">球のモデル</param>
+		/// <param name="metallicSteps">metallicの段階数</param>
+		/// <param name="roughnessSteps">roughnessの段階数</param>
 		PBRDemo(Model* sphereModel, uint32_t metallicSteps = 5, uint32_t roughnessSteps = 5);
+
 		~PBRDemo() = default;
 
 		// 初期化処理

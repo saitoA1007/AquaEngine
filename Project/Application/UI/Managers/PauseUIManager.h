@@ -34,7 +34,13 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// 使用するテクスチャを取得し、ポーズ画面のUIを生成する
+	/// </summary>
+	/// <param name="textureManager">テクスチャの管理機能</param>
+	/// <param name="fontManager">フォントの管理機能</param>
 	PauseUIManager(GameEngine::TextureManager* textureManager, GameEngine::FontManager* fontManager);
+
 	~PauseUIManager() = default;
 
 	// 初期化処理
@@ -55,10 +61,20 @@ public:
 		phase_ = phase;
 	}
 
+	/// <summary>
+	/// アニメーション中か
+	/// </summary>
+	/// <returns>アニメーション中ならtrue</returns>
 	bool IsAnimation() const { return isAnimation_; }
 
+	/// <summary>
+	/// 現在の段階を取得
+	/// </summary>
 	Phase GetPhase() const { return phase_; }
 
+	/// <summary>
+	/// 選択中の項目を取得、設定
+	/// </summary>
 	SelectType GetType() const { return type_; }
 
 	SelectType SetType(SelectType type) { 

@@ -7,10 +7,21 @@
 #include "Effect/PlayerHitAttackEffect.h"
 #include "EffectsManager.h"
 
+/// <summary>
+/// プレイヤーに関するエフェクトの再生を管理するクラス
+/// </summary>
 class PlayerEffectManager : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// 必要なリソースを受け取り、各エフェクトを生成しておく
+	/// </summary>
+	/// <param name="objectManager">ゲームオブジェクトの管理機能</param>
+	/// <param name="modelManager">モデルの管理機能</param>
+	/// <param name="textureManager">テクスチャの管理機能</param>
+	/// <param name="effectsManager">エフェクトの管理機能</param>
 	PlayerEffectManager(GameEngine::GameObjectManager* objectManager, GameEngine::ModelManager* modelManager, GameEngine::TextureManager* textureManager,
 		GameEngine::EffectsManager* effectsManager);
+
 	~PlayerEffectManager() = default;
 
 	// 初期化処理
@@ -24,6 +35,10 @@ public:
 
 public:
 
+	/// <summary>
+	/// 指定した位置に、衝撃波と床のひび割れのエフェクトを出す
+	/// </summary>
+	/// <param name="pos">発生させる位置</param>
 	void StartShockWave(Vector3 pos);
 
 	// ヒットエフェクト

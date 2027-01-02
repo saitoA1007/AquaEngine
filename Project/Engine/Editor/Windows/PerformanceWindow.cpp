@@ -10,6 +10,7 @@ using namespace GameEngine;
 namespace {
     // フレームに占める割合で色を変え、重い区間を目立たせる
     ImVec4 HeatColor(float share) {
+        // フレーム全体に占める割合が大きい処理ほど、目立つ色にする
         if (share >= 0.25f) { return { 1.0f,0.42f,0.38f,1.0f }; }
         if (share >= 0.10f) { return { 1.0f,0.68f,0.30f,1.0f }; }
         if (share >= 0.03f) { return { 0.95f,0.90f,0.45f,1.0f }; }
@@ -28,6 +29,7 @@ namespace {
 }
 
 void PerformanceWindow::PlotFrameHistory(const char* id, const float* values, int count, int offset) {
+    // 一番大きい値が上端に張り付かないよう、1割の余裕を持たせる
     const float maxValue = *std::max_element(values, values + count);
     char overlay[32];
     snprintf(overlay, sizeof(overlay), "max %.2f ms", maxValue);
@@ -132,8 +134,10 @@ void PerformanceWindow::BuildPassRows(const std::vector<GpuProfiler::ScopeResult
     std::vector<size_t> parents; // 今たどっている親の番号
     for (size_t i = 0; i < results.size(); ++i) {
         const GpuProfiler::ScopeResult& r = results[i];
+        // 同じ深さ以上の区間を取り除き、スタックの一番上を親にする
         while (parents.size() > r.depth) { parents.pop_back(); }
 
+        // 子の時間を親から引いていき、親自身だけの時間を求める
         PassRow& row = passRows_[i];
         row.scope = &r;
         row.selfMs = r.ms;

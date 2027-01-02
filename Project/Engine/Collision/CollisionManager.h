@@ -10,10 +10,17 @@ namespace GameEngine {
 	class Collider;
 	class DebugRenderer;
 
+	/// <summary>
+	/// 登録されたコライダー同士の衝突判定をおこなうクラス
+	/// </summary>
 	class CollisionManager {
 	public:
 		// ペアのハッシュ関数
 		struct PairHash {
+			/// <summary>
+			/// コライダーのペアのハッシュ値を求める
+			/// </summary>
+			/// <param name="p">コライダーのペア</param>
 			std::size_t operator()(const std::pair<Collider*, Collider*>& p) const {
 				// ポインタのアドレスをハッシュ化
 				auto h1 = std::hash<Collider*>{}(p.first);
@@ -25,6 +32,10 @@ namespace GameEngine {
 
 	public:
 		CollisionManager() = default;
+
+		/// <summary>
+		/// 登録済みのコライダーを外し、以降の登録と解除を無効にする
+		/// </summary>
 		~CollisionManager();
 
 		/// <summary>

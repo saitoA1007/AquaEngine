@@ -6,9 +6,15 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// スポットライト
+	/// </summary>
 	class SpotLight {
 	public:
 
+		/// <summary>
+		/// GPUに送るスポットライトのデータ
+		/// </summary>
 		struct alignas(16) SpotLightData {
 			Vector4 color; // ライトの色
 			Vector3 position; // ライトの位置
@@ -33,13 +39,13 @@ namespace GameEngine {
 		/// <summary>
 		/// ライト位置をセット
 		/// </summary>
-		/// <param name="lightdir">ライト方向</param>
+		/// <param name="position">ライト位置</param>
 		void SetLightPosition(const Vector3& position);
 
 		/// <summary>
 		/// ライト位置を取得
 		/// </summary>
-		/// <returns>ライト方向</returns>
+		/// <returns>ライト位置</returns>
 		const Vector3& GetLightPosition() const { return spotLightData_.position; }
 
 		/// <summary>
@@ -102,6 +108,9 @@ namespace GameEngine {
 		/// <param name="spotLightData"></param>
 		void SetSpotLightData(const SpotLightData& spotLightData) { spotLightData_ = spotLightData; }
 
+		/// <summary>
+		/// GPUに送るスポットライトのデータを取得
+		/// </summary>
 		SpotLightData& GetSpotLightData() { return spotLightData_; }
 
 	private:

@@ -1,21 +1,39 @@
 #pragma once
 #include <cmath>
 
+/// <summary>
+/// 3次元ベクトル
+/// </summary>
 struct Vector3 {
 	float x, y, z;
 
+	/// <summary>
+	/// ベクトル同士の成分ごとの四則演算
+	/// </summary>
 	Vector3 operator+(const Vector3& other) const { return { x + other.x, y + other.y, z + other.z }; }
 	Vector3 operator-(const Vector3& other) const { return { x - other.x, y - other.y, z - other.z }; }
 	Vector3 operator*(const Vector3& other) const { return { x * other.x, y * other.y, z * other.z }; }
 	Vector3 operator/(const Vector3& other) const { return { x / other.x, y / other.y, z / other.z }; }
+
+	/// <summary>
+	/// ベクトル同士の成分ごとの複合代入
+	/// </summary>
 	Vector3 operator+=(const Vector3& other) { return { x += other.x, y += other.y, z += other.z }; }
 	Vector3 operator-=(const Vector3& other) { return { x -= other.x, y -= other.y, z -= other.z }; }
 	Vector3 operator*=(const Vector3& other) { return { x *= other.x, y *= other.y, z *= other.z }; }
 	Vector3 operator/=(const Vector3& other) { return { x /= other.x, y /= other.y, z /= other.z }; }
+
+	/// <summary>
+	/// 全ての成分とスカラーの四則演算
+	/// </summary>
 	Vector3 operator+(const float& other) const { return { x + other, y + other, z + other }; }
 	Vector3 operator-(const float& other) const { return { x - other, y - other, z - other }; }
 	Vector3 operator*(const float& other) const { return { x * other, y * other, z * other }; }
 	Vector3 operator/(const float& other) const { return { x / other, y / other, z / other }; }
+
+	/// <summary>
+	/// 全ての成分とスカラーの複合代入
+	/// </summary>
 	Vector3 operator+=(const float& other) { return { x += other, y += other, z += other }; }
 	Vector3 operator-=(const float& other) { return { x -= other, y -= other, z -= other }; }
 	Vector3 operator*=(const float& other) { return { x *= other, y *= other, z *= other }; }

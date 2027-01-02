@@ -61,10 +61,18 @@ private:
 /// </summary>
 class ScenePhaseBase : public IState<> {
 public:
+    /// <summary>
+    /// フェーズで共有するデータを受け取る
+    /// </summary>
+    /// <param name="commonData">共有するデータ</param>
     explicit ScenePhaseBase(PhaseCommonData& commonData) : commonData_(commonData) {}
+
     ~ScenePhaseBase() override = default;
 
 protected:
+    /// <summary>
+    /// フェーズで共有するデータを取得
+    /// </summary>
     PhaseCommonData& GetCommonData() const { return commonData_; }
 
 private:

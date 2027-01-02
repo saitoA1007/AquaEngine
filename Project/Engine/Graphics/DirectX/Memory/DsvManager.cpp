@@ -35,6 +35,7 @@ D3D12_CPU_DESCRIPTOR_HANDLE DsvManager::GetCPUHandle(uint32_t index) const {
 }
 
 uint32_t DsvManager::AllocateIndex() {
+    // 解放された番号があれば再利用する
     if (!freeIndices_.empty()) {
         uint32_t index = freeIndices_.front();
         freeIndices_.pop_front();
@@ -54,6 +55,7 @@ void DsvManager::CreateDsvDescriptor(uint32_t index, ID3D12Resource* resource, D
 }
 
 DXGI_FORMAT DsvManager::ToTypelessFormat(DXGI_FORMAT dsvFormat) {
+    // 深度とSRVの両方で使えるよう、型を決めないフォーマットに変換する
     switch (dsvFormat) {
     case DXGI_FORMAT_D32_FLOAT:         return DXGI_FORMAT_R32_TYPELESS;
     case DXGI_FORMAT_D24_UNORM_S8_UINT: return DXGI_FORMAT_R24G8_TYPELESS;
@@ -65,6 +67,7 @@ DXGI_FORMAT DsvManager::ToTypelessFormat(DXGI_FORMAT dsvFormat) {
 }
 
 DXGI_FORMAT DsvManager::ToSrvFormat(DXGI_FORMAT dsvFormat) {
+    // 深度値をシェーダーから読み取るためのフォーマットに変換する
     switch (dsvFormat) {
     case DXGI_FORMAT_D32_FLOAT:         return DXGI_FORMAT_R32_FLOAT;
     case DXGI_FORMAT_D24_UNORM_S8_UINT: return DXGI_FORMAT_R24_UNORM_X8_TYPELESS;

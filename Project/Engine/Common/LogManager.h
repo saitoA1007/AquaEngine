@@ -12,6 +12,9 @@ struct LogData {
 	std::string groupName;  // ログのグループ名
 };
 
+/// <summary>
+/// ログのファイル出力と、コンソールに表示するログの保存をおこなうクラス
+/// </summary>
 class LogManager {
 public:
 
@@ -48,9 +51,9 @@ public:
 	void ClearLogs();
 
 	/// <summary>
-	/// ログを保存したファイルを取得
+	/// 保存しているログの一覧を取得
 	/// </summary>
-	/// <returns></returns>
+	/// <returns>ログの一覧</returns>
 	const std::vector<LogData>& GetLogs() const { return logs_; }
 
 	/// <summary>

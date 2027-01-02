@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 頂点、インデックスバッファとBLASを持つメッシュ
+	/// </summary>
 	class Mesh final {
 	public:
 		Mesh() = default;
@@ -77,7 +80,14 @@ namespace GameEngine {
 		// メッシュに対応するマテリアル名を取得
 		const std::string& GetMaterialName() const { return materialName_; }
 
+		/// <summary>
+		/// 頂点バッファを取得
+		/// </summary>
 		const VertexBuffer<VertexData>& GetVertexBuffer() const { return vertexBuffer_; }
+
+		/// <summary>
+		/// インデックスバッファを取得
+		/// </summary>
 		const IndexBuffer& GetIndexBuffer() const { return indexBuffer_; }
 
 		// srvIndex

@@ -8,9 +8,21 @@
 
 class HealingHeart;
 
+/// <summary>
+/// ボスの氷柱攻撃で出現する、破壊できる氷柱
+/// </summary>
 class IceFall : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// モデルと出現数の参照を受け取り、待機状態で当たり判定を設定する
+	/// </summary>
+	/// <param name="fractureModel">破壊用に分割したモデル</param>
+	/// <param name="iceFallCurrentNum">現在出現している氷柱の数</param>
 	IceFall(GameEngine::Model* fractureModel, int32_t& iceFallCurrentNum);
+
+	/// <summary>
+	/// デストラクタ。使い回すため、出現数の管理はStartとUpdateでおこなう
+	/// </summary>
 	~IceFall();
 
 	// 初期化

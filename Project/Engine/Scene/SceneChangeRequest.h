@@ -3,6 +3,9 @@
 #include <optional>
 #include <vector>
 
+/// <summary>
+/// シーンの切り替えのリクエストと、現在のシーン名を保持するクラス
+/// </summary>
 class SceneChangeRequest {
 public:
 
@@ -42,9 +45,9 @@ public:
 	const std::string& GetCurrentSceneName() const { return currentSceneName_; }
 
 	/// <summary>
-	/// シーンの名前を取得する
+	/// 登録されているシーン名のリストを設定
 	/// </summary>
-	/// <param name="sceneName"></param>
+	/// <param name="sceneName">シーン名のリスト</param>
 	void SetSceneNames(const std::vector<std::string>& sceneName) {
 		sceneNames_ = sceneName;
 	}

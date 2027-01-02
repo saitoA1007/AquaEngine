@@ -13,6 +13,7 @@ HierarchyWindow::HierarchyWindow(GameParamEditor* gameParamEditor) {
 void HierarchyWindow::Draw(bool& isOpen) {
     if (!isOpen) return;
 
+    // 折りたたまれている場合は中身を描画しない
     if (!ImGui::Begin("Hierarchy", &isOpen)) {
         ImGui::End();
         return;

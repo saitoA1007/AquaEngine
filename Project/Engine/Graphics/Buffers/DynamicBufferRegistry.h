@@ -19,6 +19,9 @@ namespace GameEngine {
 		size_t begin = 0;
 		size_t end = 0;
 
+		/// <summary>
+		/// 範囲のバイト数
+		/// </summary>
 		size_t Size() const { return end - begin; }
 	};
 
@@ -56,11 +59,26 @@ namespace GameEngine {
 		class Registration {
 		public:
 			Registration() = default;
+
+			/// <summary>
+			/// 登録先と、登録した転送元のIDを受け取る
+			/// </summary>
+			/// <param name="registry">登録先</param>
+			/// <param name="id">登録した転送元のID</param>
 			Registration(std::weak_ptr<DynamicBufferRegistry> registry, uint32_t id);
+
+			/// <summary>
+			/// 破棄時に登録を解除する
+			/// </summary>
 			~Registration();
 
+			/// <summary>
+			/// 登録の所有権を移す。移動元は未登録の状態になる
+			/// </summary>
+			/// <param name="other">移動元の登録</param>
 			Registration(Registration&& other) noexcept;
 			Registration& operator=(Registration&& other) noexcept;
+
 			Registration(const Registration&) = delete;
 			Registration& operator=(const Registration&) = delete;
 

@@ -7,8 +7,14 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// モデルの描画に使用する標準のマテリアル
+	/// </summary>
 	class Material {
 	public:
+		/// <summary>
+		/// GPUに送るマテリアルのデータ
+		/// </summary>
 		struct alignas(16) MaterialData {
 			Vector4 color;
 
@@ -31,6 +37,10 @@ namespace GameEngine {
 		};
 	public:
 		Material() = default;
+
+		/// <summary>
+		/// デストラクタ
+		/// </summary>
 		~Material();
 
 		/// <summary>
@@ -130,21 +140,48 @@ namespace GameEngine {
 		/// <param name="texture"></param>
 		void SetDissolveTexture(const uint32_t& texture) { materialData_->dissolveTextureHandle = texture; }
 
+		/// <summary>
+		/// テクスチャのハンドルを設定、取得
+		/// </summary>
+		/// <param name="tex">テクスチャのハンドル</param>
 		void SetTextureHandle(const uint32_t& tex) {materialData_->textureHandle = tex;}
-
 		const uint32_t& GetTextureHandle() const { return materialData_->textureHandle; }
 
+		/// <summary>
+		/// モデルに元から設定されているテクスチャのハンドルを設定
+		/// </summary>
+		/// <param name="handle">テクスチャのハンドル</param>
 		void SetDefaultTexture(const uint32_t& handle) { defaultTextureHandle_ = handle; }
 
+		/// <summary>
+		/// 使用するテクスチャを、モデルに元から設定されているものに戻す
+		/// </summary>
 		void AdaptDefaultTexture() { materialData_->textureHandle = defaultTextureHandle_; }
 
+		/// <summary>
+		/// GPUに送るマテリアルのデータを取得
+		/// </summary>
 		MaterialData* GetMaterialData() { return materialData_; }
 
+		/// <summary>
+		/// マテリアルのバッファのGPU仮想アドレスを取得
+		/// </summary>
 		D3D12_GPU_VIRTUAL_ADDRESS GetGpuVirtualAddress() const { return materialBuffer_.GetGpuVirtualAddress(); }
+
+		/// <summary>
+		/// マテリアルのバッファを取得
+		/// </summary>
 		StructuredBuffer<MaterialData>& GetMaterialBuffer() { return materialBuffer_; }
 
+		/// <summary>
+		/// マテリアルのバッファのSRVインデックスを取得
+		/// </summary>
 		uint32_t GetMaterialSrvIndex() const { return materialBuffer_.GetSrvIndex(); }
 
+		/// <summary>
+		/// テクスチャの名前を設定、取得
+		/// </summary>
+		/// <param name="name">テクスチャの名前</param>
 		void SetTextureName(const std::string& name) {
 			textureName_ = name;
 		}

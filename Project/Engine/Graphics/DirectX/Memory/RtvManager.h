@@ -7,15 +7,22 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// RTVのディスクリプタヒープとインデックスを管理するクラス
+	/// </summary>
 	class RtvManager {
 	public:
 		RtvManager() = default;
 		~RtvManager() = default;
 
+		/// <summary>
+		/// RTV用のディスクリプタヒープを作成する
+		/// </summary>
+		/// <param name="device">デバイス</param>
 		void Initialize(ID3D12Device* device);
 
 		/// <summary>
-		/// 外部で生成済みのリソースから DSV デスクリプタのみ作成する
+		/// 外部で生成済みのリソースから RTV デスクリプタのみ作成する
 		/// </summary>
 		uint32_t CreateView(ID3D12Resource* resource, DXGI_FORMAT format);
 
@@ -25,8 +32,15 @@ namespace GameEngine {
 		/// <param name="index"></param>
 		void ReleaseIndex(uint32_t index);
 
+		/// <summary>
+		/// 指定インデックスのCPUディスクリプタハンドルを取得
+		/// </summary>
+		/// <param name="index">RTVのインデックス</param>
 		D3D12_CPU_DESCRIPTOR_HANDLE GetCPUHandle(uint32_t index) const;
 
+		/// <summary>
+		/// RTVのディスクリプタのサイズを取得
+		/// </summary>
 		uint32_t GetDescriptorSize() const { return descriptorSizeRTV_; }
 			
 	private:

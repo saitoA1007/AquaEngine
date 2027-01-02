@@ -6,6 +6,10 @@ using namespace GameEngine;
 
 namespace {
 
+	/// <summary>
+	/// BC7の圧縮フォーマットを、sRGBかリニアかに合わせて選ぶ
+	/// </summary>
+	/// <param name="isSRGB">sRGBとして扱うか</param>
 	DXGI_FORMAT SelectCompressFormat(bool isSRGB) {
 		return isSRGB ? DXGI_FORMAT_BC7_UNORM_SRGB : DXGI_FORMAT_BC7_UNORM;
 	}
@@ -179,6 +183,7 @@ Microsoft::WRL::ComPtr<ID3D12Resource> TextureLoader::CreateTextureResource(ID3D
 [[nodiscard]]
 Microsoft::WRL::ComPtr<ID3D12Resource> TextureLoader::UploadTextureData(ID3D12Device5* device, ID3D12GraphicsCommandList* commandList, 
 	ID3D12Resource* texture, const DirectX::ScratchImage& mipImages) {
+	// ミップマップごとのデータを、転送用のバッファを経由してテクスチャにコピーする
 	std::vector<D3D12_SUBRESOURCE_DATA> subresources;
 	DirectX::PrepareUpload(device, mipImages.GetImages(), mipImages.GetImageCount(), mipImages.GetMetadata(), subresources);
 	uint64_t intermediateSize = GetRequiredIntermediateSize(texture, 0, UINT(subresources.size()));

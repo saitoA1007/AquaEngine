@@ -10,7 +10,11 @@ namespace GameEngine {
     /// </summary>
     class GameObjectManager {
     public:
+        /// <summary>
+        /// オブジェクトの一覧のメモリをあらかじめ確保する
+        /// </summary>
         GameObjectManager();
+
         ~GameObjectManager() = default;
 
         /// <summary>

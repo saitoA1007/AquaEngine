@@ -7,7 +7,7 @@
 namespace GameEngine {
 
 	/// <summary>
-	/// テクスチャの監理クラス
+	/// テクスチャの管理クラス
 	/// </summary>
 	class TextureManager final {
 	public:

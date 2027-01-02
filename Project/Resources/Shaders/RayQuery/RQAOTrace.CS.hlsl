@@ -35,6 +35,7 @@ void main(uint3 id : SV_DispatchThreadID)
     float3 T = normalize(cross(up, N));
     float3 B = cross(N, T);
 
+    // 自分自身に当たらないよう、面から少し離した位置から飛ばす
     float3 origin = s.worldPosition + Ng * 0.01f;
     uint sampleCount = max(gIndices.aoSampleCount, 1u);
     float occlusion = 0.0f;

@@ -1,20 +1,38 @@
 #pragma once
 
+/// <summary>
+/// 4次元ベクトル
+/// </summary>
 struct Vector4 {
 	float x, y, z, w;
 
+	/// <summary>
+	/// ベクトル同士の成分ごとの四則演算
+	/// </summary>
 	Vector4 operator+(const Vector4& other) const { return { x + other.x, y + other.y, z + other.z, w + other.w }; }
 	Vector4 operator-(const Vector4& other) const { return { x - other.x, y - other.y, z - other.z, w - other.w }; }
 	Vector4 operator*(const Vector4& other) const { return { x * other.x, y * other.y, z * other.z, w * other.w }; }
 	Vector4 operator/(const Vector4& other) const { return { x / other.x, y / other.y, z / other.z, w / other.w }; }
+
+	/// <summary>
+	/// ベクトル同士の成分ごとの複合代入
+	/// </summary>
 	Vector4 operator+=(const Vector4& other) { return { x += other.x, y += other.y, z += other.z, w += other.w }; }
 	Vector4 operator-=(const Vector4& other) { return { x -= other.x, y -= other.y, z -= other.z, w -= other.w }; }
 	Vector4 operator*=(const Vector4& other) { return { x *= other.x, y *= other.y, z *= other.z, w *= other.w }; }
 	Vector4 operator/=(const Vector4& other) { return { x /= other.x, y /= other.y, z /= other.z, w /= other.w }; }
+
+	/// <summary>
+	/// 全ての成分とスカラーの四則演算
+	/// </summary>
 	Vector4 operator+(const float& other) const { return { x + other, y + other, z + other, w + other }; }
 	Vector4 operator-(const float& other) const { return { x - other, y - other, z - other, w - other }; }
 	Vector4 operator*(const float& other) const { return { x * other, y * other, z * other, w * other }; }
 	Vector4 operator/(const float& other) const { return { x / other, y / other, z / other, w / other }; }
+
+	/// <summary>
+	/// 全ての成分の符号を反転する
+	/// </summary>
 	Vector4 operator-() const { return { -x, -y, -z, -w }; }
 
 	// ベクトルの長さ

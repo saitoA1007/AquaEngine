@@ -1,10 +1,18 @@
 #pragma once
 #include "Application/Enemy/BossStateCommon.h"
 
+/// <summary>
+/// ボスの登場状態。卵が割れてから上昇して叫ぶまでの演出をおこなう
+/// </summary>
 class BossStateIn : public IState<> {
 
 public:
+	/// <summary>
+	/// ボスの状態で共有するデータを受け取る
+	/// </summary>
+	/// <param name="commonData">共有するデータ</param>
 	BossStateIn(BossStateCommonData& commonData);
+
 	~BossStateIn() = default;
 
 	/// <summary>

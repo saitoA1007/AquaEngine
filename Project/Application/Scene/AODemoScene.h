@@ -15,19 +15,42 @@
 /// </summary>
 class AODemoScene : public GameEngine::SceneBase {
 public:
+	/// <summary>
+	/// カメラ、ライト、AOを確認するためのオブジェクトを配置する
+	/// </summary>
+	/// <param name="context">シーンで使うエンジン機能</param>
 	explicit AODemoScene(const GameEngine::SceneContext& context);
+
 	~AODemoScene() = default;
 
+	/// <summary>
+	/// 初期化処理
+	/// </summary>
 	void Initialize() override;
 
+	/// <summary>
+	/// 更新処理
+	/// </summary>
 	void Update() override;
 
+	/// <summary>
+	/// デバック時、処理して良いものを更新する
+	/// </summary>
 	void DebugUpdate() override;
 
+	/// <summary>
+	/// 描画処理
+	/// </summary>
 	void Draw() override;
 
+	/// <summary>
+	/// 次に遷移するシーンの名前を取得
+	/// </summary>
 	std::string NextSceneName() override { return "Game"; }
 
+	/// <summary>
+	/// シーン遷移の演出を生成して取得
+	/// </summary>
 	std::unique_ptr<ITransitionEffect> GetTransitionEffect() override { return std::make_unique<Fade>(); }
 
 private:

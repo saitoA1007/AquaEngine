@@ -192,6 +192,7 @@ CollisionResult GameEngine::IsAABBSphereCollision(const AABB& aabb, const Sphere
 CollisionResult GameEngine::IsAABBSegmentCollision(const AABB& aabb, const Segment& segment) {
 	CollisionResult result;
 
+	// スラブ法で、線分が箱の中にある区間を線分上の割合で求める
 	float tNear = -std::numeric_limits<float>::infinity();
 	float tFar = std::numeric_limits<float>::infinity();
 
@@ -202,15 +203,18 @@ CollisionResult GameEngine::IsAABBSegmentCollision(const AABB& aabb, const Segme
 		float min = (i == 0) ? aabb.min.x : (i == 1) ? aabb.min.y : aabb.min.z;
 		float max = (i == 0) ? aabb.max.x : (i == 1) ? aabb.max.y : aabb.max.z;
 
+		// 軸と平行な線分は、始点がその軸の範囲外なら当たらない
 		if (std::abs(diff) < 1e-6f) {
 			if (origin < min || origin > max) { return result; }
 		} else {
+			// 軸に垂直な2つの面との交点を、近い順に並べる
 			float t1 = (min - origin) / diff;
 			float t2 = (max - origin) / diff;
 
 			float tMinAxis = std::min(t1, t2);
 			float tMaxAxis = std::max(t1, t2);
 
+			// 全ての軸で共通する区間に狭める
 			tNear = std::max(tNear, tMinAxis);
 			tFar = std::min(tFar, tMaxAxis);
 		}
@@ -220,6 +224,7 @@ CollisionResult GameEngine::IsAABBSegmentCollision(const AABB& aabb, const Segme
 	if (tNear <= tFar && tFar >= 0.0f && tNear <= 1.0f) {
 		result.isHit = true;
 
+		// 始点が箱の中にある場合は、始点を接触点にする
 		float t = std::max(0.0f, tNear);
 		result.contactPosition.x = segment.origin.x + t * segment.diff.x;
 		result.contactPosition.y = segment.origin.y + t * segment.diff.y;
@@ -275,6 +280,7 @@ CollisionResult GameEngine::IsOBBSphereCollision(const OBB& obb, const Sphere& s
 			obb.orientations[1] * closestPointLocal.y +
 			obb.orientations[2] * closestPointLocal.z;
 
+		// 球の中心がOBBの外にある場合は、最近接点から中心への向きを法線にする
 		if (distance > 0.0f) {
 			// ローカル空間での法線を計算
 			Vector3 normalLocal = diffLocal / distance;
@@ -288,6 +294,7 @@ CollisionResult GameEngine::IsOBBSphereCollision(const OBB& obb, const Sphere& s
 			result.contactNormal.Normalize();
 			result.penetrationDepth = sphere.radius - distance;
 		} else {
+			// 中心がOBBの中にある場合は向きを求められないため、固定の法線を使う
 			result.contactNormal = {0.0f,0.0f,1.0f};
 			result.penetrationDepth = sphere.radius;
 		}

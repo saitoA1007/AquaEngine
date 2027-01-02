@@ -83,6 +83,7 @@ void RotateEmitModule::Create(ParticleData& particleData) {
 //==================================================
 
 void ScaleEmitModule::Create(ParticleData& particleData) {
+	// 軸ごとに決めるか、全ての軸を同じ大きさにするかを切り替える
 	if (separateAxes_) {
 		particleData.transform.scale = {
 		RandomGenerator::Get(scaleRange_.min.x, scaleRange_.max.x),
@@ -137,6 +138,7 @@ void ShapeEmitModule::Create(ParticleData& particleData) {
 		break;
 	}
 
+	// 半球。球と同じ方法で、上半分に入る点だけを使う
 	case EmitShapeType::kHemisphere: {
 		Vector3 randomDir;
 		while (true) {
@@ -185,6 +187,7 @@ void ShapeEmitModule::Create(ParticleData& particleData) {
 
 void ColorEmitModule::Create(ParticleData& particleData) {
 
+	// 途中の色がくすまないよう、HSVに変換してから間の色を選ぶ
 	Vector3 minHsv = Math::RGBtoHSV({ minColor_.x, minColor_.y, minColor_.z });
 	Vector3 maxHsv = Math::RGBtoHSV({ maxColor_.x, maxColor_.y, maxColor_.z });
 

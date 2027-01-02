@@ -9,6 +9,10 @@
 #include <format>
 
 namespace {
+	/// <summary>
+	/// SRVヒープの種類を、ログに出力する名前に変換する
+	/// </summary>
+	/// <param name="type">SRVヒープの種類</param>
 	const char* ToString(GameEngine::SrvHeapType type) {
 		switch (type) {
 		case GameEngine::SrvHeapType::kTexture:    return "Texture";
@@ -108,6 +112,7 @@ void SrvManager::LogUsage() const {
 			continue;
 		}
 		const HeapRange& range = it->second;
+		// 発行した数から、解放されて再利用待ちの数を引く
 		const uint32_t used = (range.current - range.start) - static_cast<uint32_t>(range.freeList.size());
 		LogManager::GetInstance().Log(std::format("SRV usage {} : {} / {}", ToString(type), used, range.end - range.start));
 	}

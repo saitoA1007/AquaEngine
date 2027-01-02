@@ -1,6 +1,9 @@
 #pragma once
 #include "Application/Enemy/BossStateCommon.h"
 
+/// <summary>
+/// ボスの撃破状態。撃破ムービー中の動きをおこなう
+/// </summary>
 class BossStateOut : public IState<> {
 public:
 
@@ -11,7 +14,12 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// ボスの状態で共有するデータを受け取り、退場演出のパラメータを登録する
+	/// </summary>
+	/// <param name="commonData">共有するデータ</param>
 	BossStateOut(BossStateCommonData& commonData);
+
 	~BossStateOut() = default;
 
 	/// <summary>

@@ -37,6 +37,10 @@ namespace GameEngine {
 			return trailPositions[(trailHead + kMaxTrailLength - 1 - index) % kMaxTrailLength];
 		}
 
+		/// <summary>
+		/// 寿命を過ぎているか。trueは生存中ではなく寿命切れを表す
+		/// </summary>
+		/// <returns>寿命を過ぎていればtrue</returns>
 		bool IsAlive() const { return 1.0f <= currentTime; }
 	};
 

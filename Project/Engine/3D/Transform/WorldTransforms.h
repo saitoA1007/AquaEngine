@@ -24,6 +24,10 @@ namespace GameEngine {
 
 	public:
 		WorldTransforms() = default;
+
+		/// <summary>
+		/// デストラクタ
+		/// </summary>
 		~WorldTransforms();
 
 		/// <summary>
@@ -37,6 +41,9 @@ namespace GameEngine {
 		/// </summary>
 		void UpdateTransformMatrix(const uint32_t& numInstance);
 
+		/// <summary>
+		/// インスタンスデータのGPU用SRVハンドルを取得
+		/// </summary>
 		CD3DX12_GPU_DESCRIPTOR_HANDLE GetInstancingSrvGPU() const { return buffer_.GetSrvGpuHandle(); }
 
 		/// <summary>
@@ -55,6 +62,11 @@ namespace GameEngine {
 		/// <param name="VPMatrix"></param>
 		void SetWVPMatrix(const uint32_t& numInstance);
 
+		/// <summary>
+		/// モデルのローカル行列を掛けて、GPUに送る行列、色、テクスチャを設定する
+		/// </summary>
+		/// <param name="numInstance">更新するインスタンスの数</param>
+		/// <param name="localMatrix">モデルのローカル行列</param>
 		void SetWVPMatrix(const uint32_t& numInstance, const Matrix4x4& localMatrix);
 
 	private:

@@ -43,6 +43,7 @@ void SceneSubsystem::SceneInitialize() {
 }
 
 void SceneSubsystem::UpdateGameplay() {
+    // オブジェクト、シーン、当たり判定の順に更新する
     gameObjectManager_->UpdateAll();
     sceneManager_->Update();
     collisionManager_->CheckAllCollisions();

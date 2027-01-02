@@ -15,7 +15,13 @@ namespace GameEngine {
 /// </summary>
 class TitleUIManager : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// タイトル画面のUIを生成する
+	/// </summary>
+	/// <param name="textureManager">テクスチャの管理機能</param>
+	/// <param name="fontManager">フォントの管理機能</param>
 	TitleUIManager(GameEngine::TextureManager* textureManager, GameEngine::FontManager* fontManager);
+
 	~TitleUIManager() = default;
 
 	// 初期化処理
@@ -43,7 +49,16 @@ public:
 		}
 	}
 
+	/// <summary>
+	/// タイトルのUIを表示しているか
+	/// </summary>
+	/// <returns>表示していればtrue</returns>
 	bool IsDraw() const { return isDraw_; }
+
+	/// <summary>
+	/// フェードアウト中か
+	/// </summary>
+	/// <returns>フェードアウト中ならtrue</returns>
 	bool IsActiveFadeOut() const { return isActiveFadeOut_; }
 
 private:

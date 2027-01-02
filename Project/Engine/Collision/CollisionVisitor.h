@@ -30,6 +30,11 @@ namespace GameEngine {
 			return result;
 		}
 
+		/// <summary>
+		/// AABBと球の当たり判定
+		/// </summary>
+		/// <param name="a">AABB</param>
+		/// <param name="b">球</param>
 		CollisionResult operator()(const AABB& a, const Sphere& b) const {
 			return IsAABBSphereCollision(a, b);
 		}
@@ -39,6 +44,11 @@ namespace GameEngine {
 			return IsAABBSegmentCollision(a, b);
 		}
 
+		/// <summary>
+		/// 線分とAABBの当たり判定
+		/// </summary>
+		/// <param name="a">線分</param>
+		/// <param name="b">AABB</param>
 		CollisionResult operator()(const Segment& a, const AABB& b) const {
 			return IsAABBSegmentCollision(b, a);
 		}
@@ -48,6 +58,11 @@ namespace GameEngine {
 			return IsOBBSphereCollision(a, b);
 		}
 
+		/// <summary>
+		/// 球とOBBの当たり判定
+		/// </summary>
+		/// <param name="b">球</param>
+		/// <param name="a">OBB</param>
 		CollisionResult operator()(const Sphere& b,const OBB& a) const {
 			return IsOBBSphereCollision(a, b);
 		}

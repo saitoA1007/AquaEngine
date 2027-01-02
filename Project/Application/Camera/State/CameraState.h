@@ -10,9 +10,22 @@ namespace GameEngine {
 // 追跡カメラ
 class FollowCameraState : public CameraStateBase {
 public:
+	/// <summary>
+	/// 追従カメラの調整値を登録し、使用する音を取得する
+	/// </summary>
+	/// <param name="controller">状態を管理するコントローラー</param>
+	/// <param name="param">パラメータの登録先</param>
 	FollowCameraState(CameraController* controller, GameEngine::DebugParameter* param);
 
+	/// <summary>
+	/// 回転の慣性をリセットし、縦の角度を追従用の初期値に戻す
+	/// </summary>
 	void Enter() override;
+
+	/// <summary>
+	/// 入力で視点を回転させ、プレイヤーを追従する。ロックオン入力で状態を切り替える
+	/// </summary>
+	/// <param name="dt60">60FPSを基準にした経過時間の係数</param>
 	void Update(float dt60) override;
 
 private:
@@ -66,8 +79,17 @@ private:
 // ロックオンカメラ
 class LockOnCameraState : public CameraStateBase {
 public:
+	/// <summary>
+	/// ロックオンカメラの調整値を登録し、使用する音を取得する
+	/// </summary>
+	/// <param name="controller">状態を管理するコントローラー</param>
+	/// <param name="param">パラメータの登録先</param>
 	LockOnCameraState(CameraController* controller, GameEngine::DebugParameter* param);
 
+	/// <summary>
+	/// プレイヤーとボスの位置から視点を求める。ロックオン入力で追従に戻る
+	/// </summary>
+	/// <param name="dt60">60FPSを基準にした経過時間の係数</param>
 	void Update(float dt60) override;
 
 private:
@@ -114,10 +136,22 @@ public:
 	};
 
 public:
+	/// <summary>
+	/// 登場ムービー用カメラの調整値を登録する
+	/// </summary>
+	/// <param name="controller">状態を管理するコントローラー</param>
+	/// <param name="param">パラメータの登録先</param>
 	EnterMovieCameraState(CameraController* controller, GameEngine::DebugParameter* param);
 
+	/// <summary>
+	/// ムービーの段階と経過時間を最初に戻す
+	/// </summary>
 	void Enter() override;
 
+	/// <summary>
+	/// 段階に応じて、登場するボスを映すカメラの位置と注視点を更新する
+	/// </summary>
+	/// <param name="dt60">60FPSを基準にした経過時間の係数</param>
 	void Update(float dt60) override;
 	
 private:
@@ -143,9 +177,22 @@ private:
 // クリアのムービーカメラ
 class ClearMovieCameraState : public CameraStateBase {
 public:
+	/// <summary>
+	/// 撃破ムービー用カメラの調整値を登録する
+	/// </summary>
+	/// <param name="controller">状態を管理するコントローラー</param>
+	/// <param name="param">パラメータの登録先</param>
 	ClearMovieCameraState(CameraController* controller, GameEngine::DebugParameter* param);
 
+	/// <summary>
+	/// 撃破ムービー用カメラに入った時の処理。現在は処理なし
+	/// </summary>
 	void Enter() override;
+
+	/// <summary>
+	/// 固定位置から撃破されたボスを映す
+	/// </summary>
+	/// <param name="dt60">60FPSを基準にした経過時間の係数</param>
 	void Update(float dt60) override;
 
 private:
@@ -160,9 +207,22 @@ private:
 // タイトルカメラ
 class TitleCameraState : public CameraStateBase {
 public:
+	/// <summary>
+	/// タイトル用カメラの調整値を登録する
+	/// </summary>
+	/// <param name="controller">状態を管理するコントローラー</param>
+	/// <param name="param">パラメータの登録先</param>
 	TitleCameraState(CameraController* controller, GameEngine::DebugParameter* param);
 
+	/// <summary>
+	/// タイトル用カメラに入った時の処理。現在は処理なし
+	/// </summary>
 	void Enter() override;
+
+	/// <summary>
+	/// タイトル用カメラの更新処理。現在は処理なし
+	/// </summary>
+	/// <param name="dt60">60FPSを基準にした経過時間の係数</param>
 	void Update(float dt60) override;
 
 };

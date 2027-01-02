@@ -26,7 +26,9 @@ VertexShaderOutput main(VertexShaderInput input)
 {
     VertexShaderOutput output;
     float32_t4 worldPos = mul(input.position, gTransformationMatrix.World);
+    // 深度が常に一番奥の1.0になるよう、zにwを入れる
     output.position = mul(worldPos, gCamera.vpMatrix).xyww;
+    // キューブマップは中心からの向きで参照するため、頂点の位置をそのまま渡す
     output.texcoord = input.position.xyz;
     return output;
 }

@@ -14,12 +14,15 @@ namespace GameEngine {
 	/// </summary>
 	class ResourceGarbageCollector {
 	public:
+		/// <summary>
+		/// インスタンスを取得
+		/// </summary>
 		static ResourceGarbageCollector& GetInstance() {
 			static ResourceGarbageCollector sInstance;
 			return sInstance;
 		}
 
-        // フェンス機能を取得。nullptrを設定すると以降は即時破棄になる
+        // フェンス機能を設定。nullptrを設定すると以降は即時破棄になる
         void SetFence(DXFence* fence) {
             fence_ = fence;
         }
@@ -54,6 +57,9 @@ namespace GameEngine {
 
         DXFence* fence_ = nullptr;
 
+        /// <summary>
+        /// GPUの処理が完了するまで解放を待つリソース
+        /// </summary>
         struct ReleaseItem {
             Microsoft::WRL::ComPtr<ID3D12Resource> resource;
             std::function<void()> action;

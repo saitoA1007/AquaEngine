@@ -95,6 +95,7 @@ PixelShaderOutput main(VertexShaderOutput input)
                 // 影の計算を実行
                 float shadowFactor = CalculateShadow(shadowCoord);
                 
+                // 影の部分も真っ黒にならないよう、明るさを少し残す
                 float shadowAtten = 1.0f - 0.8f; // 影部分の明るさ
                 finalShadow = shadowFactor + shadowAtten * (1.0f - shadowFactor);
             }

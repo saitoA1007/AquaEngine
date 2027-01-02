@@ -1,5 +1,8 @@
 #pragma once
 
+/// <summary>
+/// シーン遷移の演出のインターフェース
+/// </summary>
 class ITransitionEffect {
 public:
 
@@ -25,5 +28,8 @@ public:
     /// </summary>
     virtual bool IsMidTransition(float timer) const = 0;
 
+    /// <summary>
+    /// 遷移にかかる時間を秒単位で取得
+    /// </summary>
     virtual float GetMaxTime() = 0;
 };

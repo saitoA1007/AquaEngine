@@ -3,6 +3,7 @@
 // TLASのインスタンスをBLASと同じ頂点でラスタライズする
 float4 main(uint vertexID : SV_VertexID) : SV_POSITION
 {
+    // 描画中のインスタンスの番号から、頂点データの参照先を取得
     uint instanceIndex = gIndices.visibilityInstance;
     BufferRef ref = GetBufferRefs()[LoadInstanceID(instanceIndex)];
 

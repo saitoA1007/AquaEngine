@@ -19,6 +19,9 @@ enum class CameraState {
 // 基準の画角
 inline constexpr float kDefaultCameraFov = 0.45f;
 
+/// <summary>
+/// カメラの各状態で共有するデータ
+/// </summary>
 struct CameraCommonData {
 	Vector3 idealPosition = {};
 	Vector3 idealTarget = {};
@@ -47,15 +50,33 @@ struct CameraCommonData {
 /// </summary>
 class CameraStateBase : public IState<float> {
 public:
+	/// <summary>
+	/// 状態を管理するコントローラーを受け取る
+	/// </summary>
+	/// <param name="controller">状態を管理するコントローラー</param>
 	explicit CameraStateBase(CameraController* controller) : controller_(controller) {}
+
 	~CameraStateBase() override = default;
 
+	/// <summary>
+	/// 状態に入った時の処理。必要な状態だけオーバーライドする
+	/// </summary>
 	void Enter() override {}
+
+	/// <summary>
+	/// 状態から出る時の処理。必要な状態だけオーバーライドする
+	/// </summary>
 	void Exit() override {}
 
+	/// <summary>
+	/// カメラの状態で共有するデータを取得
+	/// </summary>
 	CameraCommonData& GetCommonData() { return commonData_; }
 
 protected:
+	/// <summary>
+	/// 状態を管理するコントローラーを取得
+	/// </summary>
 	CameraController* GetController() const { return controller_; }
 
 private:

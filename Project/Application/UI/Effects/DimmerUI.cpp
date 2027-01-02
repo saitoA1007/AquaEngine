@@ -41,6 +41,7 @@ void DimmerUI::Update() {
 	if (isPlay_) {
 		timer_ += FpsCounter::GetGameDeltaTime() / maxTime_;
 
+		// 前半で拡大、後半で元の大きさに戻す
 		if (timer_ <= 0.5f) {
 			float localT = timer_ / 0.5f;
 			world_.transform_.scale = Lerp(startScale_, endScale_, localT, EaseType::kEaseInOutQuad);

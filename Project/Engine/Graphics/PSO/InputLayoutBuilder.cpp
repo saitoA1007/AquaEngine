@@ -61,6 +61,7 @@ void InputLayoutBuilder::CreateDefaultAnimationElement() {
 	CreateInputElement("TEXCOORD", 0, 0, DXGI_FORMAT_R32G32_FLOAT);
 	CreateInputElement("NORMAL", 0, 0, DXGI_FORMAT_R32G32B32_FLOAT);
     CreateInputElement("TANGENT", 0, 0, DXGI_FORMAT_R32G32B32A32_FLOAT);
+	// 影響するボーンの重みと番号は、スロット1の別の頂点バッファから受け取る
 	CreateInputElement("WEIGHT", 0, 1, DXGI_FORMAT_R32G32B32A32_FLOAT);
 	CreateInputElement("INDEX", 0, 1, DXGI_FORMAT_R32G32B32A32_SINT);
     SetSemanticName();
@@ -94,6 +95,7 @@ void InputLayoutBuilder::CreateNone() {
 }
 
 void InputLayoutBuilder::CreateInputLayoutFromReflection(IDxcUtils* utils,IDxcBlob* vsBlob) {
+    // 頂点シェーダーの入力情報を、コンパイル結果から取得する
     DxcBuffer reflectionBuffer{};
     reflectionBuffer.Ptr = vsBlob->GetBufferPointer();
     reflectionBuffer.Size = vsBlob->GetBufferSize();
@@ -126,6 +128,7 @@ void InputLayoutBuilder::CreateInputLayoutFromReflection(IDxcUtils* utils,IDxcBl
         elementDesc.AlignedByteOffset = D3D12_APPEND_ALIGNED_ELEMENT;
 
         // コンポーネントタイプとマスクからフォーマットを決定
+        // マスクは使っている成分をビットで表す。1成分の場合
         if (paramDesc.Mask == 1) {
             if (paramDesc.ComponentType == D3D_REGISTER_COMPONENT_UINT32) { 
                 elementDesc.Format = DXGI_FORMAT_R32_UINT;

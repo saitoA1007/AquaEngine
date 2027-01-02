@@ -44,6 +44,7 @@ void EffectModule::Reset() {
 }
 
 void EffectModule::SetTrackData(const EffectTrackData& data) {
+	// パーティクル、モデル、最大数は作り直しが必要なため変更せず、それ以外だけを反映
 	data_.name = data.name;
 	data_.emitMode = data.emitMode;
 	data_.startTime = data.startTime;

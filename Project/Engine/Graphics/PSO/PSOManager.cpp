@@ -164,6 +164,7 @@ void PSOManager::RegisterShadowMapPSO(const std::string& name, const CreatePSODa
     psoDesc.RasterizerState = rast;
     psoDesc.BlendState = blendBuilder_.GetBlendDesc(psoData.blendMode[0]);
     psoDesc.VS = { vsBlob->GetBufferPointer(), vsBlob->GetBufferSize() };
+    // 深度だけを書き込むため、ピクセルシェーダーと描画先は使わない
     psoDesc.PS = { nullptr,0 };
     psoDesc.DepthStencilState = depthStencilDesc;
     psoDesc.DSVFormat = DXGI_FORMAT_D32_FLOAT;
@@ -533,6 +534,7 @@ void PSOManager::DefaultLoadPSO() {
     skybox.drawMode = DrawModel::kFillFront;
     skybox.blendMode = { BlendMode::kBlendModeNormal };
     skybox.isDepthEnable = true;
+    // 背景なので、深度は比較だけおこない書き込まない
     skybox.depthMask = D3D12_DEPTH_WRITE_MASK::D3D12_DEPTH_WRITE_MASK_ZERO;
     RootSignatureBuilder skyRoot;
     skyRoot.Initialize(device_);
@@ -581,7 +583,9 @@ void PSOManager::DefaultLoadPSO() {
     wboit3D.drawMode = DrawModel::kFillFront;
     wboit3D.blendMode = { BlendMode::kBlendModeWboitAccumulation, BlendMode::kBlendModeWboitRevealage };
     wboit3D.isDepthEnable = true;
+    // 透明な物体同士が隠し合わないよう、深度は書き込まない
     wboit3D.depthMask = D3D12_DEPTH_WRITE_MASK_ZERO;
+    // 累積と透過率の2枚に同時に書き込む
     wboit3D.numRenderTargets = 2;
     wboit3D.rtvFormats = { DXGI_FORMAT_R16G16B16A16_FLOAT,DXGI_FORMAT_R8_UNORM };
     RootSignatureBuilder wboitRootSigBuilder;
@@ -803,6 +807,7 @@ void PSOManager::DefaultLoadPostEffectPSO() {
     // ラスタライズとレイトレの描画を合成する
     defaultPostEffect.rootSigName = "LightingComposite";
     defaultPostEffect.psPath = L"Resources/Shaders/PostEffect/LightingComposite.PS.hlsl";
+    // 入力の画像が複数あるため、専用のルートシグネチャを作成する
     RootSignatureBuilder rsBuilder;
     rsBuilder.Initialize(device_);
     rsBuilder.AddSRVDescriptorTable(0, 1, 0, D3D12_SHADER_VISIBILITY_PIXEL);
@@ -867,6 +872,9 @@ void PSOManager::DefaultLoadRayQueryPSO() {
     rootSigBuilder.CreateRootSignature(D3D12_ROOT_SIGNATURE_FLAG_CBV_SRV_UAV_HEAP_DIRECTLY_INDEXED);
 
     // コンピュートPSO
+    /// <summary>
+    /// RayQuery用のPSOの名前と、シェーダーのパスの組
+    /// </summary>
     struct RayQueryShader {
         const char* name;
         const wchar_t* path;

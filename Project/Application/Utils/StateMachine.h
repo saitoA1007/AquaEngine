@@ -41,6 +41,7 @@ public:
         if (!next) {
             GameEngine::FatalError("StateMachine : 登録されていない状態 (" + std::to_string(static_cast<long long>(key)) + ") に切り替えようとしました。");
         }
+        // 終了処理、切り替え時の処理、開始処理の順に呼び出す
         if (current_) {
             current_->Exit();
         }
@@ -57,6 +58,7 @@ public:
         if (!request.has_value()) {
             return false;
         }
+        // 切り替え先の処理で新しい要求を出せるよう、先に要求を消してから切り替える
         Key next = *request;
         request = std::nullopt;
         ChangeState(next);
@@ -93,13 +95,29 @@ public:
         }
     }
 
+    /// <summary>
+    /// キーに対応する状態を取得。登録されていない場合はnullptr
+    /// </summary>
+    /// <param name="key">状態のキー</param>
     State* Get(Key key) const {
         auto it = states_.find(key);
         return (it != states_.end()) ? it->second.get() : nullptr;
     }
 
+    /// <summary>
+    /// 現在の状態を取得。状態が無い場合はnullptr
+    /// </summary>
     State* GetCurrent() const { return current_; }
+
+    /// <summary>
+    /// 現在の状態のキーを取得
+    /// </summary>
     Key GetCurrentKey() const { return currentKey_; }
+
+    /// <summary>
+    /// 状態が設定されているか
+    /// </summary>
+    /// <returns>設定されていればtrue</returns>
     bool IsRunning() const { return current_ != nullptr; }
 
 private:

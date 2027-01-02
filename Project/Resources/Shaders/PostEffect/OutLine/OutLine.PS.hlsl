@@ -41,6 +41,7 @@ PixelShaderOutput main(VertexShaderOutput input)
     gTexture[gMaterial.textureHandle].GetDimensions(width, height);
     float2 uvStepSize = float2(rcp(width), rcp(height));
     
+    // 周囲の3x3ピクセルの明るさから、プレヴィットフィルタで縦と横の変化量を求める
     float2 difference = float2(0.0f, 0.0f);
     for (int x = 0; x < 3; ++x) {
         for (int y = 0; y < 3; ++y) {

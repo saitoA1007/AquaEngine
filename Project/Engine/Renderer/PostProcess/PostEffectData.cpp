@@ -12,6 +12,7 @@ namespace {
     /// <param name="srvManager"></param>
     /// <param name="cbvAddress">エフェクトのパラメータを持つ定数バッファのアドレス</param>
     void DrawFullScreen(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager, D3D12_GPU_VIRTUAL_ADDRESS cbvAddress) {
+        // 入力画像と定数を設定し、画面を覆う三角形を1つ描画する
         commandList->SetGraphicsRootDescriptorTable(0, srvManager->GetSRVHeap()->GetGPUDescriptorHandleForHeapStart());
         commandList->SetGraphicsRootConstantBufferView(1, cbvAddress);
         commandList->DrawInstanced(3, 1, 0, 0);
@@ -43,6 +44,7 @@ void ColorGrading::Draw(ID3D12GraphicsCommandList* commandList, SrvManager* srvM
 
 void ColorGrading::DrawParamUI() {
 #ifdef USE_IMGUI
+    // 定数バッファはint型なので、チェックボックス用にboolに変換してから戻す
     auto* d = buffer_.GetData();
     bool b;
     b = d->enableGrayscale != 0;  

@@ -8,14 +8,31 @@ namespace GameEngine {
 		kStop,  // 停止
 	};
 
+	/// <summary>
+	/// シーンの再生、一時停止、停止を操作するツールバー
+	/// </summary>
 	class EditorToolBar {
 	public:
 
+		/// <summary>
+		/// 再生、一時停止などのボタンに使う画像を登録する
+		/// </summary>
+		/// <param name="textureManager">テクスチャの管理機能</param>
 		EditorToolBar(GameEngine::TextureManager* textureManager);
+
+		/// <summary>
+		/// デストラクタ
+		/// </summary>
 		~EditorToolBar();
 
+		/// <summary>
+		/// 初期化処理。現在は処理なし
+		/// </summary>
 		void Initialize();
 
+		/// <summary>
+		/// 再生、一時停止、停止のボタンを描画し、実行状態を切り替える
+		/// </summary>
 		void Run();
 
 		// 状態取得

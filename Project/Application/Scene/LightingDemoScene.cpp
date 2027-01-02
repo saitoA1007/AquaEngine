@@ -13,6 +13,7 @@ using namespace GameEngine;
 namespace {
 	// 前後の空白を取り除く
 	std::string Trim(const std::string& str) {
+		// 前後の空白と改行を取り除く。全て空白の場合は空文字を返す
 		const size_t begin = str.find_first_not_of(" \t\r\n");
 		if (begin == std::string::npos) { return ""; }
 		const size_t end = str.find_last_not_of(" \t\r\n");
@@ -29,6 +30,7 @@ LightingDemoScene::LightingDemoScene(const SceneContext& context)
 	GetInputCommand()->RegisterCommand("LightingDemoZoomIn", { KeyBinding{ DIK_W }, KeyBinding{ DIK_UP }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_UP } });
 	GetInputCommand()->RegisterCommand("LightingDemoZoomOut", { KeyBinding{ DIK_S }, KeyBinding{ DIK_DOWN }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_DOWN } });
 
+	// 部屋の正面から見るため、Y軸で180度回転させたカメラを置く
 	mainCamera_ = std::make_unique<Camera>();
 	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,std::numbers::pi_v<float>,0.0f},{0.0f,1.0f,cameraDistance_} }, kRenderWidth, kRenderHeight);
 	mainCamera_->Update();
@@ -184,6 +186,7 @@ LightingDemoScene::Room& LightingDemoScene::AddRoom(const std::string& modelName
 }
 
 void LightingDemoScene::SetRoomMaterial(Room& room, const std::string& materialName, const MaterialParam& param) {
+	// 名前が一致するマテリアルだけを書き換える。名前に余分な空白が含まれる場合があるため取り除いて比べる
 	for (auto& [name, material] : room.model->GetMaterials()) {
 		if (Trim(name) != materialName) { continue; }
 		material->SetColor(param.color);

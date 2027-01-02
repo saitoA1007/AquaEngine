@@ -9,6 +9,7 @@ void BufferRefManager::Initialize() {
 }
 
 uint32_t BufferRefManager::AllocateIndex() {
+    // 解放された番号があれば再利用する
     if (!freeIndices_.empty()) {
         uint32_t index = freeIndices_.front();
         freeIndices_.pop_front();

@@ -28,7 +28,11 @@ namespace GameEngine {
 		};
 
 	public:
+		/// <summary>
+		/// 線の描画に使う頂点バッファを、最大数ぶん確保する
+		/// </summary>
 		DebugRenderer();
+
 		~DebugRenderer() = default;
 
 		/// <summary>
@@ -52,7 +56,7 @@ namespace GameEngine {
 		void AddAABB(const AABB& aabb, const Vector4& color = { 0,1,1,1 });
 
 		/// <summary>
-		/// AABBボックスを追加
+		/// 中心と大きさを指定してボックスを追加
 		/// </summary>
 		void AddBox(const Vector3& centerPos,const Vector3& size, const Vector4& color = { 0,1,1,1 });
 
@@ -84,7 +88,12 @@ namespace GameEngine {
 
 		// 頂点バッファビューを取得
 		const D3D12_VERTEX_BUFFER_VIEW& GetVertexBufferView() const { return vertexBuffer_.GetView(); }
+
+		/// <summary>
+		/// 描画する頂点の数を取得
+		/// </summary>
 		const uint32_t& GetTotalVertices() const { return totalVertices_; }
+
 	private:
 		DebugRenderer(const DebugRenderer&) = delete;
 		DebugRenderer& operator=(const DebugRenderer&) = delete;

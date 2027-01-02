@@ -136,6 +136,7 @@ bool PostEffectGraph::CanConnect(int startPinId, int endPinId) const {
 
 bool PostEffectGraph::TopoSort(int nodeId, std::unordered_set<int>& visited,
     std::unordered_set<int>& visiting, std::vector<int>& order) const {
+    // トポロジカルソート。深さ優先探索で、依存される側が先に並ぶ順番を作る
     if (visited.contains(nodeId)) { return true; }
     if (visiting.contains(nodeId)) { return false; } // 循環
     visiting.insert(nodeId);
@@ -150,6 +151,7 @@ bool PostEffectGraph::TopoSort(int nodeId, std::unordered_set<int>& visited,
     }
     visiting.erase(nodeId);
 
+    // 入力側が全て終わったので、自分を順番に追加する
     visited.insert(nodeId);
     order.push_back(nodeId);
     return true;
@@ -173,6 +175,7 @@ bool PostEffectGraph::IsPinLinked(int pinId) const {
 }
 
 PostEffectNode& PostEffectGraph::EmplaceNode(PostEffectNodeKind kind, std::string label) {
+    // ノードを追加し、実行順を作り直すように印を付ける
     PostEffectNode& n = *nodes.emplace_back(std::make_unique<PostEffectNode>());
     n.id = GetNextId();
     n.kind = kind;

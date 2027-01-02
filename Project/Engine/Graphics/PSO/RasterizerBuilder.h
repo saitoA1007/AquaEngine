@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 描画モードごとのラスタライザ設定を作成するクラス
+	/// </summary>
 	class RasterizerBuilder {
 	public:
 
@@ -15,6 +18,10 @@ namespace GameEngine {
 		/// </summary>
 		void Initialize();
 
+		/// <summary>
+		/// 指定した描画モードのラスタライザ設定を取得
+		/// </summary>
+		/// <param name="drawMode">描画モード</param>
 		D3D12_RASTERIZER_DESC GetRasterizerDesc(DrawModel drawMode);
 
 	private:

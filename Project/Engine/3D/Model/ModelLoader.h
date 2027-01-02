@@ -12,6 +12,9 @@ namespace GameEngine {
 
     class Model;
 
+	/// <summary>
+	/// モデルファイルの読み込みと、基本形状のモデルの生成をおこなうクラス
+	/// </summary>
 	class ModelLoader final {
     public:
         // 1枚の三角形の判定に使う形状情報

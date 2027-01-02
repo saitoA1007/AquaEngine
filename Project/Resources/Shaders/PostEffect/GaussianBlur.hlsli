@@ -25,6 +25,7 @@ float4 Get3x3GaussianBlur(Texture2D<float4> tex, SamplerState smp, float2 uv, fl
             float2 offset = float2(offsets[i] * dx, offsets[j] * dy);
             float2 sampleUV = uv + offset;
 
+            // 範囲の外の色が混ざらないように、参照する位置を収める
             sampleUV.x = clamp(sampleUV.x, rect.x + dx * 0.5f, rect.z - dx * 0.5f);
             sampleUV.y = clamp(sampleUV.y, rect.y + dy * 0.5f, rect.w - dy * 0.5f);
 

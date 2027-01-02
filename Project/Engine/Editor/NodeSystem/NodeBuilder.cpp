@@ -28,6 +28,7 @@ namespace GameEngine::NodeUI {
     }
 
     void NodeBuilder::EndHeader() {
+        // ヘッダーの下端を記録し、背景を描画する時に使う
         ImGui::Dummy(ImVec2(0, 2.0f));
         ImGui::EndGroup();
         headerBottom_ = ImGui::GetItemRectMax().y;
@@ -49,6 +50,7 @@ namespace GameEngine::NodeUI {
     }
 
     void NodeBuilder::OutputPin(ned::PinId id, const std::string& name, PinIconType icon, ImU32 color, bool connected) {
+        // 右端に揃えるため、文字とアイコンを合わせた幅を求める
         const float spacing = ImGui::GetStyle().ItemSpacing.x;
         const float textW = name.empty() ? 0.0f : ImGui::CalcTextSize(name.c_str()).x + spacing;
         const float itemW = textW + style_.iconSize;
@@ -113,11 +115,13 @@ namespace GameEngine::NodeUI {
         ImGui::PopID();
         ned::EndNode();
 
+        // 大きさが確定した後に、ノードの背面へ装飾を描画する
         const ImVec2 pos = ned::GetNodePosition(nodeId_);
         const ImVec2 size = ned::GetNodeSize(nodeId_);
         const auto& st = ned::GetStyle();
         ImDrawList* bg = ned::GetNodeBackgroundDrawList(nodeId_);
 
+        // 枠線と重ならないよう、枠の太さの半分だけ内側にヘッダーを描画する
         const float half = st.NodeBorderWidth * 0.5f;
         const ImVec2 hMin(pos.x + half, pos.y + half);
         const ImVec2 hMax(pos.x + size.x - half, headerBottom_ + 4.0f);

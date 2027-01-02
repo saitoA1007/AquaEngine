@@ -23,8 +23,19 @@ namespace GameEngine {
 		MeltingIceObject(const std::string& name, Model* model, uint32_t resolution = 48);
 		~MeltingIceObject() = default;
 
+		/// <summary>
+		/// ワールド行列を更新する
+		/// </summary>
 		void Initialize() override;
+
+		/// <summary>
+		/// 溶ける進行を進め、形が変わる時はメッシュを作り直す
+		/// </summary>
 		void Update() override;
+
+		/// <summary>
+		/// 作り直した形をGPUへ反映し、レイトレの描画を登録する
+		/// </summary>
 		void Draw() override;
 
 	public:
@@ -44,8 +55,21 @@ namespace GameEngine {
 		// 溶けた割合を直接設定する
 		void SetMeltAmount(float amount);
 
+		/// <summary>
+		/// 溶けた割合を0~1の範囲で取得
+		/// </summary>
 		float GetMeltAmount() const { return meltAmount_; }
+
+		/// <summary>
+		/// 溶けている途中か
+		/// </summary>
+		/// <returns>溶けている途中ならtrue</returns>
 		bool IsMelting() const { return isMelting_; }
+
+		/// <summary>
+		/// 溶けきったか
+		/// </summary>
+		/// <returns>溶けきっていればtrue</returns>
 		bool IsMelted() const { return meltAmount_ >= 1.0f; }
 
 		// 溶け方を変えたら呼ぶ。SDFの点ごとの溶ける速さを作り直す

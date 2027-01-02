@@ -12,12 +12,18 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 事前分割された破片1つ分の描画範囲とマテリアル名
+	/// </summary>
 	struct FractureChunkEntry {
 		std::string materialName = "default";
 		GeometryRange range;
 		FractureChunkInfo info;
 	};
 	
+	/// <summary>
+	/// メッシュ、マテリアル、骨、破片のデータをまとめて持つモデル
+	/// </summary>
 	class Model final {
 	public:
 		Model() = default;
@@ -178,8 +184,20 @@ namespace GameEngine {
 		/// <returns></returns>
 		const std::string GetModelName() const { return modelName_; }
 
+		/// <summary>
+		/// モデルが持つメッシュの一覧を取得
+		/// </summary>
 		const std::vector<std::unique_ptr<Mesh>>& GetMeshes() const { return meshes_; }
+
+		/// <summary>
+		/// 名前からマテリアルを取得
+		/// </summary>
+		/// <param name="name">マテリアル名</param>
 		Material* GetMaterial(const std::string& name) const;
+
+		/// <summary>
+		/// モデルが持つマテリアルの一覧を取得
+		/// </summary>
 		std::unordered_map<std::string, std::unique_ptr<Material>>& GetMaterials() { return materials_; }
 
 		// ローカル行列

@@ -16,6 +16,9 @@ namespace GameEngine {
 	/// </summary>
 	class RefBuffer : public BufferRefResource {
 	public:
+		/// <summary>
+		/// 確保した参照用データのインデックスを返却する
+		/// </summary>
 		~RefBuffer() {
 			// bufferRefの解放
 			if (isCreated_) {
@@ -36,6 +39,10 @@ namespace GameEngine {
 
 		// アクセス用のsrvインデックス
 		const uint32_t& GetRefIndex() const { return refIndex_; }
+
+		/// <summary>
+		/// GPUに送る参照用データを取得
+		/// </summary>
 		BufferRef* GetRefData() const { return refData_; }
 
 		// 使用するタイプを設定
@@ -43,7 +50,7 @@ namespace GameEngine {
 			refData_->type = type;
 		}
 
-		// バッファの使用タイプを設定
+		// 使用するタイプとマテリアルのSRVインデックスを設定
 		void SetBufferMaterial(const uint32_t& type,const uint32_t& materialSrvIndex) {
 			refData_->type = type;
 			// ResourceDescriptorHeapで参照するため、ヒープの絶対インデックスを保持する

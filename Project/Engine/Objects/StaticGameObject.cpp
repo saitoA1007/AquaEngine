@@ -53,6 +53,7 @@ AABB StaticGameObject::GetSelectObjectAABB() const {
 	const Transform& transform = modelComponent_.worldTransform_.transform_;
 	const Model* model = modelComponent_.GetModel();
 
+	// モデルの大きさが取れない場合は、1辺が1の箱として扱う
 	AABB localAABB = { {-0.5f,-0.5f,-0.5f},{0.5f,0.5f,0.5f} };
 	if (model) {
 		const Vector3& size = model->GetModelSize();
@@ -125,6 +126,7 @@ void StaticGameObject::SetCollider() {
 		// リセット
 		collider_.reset();
 
+		// 現在の形状に合わせたコライダーを作成
 		switch (currentShapeType_)
 		{
 		case ShapeType::kSphere: {

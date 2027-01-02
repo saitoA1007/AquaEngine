@@ -27,6 +27,7 @@ namespace GameEngine {
 			std::vector<VertexData> packedVertices;
 			std::vector<uint32_t> packedIndices;
 
+			// 全てのチャンクを1つのバッファに詰め、チャンクごとの範囲を記録する
 			for (const auto& meshData : chunkMeshes) {
 				assert(meshData.fractureInfo.has_value() && "PackedGeometryBufferにはfractureInfoを持つMeshDataのみ渡してください");
 
@@ -96,6 +97,7 @@ namespace GameEngine {
 				uint32_t triangleCount = range.indexCount / 3;
 				for (uint32_t t = 0; t < triangleCount; ++t) {
 					uint32_t facingId = triangleFacingChunkIds_[firstTriangle + t];
+					// 隣も静的なチャンクであれば、間の切断面は見えないので省く
 					if (facingId != kFractureExteriorFace && isStatic(facingId)) { continue; }
 
 					// チャンク内のローカル参照を、パック後の頂点バッファ全体の参照に直す
@@ -115,7 +117,14 @@ namespace GameEngine {
 		const D3D12_VERTEX_BUFFER_VIEW& GetVertexBufferView() const { return vertexBuffer_.GetView(); }
 		const D3D12_INDEX_BUFFER_VIEW& GetIndexBufferView() const { return indexBuffer_.GetView(); }
 
+		/// <summary>
+		/// 頂点バッファのSRVインデックスを取得
+		/// </summary>
 		uint32_t GetVertexBufferSrvIndex() const { return vertexBuffer_.GetSrvIndex(); }
+
+		/// <summary>
+		/// インデックスバッファのSRVインデックスを取得
+		/// </summary>
 		uint32_t GetIndexBufferSrvIndex() const { return indexBuffer_.GetSrvIndex(); }
 
 		/// <summary>
@@ -127,6 +136,7 @@ namespace GameEngine {
 			uint32_t vbSrv = GetVertexBufferSrvIndex();
 			uint32_t ibSrv = GetIndexBufferSrvIndex();
 
+			// まとめたバッファをずらして参照し、チャンクごとに個別のBLASを作る
 			for (const auto& [chunkId, range] : rangesByChunkId_) {
 				D3D12_VERTEX_BUFFER_VIEW offsetVB = MakeOffsetVBV(GetVertexBufferView(), range.vertexOffset, range.vertexCount);
 				D3D12_INDEX_BUFFER_VIEW offsetIB = MakeOffsetIBV(GetIndexBufferView(), range.indexOffset, range.indexCount);
@@ -145,13 +155,25 @@ namespace GameEngine {
 			blasBuilt_ = true;
 		}
 
+		/// <summary>
+		/// BLASが構築済みか
+		/// </summary>
+		/// <returns>構築済みならtrue</returns>
 		bool HasBLAS() const { return blasBuilt_; }
 
+		/// <summary>
+		/// 指定チャンクのBLASを取得
+		/// </summary>
+		/// <param name="chunkId">チャンクのID</param>
 		BLAS* GetChunkBLAS(uint32_t chunkId) const {
 			auto it = chunkBLAS_.find(chunkId);
 			return it != chunkBLAS_.end() ? it->second.get() : nullptr;
 		}
 
+		/// <summary>
+		/// 指定チャンクのレイトレ参照用データのインデックスを取得
+		/// </summary>
+		/// <param name="chunkId">チャンクのID</param>
 		uint32_t GetChunkRefIndex(uint32_t chunkId) const {
 			auto it = chunkRefBuffers_.find(chunkId);
 			assert(it != chunkRefBuffers_.end() && "指定chunkIdのRefBufferが見つかりません");
@@ -186,14 +208,28 @@ namespace GameEngine {
 
 	private:
 
+		/// <summary>
+		/// 頂点バッファビューから、指定した範囲だけを指すビューを作る
+		/// </summary>
+		/// <param name="base">元になる頂点バッファビュー</param>
+		/// <param name="vertexOffset">先頭の頂点の番号</param>
+		/// <param name="vertexCount">頂点の数</param>
 		static D3D12_VERTEX_BUFFER_VIEW MakeOffsetVBV(const D3D12_VERTEX_BUFFER_VIEW& base, uint32_t vertexOffset, uint32_t vertexCount) {
+			// 先頭を頂点オフセット分だけ進め、範囲をチャンクの頂点だけに絞る
 			D3D12_VERTEX_BUFFER_VIEW view = base;
 			view.BufferLocation = base.BufferLocation + static_cast<UINT64>(vertexOffset) * base.StrideInBytes;
 			view.SizeInBytes = vertexCount * base.StrideInBytes;
 			return view;
 		}
 
+		/// <summary>
+		/// インデックスバッファビューから、指定した範囲だけを指すビューを作る
+		/// </summary>
+		/// <param name="base">元になるインデックスバッファビュー</param>
+		/// <param name="indexOffset">先頭のインデックスの番号</param>
+		/// <param name="indexCount">インデックスの数</param>
 		static D3D12_INDEX_BUFFER_VIEW MakeOffsetIBV(const D3D12_INDEX_BUFFER_VIEW& base, uint32_t indexOffset, uint32_t indexCount) {
+			// 形式に応じたインデックス1つ分のバイト数で、先頭と範囲を求める
 			uint32_t strideBytes = (base.Format == DXGI_FORMAT_R32_UINT) ? 4 : 2;
 			D3D12_INDEX_BUFFER_VIEW view = base;
 			view.BufferLocation = base.BufferLocation + static_cast<UINT64>(indexOffset) * strideBytes;

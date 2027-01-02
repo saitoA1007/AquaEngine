@@ -4,11 +4,17 @@
 #include"Math/Vector3.h"
 #include<cstdint>
 
+/// <summary>
+/// GPUに送るワールド行列のデータ
+/// </summary>
 struct TransformationMatrix {
 	Matrix4x4 world;
 	Matrix4x4 worldInverseTranspose;
 };
 
+/// <summary>
+/// GPUに送るパーティクル1つ分のデータ
+/// </summary>
 struct alignas(16) ParticleForGPU {
 	Matrix4x4 world;
 	Vector4 color;
@@ -16,6 +22,9 @@ struct alignas(16) ParticleForGPU {
 	float padding[3];
 };
 
+/// <summary>
+/// GPUに送るカメラのデータ
+/// </summary>
 struct CameraForGPU {
 	Vector3 worldPosition;
 	float pad;

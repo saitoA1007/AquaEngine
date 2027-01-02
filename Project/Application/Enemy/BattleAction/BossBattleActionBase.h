@@ -59,7 +59,12 @@ struct BossBattleStateCommonData {
 /// </summary>
 class BossBattleActionBase : public IState<> {
 public:
+    /// <summary>
+    /// 戦闘中の行動で共有するデータを受け取る
+    /// </summary>
+    /// <param name="commonData">共有するデータ</param>
     explicit BossBattleActionBase(BossBattleStateCommonData& commonData) : commonData_(commonData) {}
+
     ~BossBattleActionBase() override = default;
 
     /// <summary>

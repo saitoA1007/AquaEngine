@@ -15,9 +15,24 @@ namespace GameEngine {
 			sRenderQueue = renderQueue;
 		}
 
+		/// <summary>
+		/// 初期化処理。必要なオブジェクトだけオーバーライドする
+		/// </summary>
 		void Initialize() override {}
+
+		/// <summary>
+		/// 更新処理。必要なオブジェクトだけオーバーライドする
+		/// </summary>
 		void Update() override {}
+
+		/// <summary>
+		/// 描画処理。必要なオブジェクトだけオーバーライドする
+		/// </summary>
 		void Draw() override {}
+
+		/// <summary>
+		/// デバック時の更新処理。必要なオブジェクトだけオーバーライドする
+		/// </summary>
 		void DebugUpdate() override {}
 
 	public:

@@ -19,6 +19,9 @@ namespace GameEngine {
 	};
 	inline constexpr int kEmitShapeTypeCount = static_cast<int>(std::size(kEmitShapeTypeNames));
 
+	/// <summary>
+	/// パーティクルの発射形状のデータ
+	/// </summary>
 	struct EmitterShape {
 		EmitShapeType type = EmitShapeType::kPoint;
 

@@ -17,6 +17,9 @@ namespace GameEngine {
 		"Sphere", "AABB", "OBB", "Segment"
 	};
 
+	/// <summary>
+	/// エディタで調整するコライダーの形状データ
+	/// </summary>
 	struct ColliderShapeData {
 		ShapeType type = ShapeType::kSphere;
 

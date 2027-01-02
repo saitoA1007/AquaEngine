@@ -2,6 +2,9 @@
 #include"Sprite.h"
 #include"ITransitionEffect.h"
 
+/// <summary>
+/// シーン遷移で使用するフェード演出
+/// </summary>
 class Fade : public ITransitionEffect {
 public:
 
@@ -14,7 +17,7 @@ public:
     // 描画処理
     void Draw() override;
 
-    // 中間を追加
+    // 遷移の中間地点に到達したか
     bool IsMidTransition(float timer) const override;
 
     // 遷移する時間

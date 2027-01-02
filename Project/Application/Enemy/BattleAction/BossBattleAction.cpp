@@ -43,6 +43,7 @@ namespace {
 
 	// ベクトルをXZ平面上で回転させる
 	Vector3 RotateVectorXZ(Vector3 dir, float angle) {
+		// Y軸周りの2次元回転を適用する
 		float cos = std::cosf(angle);
 		float sin = std::sinf(angle);
 		return Vector3(dir.x * cos - dir.z * sin, 0.0f, dir.x * sin + dir.z * cos);
@@ -68,10 +69,12 @@ void BossRushAttackAction::Enter() {
 	// 最初の角度
 	startAngle_ = std::atan2f(myDir.z, myDir.x);
 
+	// ステージ中心を挟んでプレイヤーの反対側を突進の開始位置にする
 	Vector3 playerDir = *GetCommonData().playerPos;
 	playerDir.y = 0.0f;
 	playerDir.Normalize();
 	playerDir = playerDir * -1.0f;
+	// 最短の回転方向になるよう、現在の角度との差を求める
 	float tmpEndAngle = std::atan2f(playerDir.z, playerDir.x);
 	float diffAngle = Math::GetAngleDiff(startAngle_, tmpEndAngle);
 	// 最後の角度
@@ -133,6 +136,7 @@ void BossRushAttackAction::RotateMove() {
 	float preAngle = angle_;
 	angle_ = Lerp(startAngle_, endAngle_, timer_);
 
+	// 移動の前半で外側へ膨らませ、後半で元の半径に戻す
 	float r = 0.0f;
 	if (timer_ >= kSwellStart && timer_ < kSwellEnd) {
 		float localT = SectionRate(timer_, kSwellStart, kSwellEnd);
@@ -192,6 +196,7 @@ void BossRushAttackAction::RotateMove() {
 		targetDir = Vector3(std::cosf(rushAngle), 0.0f, std::sinf(rushAngle));
 
 		// 突進する位置を求める
+		// 突進方向にステージの端まで進む距離を、円の弦の長さとして求める
 		float rushDistance = GetCommonData().stageRadius * 2.0f * std::cosf(diffAngle);
 		rushDistance *= rushDistanceRatio_;
 		endRushPos_ = GetCommonData().transform.translate + targetDir * rushDistance;
@@ -434,6 +439,7 @@ void RotateMoveAction::Update() {
 	float totalCycle = timer_ * cycleCount_;
 	float localTimer = std::fmodf(totalCycle, 1.0f);
 
+	// 1周期の前半で上昇、後半で下降させる
 	if (localTimer <= 0.5f) {
 		float t = localTimer / 0.5f;
 		posY = Lerp(0.0f, maxMoveHeight_, t, EaseType::kEaseInOutQuad);
@@ -561,6 +567,7 @@ void WindAttackAction::Enter() {
 	startCurrentRotDir_.Normalize();
 	startCurrentRotDir_ *= -1.0f;
 
+	// 現在の向きを中心に、左右へ振った向きを風の開始と終了の向きにする
 	startRotDir_ = RotateVectorXZ(startCurrentRotDir_, windSwingAngle_);
 	endRotDir_ = RotateVectorXZ(startCurrentRotDir_, -windSwingAngle_);
 

@@ -13,6 +13,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// グラフの構成に従ってポストエフェクトを実行するクラス
+	/// </summary>
 	class PostEffectManager {
 	public:
 
@@ -24,6 +27,10 @@ namespace GameEngine {
 
 	public:
 
+		/// <summary>
+		/// 名前からポストエフェクトを指定した型で取得。無い場合や型が違う場合はnullptr
+		/// </summary>
+		/// <param name="name">ポストエフェクトの名前</param>
 		template <class T>
 		T* GetPostEffect(const std::string& name) {
 			return dynamic_cast<T*>(registry_.Find(name));
@@ -32,6 +39,9 @@ namespace GameEngine {
 		// 追加メニュー用
 		std::vector<std::string> GetEffectTypeNames() const { return registry_.GetTypeNames(); }
 
+		/// <summary>
+		/// 登録されている全てのポストエフェクトを取得
+		/// </summary>
 		const std::unordered_map<std::string, std::unique_ptr<IPostEffect>>& GetEffects() const { return registry_.GetAll(); }
 
 		// ノードデータを受け取る
@@ -86,9 +96,24 @@ namespace GameEngine {
 		// 1フレーム分の描画結果とプールの空き状況。容量を残して使い回す
 		class FrameResources {
 		public:
+			/// <summary>
+			/// 描画結果とスロットの使用状況をリセットする
+			/// </summary>
 			void Reset();
+
+			/// <summary>
+			/// 描画結果を追加し、その番号を返す
+			/// </summary>
+			/// <param name="r">追加する描画結果</param>
+			/// <returns>追加した描画結果の番号</returns>
 			int Add(const Resource& r);
+
+			/// <summary>
+			/// 番号から描画結果を取得
+			/// </summary>
+			/// <param name="idx">描画結果の番号</param>
 			Resource& operator[](int idx) { return resources_[idx]; }
+
 			// 空いているプールのスロットを確保する。無ければ-1
 			int AcquireSlot();
 			// 読み手が居なくなったらプールに返す
@@ -133,8 +158,16 @@ namespace GameEngine {
 			}
 		}
 
+		/// <summary>
+		/// 登録済みのエフェクトを破棄し、初期状態のグラフを作る
+		/// </summary>
 		void BuildDefaultGraph();
+
+		/// <summary>
+		/// グラフから実行順を求め直す。失敗した場合は前回の順序を使い続ける
+		/// </summary>
 		void RebuildOrder();
+
 		// executeOrder_から入力元と読み手の数を求める
 		void BuildExecuteSteps();
 

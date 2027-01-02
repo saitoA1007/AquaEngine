@@ -27,6 +27,9 @@ namespace GameEngine {
 		kLight,   // ライト
 	};
 
+	/// <summary>
+	/// DispatchRaysによるレイトレーシングの描画パイプライン
+	/// </summary>
 	class RaytracingPipeline {
 	public:
 		RaytracingPipeline() = default;
@@ -40,10 +43,19 @@ namespace GameEngine {
 
 	public:
 
+		/// <summary>
+		/// DispatchRaysの設定を取得
+		/// </summary>
 		const D3D12_DISPATCH_RAYS_DESC& GetDispatchRayDesc() const { return dispatchRayDesc_; }
 
+		/// <summary>
+		/// ステートオブジェクトを取得
+		/// </summary>
 		ID3D12StateObject* GetStateObject() const { return stateObject_.Get(); }
 
+		/// <summary>
+		/// グローバルルートシグネチャを取得
+		/// </summary>
 		ID3D12RootSignature* GetGlobalRootSignature() const {return rootSignatureGlobal_.Get();}
 
 	private:

@@ -33,6 +33,7 @@ void StateObjectBuilder::AddHitGroup(
     hg->SetHitGroupExport(hitGroupName.c_str());
     hg->SetHitGroupType(type);
 
+    // 指定されたシェーダーだけを設定する
     if (!closestHitShaderName.empty()) { 
         hg->SetClosestHitShaderImport(closestHitShaderName.c_str()); 
     }

@@ -31,6 +31,7 @@ namespace GameEngine {
 		/// <param name="isStatic">chunkIdが静的なチャンクか</param>
 		template <typename IsStaticFunc>
 		void Rebuild(IsStaticFunc&& isStatic) {
+			// ここではインデックスの用意だけをおこない、GPUリソースの作成は描画前にまとめておこなう
 			if (geometryBuffer_ == nullptr) { return; }
 			pendingIndices_ = geometryBuffer_->BuildStaticIndices(isStatic);
 			isDirty_ = true;
@@ -42,8 +43,19 @@ namespace GameEngine {
 		// 描画する三角形を持っているか
 		bool HasGeometry() const { return blas_ != nullptr && indexCount_ > 0; }
 
+		/// <summary>
+		/// 静的なメッシュのBLASを取得
+		/// </summary>
 		BLAS* GetBLAS() const { return blas_.get(); }
+
+		/// <summary>
+		/// レイトレの参照用データのインデックスを取得
+		/// </summary>
 		uint32_t GetRefIndex() const { return refBuffer_.GetRefIndex(); }
+
+		/// <summary>
+		/// レイトレのインスタンスマスクを取得
+		/// </summary>
 		uint32_t GetInstanceMask() const { return refBuffer_.GetInstanceMask(); }
 
 	private:

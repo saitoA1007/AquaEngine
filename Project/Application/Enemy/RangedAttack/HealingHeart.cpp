@@ -106,6 +106,7 @@ void HealingHeart::SetIcePosition(const Vector3& icePos) {
 void HealingHeart::Release() {
 	if (!IsActive() || state_ != State::kInIce) { return; }
 
+	// 解放状態に移り、現在の高さを浮き上がる動きの基準として保存する
 	state_ = State::kReleased;
 	moveTimer_ = 0.0f;
 	lifeTimer_ = 0.0f;

@@ -150,6 +150,12 @@ inline constexpr const char* kEaseTypeNames[] = {
 
 namespace GameEngine {
 
+	/// <summary>
+	/// クォータニオンの線形補間。結果は正規化しない
+	/// </summary>
+	/// <param name="start">開始の値</param>
+	/// <param name="end">終了の値</param>
+	/// <param name="t">補間の割合</param>
 	Quaternion Lerp(const Quaternion& start, const Quaternion& end, const float& t);
 
 	// 球面線形補間

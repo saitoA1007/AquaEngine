@@ -70,6 +70,7 @@ void Skeleton::Create(ID3D12GraphicsCommandList4* cmdList, const SkeletonData& s
 			// (*it).secondにはjointのindexが入っているので、該当のindexのinverseBindPoseMatrixを代入
 			skinCluster_.inverseBindPoseMatrices[(*it).second] = jointWeight.second.inverseBindPoseMatrix;
 
+			// 頂点ごとに影響するジョイントと重みを登録。上限を超えた影響は無視される
 			for (const auto& vertexWeight : jointWeight.second.vertexWeights) {
 				auto& currentInfluence = mappedInfluences_[meshIndex][vertexWeight.vertexIndex];
 				for (uint32_t index = 0; index < kNumMaxInfluence; ++index) { // 空いているところに入れる

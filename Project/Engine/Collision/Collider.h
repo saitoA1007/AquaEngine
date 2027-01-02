@@ -16,10 +16,17 @@ namespace GameEngine {
 	/// </summary>
 	class Collider {
 	public:
+		/// <summary>
+		/// 当たり判定管理に自身を登録する
+		/// </summary>
 		Collider();
+
+		/// <summary>
+		/// 当たり判定管理から自身の登録を解除する
+		/// </summary>
 		virtual ~Collider();
 
-		// 当たり判定管理クラスを取得
+		// 当たり判定管理クラスを設定
 		static void StaticInitialize(CollisionManager* manager) { sCollisionManager = manager; }
 
 		// 衝突形状を取得
@@ -112,7 +119,7 @@ namespace GameEngine {
 	class SphereCollider : public Collider {
 	public:
 
-		// 球の当たり判定を登録
+		// 球の衝突形状を取得
 		CollisionData GetCollisionData() const override {
 			CollisionData collisionData;
 			collisionData.data = Sphere{ worldPosition_,radius_ };
@@ -120,6 +127,9 @@ namespace GameEngine {
 			return collisionData;
 		}
 
+		/// <summary>
+		/// 半径を取得、設定
+		/// </summary>
 		const float GetRadius() const { return radius_; }
 		void SetRadius(const float& radius) { radius_ = radius; }
 
@@ -134,8 +144,9 @@ namespace GameEngine {
 	class AABBCollider : public Collider {
 	public:
 
-		// AABBの当たり判定を登録する
+		// AABBの衝突形状を取得
 		CollisionData GetCollisionData() const override {
+			// 基準点の位置に応じて、AABBの最小と最大の座標を求める
 			CollisionData collisionData;
 			Vector3 min = worldPosition_ - (size_ * anchorPoint_);
 			Vector3 max = min + size_;
@@ -164,7 +175,7 @@ namespace GameEngine {
 	/// </summary>
 	class SegmentCollider : public Collider {
 	public:
-		// 線分の当たり判定を登録する
+		// 線分の衝突形状を取得
 		CollisionData GetCollisionData() const override {
 			CollisionData collisionData;
 			Vector3 pos = worldPosition_;
@@ -186,7 +197,7 @@ namespace GameEngine {
 	/// </summary>
 	class OBBCollider : public Collider {
 	public:
-		// obbの当たり判定を登録する
+		// OBBの衝突形状を取得
 		CollisionData GetCollisionData() const override {
 			CollisionData collisionData;
 			OBB tmpOBB;
@@ -219,6 +230,7 @@ namespace GameEngine {
 
 		// オイラー角から座標軸を取得する
 		void UpdateOrientationsFromRotate(const Vector3& rotate) {
+			// 回転行列の各行を、OBBの3軸の向きとして取り出す
 			Matrix4x4 rotationMatrix = Matrix4x4::MakeRotateXMatrix(rotate.x) * (Matrix4x4::MakeRotateYMatrix(rotate.y) * Matrix4x4::MakeRotateZMatrix(rotate.z));
 			orientations_[0] = { rotationMatrix.m[0][0], rotationMatrix.m[0][1], rotationMatrix.m[0][2] };
 			orientations_[1] = { rotationMatrix.m[1][0], rotationMatrix.m[1][1], rotationMatrix.m[1][2] };

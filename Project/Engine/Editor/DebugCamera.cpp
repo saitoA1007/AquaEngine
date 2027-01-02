@@ -149,6 +149,7 @@ Matrix4x4 DebugCamera::LookAt(const Vector3& eye, const Vector3& center, const V
 	Vector3 s = Vector3::Normalize(up.Cross(f)); // 右方向ベクトル
 	Vector3 u = f.Cross(s); // 上方向ベクトル
 
+	// 各軸を行に並べて回転行列を作る。平行移動は含めない
 	Matrix4x4 result = { {
 		{ s.x,  s.y, s.z, 0 },
 		{ u.x,  u.y, u.z, 0 },

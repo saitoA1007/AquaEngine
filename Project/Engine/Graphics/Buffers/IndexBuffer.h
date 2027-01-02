@@ -10,6 +10,9 @@ namespace GameEngine {
 	/// </summary>
 	class IndexBuffer : public SrvResource {
 	public:
+		/// <summary>
+		/// SRVのインデックスを解放する
+		/// </summary>
 		~IndexBuffer() {
 			if (isCreated_) {
 				// SRV インデックス解放
@@ -20,6 +23,10 @@ namespace GameEngine {
 			}
 		}
 
+		/// <summary>
+		/// インデックスのデータからインデックスバッファを作成する
+		/// </summary>
+		/// <param name="indices">インデックスのデータ</param>
 		void Create(const std::vector<uint32_t>& indices) {
 			// インデックス数を取得
 			totalIndices_ = static_cast<uint32_t>(indices.size());

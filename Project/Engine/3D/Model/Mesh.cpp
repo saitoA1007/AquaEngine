@@ -101,6 +101,7 @@ void Mesh::CreatePlaneMesh(const Vector2& size) {
 
 void Mesh::CreateSphereMesh(uint32_t subdivision) {
 	
+	// 緯度は180度、経度は360度を分割数で等分する
 	const float kLatEvery = std::numbers::pi_v<float> / static_cast<float>(subdivision);
 	const float kLonEvery = 2.0f * std::numbers::pi_v<float> / static_cast<float>(subdivision);
 
@@ -113,6 +114,7 @@ void Mesh::CreateSphereMesh(uint32_t subdivision) {
 			float lon = lonIndex * kLonEvery;
 			float u = static_cast<float>(lonIndex) / static_cast<float>(subdivision);
 
+			// 球面座標から位置を求める。半径1の球なので、位置がそのまま法線になる
 			VertexData vertex;
 			vertex.position = { std::cos(lat) * std::cos(lon), std::sin(lat), std::cos(lat) * std::sin(lon), 1.0f };
 			vertex.texcoord = { u, v };
@@ -313,6 +315,7 @@ void Mesh::ReadTriangles(std::vector<Vector3>& positions, std::vector<uint32_t>&
 		vertexBuffer_.GetResource()->Unmap(0, &writtenRange);
 	}
 
+	// インデックスを読み出す。すでに入っている頂点の分だけ番号をずらす
 	readRange = { 0, sizeof(uint32_t) * indexCount };
 	uint32_t* indexData = nullptr;
 	if (SUCCEEDED(indexBuffer_.GetResource()->Map(0, &readRange, reinterpret_cast<void**>(&indexData)))) {
@@ -320,6 +323,7 @@ void Mesh::ReadTriangles(std::vector<Vector3>& positions, std::vector<uint32_t>&
 		for (uint32_t i = 0; i < indexCount; ++i) {
 			indices.push_back(indexData[i] + baseVertex);
 		}
+		// 書き込んでいないことを示すため、範囲を空にして閉じる
 		D3D12_RANGE writtenRange = { 0, 0 };
 		indexBuffer_.GetResource()->Unmap(0, &writtenRange);
 	}

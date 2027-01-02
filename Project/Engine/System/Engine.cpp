@@ -30,6 +30,7 @@ void Engine::RunEngine(HINSTANCE& hInstance, const std::function<void(SceneRegis
 }
 
 void Engine::Initialize(HINSTANCE hInstance, const std::function<void(SceneRegistry&)>& setupScenes) {
+    // 異常終了した時にダンプを出力できるよう、最初に設定する
     SetUnhandledExceptionFilter(ExportDump);
     LogManager::GetInstance().Create();
     ScopedTimer total("AquaEngine Load Initialize (Total)");
@@ -220,6 +221,7 @@ bool Engine::WarmUp() {
     int frameCount = 0;
     int stableFrameCount = 0;
 
+    // 読み込み直後はフレームの時間が乱れるため、安定するまで画面を見せずに動かす
     while (true) {
         if (core_->IsWindowCloseRequested()) {
             return false;

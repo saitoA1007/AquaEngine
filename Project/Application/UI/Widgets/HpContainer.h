@@ -10,7 +10,13 @@
 /// </summary>
 class HpContainer : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// Hpのテクスチャを受け取り、パラメータを登録する
+	/// </summary>
+	/// <param name="name">パラメータのグループ名</param>
+	/// <param name="texture">Hpのテクスチャのハンドル</param>
 	HpContainer(std::string name, uint32_t texture);
+
 	~HpContainer() = default;
 
 	// 初期化処理

@@ -13,10 +13,16 @@ namespace GameEngine {
 	public:
 		ConstantBuffer() = default;
 
+		/// <summary>
+		/// 確保したバッファを解放する
+		/// </summary>
 		~ConstantBuffer() override {
 			Release();
 		}
 
+		/// <summary>
+		/// 定数バッファを作成する。numを指定すると配列として確保する
+		/// </summary>
 		void Create() {
 			Create(1);
 		}

@@ -4,6 +4,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// パーティクルの発生に関する基本設定
+	/// </summary>
 	struct MainModule {
 		bool isLoop = true; // ループするか
 		bool isBillBoard = false; // ビルボードを使用するか判断する
@@ -28,6 +31,11 @@ namespace GameEngine {
 	public:
 		virtual ~ParticleModuleBase() = default;
 
+		/// <summary>
+		/// パラメータを登録するグループ名を設定
+		/// </summary>
+		/// <param name="groupName">登録するグループ名</param>
+		/// <param name="mainSubGroupName">親になるサブグループ名</param>
 		void SetGroupName(const std::string& groupName, const std::string& mainSubGroupName) {
 			groupName_ = groupName;
 			mainSubGroupName_ = mainSubGroupName;
@@ -41,11 +49,28 @@ namespace GameEngine {
 			param->RemoveGroup(subGroup);
 		}
 
+		/// <summary>
+		/// パーティクルの生成時に呼ばれる処理。必要なモジュールだけオーバーライドする
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
 		virtual void Create([[maybe_unused]]ParticleData& particleData) { return; }
+
+		/// <summary>
+		/// パーティクルの更新時に呼ばれる処理。必要なモジュールだけオーバーライドする
+		/// </summary>
+		/// <param name="particleData">対象のパーティクル</param>
+		/// <param name="time">前のフレームからの経過秒数</param>
 		virtual void Update([[maybe_unused]]ParticleData& particleData, [[maybe_unused]]float time) { return; }
 		
 	protected:
+		/// <summary>
+		/// パラメータを登録するグループ名を取得
+		/// </summary>
 		const std::string& GetGroupName() const { return groupName_; }
+
+		/// <summary>
+		/// 親になるサブグループ名を取得
+		/// </summary>
 		const std::string& GetMainSubGroupName() const { return mainSubGroupName_; }
 
 	private:

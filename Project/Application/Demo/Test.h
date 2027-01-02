@@ -3,9 +3,17 @@
 #include "ModelComponent.h"
 #include "DebugParameter.h"
 
+/// <summary>
+/// パラメータ機能とモデル描画の動作を確認するテスト用オブジェクト
+/// </summary>
 class Test : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// モデルを受け取り、確認用のパラメータを登録する
+	/// </summary>
+	/// <param name="model">使用するモデル</param>
 	Test(GameEngine::Model* model);
+
 	~Test() = default;
 
 	// 初期化処理

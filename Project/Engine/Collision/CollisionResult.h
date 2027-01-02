@@ -4,6 +4,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 衝突判定の結果
+	/// </summary>
 	struct CollisionResult {
 		bool isHit = false; // 衝突判定
 		Vector3 contactPosition = { 0.0f,0.0f,0.0f }; // 接触位置

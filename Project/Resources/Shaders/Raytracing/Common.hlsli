@@ -112,6 +112,7 @@ inline float3 CalcBarycentrics(float2 barys)
 
 inline float2 CalcHitAttribute2(float2 vertexAttribute[3], float2 barycentrics)
 {
+    // 1つ目の頂点を基準に、重心座標で3つの頂点の値を補間
     float2 ret;
     ret = vertexAttribute[0];
     ret += barycentrics.x * (vertexAttribute[1] - vertexAttribute[0]);
@@ -121,6 +122,7 @@ inline float2 CalcHitAttribute2(float2 vertexAttribute[3], float2 barycentrics)
 
 float3 CalcHitAttribute3(float3 vertexAttribute[3], float2 barycentrics)
 {
+    // 1つ目の頂点を基準に、重心座標で3つの頂点の値を補間
     float3 ret;
     ret = vertexAttribute[0];
     ret += barycentrics.x * (vertexAttribute[1] - vertexAttribute[0]);
@@ -130,6 +132,7 @@ float3 CalcHitAttribute3(float3 vertexAttribute[3], float2 barycentrics)
 
 float4 CalcHitAttribute4(float4 vertexAttribute[3], float2 barycentrics)
 {
+    // 1つ目の頂点を基準に、重心座標で3つの頂点の値を補間
     float4 ret;
     ret = vertexAttribute[0];
     ret += barycentrics.x * (vertexAttribute[1] - vertexAttribute[0]);
@@ -201,6 +204,7 @@ float3 TranslucentRefraction(float3 worldPosition, float3 worldNormal, int recur
 {  
     float3 worldRayDir = normalize(WorldRayDirection());
 
+    // レイの向きと法線の内積で、表から入るか裏から出るかを判定する
     float nr = dot(worldNormal, worldRayDir);
     float3 refracted;
     if (nr < 0)
@@ -216,6 +220,7 @@ float3 TranslucentRefraction(float3 worldPosition, float3 worldNormal, int recur
         refracted = refract(worldRayDir, -worldNormal, eta);
     }
 
+    // 全反射になり屈折できない角度の場合は、反射した色を返す
     if (length(refracted) < 0.01)
     {
         return Reflection(worldPosition, worldNormal, recursive);
@@ -258,6 +263,7 @@ bool ShootShadowRay(float3 origin, float3 direction, uint rayMask = RAY_MASK_ALL
     rayDesc.TMin = RAY_TMIN;
     rayDesc.TMax = RAY_TMAX;
 
+    // 当たった状態で初期化しておき、何にも当たらなければMissシェーダーでfalseにする
     ShadowPayload payload;
     payload.isHit = true;
 
@@ -409,6 +415,7 @@ float3 IceBSDF(float3 worldPos, float3 worldNormal, int recursive, float ior, fl
     }
     else
     {
+        // 代わりに背景の色を使い、レイの数を減らす
         refractRadiance = SampleEnvironment(refracted);
     }
 

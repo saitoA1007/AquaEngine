@@ -43,6 +43,7 @@ struct SpotLight
 // Lambert拡散反射
 float3 CalcDiffuse(float3 normal, float3 lightDir, float3 lightColor, float3 albedo)
 {
+    // 暗い側が真っ黒にならないよう、ハーフランバートで陰影を求める
     float NdotL = dot(normal, lightDir);
     float cos = pow(NdotL * 0.5f + 0.5f, 2.0f);
     float3 diffuse = albedo * lightColor * cos;
@@ -53,6 +54,7 @@ float3 CalcDiffuse(float3 normal, float3 lightDir, float3 lightColor, float3 alb
 float3 CalcSpecular(float3 normal, float3 lightDir, float3 viewDir,
     float3 lightColor, float3 specularColor, float shininess)
 {
+    // Blinn-Phongの鏡面反射。光と視線の中間の向きが法線に近いほど、強く反射させる
     float3 halfVector = normalize(lightDir + viewDir);
     float NDotH = dot(normal, halfVector);
     float specularPow = pow(saturate(NDotH), shininess);
@@ -62,6 +64,7 @@ float3 CalcSpecular(float3 normal, float3 lightDir, float3 viewDir,
 
 float D_GGX(float NdotH, float roughness)
 {
+    // GGXの法線分布。表面の微細な面が、どれだけ同じ向きに揃っているかを求める
     float a = roughness * roughness;
     float a2 = a * a;
     float d = NdotH * NdotH * (a2 - 1.0f) + 1.0f;
@@ -70,6 +73,7 @@ float D_GGX(float NdotH, float roughness)
 
 float G_SchlickGGX(float NdotX, float roughness)
 {
+    // 微細な凹凸によって光が遮られる割合を求める
     float r = roughness + 1.0f;
     float k = (r * r) / 8.0f;
     return NdotX / (NdotX * (1.0f - k) + k);
@@ -252,12 +256,14 @@ float3 ProceduralCrystalNormal(float3 baseNormal, float3 worldPos, float cellSiz
     // セルID
     float3 cellID = floor(worldPos / max(cellSize, 0.001f));
 
+    // セルごとに異なる、-1から1の乱数ベクトルを作る
     float3 h;
     h.x = frac(sin(dot(cellID, float3(127.1f, 311.7f, 74.7f))) * 43758.5453f);
     h.y = frac(sin(dot(cellID + 1.0f, float3(269.5f, 183.3f, 246.1f))) * 43758.5453f);
     h.z = frac(sin(dot(cellID + 2.0f, float3(113.5f, 271.9f, 124.6f))) * 43758.5453f);
     h = h * 2.0f - 1.0f;
     
+    // 法線方向の成分を取り除き、面に沿った向きだけにずらす
     h -= dot(h, baseNormal) * baseNormal;
 
     return normalize(baseNormal + h * strength);
@@ -361,6 +367,7 @@ float3 MeltingIceNormal(
     grad *= float3(4.0f, 1.0f, 4.0f);
     grad -= dot(grad, baseNormal) * baseNormal;
 
+    // ノイズの高い方から低い方へ法線を傾ける
     float3 n = normalize(baseNormal - grad * flowStrength * meltAmount * flowWeight);
 
     // 水滴。溶けるほど数が増え、ゆっくり下へ滑り落ちる
@@ -374,6 +381,7 @@ float3 MeltingIceNormal(
         float d1, d2;
         Voronoi3D(dp, jitter, cellID, d1, d2);
 
+        // セルごとの乱数で、水滴があるかと大きさを決める
         bool exists = Hash1D(cellID * 1.73f + 3.0f) < dropDensity * meltAmount;
         float radius = lerp(0.15f, 0.35f, Hash1D(cellID * 2.31f + 1.0f));
         if (exists && d1 < radius)
@@ -424,11 +432,13 @@ bool ParallaxBubbleMapping(
     // 視線とは逆へ進む
     float3 marchDir = -localViewDir;
 
+    // 距離が0に近くても進めるよう、1回で進む最小の距離を決める
     const int maxSteps = 16;
     float minStep = maxDepth / (float) maxSteps;
 
     float traveled = 0.0f;
 
+    // 気泡までの距離だけレイを進めることを繰り返し、表面を探す
     [loop]
     for (int i = 0; i < maxSteps; ++i)
     {

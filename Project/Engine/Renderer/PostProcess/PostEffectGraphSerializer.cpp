@@ -96,6 +96,7 @@ bool PostEffectGraphSerializer::Save(const std::string& filePath, const PostEffe
         const PostEffectNode* to = graph.FindNodeByPin(l.endPinId);
         if (!from || !to || !isSaved(*from) || !isSaved(*to)) { continue; }
 
+        // ピンのIDは読み込むたびに変わるため、入力の番号で保存する
         const int slot = FindInputSlot(*to, l.endPinId);
         if (slot < 0) { continue; }
 
@@ -116,6 +117,7 @@ bool PostEffectGraphSerializer::Load(const std::string& filePath, const PostEffe
         return false;
     }
 
+    // 前の内容が残らないよう、初期化してから読み込む
     out = Loaded{};
     PostEffectGraphLoader loader(registry, reservedPasses, out);
     return loader.Run(root);

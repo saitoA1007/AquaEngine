@@ -377,6 +377,7 @@ void SceneRenderManager::RasterizeExecute() {
         }
 
         enableDrawRasterize_ = true;
+        // レイトレの後に描くパスは、レイトレの深度をコピーして前後関係を合わせる
         if (enableDrawRaytracing_ && rasterizeFinalPassName_ == passName) {
             renderPassController_->PrePass(passName);
             renderPassController_->ClearRenderPass(passName);
@@ -588,6 +589,7 @@ void SceneRenderManager::LightingComposite() {
 }
 
 void SceneRenderManager::CopyRaytracingDepth() {
+    // 画面全体を覆う三角形を描き、レイトレの深度を描画先に書き込む
     PreDraw("DepthCopy");
     commandList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
     commandList_->SetGraphicsRootDescriptorTable(0, srvManager_->GetGPUHandle(renderPassController_->GetSrvIndex("RaytracingPassDepth")));
@@ -597,6 +599,7 @@ void SceneRenderManager::CopyRaytracingDepth() {
 void SceneRenderManager::Composite() {
     if (!enableDrawRasterizeTranslucent_) { return; }
 
+    // WBOITの累積と透過率を使って、半透明を不透明の画像に合成する
     renderPassController_->PrePass("CompositePass");
     renderPassController_->ClearRenderPass("CompositePass");
     PreDraw("wboitResolve");

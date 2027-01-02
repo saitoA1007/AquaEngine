@@ -11,8 +11,16 @@ namespace GameEngine {
 	/// </summary>
 	class FractureBreakState {
 	public:
+		/// <summary>
+		/// まだ壊れていないチャンクのインスタンスを取得
+		/// </summary>
 		FractureInstance& Intact() { return intact_; }
 		const FractureInstance& Intact() const { return intact_; }
+
+		/// <summary>
+		/// まだ壊れていないチャンクが残っているか
+		/// </summary>
+		/// <returns>残っていればtrue</returns>
 		bool HasIntact() const { return intact_.HasInstances(); }
 
 		// 新しいマクロ破片バッチを追加して返す。呼び出し側でInitialize()する
@@ -20,9 +28,19 @@ namespace GameEngine {
 			macroDebrisBatches_.push_back(std::make_unique<FractureInstance>());
 			return *macroDebrisBatches_.back();
 		}
+
+		/// <summary>
+		/// マクロ破片のバッチ一覧を取得
+		/// </summary>
 		std::vector<std::unique_ptr<FractureInstance>>& MacroDebrisBatches() { return macroDebrisBatches_; }
 		const std::vector<std::unique_ptr<FractureInstance>>& MacroDebrisBatches() const { return macroDebrisBatches_; }
+
+		/// <summary>
+		/// マクロ破片が存在するか
+		/// </summary>
+		/// <returns>存在すればtrue</returns>
 		bool HasMacroDebris() const { return !macroDebrisBatches_.empty(); }
+
 		// 古いバッチから間引いて、上限バッチ数以内に収める
 		void TrimMacroDebrisBatches(size_t maxBatches) {
 			while (macroDebrisBatches_.size() > maxBatches) {
@@ -35,9 +53,19 @@ namespace GameEngine {
 			microDebrisBatches_.push_back(std::make_unique<FractureInstance>());
 			return *microDebrisBatches_.back();
 		}
+
+		/// <summary>
+		/// マイクロ破片のバッチ一覧を取得
+		/// </summary>
 		std::vector<std::unique_ptr<FractureInstance>>& MicroDebrisBatches() { return microDebrisBatches_; }
 		const std::vector<std::unique_ptr<FractureInstance>>& MicroDebrisBatches() const { return microDebrisBatches_; }
+
+		/// <summary>
+		/// マイクロ破片が存在するか
+		/// </summary>
+		/// <returns>存在すればtrue</returns>
 		bool HasMicroDebris() const { return !microDebrisBatches_.empty(); }
+
 		// 古いバッチから間引いて、上限バッチ数以内に収める
 		void TrimMicroDebrisBatches(size_t maxBatches) {
 			while (microDebrisBatches_.size() > maxBatches) {
@@ -53,9 +81,29 @@ namespace GameEngine {
 			}
 			return *it->second;
 		}
+
+		/// <summary>
+		/// 指定したチャンクの凹んだ形状を破棄する
+		/// </summary>
+		/// <param name="chunkId">チャンクのID</param>
 		void RemoveDentedChunk(uint32_t chunkId) { dentedChunks_.erase(chunkId); }
+
+		/// <summary>
+		/// 指定したチャンクが凹んでいるか
+		/// </summary>
+		/// <param name="chunkId">チャンクのID</param>
+		/// <returns>凹んでいればtrue</returns>
 		bool HasDentedChunk(uint32_t chunkId) const { return dentedChunks_.count(chunkId) != 0; }
+
+		/// <summary>
+		/// 凹んだチャンクが1つ以上あるか
+		/// </summary>
+		/// <returns>1つ以上あればtrue</returns>
 		bool HasDentedChunks() const { return !dentedChunks_.empty(); }
+
+		/// <summary>
+		/// 凹んだチャンクの一覧を取得。キーはチャンクのID
+		/// </summary>
 		std::unordered_map<uint32_t, std::unique_ptr<FractureInstance>>& DentedChunks() { return dentedChunks_; }
 		const std::unordered_map<uint32_t, std::unique_ptr<FractureInstance>>& DentedChunks() const { return dentedChunks_; }
 

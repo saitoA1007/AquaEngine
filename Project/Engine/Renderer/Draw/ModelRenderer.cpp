@@ -140,6 +140,7 @@ void ModelRenderer::DrawFracture(const Model* model, FractureInstance& fractureI
 		sCommandList->SetGraphicsRootConstantBufferView(3, sCameraAddress);
 		sCommandList->SetGraphicsRootConstantBufferView(4, lightGroupResource->GetGpuVirtualAddress());
 
+		// 破片ごとに異なる範囲を、引数バッファを使って1回の命令でまとめて描画
 		sCommandList->ExecuteIndirect(
 			sig, // コマンドシグネチャ
 			fractureInstance.GetNumInstance(),
@@ -165,6 +166,7 @@ void ModelRenderer::DrawRuntimeCutFragments(FractureInstance& fractureInstance, 
 	sCommandList->SetGraphicsRootConstantBufferView(3, sCameraAddress);
 	sCommandList->SetGraphicsRootConstantBufferView(4, lightGroupResource->GetGpuVirtualAddress());
 
+	// 破片ごとに異なる範囲を、引数バッファを使って1回の命令でまとめて描画
 	sCommandList->ExecuteIndirect(
 		sig, fractureInstance.GetNumInstance(),
 		fractureInstance.GetArgumentBuffer().GetResource(), 0, nullptr, 0);
@@ -183,6 +185,7 @@ void ModelRenderer::DrawAnimation(const Model* model, WorldTransform& worldTrans
 
 	for (uint32_t i = 0; i < meshes.size(); ++i) {
 
+		// 頂点に加えて、影響するボーンの番号と重みも渡す
 		D3D12_VERTEX_BUFFER_VIEW vbvs[2] = {
 			meshes[i]->GetVertexBufferView(),
 			skeleton->GetInfluenceBufferData(i)->GetView()
@@ -290,6 +293,7 @@ void ModelRenderer::BindMesh(const Mesh& mesh) {
 }
 
 void ModelRenderer::DrawMesh(const Mesh& mesh, uint32_t instanceCount) {
+	// インデックスが無いモデルは、頂点の順番通りに描画する
 	if (mesh.GetTotalIndices() != 0) {
 		sCommandList->DrawIndexedInstanced(mesh.GetTotalIndices(), instanceCount, 0, 0, 0);
 	} else {

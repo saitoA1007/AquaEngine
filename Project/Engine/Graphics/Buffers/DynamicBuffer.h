@@ -16,7 +16,17 @@ namespace GameEngine {
 	/// </summary>
 	class DynamicBuffer : private IUploadSource {
 	public:
+		/// <summary>
+		/// GPUが読む本体とCPUが書き込むメモリを作成し、転送対象に登録する
+		/// </summary>
+		/// <param name="device">デバイス</param>
+		/// <param name="registry">転送対象の登録先</param>
+		/// <param name="sizeInBytes">バッファのバイト数</param>
 		DynamicBuffer(ID3D12Device5* device, const std::weak_ptr<DynamicBufferRegistry>& registry, size_t sizeInBytes);
+
+		/// <summary>
+		/// 転送対象から外し、GPUが参照し終わってからリソースを破棄する
+		/// </summary>
 		~DynamicBuffer();
 
 		/// <summary>

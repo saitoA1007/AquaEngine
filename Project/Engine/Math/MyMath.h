@@ -75,6 +75,15 @@ namespace GameEngine {
 		Matrix4x4 MakeBillboardMatrix(const Vector3& scale, const Vector3& translate, const Matrix4x4& cameraMatrix);
 		Matrix4x4 MakeBillboardMatrix(const Vector3& scale, const Vector3& translate, float rotateZ, const Matrix4x4& cameraMatrix);
 
+		/// <summary>
+		/// 進行方向に傾けたビルボードのワールド行列を作成
+		/// </summary>
+		/// <param name="scale">拡縮</param>
+		/// <param name="translate">位置</param>
+		/// <param name="cameraMatrix">カメラのワールド行列</param>
+		/// <param name="viewMatrix">ビュー行列</param>
+		/// <param name="velocity">進行方向の速度</param>
+		/// <param name="rotateZ">Z軸の回転</param>
 		Matrix4x4 MakeDirectionalBillboardMatrix(const Vector3& scale, const Vector3& translate, const Matrix4x4& cameraMatrix, const Matrix4x4& viewMatrix, const Vector3& velocity, float rotateZ = 0.0f);
 
 		// クウォータニオンによる回転行列を作成

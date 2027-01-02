@@ -48,6 +48,7 @@ PixelShaderOutput main(VertexShaderOutput input)
     gTexture[gMaterial.textureHandle].GetDimensions(width, height);
     float2 uvStepSize = float2(rcp(width), rcp(height));
     
+    // 周囲の3x3ピクセルの深度から、プレヴィットフィルタで縦と横の変化量を求める
     float2 difference = float2(0.0f, 0.0f);
     for (int x = 0; x < 3; ++x)
     {
@@ -55,6 +56,7 @@ PixelShaderOutput main(VertexShaderOutput input)
         {
             float2 texcoord = input.texcoord + kIndex3x3[x][y] * uvStepSize;
             float ndcDepth = gDepthTexture[gMaterial.depthTextureHandle].Sample(gSamplerPoint, texcoord);
+            // 深度は奥ほど変化が小さくなるため、カメラからの距離に直してから比べる
             float4 viewSpace = mul(float4(0.0f, 0.0f, ndcDepth, 1.0f), gMaterial.projectionInverse);
             float viewZ = viewSpace.z * rcp(viewSpace.w);
             difference.x += viewZ * kPrewittHorizontalKernel[x][y];

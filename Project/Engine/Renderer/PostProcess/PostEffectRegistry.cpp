@@ -45,6 +45,7 @@ bool PostEffectRegistry::Owns(const std::string& name, const IPostEffect* fx) co
 }
 
 void PostEffectRegistry::Destroy(const std::string& name) {
+    // GPUが使用中の可能性があるため、すぐには消さず数フレーム待ってから破棄する
     auto it = effects_.find(name);
     if (it == effects_.end()) { return; }
     retired_.push_back({ std::move(it->second), kRetireFrames });

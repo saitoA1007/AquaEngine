@@ -53,6 +53,7 @@ void CameraController::Initialize() {
 void CameraController::Update() {
 	debugParame_->ApplyIfDirty();
 	
+	// フレームレートに依存しないよう、60FPSを1とした経過時間の係数を求める
 	float dt60 = FpsCounter::GetDeltaTime() * FpsCounter::kTargetFps;
 	
 	// カメラを切り替える
@@ -80,6 +81,7 @@ void CameraController::Update() {
 	}
 
 	// 補間
+	// 1フレームあたりの補間率を、経過時間に応じた補間率へ変換する
 	float actualTargetLerp = 1.0f - std::powf(1.0f - common.targetLerpRate, dt60);
 	float actualPositionLerp = 1.0f - std::powf(1.0f - common.positionLerpRate, dt60);
 	currentTarget_ = Lerp(currentTarget_, common.idealTarget, actualTargetLerp);
@@ -93,6 +95,7 @@ void CameraController::Update() {
 		float idealDistance = (common.idealPosition - common.idealTarget).Length();
 		float distance = prevDistance + (idealDistance - prevDistance) * actualPositionLerp;
 
+		// 注視点からの向きはそのままに、距離だけを補間した値へ置き換える
 		Vector3 toCamera = position_ - common.idealTarget;
 		float length = toCamera.Length();
 		if (length > 0.0001f) {
@@ -108,6 +111,7 @@ void CameraController::Update() {
 	// 揺れを加える
 	Vector3 shakeOffset = UpdateShake();
 	Vector3 eye = position_;
+	// 揺れの見た目の大きさが変わらないよう、注視点までの距離に応じて揺れ幅を調整する
 	float targetDistance = (currentTarget_ - position_).Length();
 	float shakeScale = (shakeReferenceDistance_ > 0.0f) ? targetDistance / shakeReferenceDistance_ : 1.0f;
 	Vector3 target = currentTarget_ + shakeOffset * shakeScale;
@@ -158,6 +162,7 @@ Matrix4x4 CameraController::LookAt(const Vector3& eye, const Vector3& center, co
 	Vector3 s = Vector3::Normalize(up.Cross(f)); // 右方向ベクトル
 	Vector3 u = f.Cross(s); // 上方向ベクトル
 
+	// 各軸を行に並べて回転行列を作る。平行移動は含めない
 	Matrix4x4 result = { {
 		{ s.x,  s.y, s.z, 0 },
 		{ u.x,  u.y, u.z, 0 },

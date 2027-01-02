@@ -6,6 +6,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// ウィンドウの作成とメッセージ処理をおこなうクラス
+	/// </summary>
 	class WindowsApp final {
 	public:
 		WindowsApp() = default;
@@ -56,6 +59,9 @@ namespace GameEngine {
 		/// <returns></returns>
 		HWND GetHwnd() const { return hwnd_; }
 
+		/// <summary>
+		/// インスタンスハンドルを取得
+		/// </summary>
 		HINSTANCE GetHInstance() const { return wc_.hInstance; }
 
 		/// <summary>

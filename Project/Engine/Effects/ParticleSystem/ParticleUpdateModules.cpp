@@ -175,6 +175,7 @@ void TrailModule::Create(ParticleData& particleData) {
 }
 
 void TrailModule::Update(ParticleData& particleData, float time) {
+	// 毎フレームではなく、一定間隔ごとに位置を記録する
 	particleData.trailTimer += time;
 	if (particleData.trailTimer < recordInterval_) {
 		return;

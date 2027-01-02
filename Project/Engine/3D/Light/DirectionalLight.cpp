@@ -35,6 +35,7 @@ void DirectionalLight::CreateDirectionalShadowMatrix(const Vector3& targetCenter
     float distance = shadowRange * 2.0f;
     Vector3 lightPos = targetCenter + (lightDir * distance);
    
+    // ライトと平行な軸を上方向に選ぶと外積が0になるため、候補から選ぶ
     Vector3 candidateUps[] = {
         Vector3(0, 1, 0),   // Y-up（デフォルト）
         Vector3(0, 0, 1),   // Z-forward

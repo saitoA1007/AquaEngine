@@ -220,11 +220,13 @@ void DebugRenderer::AddCircle(const Vector3& centerPos, const Vector3& normal, f
         normal.x * tangent1.y - normal.y * tangent1.x
     };
 
+    // 円を分割し、法線に垂直な2つのベクトルを使って平面上の点を求め、線でつなぐ
     float angleStep = 2.0f * std::numbers::pi_v<float> / segments;
     for (int i = 0; i < segments; ++i) {
         float angle1 = angleStep * i;
         float angle2 = angleStep * (i + 1);
 
+        // 2つの接線を軸にして、円周上で隣り合う2点を求める
         Vector3 p1 = {
             centerPos.x + (tangent1.x * std::cos(angle1) + tangent2.x * std::sin(angle1)) * radius,
             centerPos.y + (tangent1.y * std::cos(angle1) + tangent2.y * std::sin(angle1)) * radius,

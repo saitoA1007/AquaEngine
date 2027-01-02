@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 頂点シェーダーの入力レイアウトを作成するクラス
+	/// </summary>
 	class InputLayoutBuilder {
 	public:
 
@@ -49,6 +52,9 @@ namespace GameEngine {
 		/// <param name="vsBlob"></param>
 		void CreateInputLayoutFromReflection(IDxcUtils* utils, IDxcBlob* vsBlob);
 
+		/// <summary>
+		/// 確定した入力レイアウトの設定を取得
+		/// </summary>
 		D3D12_INPUT_LAYOUT_DESC GetInputLayoutDesc() const { return inputLayoutDesc_; }
 
 	private:

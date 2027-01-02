@@ -10,9 +10,24 @@ namespace GameEngine {
 	public:
 		virtual ~IGameObject() = default;
 
+		/// <summary>
+		/// 初期化処理
+		/// </summary>
 		virtual void Initialize() = 0;
+
+		/// <summary>
+		/// 更新処理
+		/// </summary>
 		virtual void Update() = 0;
+
+		/// <summary>
+		/// 描画処理
+		/// </summary>
 		virtual void Draw() = 0;
+
+		/// <summary>
+		/// デバック時の更新処理
+		/// </summary>
 		virtual void DebugUpdate() = 0;
 
 		// 更新処理順

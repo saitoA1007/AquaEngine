@@ -69,6 +69,7 @@ void TitleUIManager::Update() {
 }
 
 void TitleUIManager::Draw() {
+	// フェードアウトが終わるまでは非表示でも描画を続ける
 	if (isDraw_ || isActiveFadeOut_) {
 		GetRenderQueue()->SubmitSprite(&titleTextSprite_);
 		GetRenderQueue()->SubmitSprite(&buttonTextSprite_);

@@ -179,14 +179,17 @@ void RayQueryPipeline::Execute(ID3D12GraphicsCommandList4* cmdList, const RayQue
 		const UINT groupX = (width_ + kTraceGroupSize - 1) / kTraceGroupSize;
 		const UINT groupY = (height_ + kTraceGroupSize - 1) / kTraceGroupSize;
 
+		// AOのレイを飛ばす
 		cmdList->SetPipelineState(aoTracePso_);
 		cmdList->Dispatch(groupX, groupY, 1);
 		UavBarrier(cmdList, aoHistory_[current].GetResource());
 
+		// 前のフレームの結果と混ぜて、ノイズを減らす
 		cmdList->SetPipelineState(aoTemporalPso_);
 		cmdList->Dispatch(groupX, groupY, 1);
 		UavBarrier(cmdList, aoHistory_[current].GetResource());
 
+		// 周囲のピクセルでぼかして、残ったノイズを減らす
 		cmdList->SetPipelineState(aoBlurPso_);
 		cmdList->Dispatch(groupX, groupY, 1);
 		UavBarrier(cmdList, aoOutput_.GetResource());

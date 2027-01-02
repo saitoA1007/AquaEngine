@@ -9,6 +9,7 @@ GpuProfiler& GpuProfiler::GetInstance() {
 }
 
 void GpuProfiler::Initialize(ID3D12Device* device, ID3D12CommandQueue* queue) {
+	// タイムスタンプを時間に直すための周波数を取得。使えない環境では計測しない
 	if (FAILED(queue->GetTimestampFrequency(&frequency_)) || frequency_ == 0) {
 		LogManager::GetInstance().Log("GpuProfiler: timestamp frequency unavailable");
 		return;
@@ -53,6 +54,7 @@ void GpuProfiler::Initialize(ID3D12Device* device, ID3D12CommandQueue* queue) {
 }
 
 void GpuProfiler::Finalize() {
+	// CPUからは書き込んでいないので、書き込み範囲を空にして解除する
 	if (readback_ && readbackData_) {
 		D3D12_RANGE written{ 0, 0 };
 		readback_->Unmap(0, &written);
@@ -94,6 +96,7 @@ void GpuProfiler::EndFrame(ID3D12GraphicsCommandList* cmdList) {
 	EndScope(cmdList, frameScope_);
 	inFrame_ = false;
 
+	// 書き込まれた時刻を、CPUから読めるバッファにコピーする
 	FrameData& frame = frames_[slot_];
 	if (frame.timestampCount == 0) { return; }
 	cmdList->ResolveQueryData(queryHeap_.Get(), D3D12_QUERY_TYPE_TIMESTAMP, slot_ * kMaxScopes * 2, frame.timestampCount,
@@ -129,6 +132,7 @@ void GpuProfiler::ReadResults(FrameData& frame, uint32_t slot) {
 	const uint64_t* ts = readbackData_ + slot * kMaxScopes * 2;
 	const double toMs = 1000.0 / static_cast<double>(frequency_);
 
+	// 閉じられた区間だけを、開始と終了の差からミリ秒に変換する
 	latest_.clear();
 	for (const ScopeRecord& record : frame.scopes) {
 		if (!record.closed) { continue; }
@@ -158,6 +162,7 @@ void GpuProfiler::ReadResults(FrameData& frame, uint32_t slot) {
 		sum_[i].ms += latest_[i].ms;
 	}
 	++sumCount_;
+	// 指定のフレーム数が貯まるまでは、前回の平均を表示し続ける
 	if (sumCount_ < averageFrames_ && !averaged_.empty()) { return; }
 
 	// 数フレームの平均を表示する値にする。最初の1回は待たずに出す

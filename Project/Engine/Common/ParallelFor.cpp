@@ -10,7 +10,9 @@ namespace GameEngine {
 		const size_t workerCount = std::min(count, hw);
 		std::atomic<size_t> next{ 0 };
 
+		// 空いたスレッドが次の番号を取りに行くことで、処理時間に差があっても偏らないようにする
 		auto worker = [&]() {
+			// 処理の中で画像の読み込みなどCOMを使えるよう、スレッドごとに初期化する
 			CoInitializeEx(nullptr, COINIT_MULTITHREADED);
 			for (size_t i = next.fetch_add(1); i < count; i = next.fetch_add(1)) {
 				func(i);   // 例外はfunc内で捕まえる

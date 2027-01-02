@@ -31,13 +31,33 @@ namespace GameEngine::CurveEditor {
 			float vMin = 0.0f;
 			float vMax = 1.0f;
 
+			/// <summary>
+			/// カーブ上の時間と値を、画面上の座標に変換する
+			/// </summary>
+			/// <param name="t">時間</param>
+			/// <param name="v">値</param>
 			ImVec2 ToScreen(float t, float v) const {
 				return ImVec2(min.x + t * (max.x - min.x), max.y - (v - vMin) / (vMax - vMin) * (max.y - min.y));
 			}
+
+			/// <summary>
+			/// 画面上のX座標を、カーブの時間に変換する
+			/// </summary>
+			/// <param name="x">画面上のX座標</param>
 			float ToTime(float x) const { return (x - min.x) / (max.x - min.x); }
+
+			/// <summary>
+			/// 画面上のY座標を、カーブの値に変換する
+			/// </summary>
+			/// <param name="y">画面上のY座標</param>
 			float ToValue(float y) const { return vMin + (max.y - y) / (max.y - min.y) * (vMax - vMin); }
 		};
 
+		/// <summary>
+		/// 画面上の2点間の距離を求める
+		/// </summary>
+		/// <param name="a">1つ目の点</param>
+		/// <param name="b">2つ目の点</param>
 		float Distance(const ImVec2& a, const ImVec2& b) {
 			float dx = a.x - b.x;
 			float dy = a.y - b.y;
@@ -55,11 +75,17 @@ namespace GameEngine::CurveEditor {
 
 		// 画面上のオフセットから傾きを求める
 		float TangentFromOffset(const View& view, const ImVec2& offset) {
+			// 画面上の移動量を時間と値の変化量に変換し、値の変化を時間の変化で割って傾きを求める
 			float dt = offset.x / (view.max.x - view.min.x);
 			float dv = -offset.y / (view.max.y - view.min.y) * (view.vMax - view.vMin);
 			return dv / dt;
 		}
 
+		/// <summary>
+		/// キーの入り側、出側のハンドルの画面上の位置を求める
+		/// </summary>
+		/// <param name="view">カーブの表示範囲</param>
+		/// <param name="key">対象のキー</param>
 		ImVec2 InHandlePos(const View& view, const EaseKey& key) {
 			ImVec2 p = view.ToScreen(key.time, key.value);
 			ImVec2 o = HandleOffset(view, key.inTangent);
@@ -84,6 +110,7 @@ namespace GameEngine::CurveEditor {
 
 		// 隣のキーを越えないように時間を制限する
 		float ClampKeyTime(const std::vector<EaseKey>& keys, int index, float t) {
+			// 両端のキーは時間を固定し、間のキーは隣のキーを追い越さない範囲に収める
 			const int last = static_cast<int>(keys.size()) - 1;
 			if (index == 0 || index == last) { return keys[index].time; }
 			return std::clamp(t, keys[index - 1].time + kMinKeySpacing, keys[index + 1].time - kMinKeySpacing);
@@ -138,6 +165,7 @@ namespace GameEngine::CurveEditor {
 
 		// 縦の表示範囲はドラッグ中は固定する
 		if (drag == DragTarget::kNone) {
+			// 曲線とキーの最小値・最大値が収まる範囲に、上下1割の余白を加える
 			float lo = 0.0f;
 			float hi = 1.0f;
 			for (int i = 0; i <= kSampleCount; ++i) {

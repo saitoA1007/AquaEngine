@@ -4,6 +4,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// FPSとデルタ時間を計測し、ゲーム用のタイムスケールを管理するクラス
+	/// </summary>
 	class FpsCounter {
 	public:
 

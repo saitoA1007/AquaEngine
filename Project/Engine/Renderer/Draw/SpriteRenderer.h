@@ -9,6 +9,9 @@
 namespace GameEngine {
 
 	
+	/// <summary>
+	/// スプライトとテキストの描画コマンドを発行するクラス
+	/// </summary>
 	class SpriteRenderer {
 	public:
 		SpriteRenderer() = default;

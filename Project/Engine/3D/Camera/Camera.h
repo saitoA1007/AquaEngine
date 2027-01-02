@@ -7,9 +7,16 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// ビュー行列と射影行列を管理するカメラ
+	/// </summary>
 	class Camera {
 	public:
 		Camera() = default;
+
+		/// <summary>
+		/// デストラクタ
+		/// </summary>
 		~Camera();
 
 		/// <summary>
@@ -51,6 +58,9 @@ namespace GameEngine {
 		/// <returns></returns>
 		Matrix4x4 GetWorldMatrix() const { return worldMatrix_; }
 
+		/// <summary>
+		/// ビュー行列を取得、設定
+		/// </summary>
 		Matrix4x4 GetViewMatrix() const { return viewMatrix_; }
 		void SetViewMatrix(const Matrix4x4& viewMatrix);
 
@@ -64,6 +74,9 @@ namespace GameEngine {
 		/// <param name="farPlane">描画する最大の距離</param>
 		void SetProjectionMatrix(float fovY, int clientWidth, int clientHeight, float nearPlane, float farPlane);
 
+		/// <summary>
+		/// 射影行列を取得
+		/// </summary>
 		Matrix4x4 GetProjectionMatrix() const { return projectionMatrix_; }
 
 		/// <summary>

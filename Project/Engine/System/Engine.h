@@ -26,6 +26,11 @@ namespace GameEngine {
         Engine(const Engine&) = delete;
         Engine& operator=(const Engine&) = delete;
 
+        /// <summary>
+        /// エンジンを初期化し、ウィンドウが閉じられるまで実行して終了処理をおこなう
+        /// </summary>
+        /// <param name="hInstance">アプリケーションのインスタンスハンドル</param>
+        /// <param name="setupScenes">シーンを登録する関数</param>
         void RunEngine(HINSTANCE& hInstance, const std::function<void(SceneRegistry&)>& setupScenes);
 
     private:
@@ -62,19 +67,47 @@ namespace GameEngine {
         const std::chrono::seconds kWarmUpTimeout{ 1 };
 
     private:
+        /// <summary>
+        /// エンジンの初期化、終了処理
+        /// </summary>
+        /// <param name="hInstance">アプリケーションのインスタンスハンドル</param>
+        /// <param name="setupScenes">シーンを登録する関数</param>
         void Initialize(HINSTANCE hInstance, const std::function<void(SceneRegistry&)>& setupScenes);
         void Finalize();
+
+        /// <summary>
+        /// ウィンドウが閉じられるまでフレームを回す
+        /// </summary>
         void MainLoop();
+
+        /// <summary>
+        /// 1フレーム分の更新と描画をおこなう
+        /// </summary>
         void RunFrame();
+
+        /// <summary>
+        /// 更新の前処理、後処理
+        /// </summary>
         void PreUpdate();
         void PostUpdate();
+
+        /// <summary>
+        /// 描画の前処理、後処理
+        /// </summary>
         void PreDraw();
         void PostDraw();
         
         // 非表示のままフレームを回し、FPSが安定するまで待つ。終了要求があればfalse
         bool WarmUp();
 
+        /// <summary>
+        /// サブシステム同士で参照するコンテキストを作る
+        /// </summary>
         void BuildEngineContext();
+
+        /// <summary>
+        /// シーンに渡すエンジン機能をまとめる
+        /// </summary>
         void BuildSceneServices();
     };
 }

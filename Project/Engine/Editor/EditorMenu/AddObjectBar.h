@@ -8,17 +8,44 @@ namespace GameEngine {
 	class DebugCamera;
 	class GameParamEditor;
 
+	/// <summary>
+	/// 静的オブジェクトの追加、選択、ギズモ操作をおこなうメニュー
+	/// </summary>
 	class AddObjectBar {
 	public:
+		/// <summary>
+		/// オブジェクトの追加と選択に使う機能を受け取る
+		/// </summary>
+		/// <param name="staticObjectManager">静的オブジェクトの管理機能</param>
+		/// <param name="renderQueue">描画の登録先</param>
+		/// <param name="debugCamera">デバックカメラ</param>
+		/// <param name="paramEditor">パラメータの管理機能</param>
 		AddObjectBar(StaticGameObjectManager* staticObjectManager, RenderQueue* renderQueue, DebugCamera* debugCamera, GameParamEditor* paramEditor);
+
+		/// <summary>
+		/// デストラクタ
+		/// </summary>
 		~AddObjectBar();
 
+		/// <summary>
+		/// オブジェクトを追加するメニューを描画し、選択と操作の履歴を処理する
+		/// </summary>
 		void Run();
 
+		/// <summary>
+		/// 選択中のオブジェクトをギズモで操作する。シーン画像を描画した直後に呼ぶ
+		/// </summary>
 		void ApplyGuizmo();
 
+		/// <summary>
+		/// モデルファイルのパスからオブジェクトを追加する。.objと.gltf以外は無視する
+		/// </summary>
+		/// <param name="filePath">モデルファイルのパス</param>
 		void AddObjectFromPath(const std::string& filePath);
 
+		/// <summary>
+		/// 操作の履歴をクリアする
+		/// </summary>
 		void Clear() {
 			commandHistory_.Clear();
 		}

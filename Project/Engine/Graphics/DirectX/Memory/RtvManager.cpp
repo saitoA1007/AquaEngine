@@ -41,6 +41,7 @@ D3D12_CPU_DESCRIPTOR_HANDLE RtvManager::GetCPUHandle(uint32_t index) const {
 }
 
 uint32_t RtvManager::AllocateIndex() {
+    // 解放された番号があれば再利用する
     if (!freeIndices_.empty()) {
         uint32_t index = freeIndices_.front();
         freeIndices_.pop_front();

@@ -7,11 +7,18 @@
 
 namespace GameEngine {
 
+    /// <summary>
+    /// DSVのディスクリプタヒープとインデックスを管理するクラス
+    /// </summary>
     class DsvManager {
     public:
         DsvManager() = default;
         ~DsvManager() = default;
 
+        /// <summary>
+        /// DSV用のディスクリプタヒープを作成する
+        /// </summary>
+        /// <param name="device">デバイス</param>
         void Initialize(ID3D12Device* device);
 
         /// <summary>
@@ -24,6 +31,10 @@ namespace GameEngine {
         /// </summary>
         void ReleaseIndex(uint32_t index);
 
+        /// <summary>
+        /// 指定インデックスのCPUディスクリプタハンドルを取得
+        /// </summary>
+        /// <param name="index">DSVのインデックス</param>
         D3D12_CPU_DESCRIPTOR_HANDLE GetCPUHandle(uint32_t index) const;
 
         /// <summary>

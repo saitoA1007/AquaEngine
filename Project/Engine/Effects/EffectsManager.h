@@ -13,7 +13,13 @@ namespace GameEngine {
 	/// </summary>
 	class EffectsManager : public GameObject {
 	public:
+		/// <summary>
+		/// エフェクトの生成に使うテクスチャ管理とモデル管理を受け取る
+		/// </summary>
+		/// <param name="textureManager">テクスチャの管理機能</param>
+		/// <param name="modelManager">モデルの管理機能</param>
 		EffectsManager(TextureManager* textureManager, ModelManager* modelManager);
+
 		~EffectsManager() override = default;
 
 		// 初期化処理

@@ -23,6 +23,7 @@ void main(uint3 id : SV_DispatchThreadID)
         return;
     }
 
+    // 複数のスレッドから同時に更新するため、アトミックに最小と最大を求める
     RWStructuredBuffer<int> bounds = GetCausticBounds();
     InterlockedMin(bounds[0], int(id.x));
     InterlockedMin(bounds[1], int(id.y));

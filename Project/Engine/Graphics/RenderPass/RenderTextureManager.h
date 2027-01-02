@@ -7,11 +7,20 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// レンダーテクスチャの作成と解放を管理するクラス
+	/// </summary>
 	class RenderTextureManager {
 	public:
 		RenderTextureManager() = default;
 		~RenderTextureManager() = default;
 
+		/// <summary>
+		/// レンダーテクスチャの作成に使う機能を受け取る
+		/// </summary>
+		/// <param name="rtvMasnager">RTVの管理機能</param>
+		/// <param name="dsvmanager">DSVの管理機能</param>
+		/// <param name="device">デバイス</param>
 		void Initialize(RtvManager* rtvMasnager,DsvManager* dsvmanager, ID3D12Device5* device);
 
 		/// <summary>

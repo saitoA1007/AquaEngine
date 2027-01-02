@@ -14,7 +14,12 @@ namespace GameEngine {
 /// </summary>
 class ClearUIManager : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// 使用するテクスチャを取得し、クリア画面のUIを生成する
+	/// </summary>
+	/// <param name="textureManager">テクスチャの管理機能</param>
 	ClearUIManager(GameEngine::TextureManager* textureManager);
+
 	~ClearUIManager() = default;
 
 	// 初期化処理

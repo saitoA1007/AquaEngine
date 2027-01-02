@@ -32,6 +32,7 @@ void LoadingWindow::Close() {
 
 void LoadingWindow::SetMessage(const std::wstring& message) {
 	{
+		// 描画は別のスレッドでおこなうため、ロックしてから書き換える
 		std::lock_guard<std::mutex> lock(messageMutex_);
 		message_ = message;
 	}
@@ -112,6 +113,7 @@ void LoadingWindow::ThreadMain(std::promise<void>& created) {
 		nullptr, nullptr, hInstance,
 		this);                  // WindowProcでthisを取り出す
 
+	// ウィンドウを表示し、作成が終わったことを呼び出し元に伝える
 	hwnd_ = hwnd;
 	if (hwnd) {
 		ShowWindow(hwnd, SW_SHOW);
@@ -185,6 +187,7 @@ void LoadingWindow::OnPaint(HWND hwnd) {
 	FillRect(memDC, &barBgRect, barBgBrush);
 	DeleteObject(barBgBrush);
 
+	// 前半は右へ、後半は左へ動くようにバーの位置を求める
 	const int32_t trackWidth = width - barMargin * 2;
 	const int32_t blockWidth = trackWidth / 4;
 	const int32_t range = trackWidth - blockWidth;

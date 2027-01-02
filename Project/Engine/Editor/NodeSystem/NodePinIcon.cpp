@@ -7,6 +7,7 @@ namespace GameEngine::NodeUI {
         ImVec2 p = ImGui::GetCursorScreenPos();
         ImDrawList* dl = ImGui::GetWindowDrawList();
 
+        // 接続されているピンは塗りつぶし、されていないピンは枠だけで描画
         switch (type) {
         case PinIconType::kCircle: {
             ImVec2 c(p.x + size * 0.5f, p.y + size * 0.5f);
@@ -35,6 +36,7 @@ namespace GameEngine::NodeUI {
         }
         }
 
+        // 描画リストへの描画では場所が確保されないため、同じ大きさの空白を置く
         ImGui::Dummy(ImVec2(size, size));
     }
 

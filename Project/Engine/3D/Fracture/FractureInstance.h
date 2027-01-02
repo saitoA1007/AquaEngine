@@ -24,6 +24,9 @@ namespace GameEngine {
 		bool isSleeping;               // 地面の上で止まったか
 	};
 
+	/// <summary>
+	/// GPUに送る破片1つ分のデータ
+	/// </summary>
 	struct FractureForGPU {
 		Matrix4x4 world;
 		Matrix4x4 worldInverseTranspose;
@@ -40,11 +43,15 @@ namespace GameEngine {
 	};
 
 	/// <summary>
-	/// 複数描画用のワールド行列
+	/// 破壊オブジェクトの破片ごとの状態と、描画用のデータを管理するクラス
 	/// </summary>
 	class FractureInstance {
 	public:
 		FractureInstance() = default;
+
+		/// <summary>
+		/// デストラクタ
+		/// </summary>
 		~FractureInstance();
 
 		/// <summary>
@@ -66,6 +73,9 @@ namespace GameEngine {
 		// 指定メッシュを衝撃点周りでランタイムカットし、その結果でこのインスタンスを構築する
 		void ApplyRuntimeCut(const Fragment& source, const Vector3& impactPos, float craterRadius, int numSites,int planeCount);
 
+		/// <summary>
+		/// インスタンスデータのGPU用SRVハンドルを取得
+		/// </summary>
 		CD3DX12_GPU_DESCRIPTOR_HANDLE GetInstancingSrvGPU() const { return buffer_.GetSrvGpuHandle(); }
 
 		/// <summary>
@@ -92,8 +102,14 @@ namespace GameEngine {
 			transformData_[index].bottomOffset = bottomOffset;
 		}
 
+		/// <summary>
+		/// 破片ごとのインスタンスデータのバッファを取得
+		/// </summary>
 		StructuredBuffer<FractureForGPU>& GetBuffer() { return buffer_; }
 
+		/// <summary>
+		/// ExecuteIndirectで使う描画引数のバッファを取得
+		/// </summary>
 		ConstantBuffer<FractureIndirectCommand>& GetArgumentBuffer() { return argumentBuffer_; }
 
 		// インスタンス番号(0～numInstance-1)を持つ、インスタンス単位の頂点バッファ
@@ -101,12 +117,24 @@ namespace GameEngine {
 
 		// ランタイムカットで構築された場合のみ有効
 		bool HasRuntimeGeometry() const { return runtimeBuffer_ != nullptr; }
+
+		/// <summary>
+		/// ランタイムカットで作った形状の頂点バッファビューを取得。HasRuntimeGeometryがtrueの時だけ使用できる
+		/// </summary>
 		const D3D12_VERTEX_BUFFER_VIEW& GetRuntimeVertexBufferView() const { return runtimeBuffer_->GetVertexBufferView(); }
+
+		/// <summary>
+		/// ランタイムカットで作った形状のインデックスバッファビューを取得。HasRuntimeGeometryがtrueの時だけ使用できる
+		/// </summary>
 		const D3D12_INDEX_BUFFER_VIEW& GetRuntimeIndexBufferView() const { return runtimeBuffer_->GetIndexBufferView(); }
 
 		// レイトレのTLASインスタンス行列に使う、チャンク単体のワールド行列
 		const Matrix4x4& GetChunkWorldMatrix(uint32_t index) const { return instancingData_[index].world; }
 
+		/// <summary>
+		/// 指定したインスタンスのチャンクのIDを取得
+		/// </summary>
+		/// <param name="index">インスタンスの番号</param>
 		uint32_t GetChunkId(uint32_t index) const { return instancingData_[index].chunkId; }
 
 	private:
@@ -145,9 +173,21 @@ namespace GameEngine {
 
 	private:
 
+		/// <summary>
+		/// 指定した数のインスタンスに必要なバッファを確保する。0の場合はバッファを持たない状態にする
+		/// </summary>
+		/// <param name="count">インスタンスの数</param>
 		void AllocateBuffers(uint32_t count);
+
 		// 破片の状態を初期値に戻す
 		void ResetState(FractureChunkState& state);
+
+		/// <summary>
+		/// 指定した番号のインスタンスに、描画範囲とチャンクのIDを書き込む
+		/// </summary>
+		/// <param name="index">インスタンスの番号</param>
+		/// <param name="range">頂点とインデックスの描画範囲</param>
+		/// <param name="chunkId">チャンクのID</param>
 		void WriteInstance(uint32_t index, const GeometryRange& range, uint32_t chunkId);
 	};
 }

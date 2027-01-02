@@ -12,6 +12,7 @@ void MainRayGen()
     matrix mtxViewInv = gCamera.mtxViewInv;
     matrix mtxProjInv = gCamera.mtxProjInv;
     
+    // カメラの位置から、ピクセルを通る向きにレイを作る
     RayDesc rayDesc;
     rayDesc.Origin = mul(float4(0, 0, 0, 1), mtxViewInv).xyz;
 

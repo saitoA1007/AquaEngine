@@ -21,6 +21,7 @@ void MenuInput::Update(InputCommand* inputCommand) {
 	// スティックの方向を更新
 	UpdateStickDir(inputCommand);
 
+	// ポーズ中でも操作できるよう実時間を使う
 	float deltaTime = FpsCounter::GetDeltaTime();
 
 	for (size_t i = 0; i < kDirCount; ++i) {
@@ -35,6 +36,7 @@ void MenuInput::Update(InputCommand* inputCommand) {
 }
 
 bool MenuInput::UpdateRepeat(bool isPush, RepeatInput& state, float delay, float interval, float deltaTime) {
+	// 押した瞬間と、押し続けている間は一定の間隔で入力があったことにする
 	bool result = false;
 	if (isPush) {
 		if (!state.isPrePush) {
@@ -66,6 +68,7 @@ void MenuInput::UpdateStickDir(InputCommand* inputCommand) {
 	default: break;
 	}
 
+	// 戻されたら一度入力なしにして、改めて方向を判定する
 	stickDir_ = Dir::kMaxCount;
 
 	// 斜めに倒した時は大きい方の軸だけを使い、上下と左右が同時に反応しないようにする

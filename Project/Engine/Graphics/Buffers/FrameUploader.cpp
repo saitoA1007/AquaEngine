@@ -7,6 +7,11 @@
 using namespace GameEngine;
 
 namespace {
+	/// <summary>
+	/// alignmentの倍数になるように値を切り上げる
+	/// </summary>
+	/// <param name="value">切り上げる値</param>
+	/// <param name="alignment">揃える単位</param>
 	size_t AlignUp(size_t value, size_t alignment) {
 		return (value + alignment - 1) & ~(alignment - 1);
 	}
@@ -31,6 +36,7 @@ void FrameUploader::Initialize(ID3D12Device5* device) {
 
 FrameUploader::Page& FrameUploader::CreatePage(FrameData& frame, size_t sizeInBytes) {
 	Page page;
+	// 通常のページに収まらない大きなデータは、専用の大きさのページを作る
 	page.size = (sizeInBytes > kPageSize) ? AlignUp(sizeInBytes, D3D12_DEFAULT_RESOURCE_PLACEMENT_ALIGNMENT) : kPageSize;
 	page.resource = CreateBufferResource(device_, page.size);
 	// Mapの出力はD3D12の都合で型の無いポインタなので、ここでバイト列として受け取る

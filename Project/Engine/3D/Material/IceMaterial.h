@@ -11,8 +11,14 @@ namespace GameEngine {
 	// 氷の屈折率
 	inline constexpr float kIceIor = 1.31f;
 
+	/// <summary>
+	/// 氷の見た目を表現するマテリアル
+	/// </summary>
 	class IceMaterial {
 	public:
+		/// <summary>
+		/// GPUに送る氷のマテリアルのデータ
+		/// </summary>
 		struct alignas(16) IceMaterialData {
 			Vector4 color;
 
@@ -68,14 +74,34 @@ namespace GameEngine {
 		};
 
 	public:
+		/// <summary>
+		/// マテリアルのバッファを作成し、氷の見た目の初期値を設定する
+		/// </summary>
 		IceMaterial();
+
+		/// <summary>
+		/// デストラクタ
+		/// </summary>
 		~IceMaterial();
 
+		/// <summary>
+		/// GPUに送るマテリアルのデータを取得
+		/// </summary>
 		IceMaterialData* GetMaterialData() { return materialData_; }
 
+		/// <summary>
+		/// マテリアルのバッファのGPU仮想アドレスを取得
+		/// </summary>
 		D3D12_GPU_VIRTUAL_ADDRESS GetGpuVirtualAddress() const { return materialBuffer_.GetGpuVirtualAddress(); }
+
+		/// <summary>
+		/// マテリアルのバッファを取得
+		/// </summary>
 		StructuredBuffer<IceMaterialData>& GetMaterialBuffer() { return materialBuffer_; }
 
+		/// <summary>
+		/// マテリアルのバッファのSRVインデックスを取得
+		/// </summary>
 		uint32_t GetMaterialSrvIndex() const { return materialBuffer_.GetSrvIndex(); }
 
 	public:

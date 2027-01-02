@@ -17,9 +17,16 @@
 
 namespace GameEngine {
 
+    /// <summary>
+    /// デバイスやコマンドなど、DirectX12の基盤となる機能をまとめて管理するクラス
+    /// </summary>
     class GraphicsDevice {
     public:
         GraphicsDevice() = default;
+
+        /// <summary>
+        /// GPUの処理の完了を待ち、遅延破棄を全て実行してから終了する
+        /// </summary>
         ~GraphicsDevice();
 
         /// <summary>
@@ -75,36 +82,96 @@ namespace GameEngine {
         ID3D12CommandList* RecordUploads();
 
     public:
+        /// <summary>
+        /// デバイスを取得
+        /// </summary>
         ID3D12Device5* GetDevice() const { return device_->GetDevice(); }
 
         // RayQueryが使用出来るか
         bool IsRayQuerySupported() const { return device_->IsRayQuerySupported(); }
 
+        /// <summary>
+        /// コマンドリストを取得
+        /// </summary>
         ID3D12GraphicsCommandList4* GetCommandList() const { return command_->GetCommandList(); }
+
+        /// <summary>
+        /// コマンドキューを取得
+        /// </summary>
         ID3D12CommandQueue* GetCommandQueue() const { return command_->GetQueue(); }
 
+        /// <summary>
+        /// スワップチェーンを取得
+        /// </summary>
         IDXGISwapChain4* GetSwapChain() const { return swapChain_->GetSwapChain(); }
+
+        /// <summary>
+        /// スワップチェーンの設定を取得
+        /// </summary>
         DXGI_SWAP_CHAIN_DESC1 GetSwapChainDesc() const { return swapChain_->GetSwapChainDesc(); }
+
+        /// <summary>
+        /// 現在のバックバッファの番号を取得
+        /// </summary>
         uint32_t GetBackBufferIndex() const { return swapChain_->GetBackBufferIndex(); }
 
+        /// <summary>
+        /// RTV、DSVのディスクリプタヒープを取得
+        /// </summary>
         ID3D12DescriptorHeap* GetRTVHeap() const { return renderTarget_->GetRTVHeap(); }
         ID3D12DescriptorHeap* GetDSVHeap() const { return renderTarget_->GetDSVHeap(); }
 
+        /// <summary>
+        /// RTV、DSVのディスクリプタのサイズを取得
+        /// </summary>
         uint32_t GetRTVDescriptorSize() const { return renderTarget_->GetRTVDescriptorSize(); }
         uint32_t GetDSVDescriptorSize() const { return renderTarget_->GetDSVDescriptorSize(); }
+
+        /// <summary>
+        /// 指定したバックバッファのRTVハンドルを取得
+        /// </summary>
+        /// <param name="index">バックバッファの番号</param>
         D3D12_CPU_DESCRIPTOR_HANDLE GetSwapChainRTVHandle(const uint32_t& index) const { return renderTarget_->GetSwapChainRTVHandle(index); }
+
+        /// <summary>
+        /// 指定したバックバッファのリソースを取得
+        /// </summary>
+        /// <param name="index">バックバッファの番号</param>
         ID3D12Resource* GetSwapChainResource(const uint32_t& index) const { return renderTarget_->GetSwapChainResource(index); }
 
+        /// <summary>
+        /// ビューポートを取得
+        /// </summary>
         const D3D12_VIEWPORT& GetViewport() const { return viewportState_->GetViewport(); }
+
+        /// <summary>
+        /// シザー矩形を取得
+        /// </summary>
         const D3D12_RECT& GetScissorRect() const { return viewportState_->GetScissorRect(); }
 
+        /// <summary>
+        /// 深度バッファのリソースを取得
+        /// </summary>
         ID3D12Resource* GetDepthStencilResource()const { return depthStencil_->GetResource(); }
+
+        /// <summary>
+        /// 深度バッファのGPU用SRVハンドルを取得
+        /// </summary>
         CD3DX12_GPU_DESCRIPTOR_HANDLE GetDepthStencilSRVHandle() const { return depthStencil_->GetSRVHandle(); }
 
+        /// <summary>
+        /// RTVの管理機能を取得
+        /// </summary>
         RtvManager* GetRtvManager() { return rtvManager_.get(); }
 
+        /// <summary>
+        /// SRVの管理機能を取得
+        /// </summary>
         SrvManager* GetSrvManager() { return srvManager_.get(); }
 
+        /// <summary>
+        /// DSVの管理機能を取得
+        /// </summary>
         DsvManager* GetDsvManager() { return dsvManager_.get(); }
 
         // フレームごとのアップロード領域

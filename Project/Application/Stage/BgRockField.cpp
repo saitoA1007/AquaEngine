@@ -105,6 +105,7 @@ void BgRockField::Generate() {
 			float scale = random(ring.scaleRange.x, ring.scaleRange.y);
 			bool isIce = random(0.0f, 1.0f) < ring.iceRatio;
 
+			// 大きさ・傾き・向きをばらつかせ、輪の角度と半径から位置を求める
 			ModelComponent* rock = AcquireRock(isIce);
 			Transform& transform = rock->worldTransform_.transform_;
 			transform.scale = { scale, scale * random(heightScaleRange_.x, heightScaleRange_.y), scale };

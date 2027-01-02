@@ -20,6 +20,7 @@ namespace {
 			char32_t codepoint = 0;
 			size_t length = 0;
 
+			// 先頭バイトの上位ビットから、1文字のバイト数を判定する
 			if (c < 0x80) { codepoint = c; length = 1; }
 			else if ((c & 0xE0) == 0xC0) { codepoint = c & 0x1F; length = 2; }
 			else if ((c & 0xF0) == 0xE0) { codepoint = c & 0x0F; length = 3; }
@@ -28,6 +29,7 @@ namespace {
 
 			if (i + length > text.size()) { break; }
 
+			// 後続バイトの下位6ビットを繋げて文字コードにする
 			for (size_t j = 1; j < length; ++j) {
 				codepoint = (codepoint << 6) | (static_cast<uint8_t>(text[i + j]) & 0x3F);
 			}
@@ -131,6 +133,7 @@ void Text::BuildGlyphs() {
 			continue;
 		}
 		if (codepoint == U'\r') { continue; }
+		// タブは空白4つ分進める
 		if (codepoint == U'\t') {
 			penX += space ? space->advance * 4.0f : 0.0f;
 			lineWidth = penX;
@@ -148,6 +151,7 @@ void Text::BuildGlyphs() {
 
 		penX += font_->GetKerning(prev, codepoint);
 
+		// 形を持つ文字だけGPU用のデータに書き込む。空白は送り幅だけ進める
 		if (glyph->hasQuad) {
 			if (glyphCount_ >= maxLength_) {
 				LogManager::GetInstance().Log("Text exceeds maxLength (" + std::to_string(maxLength_) + ") : " + text_);

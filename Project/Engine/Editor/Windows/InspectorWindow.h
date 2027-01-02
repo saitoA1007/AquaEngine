@@ -8,11 +8,27 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 選択中のグループのパラメータを編集するエディタウィンドウ
+	/// </summary>
 	class InspectorWindow : public IEditorWindow {
 	public:
+		/// <summary>
+		/// パラメータ管理を受け取り、アイコンを取得する
+		/// </summary>
+		/// <param name="gameParamEditor">パラメータの管理機能</param>
+		/// <param name="textureManager">テクスチャの管理機能</param>
 		InspectorWindow(GameParamEditor* gameParamEditor, TextureManager* textureManager);
 
+		/// <summary>
+		/// 選択中のグループのパラメータを編集するウィンドウを描画する
+		/// </summary>
+		/// <param name="isOpen">ウィンドウの表示状態。閉じるボタンが押されるとfalseになる</param>
 		void Draw(bool& isOpen) override;
+
+		/// <summary>
+		/// ウィンドウ名を取得する
+		/// </summary>
 		std::string GetName() const override { return "ParameterInspector"; }
 
 	private:
@@ -26,8 +42,16 @@ namespace GameEngine {
 
 	private:
 
+		/// <summary>
+		/// グループの項目と、サブグループを再帰的に描画する
+		/// </summary>
+		/// <param name="group">対象のグループ</param>
 		void DrawGroup(GameParamEditor::Group& group);
 
+		/// <summary>
+		/// グループの項目を優先順位の順に描画する
+		/// </summary>
+		/// <param name="group">対象のグループ</param>
 		void DrawItems(GameParamEditor::Group& group);
 
 	};
@@ -37,6 +61,13 @@ namespace GameEngine {
 		const std::string& itemName;
 		bool& isDirty;
 		TextureManager* textureManager;
+
+		/// <summary>
+		/// 表示する項目名と、変更を通知するフラグを受け取る
+		/// </summary>
+		/// <param name="name">表示する項目名</param>
+		/// <param name="dirty">値の変更を通知するフラグ</param>
+		/// <param name="manager">テクスチャの管理機能</param>
 		explicit DebugParameterVisitor(const std::string& name,bool& dirty, TextureManager* manager)
 			: itemName(name), isDirty(dirty), textureManager(manager) {}
 
@@ -45,6 +76,10 @@ namespace GameEngine {
 			return "##" + itemName;
 		}
 
+		/// <summary>
+		/// 値の型に合わせた編集用のUIを描画する。値が変更されたらisDirtyをtrueにする
+		/// </summary>
+		/// <param name="value">編集する値</param>
 		void operator()(int32_t& value) const {
 			ImGui::Text("%s", itemName.c_str());
 			if(ImGui::DragInt(HiddenLabel().c_str(), &value, 1)){ isDirty = true; }
@@ -80,6 +115,7 @@ namespace GameEngine {
 				bool isChangeMin = GameEngine::DrawFloat3Control("Min", reinterpret_cast<float*>(&value.min));
 				bool isChangeMax = GameEngine::DrawFloat3Control("Max", reinterpret_cast<float*>(&value.max));
 
+				// 最小値が最大値を超えないように揃える
 				if (isChangeMin || isChangeMax) {
 					value.min = Math::Min(value.min, value.max);
 					value.max = Math::Max(value.min, value.max);
@@ -94,6 +130,7 @@ namespace GameEngine {
 				bool isChangeMin = ImGui::ColorEdit4("Min", reinterpret_cast<float*>(&value.min));
 				bool isChangeMax = ImGui::ColorEdit4("Max", reinterpret_cast<float*>(&value.max));
 
+				// 最小値が最大値を超えないように揃える
 				if (isChangeMin || isChangeMax) {
 					value.min = Math::Min(value.min, value.max);
 					value.max = Math::Max(value.min, value.max);

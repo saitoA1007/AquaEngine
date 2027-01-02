@@ -15,10 +15,24 @@ class IceFall;
 class HealingHeart;
 class Player;
 
+/// <summary>
+/// ボスの遠距離攻撃(氷柱、風、突進の演出)を生成、管理するクラス
+/// </summary>
 class BossRangedAttackManager : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// 遠距離攻撃に使うモデルを受け取り、氷柱と風を生成しておく
+	/// </summary>
+	/// <param name="objectManager">ゲームオブジェクトの管理機能</param>
+	/// <param name="iceFallModel">氷柱のモデル</param>
+	/// <param name="iceFallFractureModel">破壊用に分割した氷柱のモデル</param>
+	/// <param name="textureManager">テクスチャの管理機能</param>
+	/// <param name="windModel">風のパーティクルのモデル</param>
+	/// <param name="rushModel">突進のパーティクルのモデル</param>
+	/// <param name="heartModel">回復ハートのモデル</param>
 	BossRangedAttackManager(GameEngine::GameObjectManager* objectManager, GameEngine::Model* iceFallModel, GameEngine::Model* iceFallFractureModel,
 		GameEngine::TextureManager* textureManager, GameEngine::Model* windModel, GameEngine::Model* rushModel, GameEngine::Model* heartModel);
+
 	~BossRangedAttackManager() = default;
 
 	// 更新処理

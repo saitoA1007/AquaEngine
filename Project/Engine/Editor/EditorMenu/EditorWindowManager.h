@@ -14,6 +14,9 @@ namespace GameEngine {
 		bool isOpen = true;
 	};
 
+	/// <summary>
+	/// エディタのウィンドウの登録と描画を管理するクラス
+	/// </summary>
 	class EditorWindowManager {
 	public:
 

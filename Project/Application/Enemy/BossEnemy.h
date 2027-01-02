@@ -18,9 +18,21 @@ namespace GameEngine {
 class BossRangedAttackManager;
 class Player;
 
+/// <summary>
+/// ボス本体。状態の切り替え、体力、当たり判定を管理する
+/// </summary>
 class BossEnemy : public GameEngine::GameObject {
 public:
+	/// <summary>
+	/// モデルと攻撃管理を受け取り、当たり判定、パラメータ、各状態を設定する
+	/// </summary>
+	/// <param name="model">ボスのモデル</param>
+	/// <param name="eggModel">卵のモデル</param>
+	/// <param name="playerWorld">プレイヤーのワールド行列</param>
+	/// <param name="animationManager">アニメーションの管理機能</param>
+	/// <param name="rangedAttackManager">遠距離攻撃の管理機能</param>
 	BossEnemy(GameEngine::Model* model, GameEngine::Model* eggModel, GameEngine::WorldTransform& playerWorld, GameEngine::AnimationManager* animationManager, BossRangedAttackManager* rangedAttackManager);
+
 	~BossEnemy() = default;
 
 	// 初期化処理
@@ -46,7 +58,7 @@ public:
 	// 最大Hpを取得
 	int32_t GetMaxHp() const { return maxHp_; }
 
-	// 現在の戦闘中の状態を朱徳
+	// 現在の戦闘中の状態を取得
 	BossBattleState GetBattleState() const;
 
 	// 現在の状態を取得
@@ -128,5 +140,9 @@ private:
 	/// </summary>
 	void OnCollisionEnter([[maybe_unused]] const GameEngine::CollisionResult& result);
 
+	/// <summary>
+	/// 当たっている間に呼ばれるコールバック関数。現在は処理なし
+	/// </summary>
+	/// <param name="result">衝突の結果</param>
 	void OnCollisionStay([[maybe_unused]] const GameEngine::CollisionResult& result);
 };

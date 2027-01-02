@@ -68,8 +68,10 @@ void BossStateOut::Update() {
 	case BossStateOut::Phase::kIn: {
 		timer_ += FpsCounter::GetGameDeltaTime() / inMaxTime_;
 
+		// 地面に近づくほど揺れ幅を小さくする
 		float swayFade = 1.0f - timer_;
 
+		// X軸とZ軸で周期の異なるsin波を使い、不規則に揺れながら落ちるようにする
 		float timeValue = timer_ * swaySpeed_ + swayPhase_;
 		float swayOffsetX = std::sinf(timeValue) * swayWeithX_ * swayFade;
 		float swayOffsetZ = std::sinf(timeValue * kSwaySpeedRatioZ) * swayWeithZ_ * swayFade;
@@ -84,6 +86,7 @@ void BossStateOut::Update() {
 		float totalCycle = timer_ * cycleCount_;
 		float localTimer = std::fmodf(totalCycle, 1.0f);
 
+		// 1周期の前半で上昇、後半で下降させる
 		if (localTimer <= 0.5f) {
 			float t = localTimer / 0.5f;
 			posY = Lerp(0.0f, cycleHeight_, t, EaseType::kEaseInOutQuad);

@@ -156,6 +156,7 @@ void MainIceObjectCHS(inout Payload payload, MyAttribute attrib)
         float eta = 1.0f / material.ior; // 空気→氷
         float3 refractedDir = refract(incident, localNormalForRefract, eta);
 
+        // 全反射で屈折方向が求められない場合は、真っ直ぐ進むものとして扱う
         if (dot(refractedDir, refractedDir) < 0.0001f)
         {
             refractedDir = incident;

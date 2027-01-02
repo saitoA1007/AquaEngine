@@ -8,6 +8,9 @@
 // プレイヤーの状態
 class PlayerStatus : public PlayerActionBase {
 public:
+	/// <summary>
+	/// ダメージ後のクールタイムを進める
+	/// </summary>
 	void Update() override;
 
 	// 状態をリセットする
@@ -40,6 +43,9 @@ public:
 	void ResetHp() { health_.Reset(maxHp_); }
 
 protected:
+	/// <summary>
+	/// 体力を最大値に戻す
+	/// </summary>
 	void OnInitialize() override;
 
 private:
@@ -59,6 +65,9 @@ private:
 // プレイヤーが常に受ける物理
 class PlayerPhysics : public PlayerActionBase {
 public:
+	/// <summary>
+	/// 重力を速度に適応し、落下中は空中のアニメーションに切り替える
+	/// </summary>
 	void Update() override;
 
 	// パラメータを登録する
@@ -107,14 +116,26 @@ private:
 
 private:
 
+	/// <summary>
+	/// 現在の値を目標値へ、maxDeltaを超えない範囲で近づける
+	/// </summary>
+	/// <param name="current">現在の値</param>
+	/// <param name="target">目標値</param>
+	/// <param name="maxDelta">変化量の上限</param>
 	float MoveTowards(float current, float target, float maxDelta);
 };
 
 // 突進アクション
 class PlayerAttackRushAction : public PlayerActionBase {
 public:
+	/// <summary>
+	/// 突進の溜めの開始と、突進の発動の入力を処理する
+	/// </summary>
 	void ProcessInput() override;
 
+	/// <summary>
+	/// 溜め時間の計測と突進中の移動を更新する
+	/// </summary>
 	void Update() override;
 
 	// 状態をリセットする
@@ -130,6 +151,9 @@ public:
 	AttackLevel GetRushChargeLevel() const { return rushChargeLevel_; }
 
 protected:
+	/// <summary>
+	/// 突進で使う音を取得する
+	/// </summary>
 	void OnInitialize() override;
 
 private:
@@ -188,6 +212,9 @@ private:
 // 跳ね返りアクション
 class PlayerBounceAction : public PlayerActionBase {
 public:
+	/// <summary>
+	/// 跳ね返りによる上昇が終わったか、別の状態に移ったら解除する
+	/// </summary>
 	void Update() override;
 
 	// 状態をリセットする
@@ -199,6 +226,10 @@ public:
 	// パラメータを登録する
 	void RegisterParameter(GameEngine::DebugParameter* param) override;
 
+	/// <summary>
+	/// 壁に衝突したかのフラグを取得、設定
+	/// </summary>
+	/// <returns>壁に衝突していればtrue</returns>
 	bool IsHitWall() const { return isHitWall_; }
 	void SetIsHitWall(bool isHitWall) { isHitWall_ = isHitWall; }
 
@@ -209,6 +240,9 @@ public:
 	float GetHitSpeedRatio() const { return hitSpeedRatio_; }
 
 protected:
+	/// <summary>
+	/// 跳ね返りで使う音を取得する
+	/// </summary>
 	void OnInitialize() override;
 
 private:
@@ -245,8 +279,14 @@ private:
 // 急降下攻撃アクション
 class PlayerAttackDownAction : public PlayerActionBase {
 public:
+	/// <summary>
+	/// 空中での落下攻撃の入力を処理する
+	/// </summary>
 	void ProcessInput() override;
 
+	/// <summary>
+	/// 落下攻撃の準備、落下、着地後の硬直を更新する
+	/// </summary>
 	void Update() override;
 
 	// パラメータを登録する
@@ -255,6 +295,9 @@ public:
 	// 落下の最大速度
 	float GetAttackDownMaxSpeed()const { return attackDownMaxSpeed_; }
 
+	/// <summary>
+	/// 落下攻撃の攻撃力を取得
+	/// </summary>
 	float GetAttackDownPower() const { return attackDownPower_; }
 
 	// 着地して槍が地面に刺さった状態を開始する
@@ -274,6 +317,9 @@ public:
 	}
 
 protected:
+	/// <summary>
+	/// 落下攻撃で使う音を取得する
+	/// </summary>
 	void OnInitialize() override;
 
 private:

@@ -4,9 +4,16 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// レイトレで使用する、1つのメッシュ分の加速構造
+	/// </summary>
 	class BLAS : public GpuResource {
 	public:
 		BLAS() = default;
+
+		/// <summary>
+		/// 構築用のバッファを、GPUが参照し終わってから破棄する
+		/// </summary>
 		~BLAS() {
 			// GPUが参照し終わってから破棄する
 			if (scratchBuffer_) {

@@ -2,6 +2,9 @@
 #include"Scene/ITransitionEffect.h"
 #include"2D/Sprite.h"
 
+/// <summary>
+/// シーン遷移の演出の進行を管理するクラス
+/// </summary>
 class SceneTransition {
 public:
 

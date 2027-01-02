@@ -3,6 +3,10 @@
 #include "ResourceLeakChecker.h"
 #include "Application/Scene/Register/SetUpScenes.h"
 
+/// <summary>
+/// アプリケーションのエントリーポイント
+/// </summary>
+/// <param name="hInstance">アプリケーションのインスタンスハンドル</param>
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
 	// リソースチェックのデバック
 	D3DResourceLeakChecker leakCheck;

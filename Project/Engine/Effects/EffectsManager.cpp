@@ -20,6 +20,7 @@ void EffectsManager::Update() {
 			instance->Update();
 		}
 	}
+	// 登録を解除され、消えるのを待っているエフェクトを更新
 	for (auto& instance : retiredInstances_) {
 		instance->Update();
 	}
@@ -41,6 +42,7 @@ void EffectsManager::LoadAll() {
 		return;
 	}
 
+	// フォルダ内の全てのエフェクトを登録。1つの読み込みに失敗しても残りは続ける
 	JsonSerializer::LoadDirectory(EffectAsset::kDirectoryPath,
 		[this](const std::string& name, const nlohmann::json& root) {
 			try {

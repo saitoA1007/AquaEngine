@@ -22,6 +22,13 @@ namespace GameEngine {
             std::vector<std::string> passesToCreate;
         };
 
+        /// <summary>
+        /// グラフをjsonファイルに保存する、読み込む。失敗した場合はfalse
+        /// </summary>
+        /// <param name="filePath">ファイルのパス</param>
+        /// <param name="graph">保存するグラフ</param>
+        /// <param name="registry">ポストエフェクトの登録先</param>
+        /// <returns>成功した場合はtrue</returns>
         static bool Save(const std::string& filePath, const PostEffectGraph& graph, const PostEffectRegistry& registry);
 
         static bool Load(const std::string& filePath, const PostEffectRegistry& registry,

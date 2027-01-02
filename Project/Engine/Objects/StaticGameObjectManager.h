@@ -6,11 +6,19 @@
 #include "Common/JsonSerializer.h"
 namespace GameEngine {
 
+	/// <summary>
+	/// エディタで配置した静的オブジェクトの追加、選択、保存を管理するクラス
+	/// </summary>
 	class StaticGameObjectManager {
 	public:
 		StaticGameObjectManager() = default;
 		~StaticGameObjectManager() = default;
 
+		/// <summary>
+		/// オブジェクトの生成に使う機能を受け取る
+		/// </summary>
+		/// <param name="objectManager">ゲームオブジェクトの管理機能</param>
+		/// <param name="modelManager">モデルの管理機能</param>
 		void Initialize(GameObjectManager* objectManager, ModelManager* modelManager);
 
 	public:

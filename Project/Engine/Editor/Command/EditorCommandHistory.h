@@ -6,10 +6,14 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// エディタ操作のUndo、Redoの履歴を管理するクラス
+	/// </summary>
 	class EditorCommandHistory {
 	public:
 		// コマンドを実行して履歴に積む
 		void Execute(std::unique_ptr<IEditorCommand> command) {
+			// 実行して履歴に積む。新しい操作をしたらやり直しの履歴は無効になる
 			command->Execute();
 			undoStack_.push_back(std::move(command));
 			redoStack_.clear();
@@ -20,6 +24,9 @@ namespace GameEngine {
 			}
 		}
 
+		/// <summary>
+		/// 直前の操作を取り消す。Redoでは取り消した操作をやり直す
+		/// </summary>
 		void Undo() {
 			if (undoStack_.empty()) {
 				return;
@@ -40,6 +47,10 @@ namespace GameEngine {
 			undoStack_.push_back(std::move(command));
 		}
 
+		/// <summary>
+		/// 取り消し、やり直しができるか
+		/// </summary>
+		/// <returns>実行できる操作があればtrue</returns>
 		bool CanUndo() const { return !undoStack_.empty(); }
 		bool CanRedo() const { return !redoStack_.empty(); }
 
