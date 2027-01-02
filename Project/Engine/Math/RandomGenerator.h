@@ -2,6 +2,9 @@
 #include <random>
 #include"Math/Vector3.h"
 
+/// <summary>
+/// 乱数を生成するクラス
+/// </summary>
 class RandomGenerator {
 public:
 

@@ -5,6 +5,9 @@
 
 namespace GameEngine {
 
+    /// <summary>
+    /// コアサブシステムの初期化に使用する設定
+    /// </summary>
     struct CoreSubsystemDesc {
         std::wstring title = L"GameEngine";
         uint32_t     width = WindowsApp::kWindowWidth;

@@ -3,6 +3,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// BufferRefManagerを参照するリソースの基底クラス
+	/// </summary>
 	class BufferRefResource {
 	public:
 		virtual ~BufferRefResource() = default;

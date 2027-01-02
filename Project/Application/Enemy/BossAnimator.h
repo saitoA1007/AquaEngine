@@ -14,6 +14,9 @@ enum class BossAnimationType {
 	kMaxCount
 };
 
+/// <summary>
+/// ボスのアニメーションの再生を管理するクラス
+/// </summary>
 class BossAnimator {
 public:
 	BossAnimator(GameEngine::Model* model, GameEngine::AnimationManager* animationManager);

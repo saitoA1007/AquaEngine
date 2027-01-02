@@ -24,6 +24,9 @@ namespace GameEngine{
 		kWorld, // ワールド空間：発生時だけ親の影響を受け、その後は世界に置き去りになる
 	};
 
+	/// <summary>
+	/// CPUで更新するパーティクル
+	/// </summary>
 	class ParticleBehavior : public GameObject {
 	public:
 		ParticleBehavior(const std::string& name, uint32_t maxNum, TextureManager* textureManager, Model* model);

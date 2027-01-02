@@ -15,6 +15,9 @@ namespace GameEngine {
 
     enum class PostEffectNodeKind { kScene, kUI, kEffect, kOutput };
 
+    /// <summary>
+    /// ポストエフェクトのグラフを構成する1つのノード
+    /// </summary>
     struct PostEffectNode {
         int id = 0;
         PostEffectNodeKind kind = PostEffectNodeKind::kEffect;
@@ -28,6 +31,9 @@ namespace GameEngine {
         Vector2 pos{};
     };
 
+    /// <summary>
+    /// ポストエフェクトのノードと接続を持つグラフ
+    /// </summary>
     struct PostEffectGraph {
         std::vector<std::unique_ptr<PostEffectNode>> nodes;
         std::vector<Link> links;

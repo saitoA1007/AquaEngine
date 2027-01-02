@@ -7,6 +7,9 @@
 #include "Application/Scene/Transition/Fade.h"
 #include "Application/Camera/CameraController.h"
 
+/// <summary>
+/// ゲーム本編のシーン
+/// </summary>
 class GameScene : public GameEngine::SceneBase {
 public:
 	explicit GameScene(const GameEngine::SceneContext& context);

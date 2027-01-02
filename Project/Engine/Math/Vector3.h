@@ -1,6 +1,9 @@
 #pragma once
 #include <cmath>
 
+/// <summary>
+/// 3次元ベクトル
+/// </summary>
 struct Vector3 {
 	float x, y, z;
 

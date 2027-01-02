@@ -11,8 +11,14 @@ namespace GameEngine {
 	// 氷の屈折率
 	inline constexpr float kIceIor = 1.31f;
 
+	/// <summary>
+	/// 氷の見た目を表現するマテリアル
+	/// </summary>
 	class IceMaterial {
 	public:
+		/// <summary>
+		/// GPUに送る氷のマテリアルのデータ
+		/// </summary>
 		struct alignas(16) IceMaterialData {
 			Vector4 color;
 

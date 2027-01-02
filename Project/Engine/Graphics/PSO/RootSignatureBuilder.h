@@ -24,9 +24,15 @@ namespace GameEngine {
 		uint32_t bindCount; // SRV用
 	};
 
+	/// <summary>
+	/// ルートシグネチャを作成するクラス
+	/// </summary>
 	class RootSignatureBuilder {
 	public:
 
+		/// <summary>
+		/// レンジのポインタを後から設定する、ディスクリプタテーブルの番号の組
+		/// </summary>
 		struct PendingTable {
 			UINT paramIndex; // rootParameters
 			UINT rangeIndex; // descriptorRanges

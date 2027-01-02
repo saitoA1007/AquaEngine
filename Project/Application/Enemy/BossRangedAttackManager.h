@@ -15,6 +15,9 @@ class IceFall;
 class HealingHeart;
 class Player;
 
+/// <summary>
+/// ボスの遠距離攻撃(氷柱、風、突進の演出)を生成、管理するクラス
+/// </summary>
 class BossRangedAttackManager : public GameEngine::GameObject {
 public:
 	BossRangedAttackManager(GameEngine::GameObjectManager* objectManager, GameEngine::Model* iceFallModel, GameEngine::Model* iceFallFractureModel,

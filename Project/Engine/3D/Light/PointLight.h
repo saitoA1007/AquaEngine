@@ -5,9 +5,15 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 点光源
+	/// </summary>
 	class PointLight {
 	public:
 
+		/// <summary>
+		/// GPUに送る点光源のデータ
+		/// </summary>
 		struct alignas(16) PointLightData {
 			Vector4 color; // ライトの色
 			Vector3 position; // ライトの位置

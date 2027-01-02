@@ -5,6 +5,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// ログをグループごとに絞り込んで表示するエディタウィンドウ
+	/// </summary>
 	class ConsoleWindow : public IEditorWindow {
 	public:
 		void Draw(bool& isOpen) override;

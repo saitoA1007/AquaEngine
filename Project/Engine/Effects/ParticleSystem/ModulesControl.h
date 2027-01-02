@@ -7,9 +7,15 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// パーティクルの拡張モジュールの有効化と実行を管理するクラス
+	/// </summary>
 	class ModulesControl {
 	public:
 
+		/// <summary>
+		/// モジュールの有効状態と生成方法
+		/// </summary>
 		struct ModuleData {
 			bool isActive = false;
 			bool isCreated = false;

@@ -54,6 +54,9 @@ namespace GameEngine {
 
         DXFence* fence_ = nullptr;
 
+        /// <summary>
+        /// GPUの処理が完了するまで解放を待つリソース
+        /// </summary>
         struct ReleaseItem {
             Microsoft::WRL::ComPtr<ID3D12Resource> resource;
             std::function<void()> action;

@@ -4,6 +4,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 実行するシーンを切り替えるメニューバー
+	/// </summary>
 	class SceneMenuBar {
 	public:
 

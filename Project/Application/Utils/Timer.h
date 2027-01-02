@@ -1,5 +1,8 @@
 #pragma once
 
+/// <summary>
+/// 経過時間を計測するタイマー
+/// </summary>
 class Timer {
 public:
 

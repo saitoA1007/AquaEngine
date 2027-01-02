@@ -8,6 +8,9 @@ namespace GameEngine {
 	class DebugCamera;
 	class GameParamEditor;
 
+	/// <summary>
+	/// 静的オブジェクトの追加、選択、ギズモ操作をおこなうメニュー
+	/// </summary>
 	class AddObjectBar {
 	public:
 		AddObjectBar(StaticGameObjectManager* staticObjectManager, RenderQueue* renderQueue, DebugCamera* debugCamera, GameParamEditor* paramEditor);

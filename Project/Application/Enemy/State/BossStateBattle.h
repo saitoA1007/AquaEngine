@@ -9,6 +9,9 @@ namespace GameEngine {
 	class GameObjectManager;
 }
 
+/// <summary>
+/// ボスの戦闘状態。重み付きの抽選で次の行動を選んで実行する
+/// </summary>
 class BossStateBattle : public IState<> {
 public:
 	// 行動に重みを付ける

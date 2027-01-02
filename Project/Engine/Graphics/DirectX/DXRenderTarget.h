@@ -6,6 +6,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// スワップチェーン用のレンダーターゲットとディスクリプタヒープを管理するクラス
+	/// </summary>
 	class DXRenderTarget final {
 	public:
 

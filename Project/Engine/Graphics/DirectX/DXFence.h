@@ -5,6 +5,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// フェンスを使ってCPUとGPUの同期をおこなうクラス
+	/// </summary>
 	class DXFence final {
 	public:
 

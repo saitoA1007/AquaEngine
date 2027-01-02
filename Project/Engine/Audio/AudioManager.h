@@ -13,6 +13,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 音声の読み込みと再生を管理するクラス
+	/// </summary>
 	class AudioManager {
 	public:
 

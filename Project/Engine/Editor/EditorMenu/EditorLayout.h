@@ -11,6 +11,9 @@ using json = nlohmann::json;
 
 namespace GameEngine {
 
+	/// <summary>
+	/// エディタのウィンドウの表示状態を保存、読み込みするクラス
+	/// </summary>
 	class EditorLayout {
 	public:
 

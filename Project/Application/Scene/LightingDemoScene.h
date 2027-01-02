@@ -14,7 +14,7 @@
 #include "Application/Scene/Transition/Fade.h"
 
 /// <summary>
-/// イティングを確認するためのデモシーン。
+/// ライティングを確認するためのデモシーン。
 /// </summary>
 class LightingDemoScene : public GameEngine::SceneBase {
 public:

@@ -8,6 +8,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// SRVのディスクリプタヒープとインデックスを、用途ごとの領域に分けて管理するクラス
+	/// </summary>
 	class SrvManager {
 	public:
 		SrvManager() = default;

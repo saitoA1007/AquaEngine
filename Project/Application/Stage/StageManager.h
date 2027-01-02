@@ -14,6 +14,9 @@ namespace GameEngine {
 class CameraController;
 class Floor;
 
+/// <summary>
+/// 床、壁、背景の岩を生成してステージ全体を管理するクラス
+/// </summary>
 class StageManager : public GameEngine::GameObject {
 public:
 	StageManager(GameEngine::GameObjectManager* objectManager, GameEngine::ModelManager* modelManager, GameEngine::TextureManager* textureManager, CameraController* camera);

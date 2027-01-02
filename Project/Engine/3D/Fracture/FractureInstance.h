@@ -24,6 +24,9 @@ namespace GameEngine {
 		bool isSleeping;               // 地面の上で止まったか
 	};
 
+	/// <summary>
+	/// GPUに送る破片1つ分のデータ
+	/// </summary>
 	struct FractureForGPU {
 		Matrix4x4 world;
 		Matrix4x4 worldInverseTranspose;
@@ -40,7 +43,7 @@ namespace GameEngine {
 	};
 
 	/// <summary>
-	/// 複数描画用のワールド行列
+	/// 破壊オブジェクトの破片ごとの状態と、描画用のデータを管理するクラス
 	/// </summary>
 	class FractureInstance {
 	public:

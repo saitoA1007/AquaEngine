@@ -10,7 +10,7 @@
 namespace GameEngine {
 
 	/// <summary>
-	/// ロート中に表示するウィンドウメッセージ
+	/// ロード中に表示するウィンドウメッセージ
 	/// </summary>
 	class LoadingWindow final {
 	public:

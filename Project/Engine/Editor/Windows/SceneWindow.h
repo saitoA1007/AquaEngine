@@ -8,6 +8,9 @@ namespace GameEngine {
 	class AddObjectBar;
 	class DebugCamera;
 
+	/// <summary>
+	/// シーンの描画結果を表示するエディタウィンドウ
+	/// </summary>
 	class SceneWindow : public IEditorWindow {
 	public:
 

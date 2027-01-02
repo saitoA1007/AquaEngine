@@ -27,6 +27,9 @@ namespace GameEngine {
 		kUnorderedAccess,  // D3D12_RESOURCE_STATE_UNORDERED_ACCESS
 	};
 
+	/// <summary>
+	/// 描画先として使用し、シェーダーからも参照できるテクスチャ
+	/// </summary>
 	class RenderTexture : public SrvResource {
 	public:
 		RenderTexture() = default;

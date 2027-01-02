@@ -6,6 +6,9 @@
 
 namespace GameEngine {
 
+    /// <summary>
+    /// シェーダーテーブルの1レコード分のデータ
+    /// </summary>
     class ShaderRecord {
     public:
         // シェーダー識別子を設定する

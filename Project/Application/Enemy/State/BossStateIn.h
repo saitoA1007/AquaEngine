@@ -1,6 +1,9 @@
 #pragma once
 #include "Application/Enemy/BossStateCommon.h"
 
+/// <summary>
+/// ボスの登場状態。卵が割れてから上昇して叫ぶまでの演出をおこなう
+/// </summary>
 class BossStateIn : public IState<> {
 
 public:

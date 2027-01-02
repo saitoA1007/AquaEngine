@@ -24,6 +24,9 @@ class EnterMovieUIManager;
 class OptionUIManager;
 class ScreenFadeUIManager;
 
+/// <summary>
+/// タイトルやプレイなど、ゲームのフェーズの切り替えを管理するクラス
+/// </summary>
 class GamePhaseManager : public GameEngine::GameObject {
 public:
 	GamePhaseManager(GameEngine::InputCommand* inputCommand, Player* player, BossEnemy* bossEnemy,

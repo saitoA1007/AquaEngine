@@ -27,6 +27,9 @@ namespace GameEngine {
 		uint32_t instanceMask = static_cast<uint32_t>(RayInstanceMask::kRayMaskOpaque); // レイキャスト時のフィルタリング用マスク
 	};
 
+	/// <summary>
+	/// レイトレで使用する、シーン全体のインスタンスをまとめた加速構造
+	/// </summary>
 	class TLAS : public SrvResource {
 	public:
 		TLAS() = default;

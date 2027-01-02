@@ -27,6 +27,9 @@ namespace GameEngine {
 		kMaxCount
 	};
 
+	/// <summary>
+	/// レイトレで参照するバッファのアクセス情報と、そのインデックスを管理するクラス
+	/// </summary>
 	class BufferRefManager {
 	public:
 		BufferRefManager() = default;

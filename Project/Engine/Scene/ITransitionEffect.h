@@ -1,5 +1,8 @@
 #pragma once
 
+/// <summary>
+/// シーン遷移の演出のインターフェース
+/// </summary>
 class ITransitionEffect {
 public:
 

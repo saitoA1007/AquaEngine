@@ -4,6 +4,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// パーティクルの発生に関する基本設定
+	/// </summary>
 	struct MainModule {
 		bool isLoop = true; // ループするか
 		bool isBillBoard = false; // ビルボードを使用するか判断する

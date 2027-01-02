@@ -13,6 +13,9 @@ namespace GameEngine {
 
 	class FrameUploader;
 
+	/// <summary>
+	/// 3Dモデルの描画コマンドを発行するクラス
+	/// </summary>
 	class ModelRenderer {
 	public:
 		ModelRenderer() = default;

@@ -11,6 +11,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 2D画像の描画に必要な座標、大きさ、色などを持つスプライト
+	/// </summary>
 	class Sprite final {
 	public:
 

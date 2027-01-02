@@ -867,6 +867,9 @@ void PSOManager::DefaultLoadRayQueryPSO() {
     rootSigBuilder.CreateRootSignature(D3D12_ROOT_SIGNATURE_FLAG_CBV_SRV_UAV_HEAP_DIRECTLY_INDEXED);
 
     // コンピュートPSO
+    /// <summary>
+    /// RayQuery用のPSOの名前と、シェーダーのパスの組
+    /// </summary>
     struct RayQueryShader {
         const char* name;
         const wchar_t* path;

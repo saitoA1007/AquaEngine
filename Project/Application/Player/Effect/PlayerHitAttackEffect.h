@@ -5,6 +5,9 @@
 #include "DebugParameter.h"
 #include "Application/Player/AttackLevel.h"
 
+/// <summary>
+/// プレイヤーの攻撃が当たった時のエフェクト。攻撃のレベルで大きさと色が変わる
+/// </summary>
 class PlayerHitAttackEffect : public GameEngine::GameObject {
 public:
 	PlayerHitAttackEffect(uint32_t texture, GameEngine::Model* planeModel);

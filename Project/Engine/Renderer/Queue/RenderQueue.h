@@ -24,6 +24,9 @@ namespace GameEngine {
     /// </summary>
     class RenderQueue {
     public:
+        /// <summary>
+        /// WBOIT(順序に依存しない半透明描画)の重み計算の設定値
+        /// </summary>
         struct WBOITData {
             float nearPlane; // ニアプレーン距離
             float farPlane; // ファープレーン距離
@@ -35,6 +38,9 @@ namespace GameEngine {
             float pad[2];
         };
 
+        /// <summary>
+        /// GPUパーティクルの描画に使用するカメラの行列
+        /// </summary>
         struct PerView
         {
             Matrix4x4 viewProjection;

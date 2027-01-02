@@ -11,6 +11,9 @@ namespace GameEngine {
     class Sprite;
     class Text;
 
+	/// <summary>
+	/// 変数をGameParamEditorに登録し、エディタで変更した値を反映するクラス
+	/// </summary>
 	class DebugParameter {
 	public:
 		DebugParameter(const std::string& rootGroupName);

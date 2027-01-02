@@ -2,6 +2,9 @@
 #include"Sprite.h"
 #include"ITransitionEffect.h"
 
+/// <summary>
+/// シーン遷移で使用するフェード演出
+/// </summary>
 class Fade : public ITransitionEffect {
 public:
 

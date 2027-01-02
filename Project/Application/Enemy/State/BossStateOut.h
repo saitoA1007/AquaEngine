@@ -1,6 +1,9 @@
 #pragma once
 #include "Application/Enemy/BossStateCommon.h"
 
+/// <summary>
+/// ボスの撃破状態。撃破ムービー中の動きをおこなう
+/// </summary>
 class BossStateOut : public IState<> {
 public:
 

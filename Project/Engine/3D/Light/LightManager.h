@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+    /// <summary>
+    /// 平行光源、点光源、スポットライトをまとめて管理するクラス
+    /// </summary>
     class LightManager {
     public:
         // 定数バッファ

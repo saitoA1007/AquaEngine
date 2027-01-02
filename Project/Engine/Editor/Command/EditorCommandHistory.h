@@ -6,6 +6,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// エディタ操作のUndo、Redoの履歴を管理するクラス
+	/// </summary>
 	class EditorCommandHistory {
 	public:
 		// コマンドを実行して履歴に積む

@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// ビュー行列と射影行列を管理するカメラ
+	/// </summary>
 	class Camera {
 	public:
 		Camera() = default;

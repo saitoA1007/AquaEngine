@@ -6,6 +6,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 深度ステンシルのリソースとビューを作成するクラス
+	/// </summary>
 	class DXDepthStencil final {
 	public:
 

@@ -3,6 +3,9 @@
 #include "ModelComponent.h"
 #include "DebugParameter.h"
 
+/// <summary>
+/// パラメータ機能とモデル描画の動作を確認するテスト用オブジェクト
+/// </summary>
 class Test : public GameEngine::GameObject {
 public:
 	Test(GameEngine::Model* model);

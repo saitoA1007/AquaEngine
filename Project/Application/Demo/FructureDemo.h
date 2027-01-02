@@ -7,6 +7,9 @@
 #include "Collider.h"
 #include "InputCommand.h"
 
+/// <summary>
+/// 球をぶつけて破壊オブジェクトの壊れ方を確認するデモ
+/// </summary>
 class FructureDemo : public GameEngine::GameObject {
 public:
 	FructureDemo(std::string name, GameEngine::InputCommand* inputCommand, GameEngine::Model* model);

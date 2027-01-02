@@ -3,6 +3,9 @@
 #include "ModelComponent.h"
 #include "DebugParameter.h"
 
+/// <summary>
+/// 上下に動いて対象を指し示す矢印のUI
+/// </summary>
 class ArrowUI : public GameEngine::GameObject {
 public:
 	ArrowUI(std::string name, uint32_t texture, GameEngine::Model* model);

@@ -5,6 +5,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// レイトレーシング用のステートオブジェクトを作成するクラス
+	/// </summary>
 	class StateObjectBuilder {
 	public:
 

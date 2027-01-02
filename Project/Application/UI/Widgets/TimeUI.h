@@ -9,6 +9,9 @@ namespace GameEngine {
 	class TextureManager;
 }
 
+/// <summary>
+/// 時間を数字の画像で表示するUI
+/// </summary>
 class TimeUI : public GameEngine::GameObject {
 public:
 

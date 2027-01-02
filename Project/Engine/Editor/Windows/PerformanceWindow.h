@@ -9,6 +9,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// FPSとGPUの処理時間を表示するエディタウィンドウ
+	/// </summary>
 	class PerformanceWindow : public IEditorWindow {
 	public:
 		void Draw(bool& isOpen) override;

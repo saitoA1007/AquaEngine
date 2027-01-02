@@ -12,6 +12,9 @@ struct LogData {
 	std::string groupName;  // ログのグループ名
 };
 
+/// <summary>
+/// ログのファイル出力と、コンソールに表示するログの保存をおこなうクラス
+/// </summary>
 class LogManager {
 public:
 

@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 描画モードごとのラスタライザ設定を作成するクラス
+	/// </summary>
 	class RasterizerBuilder {
 	public:
 

@@ -8,6 +8,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 選択中のグループのパラメータを編集するエディタウィンドウ
+	/// </summary>
 	class InspectorWindow : public IEditorWindow {
 	public:
 		InspectorWindow(GameParamEditor* gameParamEditor, TextureManager* textureManager);

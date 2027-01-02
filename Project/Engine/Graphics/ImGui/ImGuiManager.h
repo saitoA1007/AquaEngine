@@ -16,6 +16,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// ImGuiの初期化、描画、終了処理を管理するクラス
+	/// </summary>
 	class ImGuiManager final {
 	public:
 		ImGuiManager() = default;

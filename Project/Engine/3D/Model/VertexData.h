@@ -15,6 +15,9 @@
 #include <optional>
 #include <span>
 
+/// <summary>
+/// モデルの1頂点分のデータ
+/// </summary>
 struct VertexData {
 	Vector4 position;
 	Vector2 texcoord;
@@ -22,6 +25,9 @@ struct VertexData {
 	Vector4 tangent;
 };
 
+/// <summary>
+/// モデルファイルから読み込んだマテリアルのデータ
+/// </summary>
 struct LoadMaterialData {
 	std::string textureFilePath;
 	Vector4 color = { 1.0f,1.0f,1.0f,1.0f };
@@ -30,6 +36,9 @@ struct LoadMaterialData {
 	std::string name;
 };
 
+/// <summary>
+/// モデルの階層構造を表すノード
+/// </summary>
 struct Node {
 	QuaternionTransform transform;
 	Matrix4x4 localMatrix;
@@ -37,6 +46,9 @@ struct Node {
 	std::vector<Node> children;
 };
 
+/// <summary>
+/// 1つのメッシュの頂点とインデックスのデータ
+/// </summary>
 struct MeshData {
 	std::vector<VertexData> vertices;
 	std::vector<uint32_t> indices;
@@ -50,16 +62,25 @@ struct Fragment {
 	std::vector<uint32_t> indices;
 };
 
+/// <summary>
+/// ジョイントが影響を与える頂点の番号と重み
+/// </summary>
 struct VertexWeightData {
 	float weight;
 	uint32_t vertexIndex;
 };
 
+/// <summary>
+/// 1つのジョイントのバインドポーズの逆行列と、影響を与える頂点の一覧
+/// </summary>
 struct JointWeightData {
 	Matrix4x4 inverseBindPoseMatrix;
 	std::vector<VertexWeightData> vertexWeights;
 };
 
+/// <summary>
+/// モデルファイルから読み込んだモデル全体のデータ
+/// </summary>
 struct ModelData {
 	std::vector<MeshData> meshes;
 	std::vector<LoadMaterialData> materials;
@@ -69,10 +90,16 @@ struct ModelData {
 	bool isSkeleton = false;
 };
 
+/// <summary>
+/// グリッド描画用の1頂点分のデータ
+/// </summary>
 struct GridVertexData {
 	Vector4 position;
 };
 
+/// <summary>
+/// 骨の関節1つ分のデータ
+/// </summary>
 struct Joint {
 	QuaternionTransform transform; // Transform情報
 	Matrix4x4 localMatrix; /// localMatrix
@@ -83,6 +110,9 @@ struct Joint {
 	std::optional<int32_t> parent; // 親JointのIndex。いなければnullptr
 };
 
+/// <summary>
+/// 全てのジョイントをまとめた骨全体のデータ
+/// </summary>
 struct SkeletonData {
 	int32_t root; // RootJointのIndex
 	std::map<std::string, int32_t> jointMap; // Joint名とIndexとの辞書

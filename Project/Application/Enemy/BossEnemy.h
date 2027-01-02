@@ -18,6 +18,9 @@ namespace GameEngine {
 class BossRangedAttackManager;
 class Player;
 
+/// <summary>
+/// ボス本体。状態の切り替え、体力、当たり判定を管理する
+/// </summary>
 class BossEnemy : public GameEngine::GameObject {
 public:
 	BossEnemy(GameEngine::Model* model, GameEngine::Model* eggModel, GameEngine::WorldTransform& playerWorld, GameEngine::AnimationManager* animationManager, BossRangedAttackManager* rangedAttackManager);

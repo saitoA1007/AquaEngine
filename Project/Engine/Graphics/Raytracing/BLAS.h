@@ -4,6 +4,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// レイトレで使用する、1つのメッシュ分の加速構造
+	/// </summary>
 	class BLAS : public GpuResource {
 	public:
 		BLAS() = default;

@@ -10,6 +10,9 @@ namespace GameEngine {
 	class Collider;
 	class DebugRenderer;
 
+	/// <summary>
+	/// 登録されたコライダー同士の衝突判定をおこなうクラス
+	/// </summary>
 	class CollisionManager {
 	public:
 		// ペアのハッシュ関数

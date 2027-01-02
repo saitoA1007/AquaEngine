@@ -19,6 +19,9 @@ namespace GameEngine {
 		kOutput,
 	};
 
+	/// <summary>
+	/// ノードの入出力の接続口
+	/// </summary>
 	struct Pin {
 		int id;				// id
 		std::string name;	// 名前
@@ -28,6 +31,9 @@ namespace GameEngine {
 		float defaultVal[4] = { 0,0,0,1 };
 	};
 
+	/// <summary>
+	/// ピン同士の接続
+	/// </summary>
 	struct Link {
 		int id;
 		int startPinId;

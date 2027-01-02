@@ -6,6 +6,9 @@
 
 namespace GameEngine {
 
+    /// <summary>
+    /// RayGen、Miss、HitGroupのシェーダーテーブルをまとめて作成するクラス
+    /// </summary>
     class ShaderTableBuilder {
     public:
 

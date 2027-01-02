@@ -62,6 +62,9 @@ namespace GameEngine {
 		PadStickBinding,
 		PadTriggerBinding>;
 
+	/// <summary>
+	/// 入力をコマンド名に割り当てて判定するクラス
+	/// </summary>
 	class InputCommand {
 	public:
 		~InputCommand() = default;

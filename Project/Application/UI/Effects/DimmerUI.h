@@ -4,6 +4,9 @@
 #include "Text.h"
 #include "DebugParameter.h"
 
+/// <summary>
+/// 選択した項目を拡縮アニメーションで強調する、画像または文字のUI
+/// </summary>
 class DimmerUI : public GameEngine::GameObject {
 public:
 	DimmerUI(std::string name, GameEngine::DebugParameter* debugParame, bool isFrameActive = false);

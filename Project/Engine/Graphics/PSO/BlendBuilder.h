@@ -8,6 +8,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// ブレンドモードごとのブレンド設定を作成するクラス
+	/// </summary>
 	class BlendBuilder {
 	public:
 

@@ -22,6 +22,9 @@ namespace GameEngine {
 	class RayQueryPipeline;
 	class FrameUploader;
 
+	/// <summary>
+	/// 溜めた描画コマンドを、レイトレ、ラスタライズ、半透明、2Dの順に実行してシーンを描画するクラス
+	/// </summary>
 	class SceneRenderManager {
 	public:
 

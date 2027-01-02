@@ -21,6 +21,9 @@ namespace GameEngine {
         }
     }
 
+    /// <summary>
+    /// ポストエフェクトの種類の登録と、インスタンスの生成、破棄を管理するクラス
+    /// </summary>
     class PostEffectRegistry {
     public:
         // 種類
@@ -57,6 +60,9 @@ namespace GameEngine {
     private:
         // GPUが使い終わるまで待つフレーム数。同時に処理するフレーム数より1つ多くする
         static constexpr int kRetireFrames = static_cast<int>(kFrameCount) + 1;
+        /// <summary>
+        /// 遅延破棄を待っているエフェクト
+        /// </summary>
         struct Retired { std::unique_ptr<IPostEffect> fx; int framesLeft; };
 
         std::unordered_map<std::string, std::function<std::unique_ptr<IPostEffect>()>> factories_;

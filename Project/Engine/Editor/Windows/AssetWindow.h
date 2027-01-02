@@ -9,6 +9,9 @@ namespace GameEngine {
 	// 前方宣言
 	class TextureManager;
 
+	/// <summary>
+	/// Resourcesフォルダの中身を一覧表示するエディタウィンドウ
+	/// </summary>
 	class AssetWindow : public IEditorWindow {
 	public:
 		AssetWindow(TextureManager* textureManager);

@@ -24,6 +24,9 @@
 
 class FructureDemo;
 
+/// <summary>
+/// 氷の表現(破壊、光の吸収、コースティクス、溶け方)を確認するためのデモシーン
+/// </summary>
 class IceDemoScene : public GameEngine::SceneBase {
 public:
 	explicit IceDemoScene(const GameEngine::SceneContext& context);

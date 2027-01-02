@@ -9,6 +9,9 @@
 #include "CameraStateBase.h"
 #include "Application/Utils/StateMachine.h"
 
+/// <summary>
+/// カメラの状態を切り替えながら、位置、注視点、画角を補間して動かすクラス
+/// </summary>
 class CameraController : public GameEngine::GameObject {
 public:
 	CameraController(GameEngine::InputCommand* inputCommand, const GameEngine::WorldTransform* targetWorld, const GameEngine::WorldTransform* playerWorld);

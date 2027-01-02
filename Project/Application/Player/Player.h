@@ -14,6 +14,9 @@
 class PlayerEffectManager;
 class TimeController;
 
+/// <summary>
+/// プレイヤー本体。入力による行動、当たり判定、描画を管理する
+/// </summary>
 class Player : public GameEngine::GameObject {
 public:
 	// 開始位置

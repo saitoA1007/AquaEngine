@@ -4,6 +4,9 @@
 #include "ModelComponent.h"
 #include "IceMaterial.h"
 
+/// <summary>
+/// 背景に配置する氷の岩
+/// </summary>
 class BgIceRock : public GameEngine::GameObject {
 public:
 	BgIceRock(GameEngine::Model* model);

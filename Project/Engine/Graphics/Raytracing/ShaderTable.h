@@ -5,6 +5,9 @@
 
 namespace GameEngine {
 
+    /// <summary>
+    /// シェーダーレコードを並べたテーブル
+    /// </summary>
     class ShaderTable {
     public:
         // レコードを追加する

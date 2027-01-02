@@ -8,6 +8,9 @@ namespace GameEngine {
 		kStop,  // 停止
 	};
 
+	/// <summary>
+	/// シーンの再生、一時停止、停止を操作するツールバー
+	/// </summary>
 	class EditorToolBar {
 	public:
 

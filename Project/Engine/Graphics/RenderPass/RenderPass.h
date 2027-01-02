@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+    /// <summary>
+    /// 1つの描画先に対する描画前後の処理をおこなうクラス
+    /// </summary>
     class RenderPass {
     public:
 

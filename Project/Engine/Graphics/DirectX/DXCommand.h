@@ -5,6 +5,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// コマンドキュー、アロケータ、コマンドリストを管理するクラス
+	/// </summary>
 	class DXCommand final {
 	public:
 

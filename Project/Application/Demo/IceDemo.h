@@ -4,6 +4,9 @@
 #include "DebugParameter.h"
 #include "IceMaterial.h"
 
+/// <summary>
+/// 氷のマテリアルの見た目を確認するデモ
+/// </summary>
 class IceDemo : public GameEngine::GameObject {
 public:
 	IceDemo(std::string name, GameEngine::Model* model);

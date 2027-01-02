@@ -6,6 +6,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// ウィンドウの作成とメッセージ処理をおこなうクラス
+	/// </summary>
 	class WindowsApp final {
 	public:
 		WindowsApp() = default;

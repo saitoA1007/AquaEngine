@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+    /// <summary>
+    /// DSVのディスクリプタヒープとインデックスを管理するクラス
+    /// </summary>
     class DsvManager {
     public:
         DsvManager() = default;

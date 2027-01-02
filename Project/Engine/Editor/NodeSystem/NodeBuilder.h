@@ -19,6 +19,9 @@ namespace GameEngine::NodeUI {
     // 画像を描画
     void DrawImagePreview(ImTextureID tex, ImVec2 size, bool dim = false);
 
+    /// <summary>
+    /// ノードエディタのノードを共通の見た目で描画するクラス
+    /// </summary>
     class NodeBuilder {
     public:
         explicit NodeBuilder(const NodeStyle& style = {});

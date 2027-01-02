@@ -8,6 +8,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// キーボード、マウス、パッドの入力を取得するクラス
+	/// </summary>
 	class Input {
 	public:
 		Input() = default;

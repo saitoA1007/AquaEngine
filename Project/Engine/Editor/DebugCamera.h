@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// デバック時にシーンを自由に見て回るためのカメラ
+	/// </summary>
 	class DebugCamera {
 	public:
 		DebugCamera(Input* input);

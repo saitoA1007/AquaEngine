@@ -8,6 +8,9 @@
 
 class HealingHeart;
 
+/// <summary>
+/// ボスの氷柱攻撃で出現する、破壊できる氷柱
+/// </summary>
 class IceFall : public GameEngine::GameObject {
 public:
 	IceFall(GameEngine::Model* fractureModel, int32_t& iceFallCurrentNum);

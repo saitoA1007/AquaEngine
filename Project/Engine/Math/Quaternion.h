@@ -1,6 +1,9 @@
 #pragma once
 #include "Math/Vector3.h"
 
+/// <summary>
+/// クォータニオン
+/// </summary>
 struct Quaternion {
 	float x;
 	float y;

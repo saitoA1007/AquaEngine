@@ -5,6 +5,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// DXGIファクトリーとD3D12デバイスを作成するクラス
+	/// </summary>
 	class DXDevice final {
 	public:
 		DXDevice() = default;

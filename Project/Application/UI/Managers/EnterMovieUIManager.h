@@ -11,6 +11,9 @@ namespace GameEngine {
 	class TextureManager;
 }
 
+/// <summary>
+/// 登場ムービー中に表示するボスの名前UIの管理
+/// </summary>
 class EnterMovieUIManager : public GameEngine::GameObject {
 public:
 	// アニメーションの段階

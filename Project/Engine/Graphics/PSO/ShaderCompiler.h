@@ -4,6 +4,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// シェーダーの種類に合わせてコンパイルし、結果をcsoファイルに保存するクラス
+	/// </summary>
 	class ShaderCompiler {
 	public:
 

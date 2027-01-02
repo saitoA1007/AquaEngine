@@ -26,6 +26,9 @@ namespace GameEngine {
 	class DebugParameter;
 }
 
+/// <summary>
+/// プレイヤーのアニメーションの再生と、拡縮アニメーションを管理するクラス
+/// </summary>
 class PlayerAnimator {
 public:
 	PlayerAnimator(GameEngine::Model* model, GameEngine::AnimationManager* animationManager);

@@ -17,6 +17,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 調整用のパラメータをグループごとに管理し、jsonファイルに保存、読み込みするクラス
+	/// </summary>
 	class GameParamEditor final {
 	public:
 

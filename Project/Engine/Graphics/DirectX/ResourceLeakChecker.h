@@ -4,6 +4,9 @@
 #include<dxgi1_6.h>
 #include <wrl.h>
 
+/// <summary>
+/// 破棄される時に、解放されていないDirectXのリソースを報告する
+/// </summary>
 struct D3DResourceLeakChecker {
 	~D3DResourceLeakChecker() {
 		// リソースリークチェック

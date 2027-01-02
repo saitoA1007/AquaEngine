@@ -5,9 +5,15 @@
 #include<cstdint>
 
 namespace GameEngine {
+	/// <summary>
+	/// 平行光源
+	/// </summary>
 	class DirectionalLight {
 	public:
 
+		/// <summary>
+		/// GPUに送る平行光源のデータ
+		/// </summary>
 		struct DirectionalLightData {
 			Vector4 color; // ライトの色
 			Vector3 direction; // ライトの向き

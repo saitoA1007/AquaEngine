@@ -6,6 +6,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// アニメーションデータの読み込みと登録を管理するクラス
+	/// </summary>
 	class AnimationManager final {
 	public:
 		AnimationManager() = default;

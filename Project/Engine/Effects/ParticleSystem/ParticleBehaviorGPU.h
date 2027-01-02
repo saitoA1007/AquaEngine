@@ -25,14 +25,23 @@ namespace GameEngine {
 		float deltaTime;
 	};
 
+	/// <summary>
+	/// 未使用パーティクルの番号リストで、次に取り出す位置
+	/// </summary>
 	struct FreeListIndex {
 		int32_t count;
 	};
 
+	/// <summary>
+	/// 未使用パーティクルの番号
+	/// </summary>
 	struct FreeList {
 		uint32_t index;
 	};
 
+	/// <summary>
+	/// コンピュートシェーダーで更新するGPUパーティクル
+	/// </summary>
 	class ParticleBehaviorGPU : public GameObject {
 	public:
 		ParticleBehaviorGPU(const std::string& name, uint32_t maxNum, Model* model);

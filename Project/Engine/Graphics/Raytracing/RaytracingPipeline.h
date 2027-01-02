@@ -27,6 +27,9 @@ namespace GameEngine {
 		kLight,   // ライト
 	};
 
+	/// <summary>
+	/// DispatchRaysによるレイトレーシングの描画パイプライン
+	/// </summary>
 	class RaytracingPipeline {
 	public:
 		RaytracingPipeline() = default;

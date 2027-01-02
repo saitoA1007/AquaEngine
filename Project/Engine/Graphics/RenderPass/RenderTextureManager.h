@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// レンダーテクスチャの作成と解放を管理するクラス
+	/// </summary>
 	class RenderTextureManager {
 	public:
 		RenderTextureManager() = default;

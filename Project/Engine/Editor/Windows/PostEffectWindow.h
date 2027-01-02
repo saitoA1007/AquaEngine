@@ -11,6 +11,9 @@ namespace GameEngine {
 	class TextureManager;
 	class RenderPassController;
 
+	/// <summary>
+	/// ノードを繋いでポストエフェクトの構成を編集するエディタウィンドウ
+	/// </summary>
 	class PostEffectWindow : public IEditorWindow {
 	public:
 		PostEffectWindow(PostEffectManager* postEffectManager, TextureManager* textureManager, RenderPassController* renderPassController);

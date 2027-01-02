@@ -3,6 +3,9 @@
 #include <optional>
 #include <vector>
 
+/// <summary>
+/// シーンの切り替えのリクエストと、現在のシーン名を保持するクラス
+/// </summary>
 class SceneChangeRequest {
 public:
 

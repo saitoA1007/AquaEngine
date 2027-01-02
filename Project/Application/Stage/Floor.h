@@ -7,6 +7,9 @@
 #include "IceMaterial.h"
 #include "DestructibleObject.h"
 
+/// <summary>
+/// ステージの床。上層の氷は壊すことができる
+/// </summary>
 class Floor : public GameEngine::GameObject {
 public:
 	Floor(GameEngine::Model* model, GameEngine::Model* fractureModel, uint32_t iceNormalGH, uint32_t iceHeightGH, uint32_t terrainGH, uint32_t terrainNormalGH);

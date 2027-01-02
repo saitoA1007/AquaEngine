@@ -9,6 +9,9 @@ namespace GameEngine {
 	class DebugCamera;
 	class DebugRenderer;
 
+	/// <summary>
+	/// デバックカメラやデバック描画の表示を切り替えるメニューバー
+	/// </summary>
 	class ViewOptionsBar {
 	public:
 		ViewOptionsBar(Input* input, RenderQueue* renderQueue, DebugRenderer* debugRenderer, Model* gridModel);

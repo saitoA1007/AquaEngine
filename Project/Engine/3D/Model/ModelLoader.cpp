@@ -562,6 +562,9 @@ void ModelLoader::BuildFractureAdjacency(ModelData& modelData, float threshold) 
 	}
 
 	// グループごとの高さレンジから、最下層のチャンクを地面に固定されたアンカーとしてマークする
+	/// <summary>
+	/// 1グループ分の高さの範囲
+	/// </summary>
 	struct HeightRange {
 		float minY = FLT_MAX;
 		float maxY = -FLT_MAX;

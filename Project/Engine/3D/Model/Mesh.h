@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 頂点、インデックスバッファとBLASを持つメッシュ
+	/// </summary>
 	class Mesh final {
 	public:
 		Mesh() = default;

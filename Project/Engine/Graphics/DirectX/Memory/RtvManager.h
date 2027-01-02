@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// RTVのディスクリプタヒープとインデックスを管理するクラス
+	/// </summary>
 	class RtvManager {
 	public:
 		RtvManager() = default;

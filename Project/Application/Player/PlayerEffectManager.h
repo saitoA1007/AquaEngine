@@ -7,6 +7,9 @@
 #include "Effect/PlayerHitAttackEffect.h"
 #include "EffectsManager.h"
 
+/// <summary>
+/// プレイヤーに関するエフェクトの再生を管理するクラス
+/// </summary>
 class PlayerEffectManager : public GameEngine::GameObject {
 public:
 	PlayerEffectManager(GameEngine::GameObjectManager* objectManager, GameEngine::ModelManager* modelManager, GameEngine::TextureManager* textureManager,

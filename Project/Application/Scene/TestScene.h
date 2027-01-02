@@ -16,6 +16,9 @@
 
 #include "Application/Scene/Transition/Fade.h"
 
+/// <summary>
+/// エンジン機能の動作を確認するためのテストシーン
+/// </summary>
 class TestScene : public GameEngine::SceneBase {
 public:
 	explicit TestScene(const GameEngine::SceneContext& context);

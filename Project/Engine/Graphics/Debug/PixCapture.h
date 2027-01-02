@@ -5,6 +5,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// PIXのGPUキャプチャを制御するクラス
+	/// </summary>
 	class PixCapture final {
 	public:
 		static PixCapture& GetInstance();

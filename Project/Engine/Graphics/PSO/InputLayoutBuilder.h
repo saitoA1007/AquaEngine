@@ -7,6 +7,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 頂点シェーダーの入力レイアウトを作成するクラス
+	/// </summary>
 	class InputLayoutBuilder {
 	public:
 

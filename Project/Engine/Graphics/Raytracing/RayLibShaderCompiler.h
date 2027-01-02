@@ -4,11 +4,17 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// レイトレ用シェーダーのコンパイル結果と、エクスポート名の一覧
+	/// </summary>
 	struct LibraryResult {
 		Microsoft::WRL::ComPtr<IDxcBlob> blob;
 		std::vector<std::wstring> exportNames;
 	};
 
+	/// <summary>
+	/// レイトレ用のシェーダーライブラリをコンパイルするクラス
+	/// </summary>
 	class RayLibShaderCompiler {
 	public:
 

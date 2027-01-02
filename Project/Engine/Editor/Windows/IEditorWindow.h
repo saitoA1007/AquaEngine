@@ -3,6 +3,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// エディタウィンドウのインターフェース
+	/// </summary>
 	class IEditorWindow {
 	public:
 		virtual ~IEditorWindow() = default;

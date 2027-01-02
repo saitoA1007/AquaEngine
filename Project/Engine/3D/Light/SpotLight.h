@@ -6,9 +6,15 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// スポットライト
+	/// </summary>
 	class SpotLight {
 	public:
 
+		/// <summary>
+		/// GPUに送るスポットライトのデータ
+		/// </summary>
 		struct alignas(16) SpotLightData {
 			Vector4 color; // ライトの色
 			Vector3 position; // ライトの位置

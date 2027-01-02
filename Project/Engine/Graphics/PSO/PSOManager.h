@@ -24,6 +24,9 @@ using json = nlohmann::json;
 
 namespace GameEngine {
 
+	/// <summary>
+	/// PSOとルートシグネチャの作成、登録を管理するクラス
+	/// </summary>
 	class PSOManager {
 	public:
 

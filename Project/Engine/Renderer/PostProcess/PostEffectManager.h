@@ -13,6 +13,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// グラフの構成に従ってポストエフェクトを実行するクラス
+	/// </summary>
 	class PostEffectManager {
 	public:
 

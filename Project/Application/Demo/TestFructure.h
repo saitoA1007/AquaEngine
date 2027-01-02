@@ -4,6 +4,9 @@
 #include "DebugParameter.h"
 #include "DestructibleObject.h"
 
+/// <summary>
+/// 破壊オブジェクトの動作を確認するテスト用オブジェクト
+/// </summary>
 class TestFructure : public GameEngine::GameObject {
 public:
 	TestFructure(GameEngine::Model* model);

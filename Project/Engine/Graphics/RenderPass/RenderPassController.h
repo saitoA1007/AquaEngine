@@ -10,6 +10,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 名前で登録したレンダーパスの切り替えを管理するクラス
+	/// </summary>
 	class RenderPassController final {
 	public:
 		RenderPassController() = default;

@@ -11,6 +11,9 @@ namespace GameEngine {
 		uint32_t numVertices; // 処理する頂点数
 	};
 
+	/// <summary>
+	/// 骨の構造と、スキニングで使用するバッファを持つクラス
+	/// </summary>
 	class Skeleton {
 	public:
 		

@@ -12,6 +12,9 @@
 class HpBarUI : public GameEngine::GameObject {
 public:
 
+	/// <summary>
+	/// 減少演出用のゲージが動く区間
+	/// </summary>
 	struct Point {
 		float start;
 		float end;

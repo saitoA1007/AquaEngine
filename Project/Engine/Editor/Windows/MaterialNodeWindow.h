@@ -13,6 +13,9 @@ namespace GameEngine {
 	class PSOManager;
 	class TextureManager;
 
+	/// <summary>
+	/// ノードを繋いでマテリアルを編集するエディタウィンドウ
+	/// </summary>
 	class MaterialNodeWindow : public IEditorWindow {
 	public:
 		MaterialNodeWindow(PSOManager* psoManager, TextureManager* textureManager);

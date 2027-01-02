@@ -36,6 +36,9 @@ struct WallParameter {
 	float hitVibrationDuration = 0.2f;
 };
 
+/// <summary>
+/// ステージの壁。壊れると一定時間後に復活する
+/// </summary>
 class Wall : public GameEngine::GameObject {
 public:
 	Wall(GameEngine::Model* model, GameEngine::Model* fractureModel, const WallParameter* parameter);

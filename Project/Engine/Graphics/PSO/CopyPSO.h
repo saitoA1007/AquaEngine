@@ -8,6 +8,9 @@
 
 namespace GameEngine {
 
+    /// <summary>
+    /// 入力した画像をそのまま描画するためのPSO
+    /// </summary>
     class CopyPSO {
     public:
         CopyPSO() = default;

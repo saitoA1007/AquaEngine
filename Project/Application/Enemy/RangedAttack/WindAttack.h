@@ -5,6 +5,9 @@
 #include "Collider.h"
 #include "ParticleBehavior.h"
 
+/// <summary>
+/// ボスの風攻撃。当たり判定と風のパーティクルを動かす
+/// </summary>
 class WindAttack : public GameEngine::GameObject {
 public:
 	WindAttack(GameEngine::Model* model, GameEngine::ParticleBehavior* windParticle);

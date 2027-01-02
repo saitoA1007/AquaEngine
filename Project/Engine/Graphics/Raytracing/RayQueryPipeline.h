@@ -133,7 +133,6 @@ namespace GameEngine {
 	/// <summary>
 	/// RayQueryによる描画パイプライン
 	/// </summary>
-
 	class RayQueryPipeline {
 	public:
 		RayQueryPipeline() = default;

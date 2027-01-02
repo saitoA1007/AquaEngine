@@ -6,6 +6,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// スワップチェーンの作成と画面への提示をおこなうクラス
+	/// </summary>
 	class DXSwapChain final {
 	public:
 

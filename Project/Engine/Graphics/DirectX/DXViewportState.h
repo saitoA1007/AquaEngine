@@ -4,6 +4,9 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// ビューポートとシザー矩形の設定を持つクラス
+	/// </summary>
 	class DXViewportState final {
 	public:
 

@@ -7,8 +7,14 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// モデルの描画に使用する標準のマテリアル
+	/// </summary>
 	class Material {
 	public:
+		/// <summary>
+		/// GPUに送るマテリアルのデータ
+		/// </summary>
 		struct alignas(16) MaterialData {
 			Vector4 color;
 

@@ -12,12 +12,18 @@
 
 namespace GameEngine {
 
+	/// <summary>
+	/// 事前分割された破片1つ分の描画範囲とマテリアル名
+	/// </summary>
 	struct FractureChunkEntry {
 		std::string materialName = "default";
 		GeometryRange range;
 		FractureChunkInfo info;
 	};
 	
+	/// <summary>
+	/// メッシュ、マテリアル、骨、破片のデータをまとめて持つモデル
+	/// </summary>
 	class Model final {
 	public:
 		Model() = default;

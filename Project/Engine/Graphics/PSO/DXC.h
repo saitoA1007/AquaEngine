@@ -5,6 +5,9 @@
 #include <iostream>
 namespace GameEngine {
 
+	/// <summary>
+	/// DXCを使ってシェーダーをコンパイルするクラス
+	/// </summary>
 	class DXC final {
 	public:
 

@@ -2,6 +2,9 @@
 #include "GameObject.h"
 #include "ModelComponent.h"
 
+/// <summary>
+/// 衝撃波のエフェクト。ディゾルブで消える
+/// </summary>
 class ShockWave : public GameEngine::GameObject {
 public:
 	ShockWave(GameEngine::Model* model, GameEngine::Model* planeModel, uint32_t blastGH, uint32_t shockGH, uint32_t dissolveTexture, Vector3 pos);

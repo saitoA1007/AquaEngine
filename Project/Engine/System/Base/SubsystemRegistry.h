@@ -13,6 +13,9 @@ namespace GameEngine {
     /// </summary>
     class SubsystemRegistry {
     public:
+        /// <summary>
+        /// 登録されたサブシステムと名前の組
+        /// </summary>
         struct Entry {
             std::string name;
             IEngineSubsystem* system = nullptr;

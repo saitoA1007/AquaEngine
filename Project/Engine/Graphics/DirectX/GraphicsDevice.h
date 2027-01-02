@@ -17,6 +17,9 @@
 
 namespace GameEngine {
 
+    /// <summary>
+    /// デバイスやコマンドなど、DirectX12の基盤となる機能をまとめて管理するクラス
+    /// </summary>
     class GraphicsDevice {
     public:
         GraphicsDevice() = default;

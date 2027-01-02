@@ -12,6 +12,9 @@ namespace GameEngine {
     /// </summary>
     class ColorGrading : public PostEffectBase {
     public:
+        /// <summary>
+        /// GPUに送る色調補正のデータ
+        /// </summary>
         struct alignas(16) ColorGradingData {
             uint32_t textureHandle;
             float padding[3];
@@ -57,6 +60,9 @@ namespace GameEngine {
     /// </summary>
     class RadialBlur : public PostEffectBase {
     public:
+        /// <summary>
+        /// GPUに送るラジアルブラーのデータ
+        /// </summary>
         struct alignas(16) RadialBlurData {
             Vector2 centerPos; // 中心点
             int32_t numSamles; // サンプリング数。大きい程滑らか
@@ -79,6 +85,9 @@ namespace GameEngine {
 
     // 輝度マスク
     class HighLumMask : public PostEffectBase {
+        /// <summary>
+        /// GPUに送る輝度マスクのデータ
+        /// </summary>
         struct HighLumMaskData {
             uint32_t textureHandle;
             float highLumMask; // 閾値
@@ -109,6 +118,9 @@ namespace GameEngine {
 
     // 縦のぼかし
     class GaussVertical : public PostEffectBase {
+        /// <summary>
+        /// GPUに送る縦方向のガウスぼかしのデータ
+        /// </summary>
         struct GaussianBlurData {
             uint32_t textureHandle;
             float sd; // 標準偏差
@@ -138,6 +150,9 @@ namespace GameEngine {
 
     // 横のぼかし
     class GaussHorizontal : public PostEffectBase {
+        /// <summary>
+        /// GPUに送る横方向のガウスぼかしのデータ
+        /// </summary>
         struct GaussianBlurData {
             uint32_t textureHandle;
             float sd; // 標準偏差
@@ -167,6 +182,9 @@ namespace GameEngine {
 
     // ブルーム
     class Bloom : public PostEffectBase {
+        /// <summary>
+        /// GPUに送るブルームのデータ
+        /// </summary>
         struct BloomData {
             uint32_t blurTextureHandle;
             uint32_t gameTextureHandle;
@@ -209,6 +227,9 @@ namespace GameEngine {
 
     // Khronos PBR Neutralのトーンマッピング
     class ToneMapping : public PostEffectBase {
+        /// <summary>
+        /// GPUに送るトーンマッピングのデータ
+        /// </summary>
         struct ToneMappingData {
             uint32_t textureHandle;
             float exposure;
@@ -242,6 +263,9 @@ namespace GameEngine {
 
     // ディゾルブ
     class Dissolve : public PostEffectBase {
+        /// <summary>
+        /// GPUに送るディゾルブのデータ
+        /// </summary>
         struct DissolveData {
             uint32_t gameTextureHandle;
             uint32_t noiseTextureHandle;
@@ -280,6 +304,9 @@ namespace GameEngine {
 
     // UIの合成。UIの画像をシーンの上に重ねる
     class UIComposite : public PostEffectBase {
+        /// <summary>
+        /// GPUに送るUI合成のデータ
+        /// </summary>
         struct UICompositeData {
             uint32_t gameTextureHandle;
             uint32_t uiTextureHandle;
@@ -308,6 +335,9 @@ namespace GameEngine {
 
     // 距離フォグ
     class Fog : public PostEffectBase {
+        /// <summary>
+        /// GPUに送る距離フォグのデータ
+        /// </summary>
         struct alignas(16) FogData {
             uint32_t textureHandle;
             uint32_t depthTextureHandle;
@@ -351,6 +381,9 @@ namespace GameEngine {
 
     // アウトライン
     class OutLine : public PostEffectBase {
+        /// <summary>
+        /// GPUに送るアウトラインのデータ
+        /// </summary>
         struct OutLineData {
             uint32_t textureHandle;
             float sd; // 標準偏差
