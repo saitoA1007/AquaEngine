@@ -80,6 +80,7 @@ void BossRangedAttackManager::StartIceFall(float rangeRadius, float minDistance,
     // 生成してた数
     int count = 0;
 
+    // 互いに近すぎない位置を乱数で探す。見つからない場合に備えて試行回数に上限を設ける
     while (count < iceFallNum && attempts < maxIter) {
         attempts++;
 
@@ -95,6 +96,7 @@ void BossRangedAttackManager::StartIceFall(float rangeRadius, float minDistance,
         bool isValid = true;
         float minDistSq = minDistance * minDistance;
 
+        // 距離の2乗同士で比べて平方根の計算を省く
         for (const auto& p : points) {
             // 近すぎる点があれば即座に却下
             if (Vector2::DistanceSquared(candidate, p) < minDistSq) {

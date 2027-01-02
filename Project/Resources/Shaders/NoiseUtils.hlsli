@@ -4,6 +4,7 @@
 // 3次元ハッシュ。-1~1の疑似乱数
 float3 Hash3D(float3 p)
 {
+    // 座標を混ぜ合わせて、-1から1の乱数ベクトルを作る
     p = float3(dot(p, float3(127.1f, 311.7f, 74.7f)),
                dot(p, float3(269.5f, 183.3f, 246.1f)),
                dot(p, float3(113.5f, 271.9f, 124.6f)));
@@ -12,6 +13,7 @@ float3 Hash3D(float3 p)
 
 float Hash3Dto1(float3 p)
 {
+    // 座標を混ぜ合わせて、0から1の乱数を作る
     p = frac(p * float3(0.1031, 0.1030, 0.0973));
     p += dot(p, p.yxz + 33.33);
     return frac((p.x + p.y) * p.z);
@@ -26,6 +28,7 @@ float Hash1D(float3 p)
 // 2D用ハッシュ
 float Hash2Dto1(float2 p)
 {
+    // 座標を混ぜ合わせて、0から1の乱数を作る
     p = frac(p * 0.1031);
     p += dot(p, p.yx + 33.33);
     return frac((p.x + p.y) * p.y);
@@ -39,6 +42,7 @@ void Voronoi3D(float3 p, float jitter, out float3 cellID, out float minDist, out
     secondDist = 1e9f;
     cellID = baseCell;
 
+    // 点は隣のセルにもあるため、周囲の27セルを調べる
     [unroll]
     for (int x = -1; x <= 1; x++)
     {
@@ -71,6 +75,7 @@ void Voronoi3D(float3 p, float jitter, out float3 cellID, out float minDist, out
 // 3Dバリューノイズ
 float ValueNoise3D(float3 p)
 {
+    // 格子の番号と、セルの中の滑らかな位置を求める
     float3 i = floor(p);
     float3 f = frac(p);
     float3 u = f * f * (3.0 - 2.0 * f);
@@ -93,6 +98,7 @@ float ValueNoise3D(float3 p)
 // 2Dバリューノイズ
 float ValueNoise2D(float2 p)
 {
+    // 格子の番号と、セルの中の滑らかな位置を求める
     float2 i = floor(p);
     float2 f = frac(p);
     float2 u = f * f * (3.0 - 2.0 * f);
@@ -113,6 +119,7 @@ float FBMNoise(float3 p, int octaves)
     float frequency = 1.0;
     float maxValue = 0.0;
     
+    // 細かさを2倍、強さを半分にしながらノイズを重ねる
     [loop]
     for (int i = 0; i < octaves; ++i)
     {
@@ -131,6 +138,7 @@ float FBMNoise(float3 p, int octaves)
 // existProb : このセルに気泡が存在する確率
 float3 BubbleCellCenter(float3 cellID, float jitter, float existProb, out float radius, out bool exists)
 {
+    // セルごとの乱数で、気泡があるかを決める
     float3 h = Hash3D(cellID);
     float existRand = Hash1D(cellID * 3.11f + 7.0f);
     exists = existRand < existProb;
@@ -151,6 +159,7 @@ float BubbleSDF(float3 posCell, float jitter, float existProb, out float3 bubble
     bubbleCenter = float3(0.0f, 0.0f, 0.0f);
     bubbleRadius = 0.0f;
 
+    // 気泡は隣のセルにもあるため、周囲の27セルを調べる
     [unroll]
     for (int x = -1; x <= 1; x++)
     {

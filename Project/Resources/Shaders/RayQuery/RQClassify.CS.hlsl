@@ -3,6 +3,7 @@
 // レイと三角形の交差から重心座標と距離を求める
 void IntersectTriangle(RayDesc ray, float3 p0, float3 p1, float3 p2, out float2 barys, out float t)
 {
+    // Möller-Trumbore法で、レイと三角形の交点を重心座標と距離で求める
     float3 e1 = p1 - p0;
     float3 e2 = p2 - p0;
     float3 pv = cross(ray.Direction, e2);
@@ -57,6 +58,7 @@ void main(uint3 id : SV_DispatchThreadID)
         return;
     }
 
+    // 0は何も描かれていないことを表すため、番号は1を引いて使う
     uint instanceIndex = visibility.x - 1;
     uint primitiveIndex = visibility.y;
     uint instanceID = LoadInstanceID(instanceIndex);

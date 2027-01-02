@@ -49,17 +49,21 @@ namespace {
 		}
 		if (loneIndex < 0) { return; }
 
+		// 孤立した頂点をaとし、巻き順が変わらないように残りをb、cとする
 		int a = loneIndex, b = (loneIndex + 1) % 3, c = (loneIndex + 2) % 3;
 
+		// 平面までの距離の比から、辺abと辺acが平面と交わる点を求める
 		float tAB = d[a] / (d[a] - d[b]);
 		float tAC = d[a] / (d[a] - d[c]);
 		VertexData pAB = lerp(v[a], v[b], tAB);
 		VertexData pAC = lerp(v[a], v[c], tAC);
 
+		// 孤立した側は三角形1つ、反対側は四角形になるので三角形2つに分ける
 		VertexData loneTri[3] = { v[a], pAB, pAC };
 		VertexData quad1[3] = { pAB, v[b], v[c] };
 		VertexData quad2[3] = { pAB, v[c], pAC };
 
+		// 表裏に振り分け、断面の輪郭の向きが揃うように切断エッジを登録する
 		if (loneIsFront) {
 			AddTriangle(result.frontVerts, result.frontIndices, loneTri);
 			AddTriangle(result.backVerts, result.backIndices, quad1);
@@ -86,6 +90,7 @@ namespace {
 		VertexData current = remaining.front().second;
 		remaining.erase(remaining.begin());
 
+		// 終点と同じ位置を持つエッジを探して順に繋ぎ、1周の輪郭を作る。向きが逆のエッジは反対側の端へ進む
 		constexpr float kEps = 1e-4f;
 		while (!remaining.empty()) {
 			loop.push_back(current);
@@ -219,6 +224,7 @@ namespace {
 		AABB bounds = ComputeAABB(verts);
 		std::vector<Vector3> sites = GenerateVoronoiSites(bounds, impactPos, numSites);
 
+		// 母点ごとに、他の全ての母点との垂直二等分面で切り、残った部分をその母点の破片にする
 		for (size_t i = 0; i < sites.size(); ++i) {
 			std::vector<VertexData> cellVerts = verts;
 			std::vector<uint32_t> cellIndices = indices;
@@ -232,6 +238,7 @@ namespace {
 				if (len < 1e-5f) { continue; }
 				normal = normal / len;
 
+				// 2点の中点を通る垂直二等分面を求め、自分の母点に近い裏側だけを残す
 				Vector3 midpoint = (sites[i] + sites[j]) * 0.5f;
 				float planeDist = normal.Dot(midpoint);
 
@@ -264,6 +271,7 @@ namespace {
 			return normals;
 		}
 
+		// フィボナッチ球の方法で、黄金角ずつ回しながら上から下へ点を並べ、球面上にほぼ均等な向きを作る
 		const float goldenAngle = std::numbers::pi_v<float> * (3.0f - std::sqrt(5.0f));
 		for (int i = 0; i < count; ++i) {
 			float y = 1.0f - (static_cast<float>(i) / static_cast<float>(count - 1)) * 2.0f;
@@ -280,6 +288,7 @@ namespace {
 	// srcのメッシュをdstの末尾に、インデックスをオフセットしながら結合する
 	void AppendMesh(std::vector<VertexData>& dstVerts, std::vector<uint32_t>& dstIndices,
 		const std::vector<VertexData>& srcVerts, const std::vector<uint32_t>& srcIndices) {
+		// 追加先の頂点数だけインデックスをずらして結合する
 		uint32_t base = static_cast<uint32_t>(dstVerts.size());
 		dstVerts.insert(dstVerts.end(), srcVerts.begin(), srcVerts.end());
 		dstIndices.reserve(dstIndices.size() + srcIndices.size());
@@ -339,6 +348,7 @@ std::vector<Fragment> GameEngine::RuntimeMeshFracturer::Fracture(
 		carvedIndices = source.indices;
 	}
 
+	// 三角形の数に対して破片が細かくなりすぎないよう、分割数に上限を設ける
 	int maxReasonableSites = std::max(2, static_cast<int>((carvedIndices.size() / 3) / minTriangleCount));
 	int clampedSites = std::min(numSites, maxReasonableSites);
 

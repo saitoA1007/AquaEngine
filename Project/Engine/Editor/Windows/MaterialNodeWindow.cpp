@@ -87,6 +87,7 @@ MaterialNodeWindow::MaterialNodeWindow(PSOManager* psoManager, TextureManager* t
     cfg.SettingsFile = "MaterialEditor.json";
     context_ = ned::CreateEditor(&cfg);
 
+    // 見た目の設定は選択中のエディタに適用されるため、一時的に切り替える
     ned::SetCurrentEditor(context_);
     NodeUI::ApplyEditorStyle();
     ned::SetCurrentEditor(nullptr);
@@ -218,6 +219,7 @@ void MaterialNodeWindow::HandleLinkCreation(MaterialGraph& graph) {
     if (ned::BeginCreate(ImVec4(1, 1, 1, 1), 2.0f)) {
         ned::PinId startPinId, endPinId;
         if (ned::QueryNewLink(&startPinId, &endPinId)) {
+            // 型や向きが合い、接続できる場合だけ受け付ける
             if (CanConnect(graph, static_cast<int>(startPinId.Get()), static_cast<int>(endPinId.Get()))) {
                 if (ned::AcceptNewItem(ImVec4(0, 1, 0, 1), 2.0f)) {
                     int startId = static_cast<int>(startPinId.Get());

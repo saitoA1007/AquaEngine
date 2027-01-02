@@ -14,6 +14,7 @@ void MeltingIceMesh::SetMaterial(uint32_t materialSrvIndex, uint32_t instanceMas
 }
 
 void MeltingIceMesh::SetGeometry(std::vector<VertexData>&& vertices, std::vector<uint32_t>&& indices) {
+	// ここではデータを受け取るだけにし、GPUリソースの作成は描画前におこなう
 	pendingVertices_ = std::move(vertices);
 	pendingIndices_ = std::move(indices);
 	isDirty_ = true;

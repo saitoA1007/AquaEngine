@@ -19,6 +19,7 @@ namespace GameEngine {
 #if ENGINE_USE_DEBUG_NAME
 		if (object == nullptr) { return; }
 
+		// 変換後に必要な文字数を先に調べてから、その大きさで変換する
 		const int sizeNeeded = MultiByteToWideChar(CP_UTF8, 0, name.c_str(), static_cast<int>(name.size()), nullptr, 0);
 		if (sizeNeeded <= 0) { return; }
 

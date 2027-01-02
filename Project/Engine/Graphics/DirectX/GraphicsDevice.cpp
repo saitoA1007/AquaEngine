@@ -152,8 +152,10 @@ void GraphicsDevice::Initialize(HWND hwnd, uint32_t width, uint32_t height) {
 }
 
 void GraphicsDevice::CheckDeviceStatus() {
+    // デバイスが失われている場合は、その理由が返ってくる
     HRESULT hr = device_->GetDevice()->GetDeviceRemovedReason();
 
+    // GPUとの接続が失われていれば、原因をログに残して終了する
     if (!SUCCEEDED(hr)) {
         LogManager::GetInstance().Log(std::format("Device removed. reason = 0x{:08X}", static_cast<uint32_t>(hr)));
 #ifdef _DEBUG

@@ -91,6 +91,7 @@ void FollowCameraState::Update(float dt60) {
 	float targetRotateSpeed = CalcHoldRotateSpeed(input.x, rotateSpeed_, holdX_);
 	float targetRotateSpeedY = CalcHoldRotateSpeed(input.y, rotateSpeedY_, holdY_);
 
+	// 入力を止めても慣性で滑らかに止まるよう、減衰させながら目標の回転速度へ近づける
 	float currentDamping = std::powf(rotateDamping_, dt60);
 	rotateVelocityX_ = rotateVelocityX_ * currentDamping + targetRotateSpeed * (1.0f - currentDamping);
 	rotateMove.x += rotateVelocityX_ * FpsCounter::GetGameDeltaTime();
@@ -104,6 +105,7 @@ void FollowCameraState::Update(float dt60) {
 		rotateVelocityY_ = 0.0f;
 	}
 
+	// 注視点を中心とした球面座標の、横と縦の角度と距離からカメラの位置を求める
 	Vector3 idealPosition;
 	float distance = distance_;
 	idealPosition.x = idealTarget.x + distance * std::sinf(rotateMove.y) * std::sinf(rotateMove.x);
@@ -172,13 +174,16 @@ void LockOnCameraState::Update(float dt60) {
 	Vector3 playerPos = GetController()->GetPlayerWorld()->transform_.translate;
 	Vector3 enemyPos = GetController()->GetTargetWorld()->transform_.translate;
 
+	// 両者が画面に収まるよう、中間地点を注視点にする
 	Vector3 idealTarget = (playerPos + enemyPos) * 0.5f;
 	idealTarget.y += lockOnPlayerOffsetY_;
 
+	// ボスからプレイヤーへの水平方向を求める。高低差は別に保持する
 	Vector3 dir = playerPos - enemyPos;
 	float heightDiff = dir.y;
 	dir.y = 0.0f;
 
+	// 水平距離で正規化する。真上で重なっている時は0除算を避けて固定の方向を使う
 	float dist = dir.Length();
 	if (dist > 0.001f) {
 		dir.x /= dist;
@@ -187,17 +192,21 @@ void LockOnCameraState::Update(float dt60) {
 		dir = { 0.0f, 0.0f, 1.0f };
 	}
 
+	// 両者の距離に応じて視野角を変える
 	float t = (dist - lockOnFovMinDist_) / (lockOnFovMaxDist_ - lockOnFovMinDist_);
 	t = std::clamp(t, 0.0f, 1.0f);
 	float targetFov = Lerp(lockOnNearFov_, lockOnFarFov_, t);
 
+	// 両者が離れるほどカメラを遠ざける
 	float currentDistance = minLockOnDistance_ + dist * 0.6f;
 
+	// プレイヤーの背後からボスを見る角度へ、最短の回転方向で補間する
 	float targetAngleX = std::atan2f(-dir.x, -dir.z);
 	float angleDiff = Math::GetAngleDiff(rotateMove.x, targetAngleX);
 	float actualAngleLerp = 1.0f - std::powf(1.0f - lockOnRotateRate_, dt60);
 	rotateMove.x += angleDiff * actualAngleLerp;
 
+	// 回転角度と距離から、注視点の後ろ側のカメラ位置を求める。高さは距離と高低差に応じて上げる
 	Vector3 idealPosition;
 	idealPosition.x = idealTarget.x - std::sinf(rotateMove.x) * currentDistance;
 	idealPosition.z = idealTarget.z - std::cosf(rotateMove.x) * currentDistance;

@@ -46,6 +46,7 @@ namespace {
 	/// </summary>
 	/// <returns>値が変更されたか</returns>
 	bool InputString(const char* label, std::string& str) {
+		// ImGuiは固定長の配列を必要とするため、一度コピーして編集し、変更があれば書き戻す
 		char buffer[128] = {};
 		strncpy_s(buffer, str.c_str(), sizeof(buffer) - 1);
 		if (ImGui::InputText(label, buffer, sizeof(buffer))) {
@@ -125,6 +126,7 @@ EffectEditorWindow::EffectEditorWindow(TextureManager* textureManager, ModelMana
 }
 
 void EffectEditorWindow::Draw(bool& isOpen) {
+	// 未保存の変更があれば*を付ける。タイトルが変わっても同じウィンドウとして扱われるよう###でIDを固定する
 	std::string title = "Effect Editor";
 	if (hasAsset_) {
 		title += " - " + asset_.name + (isDirty_ ? "*" : "");
@@ -438,6 +440,7 @@ void EffectEditorWindow::DrawTimeline() {
 	const int trackCount = static_cast<int>(asset_.tracks.size());
 	const float contentHeight = kRulerHeight + kRowHeight * (std::max)(trackCount, 1) + 4.0f;
 
+	// 名前の列を除いた幅に、エフェクト全体の時間が収まるように1秒あたりの幅を求める
 	ImDrawList* drawList = ImGui::GetWindowDrawList();
 	const ImVec2 origin = ImGui::GetCursorScreenPos();
 	const float totalWidth = ImGui::GetContentRegionAvail().x;
@@ -579,6 +582,7 @@ void EffectEditorWindow::DrawTimeline() {
 }
 
 void EffectEditorWindow::HandleBarDrag(int trackIndex, const ImVec2& min, const ImVec2& max, DragPart part, float pixelsPerSec) {
+	// 同じトラック内で操作を区別できるよう、つかむ場所ごとにIDを変える
 	const char* id = "Move";
 	if (part == DragPart::kResizeLeft) { id = "ResizeL"; }
 	if (part == DragPart::kResizeRight) { id = "ResizeR"; }
@@ -618,6 +622,7 @@ void EffectEditorWindow::HandleBarDrag(int trackIndex, const ImVec2& min, const 
 		const float snap = io.KeyShift ? 0.1f : 0.01f;
 		auto snapTime = [snap](float t) { return std::round(t / snap) * snap; };
 
+		// 誤差が溜まらないよう、ドラッグ開始時の位置からの移動量で計算する
 		const float delta = (io.MousePos.x - drag_.startMouseX) / pixelsPerSec;
 		const float effectDuration = asset_.duration;
 		const float originalEnd = drag_.originalStart + drag_.originalDuration;
@@ -805,12 +810,14 @@ void EffectEditorWindow::SeekPreview(float time) {
 }
 
 void EffectEditorWindow::ApplySnapshot(const EffectAsset& snapshot) {
+	// 構成が同じなら時間の設定だけを反映し、異なる場合だけ作り直す
 	if (IsSameStructure(asset_, snapshot)) {
 		needsApplyTiming_ = true;
 	} else {
 		needsRebuild_ = true;
 	}
 
+	// 履歴から戻した内容を確定済みとして扱い、新しい変更として記録されないようにする
 	asset_ = snapshot;
 	committedAsset_ = snapshot;
 	hasPendingChange_ = false;
@@ -856,6 +863,7 @@ void EffectEditorWindow::CommitChanges() {
 
 void EffectEditorWindow::HandleShortcuts() {
 	const ImGuiIO& io = ImGui::GetIO();
+	// 文字の入力中は、ショートカットが反応しないようにする
 	if (io.WantTextInput || !hasAsset_) {
 		return;
 	}
@@ -886,6 +894,7 @@ bool EffectEditorWindow::IsSameStructure(const EffectAsset& a, const EffectAsset
 	if (a.tracks.size() != b.tracks.size()) {
 		return false;
 	}
+	// パーティクル、モデル、最大数など、作り直しが必要な項目だけを比べる
 	for (size_t i = 0; i < a.tracks.size(); ++i) {
 		const EffectTrackData& ta = a.tracks[i];
 		const EffectTrackData& tb = b.tracks[i];

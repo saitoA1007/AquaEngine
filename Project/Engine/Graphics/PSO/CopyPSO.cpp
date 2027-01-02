@@ -125,5 +125,6 @@ void CopyPSO::Draw(ID3D12GraphicsCommandList* commandList, D3D12_GPU_DESCRIPTOR_
     commandList->SetGraphicsRootSignature(rootSignature_.Get());
     commandList->SetPipelineState(pipelineState_.Get());
     commandList->SetGraphicsRootDescriptorTable(0, inputSRV);
+    // 頂点バッファを使わず、頂点シェーダーで画面を覆う三角形を1つ作る
     commandList->DrawInstanced(3, 1, 0, 0);
 }

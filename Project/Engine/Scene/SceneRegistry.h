@@ -26,6 +26,7 @@ namespace GameEngine {
 		void RegisterScene(const std::string& sceneName) {
 			static_assert(std::is_base_of<IScene, T>::value, "T must derive from IScene");
 			static_assert(std::is_constructible<T, const SceneContext&>::value, "T must be constructible from SceneContext");
+			// シーンは切り替える時に必要になるため、作成する処理だけを登録しておく
 			creators_[sceneName] = [this]() { return std::make_unique<T>(context_); };
 			sceneNames_.push_back(sceneName);
 		}

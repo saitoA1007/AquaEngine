@@ -4,6 +4,7 @@
 [numthreads(RQ_TRACE_GROUP_SIZE, RQ_TRACE_GROUP_SIZE, 1)]
 void main(uint3 id : SV_DispatchThreadID)
 {
+    // 範囲は1つだけなので、最初のスレッドで空の状態に戻す
     if (all(id.xy == 0))
     {
         RWStructuredBuffer<int> bounds = GetCausticBounds();

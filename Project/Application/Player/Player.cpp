@@ -269,6 +269,7 @@ void Player::UpdateMoveEffect() {
 }
 
 void Player::ApplyClamp() {
+	// 落下攻撃中は専用の最大速度、それ以外は通常の最大落下速度で制限する
 	if (commonData_.state == PlayerState::kAttackDown) {
 		commonData_.velocity.y = std::max(commonData_.velocity.y, -playerAttackDownAction_.GetAttackDownMaxSpeed());
 	} else {
@@ -314,6 +315,7 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 			worldTransform_.transform_.translate.y = 0.0f;
 		}
 	
+		// 上昇中に床へ触れた場合は着地とみなさない
 		if (commonData_.velocity.y <= 0.0f) {
 
 			// 速度を0にする
@@ -375,6 +377,7 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 			effectManager_->StartWallHitEffect(result.contactPosition);
 		}
 
+		// 押し戻しと反射をおこなう。壁が残っている時だけ上へ跳ね返る
 		bounceAction_.WallBounce(worldTransform_.transform_.translate, result.contactNormal, result.penetrationDepth,
 			attackRushAction_.GetRushMaxSpeed(), canBounceUp);
 	}
@@ -406,11 +409,13 @@ void Player::OnCollisionStay(const GameEngine::CollisionResult& result) {
 		BossEnemy* boss = result.userData.As<BossEnemy>();
 		if (boss == nullptr) { return; }
 
+		// 登場演出中のボスにはダメージ判定をおこなわず、跳ね返りだけにする
 		if (boss->GetBossState() == BossState::kIn) {
 			// 跳ね返る
 			bounceAction_.WallBounce(worldTransform_.transform_.translate, result.contactNormal * -1.0f, result.penetrationDepth, attackRushAction_.GetRushMaxSpeed());
 		} else {
 
+			// 落下攻撃中はボスに触れてもダメージを受けない
 			if (commonData_.state != PlayerState::kAttackDown) {
 				// ダメージを受ける
 				TakeDamage(1);

@@ -63,6 +63,7 @@ size_t EaseCurve::AddKey(const EaseKey& key) {
 }
 
 void EaseCurve::RemoveKey(size_t index) {
+	// 始点と終点は必要なので、キーが2つ以下の場合は削除しない
 	if (keys_.size() <= 2 || index >= keys_.size()) { return; }
 	keys_.erase(keys_.begin() + index);
 	UpdateTangents();

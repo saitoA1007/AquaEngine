@@ -13,6 +13,7 @@ namespace GameEngine {
 	public:
 		// コマンドを実行して履歴に積む
 		void Execute(std::unique_ptr<IEditorCommand> command) {
+			// 実行して履歴に積む。新しい操作をしたらやり直しの履歴は無効になる
 			command->Execute();
 			undoStack_.push_back(std::move(command));
 			redoStack_.clear();

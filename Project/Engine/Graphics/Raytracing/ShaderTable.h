@@ -34,6 +34,7 @@ namespace GameEngine {
 
         // dst に全レコードを書き込む（stride 分の padding も含む）
         void WriteAll(uint8_t* dst) const {
+            // 全てのレコードを、一番大きいレコードに合わせた間隔で並べる
             UINT stride = RecordStride();
             for (const auto& record : records_) {
                 std::memcpy(dst, record.Data().data(), record.Size());

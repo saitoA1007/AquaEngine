@@ -55,6 +55,7 @@ public:
 	void Initialize(PlayerCommonData* commonData, GameEngine::InputCommand* inputCommand) {
 		commonData_ = commonData;
 		inputCommand_ = inputCommand;
+		// 派生クラス固有の初期化を呼び出す
 		OnInitialize();
 	}
 

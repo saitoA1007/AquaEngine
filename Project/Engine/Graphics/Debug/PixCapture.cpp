@@ -107,6 +107,7 @@ void PixCapture::RequestCapture(uint32_t frameCount) {
 		return;
 	}
 
+	// 実際のキャプチャは次のBeginFrameで開始するため、フレーム数だけを記録する
 	requestedFrames_ = (frameCount == 0) ? 1 : frameCount;
 }
 
@@ -183,6 +184,7 @@ std::wstring PixCapture::FindDefaultOutputDirectory() {
 
 	const std::filesystem::path start = current;
 
+	// 実行場所に左右されないよう、親のフォルダを順にたどってGeneratedを探す
 	for (int i = 0; i < 8; ++i) {
 		const std::filesystem::path generated = current / L"Generated";
 		if (std::filesystem::is_directory(generated, ec)) {

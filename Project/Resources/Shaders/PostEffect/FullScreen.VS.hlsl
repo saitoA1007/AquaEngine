@@ -17,6 +17,7 @@ static const float32_t2 kTexcoords[kNumVertex] =
 VertexShaderOutput main(uint32_t vertexId : SV_VertexID)
 {
     VertexShaderOutput output;
+    // 頂点バッファを使わず、頂点の番号から画面を覆う三角形を作る
     output.position = kPositions[vertexId];
     output.texcoord = kTexcoords[vertexId];
     return output;

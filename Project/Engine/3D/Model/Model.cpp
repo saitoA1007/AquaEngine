@@ -5,6 +5,7 @@ using namespace GameEngine;
 
 void  Model::SetDefaultColor(const Vector4& color, const std::string& materialName) {
 
+	// 名前の指定がない場合は、最初のマテリアルを対象にする
 	auto it = materialName == "default" ? materials_.begin() : materials_.find(materialName);
 
 	assert(it != materials_.end() && "Material not found");
@@ -116,6 +117,7 @@ Material* Model::GetMaterial(const std::string& name) const {
 }
 
 void Model::MergeAABB(const AABB& aabb) {
+	// メッシュごとのAABBを合わせて、モデル全体を囲むAABBにする
 	if (!hasAABB_) {
 		localAABB_ = aabb;
 		hasAABB_ = true;

@@ -51,6 +51,7 @@ void EnterMovieUIManager::Initialize() {
 void EnterMovieUIManager::Update() {
 	debugParame_->ApplyIfDirty();
 
+	// 表示、維持、消えるの順に段階を進める
 	switch (phase_) {
 	case Phase::kNone:
 		return;
@@ -119,6 +120,7 @@ void EnterMovieUIManager::ApplyAnimation(float moveT, float alpha) {
 	downtext_.position_.x = downTargetPos_.x;
 	downtext_.position_.y = Lerp(downTargetPos_.y + moveOffsetY_, downTargetPos_.y, moveT, EaseType::kEaseOutCubic);
 
+	// 調整された透明度を上限として、アニメーションの透明度を掛ける
 	upSprite_.color_ = upColor_;
 	upSprite_.color_.w = upColor_.w * alpha;
 	downtext_.color_ = downColor_;

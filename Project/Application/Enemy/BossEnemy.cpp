@@ -116,6 +116,7 @@ void BossEnemy::Initialize() {
 void BossEnemy::SkipEnterMovie() {
 	if (states_.GetCurrentKey() != BossState::kIn) { return; }
 
+	// 現在の状態を入りの状態として取り出し、演出を最後まで飛ばす
 	BossStateIn* inState = dynamic_cast<BossStateIn*>(states_.GetCurrent());
 	if (inState) {
 		inState->Skip();

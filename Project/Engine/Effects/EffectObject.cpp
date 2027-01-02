@@ -14,6 +14,7 @@ EffectObject::EffectObject(const EffectAsset& asset, TextureManager* textureMana
 
 	for (size_t i = 0; i < asset.tracks.size(); ++i) {
 		const EffectTrackData& track = asset.tracks[i];
+		// 設定が不足しているトラックは飛ばす
 		if (track.particleName.empty()) {
 			continue;
 		}
@@ -23,6 +24,7 @@ EffectObject::EffectObject(const EffectAsset& asset, TextureManager* textureMana
 			continue;
 		}
 		modules_.push_back(std::make_unique<EffectModule>(track, textureManager, model));
+		// 飛ばしたトラックがあっても対応が分かるよう、元の番号を保存しておく
 		trackIndices_.push_back(i);
 	}
 }
@@ -119,6 +121,7 @@ void EffectObject::Play(const Vector3& pos) {
 void EffectObject::Stop() {
 	if (!isPlaying_) { return; }
 
+	// 発生だけを止める。残っているパーティクルは消えるまで更新を続ける
 	for (auto& module : modules_) {
 		module->StopEmission();
 	}

@@ -337,6 +337,7 @@ void PausePhase::Update() {
 		// 操作
 		if (menuInput_.IsInput(MenuInput::Dir::kUp)) {
 
+			// 先頭の項目より上には移動しない
 			if (selectNum_ >= 1) {
 				selectNum_--;
 			}
@@ -345,6 +346,7 @@ void PausePhase::Update() {
 
 		if (menuInput_.IsInput(MenuInput::Dir::kDown)) {
 
+			// 最後の項目より下には移動しない
 			if (selectNum_ < static_cast<int32_t>(PauseUIManager::SelectType::kMaxCount) - 1) {
 				selectNum_++;
 			}
@@ -674,6 +676,7 @@ void OptionPhase::Exit() {
 
 void OptionPhase::ChangeValue(int32_t dir) {
 
+	// 選択中の項目の値を変更する。音量は段階を増減し、カメラの反転は入力方向に関係なく切り替える
 	switch (static_cast<OptionUIManager::Item>(selectNum_)) {
 	case OptionUIManager::Item::kBgmVolume:
 		settings_.bgmVolumeLevel = std::clamp(settings_.bgmVolumeLevel + dir, 0, OptionSettings::kMaxVolumeLevel);

@@ -8,6 +8,7 @@ inline std::wstring ConvertString(const std::string& str) {
         return std::wstring();
     }
 
+    // 変換後に必要な文字数を先に調べてから、その大きさで変換する
     auto sizeNeeded = MultiByteToWideChar(CP_UTF8, 0, reinterpret_cast<const char*>(&str[0]), static_cast<int>(str.size()), NULL, 0);
     if (sizeNeeded == 0) {
         return std::wstring();
@@ -23,6 +24,7 @@ inline std::string ConvertString(const std::wstring& str) {
         return std::string();
     }
 
+    // 変換後に必要なバイト数を先に調べてから、その大きさで変換する
     auto sizeNeeded = WideCharToMultiByte(CP_UTF8, 0, str.data(), static_cast<int>(str.size()), NULL, 0, NULL, NULL);
     if (sizeNeeded == 0) {
         return std::string();

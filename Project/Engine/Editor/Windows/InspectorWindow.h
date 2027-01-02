@@ -115,6 +115,7 @@ namespace GameEngine {
 				bool isChangeMin = GameEngine::DrawFloat3Control("Min", reinterpret_cast<float*>(&value.min));
 				bool isChangeMax = GameEngine::DrawFloat3Control("Max", reinterpret_cast<float*>(&value.max));
 
+				// 最小値が最大値を超えないように揃える
 				if (isChangeMin || isChangeMax) {
 					value.min = Math::Min(value.min, value.max);
 					value.max = Math::Max(value.min, value.max);
@@ -129,6 +130,7 @@ namespace GameEngine {
 				bool isChangeMin = ImGui::ColorEdit4("Min", reinterpret_cast<float*>(&value.min));
 				bool isChangeMax = ImGui::ColorEdit4("Max", reinterpret_cast<float*>(&value.max));
 
+				// 最小値が最大値を超えないように揃える
 				if (isChangeMin || isChangeMax) {
 					value.min = Math::Min(value.min, value.max);
 					value.max = Math::Max(value.min, value.max);

@@ -63,6 +63,7 @@ void PlayerPhysics::Update() {
 	// 重力を適応
 	GetCommonData()->velocity.y += fallAcceleration_ * FpsCounter::GetGameDeltaTime();
 
+	// ジャンプの上昇が弱まってきたら、空中移動のアニメーションに切り替える
 	if (GetCommonData()->state == PlayerState::kJump) {
 		if (GetCommonData()->velocity.y <= 12.0f) {
 			if (GetCommonData()->animator->GetCurrentType() != PlayerAnimationType::kAirMove) {
@@ -240,6 +241,7 @@ void PlayerAttackRushAction::ProcessInput() {
 			}
 			rushDirection_ = (rushDirXZ.x == 0.0f && rushDirXZ.z == 0.0f) ? Vector3(0, 0, 1) : rushDirXZ.Normalize();
 
+			// 溜めのレベルに応じた突進の強さと音を選ぶ
 			float levelMultiplier = 1.0f;
 			uint32_t rushSH = rushLv1SH_;
 			switch (rushChargeLevel_) {
@@ -312,6 +314,7 @@ void PlayerAttackRushAction::Update() {
 }
 
 AttackLevel PlayerAttackRushAction::CalcChargeLevel() const {
+	// 溜め時間の割合を、しきい値で3段階のレベルに分ける
 	float chargeRatio = std::clamp(chargeTimer_, 0.0f, 1.0f);
 	if (chargeRatio < rushChargeLevel2Ratio_) {
 		return AttackLevel::kLevel1;
@@ -375,6 +378,7 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 		// 跳ね返りアニメーション
 		GetCommonData()->animator->StartAnimation(PlayerAnimationType::kRushAttack, "突進_End", 1.0f, false);
 
+		// 跳ね返る前の水平方向の速さを求める
 		Vector3 prevHoriz = { GetCommonData()->velocity.x, 0.0f, GetCommonData()->velocity.z };
 		float prevSpeed = prevHoriz.Length();
 		// 速度比を計算
@@ -413,8 +417,10 @@ void PlayerBounceAction::WallBounce(Vector3& pos, const Vector3& bounceDirection
 
 		// 速度と方向を変更する
 		Vector3 velocityXZ = { GetCommonData()->velocity.x, 0.0f, GetCommonData()->velocity.z };
+		// 壁に向かって進んでいる時だけ反射させる
 		float dot = velocityXZ.Dot(dirXZ);
 		if (dot < 0.0f) {
+			// 壁の法線に対する反射ベクトルを求め、減衰させて新しい速度にする
 			Vector3 reflected = {
 				velocityXZ.x - 2.0f * dot * dirXZ.x,
 				0.0f,

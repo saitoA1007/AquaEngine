@@ -10,6 +10,7 @@ namespace GameEngine {
     /// 英字を小文字にそろえる
     /// </summary>
     inline std::string ToLower(std::string text) {
+        // 負の値を渡すと動作が保証されないため、unsigned charとして変換する
         std::transform(text.begin(), text.end(), text.begin(),
             [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
         return text;

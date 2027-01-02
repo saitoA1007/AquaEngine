@@ -106,6 +106,7 @@ void MeltingIceObject::Draw() {
 }
 
 void MeltingIceObject::RebuildMesh() {
+	// 溶け具合に合わせて、SDFからメッシュを作り直す。かかった時間も計測する
 	auto start = std::chrono::steady_clock::now();
 	std::vector<VertexData> vertices;
 	std::vector<uint32_t> indices;
@@ -113,6 +114,7 @@ void MeltingIceObject::RebuildMesh() {
 	mesh_.SetGeometry(std::move(vertices), std::move(indices));
 	extractMilliseconds_ = ElapsedMilliseconds(start);
 
+	// 次に作り直すかを判断するため、作成時の溶け具合を記録
 	builtAmount_ = meltAmount_;
 	rebuildTimer_ = 0.0f;
 }

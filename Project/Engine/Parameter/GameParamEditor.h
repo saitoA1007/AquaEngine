@@ -299,6 +299,7 @@ namespace GameEngine {
 			/// </summary>
 			/// <param name="value">書き込む値</param>
 			void operator()(const Range3& value) const {
+				// 読み込む時に型が分かるよう、専用のキー名で最小値と最大値を保存
 				jsonData = nlohmann::json::object({
 					{ "_Min", nlohmann::json::array({ value.min.x, value.min.y, value.min.z }) },
 					{ "_Max", nlohmann::json::array({ value.max.x, value.max.y, value.max.z }) }
@@ -306,6 +307,7 @@ namespace GameEngine {
 			}
 
 			void operator()(const Range4& value) const {
+				// 読み込む時に型が分かるよう、専用のキー名で最小値と最大値を保存
 				jsonData = nlohmann::json::object({
 					{ "_Min", nlohmann::json::array({ value.min.x, value.min.y, value.min.z, value.min.w}) },
 					{ "_Max", nlohmann::json::array({ value.max.x, value.max.y, value.max.z, value.max.w}) }
@@ -387,6 +389,7 @@ namespace GameEngine {
 
 		/// パスをたどってGroupを取得する。存在しなければ作成する
 		Group& ResolveOrCreateGroup(const std::string& path) {
+			// 先頭から順にたどり、途中のグループが無ければ作成する
 			auto segments = SplitPath(path);
 			Group* current = &datas_[segments[0]];
 			for (size_t i = 1; i < segments.size(); ++i) {

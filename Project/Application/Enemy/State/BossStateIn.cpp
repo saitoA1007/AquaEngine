@@ -33,6 +33,7 @@ void BossStateIn::Update() {
 
 	if (!stateCommonData_.isBreakEgg) { return; }
 
+	// 卵が割れる演出を見せるため、少し待ってから卵を消す
 	if (delayBreakEgg_) {
 		timer_ += FpsCounter::GetGameDeltaTime() / delayMaxTime_;
 

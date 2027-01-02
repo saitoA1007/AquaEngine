@@ -86,6 +86,7 @@ void PostEffectGraphLoader::LoadNodes(const nlohmann::json& nodes) {
             if (!node) { continue; }
 
             ReadPosition(n, *node);
+            // 保存時のIDと新しいノードを対応付けて、リンクの復元に使う
             idMap_[oldId] = node;
         }
         catch (const nlohmann::json::exception&) {
@@ -138,6 +139,7 @@ PostEffectNode* PostEffectGraphLoader::LoadEffectNode(const nlohmann::json& n) {
     const std::string name = MakeUniqueName(n.value("name", type), out_.effects);
     const std::string passName = ResolvePassName(n);
 
+    // パラメータは、全ての読み込みが終わってから反映するために貯めておく
     IPostEffect* raw = fx.get();
     out_.effects[name] = std::move(fx);
     pending_.push_back({ raw, n.value("active", raw->IsActive()),

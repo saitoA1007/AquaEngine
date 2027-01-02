@@ -45,6 +45,7 @@ float NormalizedLinearDepth(float clipDepth, float near, float far)
 // zNorm[0,1]をそのまま使用
 float ComputeWeight(float zNorm, float alpha, float depthPow, float weightMin, float weightMax)
 {
+    // 手前にあり、不透明なものほど重みを大きくする
     float depthTerm = pow(max(zNorm, 1e-4f), depthPow);
     float w = alpha / (1e-5f + depthTerm);
     return alpha * clamp(w, weightMin, weightMax);

@@ -118,6 +118,7 @@ namespace GameEngine {
 		/// </summary>
 		/// <param name="snapshot">反映するSRT</param>
 		void Apply(const Transform& snapshot) {
+			// 操作後に削除されている場合があるため、IDからオブジェクトを探し直す
 			StaticGameObject* obj = manager_->GetStaticObject(objectId_);
 			if (obj == nullptr) {
 				return;

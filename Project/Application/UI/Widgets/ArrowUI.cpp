@@ -28,6 +28,7 @@ void ArrowUI::Update() {
 	timer_ += FpsCounter::GetGameDeltaTime() / maxTime_;
 
 	float offsetY = 0.0f;
+	// 前半で下から上、後半で上から下に動かして往復させる
 	if (timer_ <= 0.5f) {
 		float localT = timer_ / 0.5f;
 

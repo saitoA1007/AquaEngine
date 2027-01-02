@@ -24,6 +24,7 @@ PlayerEffectManager::PlayerEffectManager(GameEngine::GameObjectManager* objectMa
 	// 落下エフェクト
 	downAttackEffect_ = effectsManager_->GetEffect("PlayerDownAttackEffect");
 
+	// エフェクト用のモデルは光の影響を受けないよう、ライティングを無効にする
 	auto* shockWaveModel = modelManager->GetNameByModel("RushPower.obj");
 	shockWaveModel->SetDefaultIsEnableLight(false);
 	auto* planeXZModel = modelManager->GetNameByModel("planeXZ.obj");
@@ -109,6 +110,7 @@ PlayerEffectManager::PlayerEffectManager(GameEngine::GameObjectManager* objectMa
 
 void PlayerEffectManager::Update() {
 
+	// 一定時間が過ぎたら、着地と爆発の粒子の発生を止める
 	if (timer_ <= 1.0f) {
 		timer_ += FpsCounter::GetDeltaTime() / 0.3f;
 		if (timer_ >= 1.0f) {
@@ -215,6 +217,7 @@ void PlayerEffectManager::StartShockWave(Vector3 pos) {
 void PlayerEffectManager::StartHitEffect(Vector3 pos, AttackLevel level) {
 	playerHitAttackEffect_->Start(pos, level);
 
+	// 連続でヒットしても途切れないよう、再生していないエフェクトを探して使う
 	if (playerHitAttackEffects_.empty()) { return; }
 	for (auto& effect : playerHitAttackEffects_) {
 		if (!effect->IsPlaying()) {
@@ -232,6 +235,7 @@ void PlayerEffectManager::StartLandingEffect(Vector3 pos) {
 
 void PlayerEffectManager::StartDownAttackEffect(Vector3 pos, bool isActive) {
 
+	// 再生中は位置だけを更新して、プレイヤーに追従させる
 	if (isActive) {
 		if (!downAttackEffect_->IsPlaying()) {
 			downAttackEffect_->Play(pos);

@@ -5,6 +5,7 @@ float3 RGBToHSV(float3 rgb)
     float cmin = min(rgb.r, min(rgb.g, rgb.b));
     float delta = cmax - cmin;
 
+    // 一番大きい成分がどれかで、色相環のどの位置にあるかを求める
     float hue = 0.0f; // H
     if (delta > 0.0001f)
     {
@@ -35,10 +36,12 @@ float3 RGBToHSV(float3 rgb)
 }
 
 float3 HSVToRGB(float3 hsv) {   
+    // 彩度と明度から、色の強い成分c、中間の成分x、全体に足す明るさmを求める
     float c = hsv.z * hsv.y; // Chroma
     float x = c * (1.0f - abs(fmod(hsv.x / 60.0f, 2.0f) - 1.0f));
     float m = hsv.z - c;
 
+    // 色相を60度ずつに分けて、cとxを割り当てる成分を変える
     float3 rgb;
 
     if (hsv.x < 60.0f)

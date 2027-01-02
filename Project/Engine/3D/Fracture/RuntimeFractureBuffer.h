@@ -18,6 +18,7 @@ namespace GameEngine {
             std::vector<uint32_t> packedIndices;
             std::vector<GeometryRange> ranges;
 
+            // 全ての破片を1つの頂点・インデックス配列に詰め、破片ごとの範囲を記録する
             for (auto& frag : fragments) {
                 GeometryRange range;
                 range.vertexOffset = static_cast<uint32_t>(packedVerts.size());

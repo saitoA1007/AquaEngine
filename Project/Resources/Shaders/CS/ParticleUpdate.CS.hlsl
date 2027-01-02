@@ -14,6 +14,7 @@ void main(uint3 DTid : SV_DispatchThreadID)
             
     if (particleIndex < kMaxParticles)
     {
+        // 透明度が0のパーティクルは、使われていないものとして扱う
         if (gParticle[particleIndex].color.a > 0.0f)
         {
             gParticle[particleIndex].translate += gParticle[particleIndex].velocity * gPerFrame.deltaTime;
@@ -29,6 +30,7 @@ void main(uint3 DTid : SV_DispatchThreadID)
                 gParticle[particleIndex].scale = float3(0.0f, 0.0f, 0.0f);
                 gParticle[particleIndex].color.a = 0.0f; 
 
+                // 空き番号リストの末尾を1つ進める
                 int freeListIndex;
                 InterlockedAdd(gFreeListIndex[0], 1, freeListIndex);
 

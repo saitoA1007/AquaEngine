@@ -26,6 +26,7 @@ LetterboxUI::LetterboxUI(std::string name) {
 void LetterboxUI::Initialize() {
 	debugParame_->Apply();
 
+	// タイマーを終了済みにして、帯が画面外に隠れた状態から始める
 	timer_ = 1.0f;
 	isBarActive_ = false;
 	upBarSprite_.position_.y = upBarEndPosY_;

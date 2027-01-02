@@ -252,11 +252,13 @@ void LightNode::DrawNodeUI() {
     static constexpr const char* kLightTypeNames[] = { "Directional", "Point", "Spot" };
     const char* currentLabel = kLightTypeNames[static_cast<int>(lightType_)];
 
+    // ラベルが変わっても同じボタンとして扱われるよう、IDを固定する
     std::string buttonId = std::format("{}###LightTypeBtn{}", currentLabel, GetId());
     std::string popupId = std::format("LightTypePopup{}", GetId());
 
     ImGui::SetNextItemWidth(100.0f);
     if (ImGui::Button(buttonId.c_str(), ImVec2(100.0f, 0.0f))) {
+        // ノードの中では座標系が変わるため、一時的にノードエディタを中断してポップアップを開く
         ax::NodeEditor::Suspend();
         ImGui::OpenPopup(popupId.c_str());
         ax::NodeEditor::Resume();

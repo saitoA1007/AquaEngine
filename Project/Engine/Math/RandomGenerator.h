@@ -16,6 +16,7 @@ public:
 	// 指定した型のランダム値を取得
 	template <typename T>
 	static T Get(T min, T max) {
+		// 整数と小数で使う分布の種類を切り替える
 		if constexpr (std::is_integral_v<T>) {
 			std::uniform_int_distribution<T> dist(min, max);
 			return dist(sRandomEngine);

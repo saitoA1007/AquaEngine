@@ -11,6 +11,7 @@ float Median(float r, float g, float b)
 // 画面上で距離レンジが何ピクセルになるか
 float ScreenPxRange(float2 texcoord)
 {
+    // 文字を拡大縮小しても輪郭の滑らかさが変わらないよう、距離の範囲が画面上で何ピクセルになるかを求める
     float2 unitRange = distanceRange / atlasSize;
     float2 screenTexSize = 1.0f / fwidth(texcoord);
     return max(0.5f * dot(unitRange, screenTexSize), 1.0f);

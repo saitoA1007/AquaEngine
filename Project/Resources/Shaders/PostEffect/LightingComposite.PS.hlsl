@@ -28,6 +28,7 @@ PixelShaderOutput main(VertexShaderOutput input) {
   //     finalColor = lerp(finalColor, rasterColor.rgb, rasterColor.a);
   // }
     
+    // ラスタライズで描かれた部分を、アルファ値に応じてレイトレの上に重ねる
     float3 finalColor = lerp(rtColor.rgb, rasterColor.rgb, rasterColor.a);
     
     output.color = float4(finalColor, 1.0f);

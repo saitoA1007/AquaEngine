@@ -16,6 +16,7 @@ namespace {
         result.x = v.x * m.m[0][0] + v.y * m.m[1][0] + v.z * m.m[2][0] + m.m[3][0];
         result.y = v.x * m.m[0][1] + v.y * m.m[1][1] + v.z * m.m[2][1] + m.m[3][1];
         result.z = v.x * m.m[0][2] + v.y * m.m[1][2] + v.z * m.m[2][2] + m.m[3][2];
+        // wが1でない場合は、wで割って3次元の座標に戻す
         float w = v.x * m.m[0][3] + v.y * m.m[1][3] + v.z * m.m[2][3] + m.m[3][3];
         if (w != 0.0f) {
             result.x /= w;
@@ -29,6 +30,7 @@ namespace {
     /// 方向ベクトルに行列を掛ける
     /// </summary>
     Vector3 TransformDirection(const Vector3& v, const Matrix4x4& m) {
+        // 向きには平行移動を含めず、回転と拡縮だけを掛ける
         return {
             v.x * m.m[0][0] + v.y * m.m[1][0] + v.z * m.m[2][0],
             v.x * m.m[0][1] + v.y * m.m[1][1] + v.z * m.m[2][1],
@@ -195,6 +197,7 @@ ParticleData ParticleBehavior::MakeNewParticle(const Vector3& offset) {
     tmpParticleData.startSize = tmpParticleData.transform.scale;
     tmpParticleData.startSpeed = tmpParticleData.velocity;
 
+    // モジュールで変わった後の色を基準にするため、色の変化は最後に初期化する
     ColorOverLifeTimeModule* module = modulesControl_->GetModule<ColorOverLifeTimeModule>("ColorOverLifeTime");
     if (module != nullptr) {
         module->Create(tmpParticleData);
@@ -233,6 +236,7 @@ void ParticleBehavior::Create(float deltaTime) {
 
 void ParticleBehavior::Move(const Matrix4x4& cameraMatrix, float deltaTime) {
     currentNumInstance_ = 0;
+    // 速度の向きに回転させるモジュールが有効か調べる
     RotationByVelocityModule* module = modulesControl_->GetModule<RotationByVelocityModule>("RotationByVelocity");
     bool isRotateVelocity = false;
     if (module != nullptr) {
@@ -321,6 +325,7 @@ void ParticleBehavior::Move(const Matrix4x4& cameraMatrix, float deltaTime) {
 
 void ParticleBehavior::AddTrail(const ParticleData& particle, const TrailModule& trailModule, const Matrix4x4& cameraMatrix, bool isRotateVelocity, bool isFollowParent) {
 
+    // 記録した数と設定した長さの、少ない方だけ描画する
     const uint32_t count = (std::min)(particle.trailCount, trailModule.GetTrailLength());
 
     for (uint32_t index = 0; index < count; ++index) {
@@ -371,6 +376,7 @@ Vector3 ParticleBehavior::GetEmitterWorldPos() const {
 }
 
 uint32_t ParticleBehavior::SpawnParticles(uint32_t count, const Vector3& offset) {
+    // 空いているパーティクルを使って、指定した数だけ発生させる
     uint32_t spawned = 0;
     for (uint32_t i = 0; i < maxNumInstance_ && spawned < count; ++i) {
         if (1.0f <= particles_[i].currentTime) {
@@ -398,6 +404,7 @@ void ParticleBehavior::UpdateDistanceEmit(bool canSpawn) {
         return;
     }
 
+    // 前回の余りの距離も合わせて、発生させる回数を求める
     const float travelled = distanceAccum_ + moved;
     uint32_t count = static_cast<uint32_t>(travelled / interval);
 
@@ -416,6 +423,7 @@ void ParticleBehavior::UpdateDistanceEmit(bool canSpawn) {
         SpawnParticles(main_.spawnMaxCount, offset);
     }
 
+    // 間隔に満たなかった余りの距離を、次のフレームに持ち越す
     distanceAccum_ = travelled - static_cast<float>(count) * interval;
     prevEmitWorldPos_ = current;
 }

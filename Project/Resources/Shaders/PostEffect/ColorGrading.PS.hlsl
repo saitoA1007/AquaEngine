@@ -23,6 +23,7 @@ ConstantBuffer<Material> gMaterial : register(b0);
 
 float Rand2dTo1d(float2 value, float2 dotDir = float2(12.9898, 78.233))
 {
+    // 大きな値でも精度が落ちないようsinで小さくしてから、内積で1つの値にまとめる
     float2 smallValue = sin(value);
     float random = dot(smallValue, dotDir);
     random = frac(sin(random) * 143758.5453);

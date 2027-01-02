@@ -38,6 +38,7 @@ inline void SetupCollider(GameEngine::Collider& collider, uint32_t attribute, ui
 	collider.SetCollisionAttribute(attribute);
 	collider.SetCollisionMask(mask);
 
+	// 衝突時に相手の種類と持ち主を判別できるよう、情報を持たせる
 	GameEngine::UserData userData;
 	userData.typeID = static_cast<uint32_t>(typeId);
 	userData.object = owner;

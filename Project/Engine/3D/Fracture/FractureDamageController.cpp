@@ -124,10 +124,12 @@ bool FractureDamageController::SimulateReassemblySpring(FractureInstance& instan
 		state.crackVelocity += accel * deltaTime;
 		state.transform.translate += state.crackVelocity * deltaTime;
 
+		// 回転も移動と同じく、ズレに比例して戻す力と速度に比例した減衰を加える
 		Vector3 rotAccel = state.transform.rotate * -kReassemblyAngularSpringStiffness - state.crackAngularVelocity * kReassemblyAngularDamping;
 		state.crackAngularVelocity += rotAccel * deltaTime;
 		state.transform.rotate += state.crackAngularVelocity * deltaTime;
 
+		// 位置・回転・それぞれの速度が全て十分に小さければ、戻りきったとみなす
 		bool settled = displacement.Length() < kReassemblySettleThreshold
 			&& state.crackVelocity.Length() < kReassemblySettleThreshold
 			&& state.transform.rotate.Length() < kReassemblySettleThreshold
@@ -206,6 +208,7 @@ void FractureDamageController::ApplyChipDamage(const Vector3& impactPos, float d
 		RebuildStaticState();
 	}
 
+	// 直接当たったチャンクは強く、隣は弱めた倍率でひびを入れる
 	for (const auto& [targetId, factor] : crackTargets) {
 		UpdateCrackVisual(targetId, ratio * factor, damageAmount * factor);
 	}
@@ -219,6 +222,7 @@ void FractureDamageController::CarveAttachedDent(uint32_t chunkId, const Vector3
 		return;
 	}
 
+	// 毎回元の形状から削り直すため、CPU側に保持している頂点からチャンクを取り出す
 	PackedGeometryBuffer* buffer = model_->GetFractureBuffers().at(groupName_).get();
 	Fragment chunkFragment = buffer->ExtractChunk(chunkId);
 
@@ -238,6 +242,7 @@ void FractureDamageController::CarveAttachedDent(uint32_t chunkId, const Vector3
 		" chunkRadius=" + std::to_string(chunkRadius) + " dentRadius=" + std::to_string(dentRadius) +
 		" srcTris=" + std::to_string(chunkFragment.indices.size() / 3));
 
+	// 静的なメッシュの作り直しを初回だけにするため、凹む前の状態を覚えておく
 	bool wasAlreadyDented = breakState_.HasDentedChunk(chunkId);
 
 	// numSites=1を渡すことでボロノイ分割はせず、クレーターで削った1個の形状だけを得る
@@ -285,9 +290,11 @@ void FractureDamageController::RebuildStaticState() {
 		}
 	}
 
+	// 集合は順番が決まっていないため、番号順に並べて描画の順番を安定させる
 	std::vector<uint32_t> looseIds(looseChunkIds_.begin(), looseChunkIds_.end());
 	std::sort(looseIds.begin(), looseIds.end());
 
+	// 個別に描画するチャンクだけでインスタンスを作り直し、退避しておいた揺れの状態を引き継ぐ
 	if (!looseIds.empty()) {
 		breakState_.Intact().Initialize(looseIds, *buffer);
 		ApplyChunkPivots(breakState_.Intact(), looseIds);
@@ -311,6 +318,7 @@ void FractureDamageController::RebuildStaticState() {
 }
 
 bool FractureDamageController::IsStaticChunk(uint32_t chunkId) const {
+	// 存在し、壊れても凹んでもおらず、個別にも描画していないチャンクだけを静的とする
 	if (chunksById_.find(chunkId) == chunksById_.end()) { return false; }
 	if (destroyedChunkIds_.count(chunkId)) { return false; }
 	if (breakState_.HasDentedChunk(chunkId)) { return false; }
@@ -422,6 +430,7 @@ void FractureDamageController::CollapseUnsupportedChunks() {
 		return;
 	}
 
+	// 幅優先探索で、アンカーから繋がっているチャンクを全て求める
 	while (!queue.empty()) {
 		uint32_t id = queue.front();
 		queue.pop();
@@ -476,6 +485,7 @@ std::vector<uint32_t> FractureDamageController::SelectDetachedChunks(uint32_t se
 	std::unordered_set<uint32_t> visited;
 	std::vector<uint32_t> result;
 
+	// 当たったチャンクを起点に、ダメージ半径内の繋がったチャンクを幅優先探索で集める
 	queue.push(seedChunkId);
 	visited.insert(seedChunkId);
 
@@ -601,6 +611,7 @@ void FractureDamageController::ResolveGroundBounce(FractureChunkState& state, fl
 }
 
 void FractureDamageController::ApplyChunkPivots(FractureInstance& instance, const std::vector<uint32_t>& chunkIds) const {
+	// チャンクの重心を回転の中心にし、接地の判定用に底までの高さも設定する
 	for (uint32_t i = 0; i < chunkIds.size(); ++i) {
 		auto it = chunksById_.find(chunkIds[i]);
 		if (it == chunksById_.end()) { continue; }
@@ -643,6 +654,7 @@ void FractureDamageController::ApplyExplosionImpulse(FractureInstance& instance,
 		// 最低速度3、中心付近で最大12程度
 		float speed = 3.0f + falloff * 9.0f;
 
+		// 全ての破片が同じ動きにならないよう、速度にわずかな乱数を加える
 		transforms[i].velocity = dir * speed;
 		transforms[i].velocity += RandomGenerator::GetVector3(-0.5f, 0.5f);
 	}
@@ -661,6 +673,7 @@ void FractureDamageController::ApplyExplosionImpulseUniform(FractureInstance& in
 
 void FractureDamageController::ApplyCollapseImpulse(FractureInstance& instance) {
 	auto& transforms = instance.GetTransformDatas();
+	// 崩落は衝撃で飛ばさず、わずかに横へずらして落とす
 	for (auto& state : transforms) {
 		state.velocity = RandomGenerator::GetVector3(-0.3f, 0.3f);
 		state.velocity.y = std::min(state.velocity.y, 0.0f); // 上向きには飛ばさない
@@ -674,6 +687,7 @@ void FractureDamageController::UpdateCrackVisual(uint32_t chunkId, float ratio, 
 		return;
 	}
 
+	// モデルの中心から外側へ向かう方向を求める。中心と重なる場合は上方向にする
 	Vector3 dir = chunkIt->second->info.centroid - modelCenter_;
 	float len = dir.Length();
 	if (len < 1e-4f) {
@@ -716,6 +730,7 @@ void FractureDamageController::SimulateCrackPhysics() {
 	// 収束したとみなす値
 	constexpr float kSettleThreshold = 0.0005f;
 
+	// 走査中に集合から消さないよう、収まったチャンクを一旦集める
 	std::vector<uint32_t> settledIds;
 
 	for (uint32_t chunkId : crackActiveChunkIds_) {

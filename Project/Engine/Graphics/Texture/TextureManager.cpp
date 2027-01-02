@@ -10,6 +10,7 @@ using namespace GameEngine;
 bool TextureManager::IsDataTexture(const std::string& filePath) {
 	const std::string stem = ToLower(std::filesystem::path(filePath).stem().string());
 
+	// 色ではなく数値として扱う画像かを、名前に含まれる単語で判断する
 	static constexpr const char* kKeywords[] = {
 		"_bump", "_normal", "_nrm", "_ddn", "_spec", "_rough",
 		"_metal", "_ao", "_mask", "_height", "_disp",

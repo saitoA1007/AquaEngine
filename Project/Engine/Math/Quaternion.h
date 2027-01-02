@@ -19,6 +19,7 @@ struct Quaternion {
 	/// クォータニオンの積とスカラー倍
 	/// </summary>
 	Quaternion operator*(const Quaternion& other) const {
+		// ハミルトン積。掛ける順番によって結果が変わる
 		return {
 			w * other.x + x * other.w + y * other.z - z * other.y,
 			w * other.y - x * other.z + y * other.w + z * other.x,

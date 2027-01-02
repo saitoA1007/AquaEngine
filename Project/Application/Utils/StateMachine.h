@@ -41,6 +41,7 @@ public:
         if (!next) {
             GameEngine::FatalError("StateMachine : 登録されていない状態 (" + std::to_string(static_cast<long long>(key)) + ") に切り替えようとしました。");
         }
+        // 終了処理、切り替え時の処理、開始処理の順に呼び出す
         if (current_) {
             current_->Exit();
         }
@@ -57,6 +58,7 @@ public:
         if (!request.has_value()) {
             return false;
         }
+        // 切り替え先の処理で新しい要求を出せるよう、先に要求を消してから切り替える
         Key next = *request;
         request = std::nullopt;
         ChangeState(next);

@@ -126,6 +126,7 @@ namespace GameEngine {
 			uavIndex_ = CreateStructuredUav(totalVertices_, sizeof(T), SrvHeapType::kBuffer);
 			uavGpuHandle_ = sSrvManager->GetGPUHandle(uavIndex_);
 
+			// 作成直後はSRVとして読み取れる状態になっている
 			isCreated_ = true;
 			enableUAV_ = true;
 			isSrvState_ = true;
@@ -161,6 +162,7 @@ namespace GameEngine {
 			uavIndex_ = CreateStructuredUav(totalVertices_, sizeof(T), SrvHeapType::kBuffer);
 			uavGpuHandle_ = sSrvManager->GetGPUHandle(uavIndex_);
 
+			// 作成直後はSRVとして読み取れる状態になっている
 			isCreated_ = true;
 			enableUAV_ = true;
 			isSrvState_ = true;

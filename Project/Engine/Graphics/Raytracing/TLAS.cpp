@@ -89,6 +89,7 @@ void TLAS::CreateSrv() {
     srvDesc.ViewDimension = D3D12_SRV_DIMENSION_RAYTRACING_ACCELERATION_STRUCTURE;
     srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
     srvDesc.RaytracingAccelerationStructure.Location = resource_->GetGPUVirtualAddress();
+    // TLASのSRVはアドレスで指定するため、リソースにはnullptrを渡す
     sDevice->CreateShaderResourceView(nullptr, &srvDesc, srvHandleCPU_);
 }
 

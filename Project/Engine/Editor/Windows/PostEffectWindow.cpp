@@ -36,6 +36,7 @@ namespace {
 
         // シェーダーのIceSpectralTransmittanceと同じ計算
         std::array<float, 3> Transmittance(float absorpScale, float distance) {
+            // 波長ごとの透過率をランベルト・ベールの法則で求め、重みを掛けてRGBに足し合わせる
             std::array<float, 3> t = { 0.0f, 0.0f, 0.0f };
             for (int i = 0; i < kSampleCount; ++i) {
                 float e = std::exp(-kSampleSigma[i] * kScale * absorpScale * distance);
@@ -46,6 +47,7 @@ namespace {
 
         // 以前のRGBでの透過率
         std::array<float, 3> LegacyTransmittance(float absorpScale, float distance) {
+            // 比較用に、RGBの3色だけで計算する以前の方法の透過率を求める
             std::array<float, 3> t;
             for (int c = 0; c < 3; ++c) { t[c] = std::exp(-kLegacy[c] * absorpScale * distance); }
             return t;
@@ -59,6 +61,7 @@ namespace {
 
         // サンプルの波長の見た目の色。R,G,Bへの割合を最大1に揃える
         ImU32 SampleColor(int i) {
+            // 波長のRGBの重みを、最大の成分が1になるように揃えて表示色にする
             std::array<float, 3> w = { kSampleWeight[i * 3 + 0], kSampleWeight[i * 3 + 1], kSampleWeight[i * 3 + 2] };
             float m = (std::max)({ w[0], w[1], w[2], 1e-6f });
             for (float& v : w) { v /= m; }
@@ -79,6 +82,7 @@ namespace {
             if (ImGui::IsItemHovered()) {
                 ImGui::SetTooltip("Material roughness. Absorption is scaled by 1 - roughness * %.1f", ICE_ROUGHNESS_ABSORPTION_FADE);
             }
+            // 粗い表面ほど吸収を弱めた、吸収係数の倍率を求める
             const float absorpScale = (1.0f - sRoughness * ICE_ROUGHNESS_ABSORPTION_FADE) * strength;
 
             // 透過した白色光の色
@@ -253,6 +257,7 @@ PostEffectWindow::PostEffectWindow(PostEffectManager* postEffectManager, Texture
     config.SettingsFile = nullptr;
     context_ = ned::CreateEditor(&config);
 
+    // 見た目の設定は選択中のエディタに適用されるため、一時的に切り替える
     ned::SetCurrentEditor(context_);
     NodeUI::ApplyEditorStyle();
     ned::SetCurrentEditor(nullptr);
@@ -375,6 +380,7 @@ void PostEffectWindow::DrawInspector(PostEffectGraph& graph) {
     bool active = node->effect->IsActive();
     if (ImGui::Checkbox("Active", &active)) { node->effect->SetIsActive(active); }
 
+    // 描画結果のパスを残すか。残しておくとプレビューなどから参照できる
     bool keep = !node->passName.empty();
     if (ImGui::Checkbox("Keep pass", &keep)) { postEffectManager_->SetPersistent(node->id, keep); }
 
@@ -466,6 +472,7 @@ void PostEffectWindow::DrawSceneSettings(RtaoSettings& rtao, TextureLodSettings&
         if (ImGui::IsItemHovered()) {
             ImGui::SetTooltip("Each photon carries a wavelength and refracts by its own IOR");
         }
+        // 波長ごとに屈折を変える場合だけ、分散の強さを編集できるようにする
         ImGui::BeginDisabled(!caustic.spectral);
         ImGui::SliderFloat("Dispersion", &caustic.dispersion, 0.0f, 30.0f);
         if (ImGui::IsItemHovered()) {
@@ -500,6 +507,7 @@ void PostEffectWindow::DrawNodes(PostEffectGraph& graph) {
 
         DrawNode(graph, *node);
 
+        // ユーザーがノードを動かした場合に備えて、現在の位置を保存
         if (!applyPositions_) {
             const ImVec2 p = ned::GetNodePosition(node->id);
             node->pos = { p.x, p.y };
@@ -618,6 +626,7 @@ void PostEffectWindow::HandleLinkCreation(PostEffectGraph& graph) {
 }
 
 void PostEffectWindow::HandleDeletion(PostEffectGraph& graph) {
+    // 描画中に消すとノードの配列が変わってしまうため、予約だけして次のフレームで削除する
     if (ned::BeginDelete()) {
         ned::LinkId linkId;
         while (ned::QueryDeletedLink(&linkId)) {
@@ -639,6 +648,7 @@ void PostEffectWindow::HandleDeletion(PostEffectGraph& graph) {
 }
 
 void PostEffectWindow::DrawContextMenu() {
+    // 中断すると座標系が変わるため、先にマウスの位置を取得しておく
     const ImVec2 openPos = ImGui::GetMousePos();
     ned::Suspend();
 

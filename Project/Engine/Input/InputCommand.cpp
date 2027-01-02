@@ -38,6 +38,7 @@ namespace {
 
 	// パッドのスティック入力の判定
 	bool Check(Input* input, const PadStickBinding& binding) {
+		// 指定した向きとの内積で、その向きにどれだけ倒しているかを調べる
 		Vector2 stick = (binding.side == PadSide::kLeft) ? input->GetLeftStick() : input->GetRightStick();
 		float dot = stick.x * binding.direction.x + stick.y * binding.direction.y;
 		return dot > binding.threshold;

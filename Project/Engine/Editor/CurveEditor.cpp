@@ -75,6 +75,7 @@ namespace GameEngine::CurveEditor {
 
 		// 画面上のオフセットから傾きを求める
 		float TangentFromOffset(const View& view, const ImVec2& offset) {
+			// 画面上の移動量を時間と値の変化量に変換し、値の変化を時間の変化で割って傾きを求める
 			float dt = offset.x / (view.max.x - view.min.x);
 			float dv = -offset.y / (view.max.y - view.min.y) * (view.vMax - view.vMin);
 			return dv / dt;
@@ -109,6 +110,7 @@ namespace GameEngine::CurveEditor {
 
 		// 隣のキーを越えないように時間を制限する
 		float ClampKeyTime(const std::vector<EaseKey>& keys, int index, float t) {
+			// 両端のキーは時間を固定し、間のキーは隣のキーを追い越さない範囲に収める
 			const int last = static_cast<int>(keys.size()) - 1;
 			if (index == 0 || index == last) { return keys[index].time; }
 			return std::clamp(t, keys[index - 1].time + kMinKeySpacing, keys[index + 1].time - kMinKeySpacing);
@@ -163,6 +165,7 @@ namespace GameEngine::CurveEditor {
 
 		// 縦の表示範囲はドラッグ中は固定する
 		if (drag == DragTarget::kNone) {
+			// 曲線とキーの最小値・最大値が収まる範囲に、上下1割の余白を加える
 			float lo = 0.0f;
 			float hi = 1.0f;
 			for (int i = 0; i <= kSampleCount; ++i) {

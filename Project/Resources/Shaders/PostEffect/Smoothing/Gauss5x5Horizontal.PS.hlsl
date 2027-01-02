@@ -15,6 +15,7 @@ float3 Blur1D(float2 uv, float2 uvStepSize, float2 direction)
     float sd2 = gMaterial.sd * gMaterial.sd;
     float rcpTwoSd2 = rcp(2.0f * sd2);
     
+    // 左右対称なので、中心からの距離ごとに3つだけ重みを求める
     float w[3];
     w[0] = 1.0f;
     w[1] = exp(-1.0f * rcpTwoSd2);
@@ -35,6 +36,7 @@ float3 Blur1D(float2 uv, float2 uvStepSize, float2 direction)
         blurredColor += fetchColor * weight;
     }
     
+    // 重みの合計で割って、明るさが変わらないようにする
     return blurredColor * rcp(totalWeight);
 }
 

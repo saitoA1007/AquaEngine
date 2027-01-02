@@ -281,6 +281,7 @@ AudioManager::SoundData AudioManager::SoundLoadMp3(const std::wstring& path) {
 			continue;
 		}
 
+		// 複数に分かれたバッファを1つにまとめ、ロックしている間に読み取る
 		ComPtr<IMFMediaBuffer> mediaBuffer;
 		ThrowIfFailed(sample->ConvertToContiguousBuffer(&mediaBuffer), "ConvertToContiguousBuffer");
 
@@ -532,6 +533,7 @@ bool AudioManager::IsVoicePlaying(IXAudio2SourceVoice* voice) {
 	if (!voice) {
 		return false;
 	}
+	// 再生待ちのバッファ数だけを取得する。サンプル数は不要なので省いて軽くする
 	XAUDIO2_VOICE_STATE state{};
 	voice->GetState(&state, XAUDIO2_VOICE_NOSAMPLESPLAYED);
 	// BuffersQueued が 0 なら再生終了

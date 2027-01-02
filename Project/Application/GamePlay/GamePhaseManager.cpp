@@ -19,6 +19,7 @@ GamePhaseManager::GamePhaseManager(GameEngine::InputCommand* inputCommand, Playe
 
 	dissolve_ = dissolve;
 
+	// 他のオブジェクトより先に更新されるよう、更新順を先頭にする
 	SetUpdateOrder(0);
 
 	commonData_.inputCommand = inputCommand;
@@ -65,6 +66,7 @@ void GamePhaseManager::Update() {
 			ChangePhaseByRequest();
 		}
 
+		// 画面が隠れている間にリセットが済んだら、フェーズを切り替える
 		if (isReset_) {
 			commonData_.resetScene = false;
 			ChangePhaseByRequest();
@@ -74,6 +76,7 @@ void GamePhaseManager::Update() {
 	if (isResetActive_) {
 		timer_ += FpsCounter::GetDeltaTime() / maxTime_;
 
+		// 前半で画面を覆い、後半で晴らす
 		float t = 0.0f;
 		if (timer_ <= 0.5f) {
 			float localT = timer_ / 0.5f;

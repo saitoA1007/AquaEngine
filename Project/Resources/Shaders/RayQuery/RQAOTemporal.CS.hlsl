@@ -41,6 +41,7 @@ void ClampHistory(uint2 pixel, RQAOSample current, inout float historyAO, inout 
         }
     }
 
+    // 周囲の平均と標準偏差から、履歴として自然な範囲に収める
     float mean = m1 / count;
     float sigma = sqrt(max(m2 / count - mean * mean, 0.0f));
     float clamped = clamp(historyAO, mean - gIndices.aoClampGamma * sigma, mean + gIndices.aoClampGamma * sigma);
@@ -113,6 +114,7 @@ void main(uint3 id : SV_DispatchThreadID)
                 weightSum += w;
             }
 
+            // 使えた履歴の重みで割る。ほとんど使えなければ、履歴を無しにする
             if (weightSum > 0.01f)
             {
                 historyAO /= weightSum;

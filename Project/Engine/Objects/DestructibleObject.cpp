@@ -187,6 +187,7 @@ Matrix4x4 DestructibleObject::MakeMeltMatrix() const {
 		(aabb.min.z + aabb.max.z) * 0.5f,
 	};
 
+	// 底面の中心を原点に移してから縮め、元の位置に戻す
 	return Matrix4x4::MakeTranslateMatrix(Vector3(-pivot.x, -pivot.y, -pivot.z))
 		* Matrix4x4::MakeScaleMatrix(Vector3(scaleXZ, scaleY, scaleXZ))
 		* Matrix4x4::MakeTranslateMatrix(pivot);

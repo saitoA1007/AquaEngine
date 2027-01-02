@@ -172,6 +172,7 @@ void IceFall::Stop() {
 	// 現在数を減らす
 	iceFallCurrentNum_ -= 1;
 
+	// 次に使い回せるよう、状態と当たり判定を初期状態に戻す
 	SetActive(false);
 	isBreak_ = false;
 	isEnterMoveActive_ = false;

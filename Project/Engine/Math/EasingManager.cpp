@@ -24,6 +24,7 @@ namespace GameEngine {
 		// 内積が1,0fを超えないようにする
 		dot = std::clamp(dot, -1.0f, 1.0f);
 
+		// ほぼ同じ向きの場合は、0で割らないように線形補間で代用する
 		if (dot > 0.9999f) {
 			Quaternion result = Lerp(q0, q1Copy, easedT);
 			result.Normalize();
@@ -85,6 +86,7 @@ namespace GameEngine {
 			float theta = std::acosf(dot);
 			float sinTheta = std::sinf(theta);
 
+			// 始点と終点の向きの割合を求め、球面上を一定の速さで進むように補間する
 			float sinThetaFrom = std::sinf((1.0f - easedT) * theta);
 			float sinThetaTo = std::sinf(easedT * theta);
 
@@ -104,6 +106,7 @@ namespace GameEngine {
 		case EaseType::kLinear:
 			return t;
 
+		// 2次関数。次数が大きいほど加減速が強くなる
 		case EaseType::kEaseInQuad:
 			return t * t;
 
@@ -200,6 +203,7 @@ namespace GameEngine {
 				return 1.0f - 0.5f * std::cos(((2.0f * t - 1.0f) * std::numbers::pi_v<float>) / 2.0f);
 			}
 
+		// 指数関数。両端は計算式だと0や1にぴったり合わないため、そのまま返す
 		case EaseType::kEaseInExpo:
 			return t == 0.0f ? 0.0f : std::pow(2.0f, 10.0f * (t - 1.0f));
 
@@ -244,6 +248,7 @@ namespace GameEngine {
 				return 1.0f - 0.5f * std::sqrt(1.0f - std::pow(2.0f * t - 1.0f, 2.0f));
 			}
 
+		// 一度反対側に引いたり、行き過ぎたりしてから戻る。c1が行き過ぎる量
 		case EaseType::kEaseInBack:
 		{
 			const float c1 = 1.70158f;
@@ -280,6 +285,7 @@ namespace GameEngine {
 			}
 		}
 
+		// ばねのように揺れながら変化する。c4とc5が揺れの周期
 		case EaseType::kEaseInElastic:
 		{
 			const float c4 = (2.0f * std::numbers::pi_v<float>) / 3.0f;
@@ -320,6 +326,7 @@ namespace GameEngine {
 			}
 		}
 
+		// EaseOutBounceを反転して求める
 		case EaseType::kEaseInBounce:
 			return 1.0f - Apply(1.0f - t, EaseType::kEaseOutBounce);
 
@@ -328,6 +335,7 @@ namespace GameEngine {
 			const float n1 = 7.5625f;
 			const float d1 = 2.75f;
 
+			// 跳ねる回数ごとに区切り、だんだん低くなる放物線をつなげる
 			if (t < 1.0f / d1) {
 				return n1 * t * t;
 			} else if (t < 2.0f / d1) {

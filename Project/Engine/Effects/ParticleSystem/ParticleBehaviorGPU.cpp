@@ -39,11 +39,13 @@ ParticleBehaviorGPU::ParticleBehaviorGPU(const std::string& name, uint32_t maxNu
 	// パーティクルデータを作成
 	particleBuffer_.Create(sCommandList, particleData);
 
+	// 空き番号リストの末尾を指すカウンターを作成。最初は全て空いているので最後の番号にする
 	std::vector<FreeListIndex> freeCounterData;
 	freeCounterData.resize(1);
 	freeCounterData[0].count = maxNum - 1;
 	freeListIndexBuffer_.Create(sCommandList, freeCounterData);
 
+	// 空き番号リストを作成。最初は全ての番号を順番に入れておく
 	std::vector<FreeList> freeListData;
 	freeListData.resize(maxNum);
 	for (uint32_t i = 0; i < maxNum; ++i) {

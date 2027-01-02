@@ -85,6 +85,7 @@ void DebugParameter::ApplyGroup(const std::string& subGroupName) {
 
 bool DebugParameter::ApplyIfDirty() {
 #ifdef USE_IMGUI
+    // エディタで変更された値だけを反映し、変更があったかを返す
     bool anyDirty = false;
     for (auto& binding : bindings_) {
         if (binding->IsDirty()) {

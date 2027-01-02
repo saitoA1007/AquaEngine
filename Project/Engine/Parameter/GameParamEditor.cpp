@@ -88,6 +88,7 @@ void GameParamEditor::DeserializeGroupFromJson(Group& group, const json& node) {
 		// SceneName はスキップ
 		if (itemName == "SceneName") { continue; }
 
+		// JSONの値の型から、読み込む型を判断する
 		switch (itItem->type()) {
 		case json::value_t::boolean:
 			group.items[itemName].value = itItem->get<bool>();
@@ -101,6 +102,7 @@ void GameParamEditor::DeserializeGroupFromJson(Group& group, const json& node) {
 		case json::value_t::number_float:
 			group.items[itemName].value = itItem->get<float>();
 			break;
+		// 要素の数から、Vector2、Vector3、Vector4を判断する
 		case json::value_t::array:
 			if (itItem->size() == 2) {
 				group.items[itemName].value = Vector2{ itItem->at(0), itItem->at(1) };

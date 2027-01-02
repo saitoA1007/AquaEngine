@@ -5,6 +5,7 @@
 using namespace GameEngine;
 
 PBRDemo::PBRDemo(Model* sphereModel, uint32_t metallicSteps, uint32_t roughnessSteps) {
+	// 行を金属度、列を粗さの段階数とし、最低でも1つは並ぶようにする
 	model_ = sphereModel;
 	rows_ = (std::max)(metallicSteps, 1u);
 	cols_ = (std::max)(roughnessSteps, 1u);
@@ -103,6 +104,7 @@ float PBRDemo::GetMetallic(uint32_t row) const {
 }
 
 float PBRDemo::GetRoughness(uint32_t col) const {
+	// 列の番号を0から1の割合にして、粗さの範囲を均等に割り振る
 	if (cols_ <= 1) { return minRoughness_; }
 	const float t = static_cast<float>(col) / static_cast<float>(cols_ - 1);
 	return minRoughness_ + (maxRoughness_ - minRoughness_) * t;

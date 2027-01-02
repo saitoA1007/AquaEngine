@@ -96,6 +96,7 @@ bool EditorSubsystem::IsPause() const {
 }
 
 void EditorSubsystem::BeginDockSpace() {
+    // メインウィンドウの全体を覆う、枠の無いウィンドウの設定
     ImGuiWindowFlags windowFlags = ImGuiWindowFlags_NoDocking;
     ImGuiViewport* viewport = ImGui::GetMainViewport();
     ImGui::SetNextWindowPos(viewport->WorkPos);

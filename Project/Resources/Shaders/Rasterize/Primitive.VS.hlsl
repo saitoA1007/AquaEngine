@@ -15,6 +15,7 @@ struct VertexShaderInput
 
 VertexShaderOutput main(VertexShaderInput input)
 {
+    // 頂点はワールド座標で入っているため、カメラの行列だけを掛ける
     VertexShaderOutput output;
     output.position = mul(input.position, gCamera.vpMatrix);
     output.color = input.color;

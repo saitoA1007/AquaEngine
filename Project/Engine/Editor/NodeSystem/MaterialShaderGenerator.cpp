@@ -36,6 +36,7 @@ void MaterialShaderGenerator::TopologicalSortRecursive(
         for (auto& link : graph.links) {
             if (link.endPinId != pin.id) { continue; }
 
+            // リンク元のノードを再帰的に処理する
             const Pin* startPin = graph.FindPin(link.startPinId);
             if (startPin) {
                 TopologicalSortRecursive(graph, startPin->parentNodeId, visited, visiting, order);
@@ -43,6 +44,7 @@ void MaterialShaderGenerator::TopologicalSortRecursive(
         }
     }
 
+    // 上流が全て終わってから追加することで、依存する順番に並ぶ
     visiting.erase(nodeId);
     visited.insert(nodeId);
     order.push_back(nodeId);

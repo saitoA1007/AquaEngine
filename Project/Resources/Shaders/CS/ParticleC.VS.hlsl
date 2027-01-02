@@ -27,6 +27,7 @@ VertexShaderOutput main(VertexShaderInput input, uint instanceId : SV_InstanceID
     VertexShaderOutput output;
     ParticleCS particle = gParticles[instanceId];
     float4x4 worldMatrix = MakeTranslateMatrix(particle.translate); // worldMatrixを作る
+    // 平行移動の行列の各軸に、大きさを掛けてワールド行列にする
     worldMatrix[0] *= particle.scale.x;
     worldMatrix[1] *= particle.scale.y;
     worldMatrix[2] *= particle.scale.z;

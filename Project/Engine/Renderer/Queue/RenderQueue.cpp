@@ -55,6 +55,7 @@ void RenderQueue::Update() {
     if (cameraPtr_ != nullptr) {
         mainCamera_.SetCamera(*cameraPtr_);
 
+        // デバッグカメラを使っている間は、別の処理で行列を設定するため更新しない
         if (!useDebugCamera_) {
             auto* perViewData = perViewData_.GetData();
             perViewData->viewProjection = mainCamera_.GetVPMatrix();
@@ -103,6 +104,7 @@ void RenderQueue::SubmitModel(const Model* model, WorldTransform& worldTransform
     request.worldTransform = &worldTransform;
     request.material = material;
 
+    // 透明度に応じて、不透明と半透明のどちらかに登録する
     PushDraw3dRequest(request, alpha);
 }
 
@@ -162,6 +164,7 @@ void RenderQueue::SubmitParticleCS(const Model* model, uint32_t numInstances, Sr
 void RenderQueue::SubmitAnimation(const Model* model, WorldTransform& worldTransform, const float& alpha, const GpuResource* material, const std::string& passName, const Animator* animator) {
     Draw3dRequest request;
     request.animator = animator;
+    // ボーンを持たないモデルは、通常のモデルとして描画する
     if (model->IsSkeleton()) {
         request.type = Draw3dType::kAnimation;
         request.layer = RenderLayer::kAnimation;
@@ -259,6 +262,7 @@ void RenderQueue::SubmitRaytracingModel(Model* model, WorldTransform& worldTrans
         // blasを登録
         data.blas = useSkinning ? animator->GetBLAS(i) : mesh->GetBLAS();
 
+        // 専用のマテリアルが無い場合は、モデルのマテリアルを使う
         if (customRefBuffer == nullptr || i >= customRefBuffer->size()) {
             // デフォルトのマテリアルを設定
             Material* drawMaterial = model->GetMaterial(mesh->GetMaterialName());
@@ -331,6 +335,7 @@ void RenderQueue::SubmitRaytracingFracture(Model* model, FractureInstance& fract
     for (auto& [groupName, chunks] : model->GetFractureChunks()) {
         PackedGeometryBuffer* buffer = model->GetFractureBuffers().at(groupName).get();
 
+        // レイトレーシング用の構造が無ければ描画できない
         if (!buffer->HasBLAS()) { return; }
 
         uint32_t numInstance = fractureInstance.GetNumInstance();

@@ -47,6 +47,7 @@ namespace GameEngine {
         /// <param name="src">追記するデータの先頭</param>
         /// <param name="size">追記するバイト数</param>
         void AppendRaw(const void* src, size_t size) {
+            // 識別子は必ず先頭に置く必要があるため、先に設定されているか確認する
             if (data_.size() < D3D12_SHADER_IDENTIFIER_SIZE_IN_BYTES) {
                 assert(false && "ShaderRecord: Call SetIdentifier() before appending data");
             }

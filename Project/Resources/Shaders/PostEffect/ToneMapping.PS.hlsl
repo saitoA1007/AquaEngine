@@ -22,6 +22,7 @@ float3 PBRNeutralToneMapping(float3 color)
     float offset = (x < 0.08f) ? x - 6.25f * x * x : 0.04f;
     color -= offset;
 
+    // 一番明るい成分が圧縮を始める明るさより暗ければ、元の色のまま返す
     float peak = max(color.r, max(color.g, color.b));
     if (peak < startCompression)
     {

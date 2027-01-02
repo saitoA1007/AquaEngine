@@ -60,12 +60,14 @@ bool Font::Load(const std::string& jsonPath, const std::string& imagePath, ID3D1
 		Glyph glyph;
 		glyph.advance = g.at("advance").get<float>();
 
+		// 空白のように形を持たない文字は矩形を作らない
 		if (g.contains("planeBounds") && g.contains("atlasBounds")) {
 			const auto& plane = g.at("planeBounds");
 			glyph.planeBounds = {
 				plane.at("left").get<float>(), plane.at("top").get<float>(),
 				plane.at("right").get<float>(), plane.at("bottom").get<float>() };
 
+			// アトラス上のピクセル座標を0から1のUVに変換
 			const auto& bounds = g.at("atlasBounds");
 			glyph.uvBounds = {
 				bounds.at("left").get<float>() / atlasWidth_, bounds.at("top").get<float>() / atlasHeight_,

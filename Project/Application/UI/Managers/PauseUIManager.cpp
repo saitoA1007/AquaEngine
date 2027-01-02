@@ -103,6 +103,7 @@ void PauseUIManager::Update() {
 
 void PauseUIManager::Draw() {
 
+	// 奥から順に、背景、フレーム、操作説明、文字を描画
 	GetRenderQueue()->SubmitSprite(&bgSprite_);
 	GetRenderQueue()->SubmitSprite(&frameSprite_);
 	GetRenderQueue()->SubmitSprite(&playGuideSprite_);

@@ -17,6 +17,7 @@ void main(uint3 id : SV_DispatchThreadID)
         return;
     }
 
+    // 履歴が短くノイズが多い間は、広い範囲でぼかす
     int stride = center.historyLength < 8.0f ? 2 : 1;
     float sum = 0.0f;
     float weightSum = 0.0f;
@@ -37,6 +38,7 @@ void main(uint3 id : SV_DispatchThreadID)
             {
                 continue;
             }
+            // 輪郭をまたいでぼけないよう、法線と深度が近いピクセルほど重みを大きくする
             float spatial = exp(-(x * x + y * y) / 4.5f);
             float normalWeight = pow(saturate(dot(s.normal, center.normal)), 32.0f);
             float depthWeight = exp(-abs(s.depth - center.depth) / (center.depth * 0.02f + 1e-4f));

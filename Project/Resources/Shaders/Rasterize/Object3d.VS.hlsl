@@ -28,6 +28,7 @@ VertexShaderOutput main(VertexShaderInput input)
     float32_t4 worldPos = mul(input.position, gTransformationMatrix.World);
     output.position = mul(worldPos, gCamera.vpMatrix);
     output.texcoord = input.texcoord;
+    // 拡縮しても向きが崩れないよう、法線は逆転置行列で変換する
     output.normal = normalize(mul(input.normal, (float32_t3x3) gTransformationMatrix.WorldInverseTranspose));
     output.worldPosition = mul(input.position, gTransformationMatrix.World).xyz;  
     return output;

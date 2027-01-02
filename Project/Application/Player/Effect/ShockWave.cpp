@@ -26,10 +26,12 @@ ShockWave::ShockWave(GameEngine::Model* model, GameEngine::Model* planeModel,uin
 	planeModelComponent_.materialData_->textureHandle = blastGH;
 	planeModelComponent_.materialData_->color = { 1.0f,1.0f,0.0f,0.8f };
 
+	// カメラがある水平方向を求める
 	Vector3 dir = GetRenderQueue()->GetMainCamera().GetWorldPosition();
 	dir.y = 0.0f;
 	dir.Normalize();
 
+	// 衝撃波に埋もれないようカメラ側へずらし、常に正面を向くビルボードにする
 	planeModelComponent_.worldTransform_.transform_.translate = pos + (dir * 2.0f);
 	planeModelComponent_.worldTransform_.transform_.scale = { 4.0f,4.0f,1.0f };
 	planeModelComponent_.worldTransform_.UpdateWorldMatrix(Math::MakeBillboardMatrix(planeModelComponent_.worldTransform_.transform_.scale, planeModelComponent_.worldTransform_.transform_.translate, GetRenderQueue()->GetMainCamera().GetWorldMatrix()));	

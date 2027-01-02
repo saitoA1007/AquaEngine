@@ -57,6 +57,7 @@ void DepositPhoton(float3 position, float3 power)
         return;
     }
 
+    // アトミックな加算は整数でしかできないため、固定小数点に直して足す
     uint3 fixedPower = uint3(power * CAUSTIC_FIXED_SCALE + 0.5f);
     RWStructuredBuffer<uint> accum = GetCausticAccum();
     InterlockedAdd(accum[index * 3 + 0], fixedPower.r);
@@ -108,6 +109,7 @@ void main(uint3 id : SV_DispatchThreadID)
     // 打ち切りは撃ち出したときの量との比で判断する。可視域の端の波長は初めから弱いため
     float cutoff = 0.01f * max(MaxComponent(power), 1e-6f);
 
+    // 氷に当たるたびに屈折と反射を繰り返し、不透明な面に着地するまで追いかける
     [loop]
     for (int bounce = 0; bounce < CAUSTIC_MAX_BOUNCES; ++bounce)
     {
@@ -137,6 +139,7 @@ void main(uint3 id : SV_DispatchThreadID)
         // 分光するときは波長ごとの屈折率を使う
         float ior = spectral ? IceIORAtWavelength(ice.ior, lambda, gIndices.causticDispersion) : ice.ior;
 
+        // 氷に入るか出るかを判定し、法線の向きと屈折率の比を決める
         bool entering = dot(dir, N) < 0.0f;
         float3 n = entering ? N : -N;
         float eta = entering ? (1.0f / ior) : ior;

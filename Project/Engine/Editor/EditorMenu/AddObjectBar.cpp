@@ -164,6 +164,7 @@ void AddObjectBar::ApplyGuizmo() {
         // スクリーン座標のマウス位置を取得
         Vector2 mousePosGlobal = Vector2(io.MousePos.x, io.MousePos.y);
 
+        // 画像の左上を原点とした位置に変換
         float relX = mousePosGlobal.x - imageMin.x;
         float relY = mousePosGlobal.y - imageMin.y;
 
@@ -171,6 +172,7 @@ void AddObjectBar::ApplyGuizmo() {
         if (relX >= 0.0f && relX <= imageSize.x &&
             relY >= 0.0f && relY <= imageSize.y) {
 
+            // 縮小表示されているため、ゲーム画面の解像度の座標に変換
             Vector2 mousePosInGame;
             mousePosInGame.x = (relX / imageSize.x) * kScreenWidth;
             mousePosInGame.y = (relY / imageSize.y) * kScreenHeight;
@@ -291,6 +293,7 @@ void AddObjectBar::ApplyGuizmo() {
             }  
         }
 
+        // 次のフレームでドラッグの終了を判定するために保存
         wasUsingGizmo_ = isUsingGizmoNow;
     }
 }

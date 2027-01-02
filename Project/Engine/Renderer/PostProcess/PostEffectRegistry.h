@@ -14,6 +14,7 @@ namespace GameEngine {
     // 重複しない名前を作る
     template <class T>
     std::string MakeUniqueName(const std::string& base, const T& existing) {
+        // 同じ名前があれば、空いている番号を後ろに付ける
         if (!existing.contains(base)) { return base; }
         for (int i = 1;; ++i) {
             std::string s = base + "_" + std::to_string(i);
@@ -30,6 +31,7 @@ namespace GameEngine {
         template <class T>
         void RegisterType(const std::string& typeName, PSOManager* psoManager) {
             psoList_[typeName] = psoManager->GetDrawPsoData(typeName);
+            // 種類の名前から作成できるよう、作成する処理を登録しておく
             factories_[typeName] = [typeName]() {
                 auto e = std::make_unique<T>();
                 e->Register(typeName);

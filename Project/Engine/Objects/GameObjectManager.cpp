@@ -60,6 +60,7 @@ void GameObjectManager::DebugUpdateAll() {
 }
 
 void GameObjectManager::FlushPendingObjects() {
+    // 更新中に追加されたオブジェクトを、ここでまとめて登録する
     if (pendingObjects_.empty()) { return; }
     for (auto& obj : pendingObjects_) {
         objects_.push_back(std::move(obj));

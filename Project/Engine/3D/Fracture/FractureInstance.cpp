@@ -99,6 +99,7 @@ void FractureInstance::AllocateBuffers(uint32_t count) {
 void FractureInstance::WriteInstance(uint32_t index, const GeometryRange& range, uint32_t chunkId) {
 	ResetState(transformData_[index]);
 
+	// シェーダー側で頂点を引けるよう、まとめたバッファ内の範囲を設定
 	instancingData_[index].world = Matrix4x4::MakeIdentity();
 	instancingData_[index].worldInverseTranspose = Matrix4x4::MakeIdentity();
 	instancingData_[index].vertexOffset = range.vertexOffset;

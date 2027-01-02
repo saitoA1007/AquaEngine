@@ -57,6 +57,7 @@ namespace {
 
 	// 点から三角形までの最も近い点
 	Vector3 ClosestPointOnTriangle(const Vector3& p, const Vector3& a, const Vector3& b, const Vector3& c) {
+		// ボロノイ領域による最近点の判定。点が頂点aの領域にあるか調べる
 		Vector3 ab = Sub(b, a);
 		Vector3 ac = Sub(c, a);
 		Vector3 ap = Sub(p, a);
@@ -112,6 +113,7 @@ namespace {
 	// シェーダーのNoiseUtils.hlsliと同じハッシュとバリューノイズ
 	float Frac(float x) { return x - std::floor(x); }
 	float Hash3Dto1(float x, float y, float z) {
+		// 座標を混ぜ合わせて、0から1の疑似乱数を作る
 		x = Frac(x * 0.1031f);
 		y = Frac(y * 0.1030f);
 		z = Frac(z * 0.0973f);
@@ -120,6 +122,7 @@ namespace {
 		return Frac((x + y) * z);
 	}
 	float ValueNoise3D(float x, float y, float z) {
+		// 格子の番号と格子内の位置に分け、格子の境目が滑らかに繋がるよう補間係数を3次曲線にする
 		float ix = std::floor(x), iy = std::floor(y), iz = std::floor(z);
 		float fx = x - ix, fy = y - iy, fz = z - iz;
 		float ux = fx * fx * (3.0f - 2.0f * fx);
@@ -163,6 +166,7 @@ void IceSdfVolume::BoxBlur(std::vector<float>& values, int radius) const {
 	if (radius <= 0) {
 		return;
 	}
+	// 3次元のぼかしを、軸ごとの1次元のぼかし3回に分けて計算量を減らす
 	const int dims[3] = { nx_, ny_, nz_ };
 	std::vector<float> line;
 	std::vector<float> result;
@@ -188,6 +192,7 @@ void IceSdfVolume::BoxBlur(std::vector<float>& values, int radius) const {
 					sum += line[std::clamp(t, 0, length - 1)];
 				}
 				const float inv = 1.0f / static_cast<float>(radius * 2 + 1);
+				// 1つ進むごとに、窓に入る値を足して出る値を引く
 				for (int t = 0; t < length; ++t) {
 					result[t] = sum * inv;
 					sum += line[std::min(t + radius + 1, length - 1)] - line[std::max(t - radius, 0)];
@@ -294,6 +299,7 @@ void IceSdfVolume::Bake(const std::vector<Vector3>& positions, const std::vector
 		// 直線が三角形の辺や頂点をちょうど通らないよう、わずかにずらした位置で調べる
 		const float kJitterX = 0.000137f;
 		const float kJitterY = 0.000213f;
+		// 三角形のxy平面上の範囲にある格子の列だけを調べる
 		int ci0 = std::clamp(static_cast<int>(std::ceil(std::min({ ga.x, gb.x, gc.x }))), 0, nx_ - 1);
 		int ci1 = std::clamp(static_cast<int>(std::floor(std::max({ ga.x, gb.x, gc.x }))), 0, nx_ - 1);
 		int cj0 = std::clamp(static_cast<int>(std::ceil(std::min({ ga.y, gb.y, gc.y }))), 0, ny_ - 1);
@@ -324,6 +330,7 @@ void IceSdfVolume::Bake(const std::vector<Vector3>& positions, const std::vector
 	}
 
 	// 近くの格子の点が知っている三角形を使って、遠くの点まで距離を広げる
+	// Fast Sweeping法で、8方向から順に走査して最近の三角形を隣へ伝える。取りこぼしを減らすため2周する
 	for (int pass = 0; pass < 2; ++pass) {
 		for (int dk = -1; dk <= 1; dk += 2) {
 			for (int dj = -1; dj <= 1; dj += 2) {
@@ -377,6 +384,7 @@ void IceSdfVolume::Bake(const std::vector<Vector3>& positions, const std::vector
 	}
 
 	// 溶け方の重みは呼び出し側でBuildMeltWeights()を呼んで作る
+	// 呼ばれる前でも使えるよう、均一に溶ける重みで初期化しておく
 	meltWeight_.assign(phi_.size(), 1.0f);
 	phiSmooth_ = phi_;
 }
@@ -471,6 +479,7 @@ void IceSdfVolume::Extract(float meltAmount, bool keepOnGround, std::vector<Vert
 				int insideMask = 0;
 				for (int c = 0; c < 8; ++c) {
 					v[c] = values[Index(i + kCorners[c][0], j + kCorners[c][1], k + kCorners[c][2])];
+					// 内側の角をビットで記録する
 					if (v[c] < 0.0f) { insideMask |= 1 << c; }
 				}
 				// 全て内側か全て外側なら表面は通らない
@@ -486,6 +495,7 @@ void IceSdfVolume::Extract(float meltAmount, bool keepOnGround, std::vector<Vert
 					if ((v0 < 0.0f) == (v1 < 0.0f)) {
 						continue;
 					}
+					// 両端の距離の比から、距離が0になる位置を線形補間で求める
 					float crossT = v0 / (v0 - v1);
 					const int* c0 = kCorners[e[0]];
 					const int* c1 = kCorners[e[1]];
@@ -540,6 +550,7 @@ void IceSdfVolume::Extract(float meltAmount, bool keepOnGround, std::vector<Vert
 			static_cast<uint32_t>(q[0]), static_cast<uint32_t>(q[2]), static_cast<uint32_t>(q[3]) });
 	};
 
+	// 格子の辺ごとに、両端の内外が異なるかを調べて面を張る
 	for (int k = 0; k < nz_; ++k) {
 		for (int j = 0; j < ny_; ++j) {
 			for (int i = 0; i < nx_; ++i) {

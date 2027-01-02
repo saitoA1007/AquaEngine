@@ -19,6 +19,7 @@ DynamicBufferRegistry::Registration::Registration(Registration&& other) noexcept
 }
 
 DynamicBufferRegistry::Registration& DynamicBufferRegistry::Registration::operator=(Registration&& other) noexcept {
+	// 今の登録を解除してから、登録を引き継ぐ。移動元は解除しないように無効な番号にする
 	if (this != &other) {
 		Reset();
 		registry_ = std::move(other.registry_);
@@ -103,6 +104,7 @@ DynamicBufferRegistry::Registration DynamicBufferRegistry::Register(IUploadSourc
 
 void DynamicBufferRegistry::Unregister(uint32_t id) {
 	assert(id < slots_.size() && slots_[id] != nullptr && "登録されていない番号です");
+	// 登録を消して、番号を再利用できるようにする
 	slots_[id] = nullptr;
 	freeIds_.push_back(id);
 }

@@ -89,11 +89,13 @@ static const float3 ICE_ABSORPTION_COEFF_PS = float3(ICE_ABSORPTION_RGB_VALUES);
 
 float3x3 CalcTangentFrame(float3 N, float3 worldPos, float2 uv)
 {
+    // 隣のピクセルとの差から、座標とUVの変化量を求める
     float3 dp1 = ddx(worldPos);
     float3 dp2 = ddy(worldPos);
     float2 duv1 = ddx(uv);
     float2 duv2 = ddy(uv);
  
+    // 座標とUVの変化量から、UVの向きに沿った接線と従法線を求める
     float3 dp2perp = cross(dp2, N);
     float3 dp1perp = cross(N, dp1);
  
@@ -121,6 +123,7 @@ PixelShaderOutput main(VertexShaderOutput input)
     float4 transformedUV = mul(float4(input.texcoord, 0.0f, 1.0f), gMaterial.uvTransform);
     float2 uv = transformedUV.xy;
  
+    // 頂点に接線が無くても使えるよう、ピクセルの変化量から接空間を作る
     float3x3 tbn = CalcTangentFrame(geoNormal, worldPosition, uv);
  
     // パララックスオクルージョンマッピング
@@ -187,6 +190,7 @@ PixelShaderOutput main(VertexShaderOutput input)
     float absorpScale = 1.0f - gMaterial.roughness * ICE_ROUGHNESS_ABSORPTION_FADE;
     float3 transmittance = BeerLambert(ICE_ABSORPTION_COEFF_PS * absorpScale, pathLength);
  
+    // 透過率の平均から、光がどれだけ吸収されたかを求める
     float avgTransmittance = dot(transmittance, float3(1.0f, 1.0f, 1.0f) / 3.0f);
     float absorbed = 1.0f - avgTransmittance;
  
@@ -272,6 +276,7 @@ PixelShaderOutput main(VertexShaderOutput input)
     float rimFactor = pow(1.0f - NdotV, 5.0f);
     color += float3(1.0f, 1.0f, 1.0f) * rimFactor * 0.5f;
  
+    // 反射、吸収、気泡で遮られる分だけ不透明にする
     float alpha = 1.0f - (1.0f - F) * avgTransmittance * (1.0f - bubbleOpacity);
     alpha = saturate(alpha) * baseColor.a;
     output.color = float4(color, alpha);

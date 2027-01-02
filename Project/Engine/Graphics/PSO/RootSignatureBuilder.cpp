@@ -129,6 +129,7 @@ void RootSignatureBuilder::AddDescriptorTable(ParameterType paramType,uint32_t s
     rootParameters_.push_back(param);
     parameterTypes_.push_back(paramType);
 
+    // 配列が伸びるとアドレスが変わるため、番号だけを記録して後でポインタを設定する
     PendingTable pt{};
     pt.paramIndex = static_cast<UINT>(rootParameters_.size() - 1);
     pt.rangeIndex = static_cast<UINT>(descriptorRanges_.size() - 1);
@@ -223,6 +224,7 @@ void RootSignatureBuilder::ReflectionBoundResourceToMap(IDxcUtils* utils, const 
     D3D12_SHADER_DESC shaderDesc{};
     reflection->GetDesc(&shaderDesc);
 
+    // レジスタ番号ごとに登録し、すでにある場合は統合する処理
     auto insertOrMerge = [&](
         std::map<uint32_t, ResourceInfo>& map,
         const D3D12_SHADER_INPUT_BIND_DESC& bind,

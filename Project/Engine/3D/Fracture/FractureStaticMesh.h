@@ -31,6 +31,7 @@ namespace GameEngine {
 		/// <param name="isStatic">chunkIdが静的なチャンクか</param>
 		template <typename IsStaticFunc>
 		void Rebuild(IsStaticFunc&& isStatic) {
+			// ここではインデックスの用意だけをおこない、GPUリソースの作成は描画前にまとめておこなう
 			if (geometryBuffer_ == nullptr) { return; }
 			pendingIndices_ = geometryBuffer_->BuildStaticIndices(isStatic);
 			isDirty_ = true;

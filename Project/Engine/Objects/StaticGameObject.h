@@ -58,6 +58,7 @@ namespace GameEngine {
 		void SetActive(bool active) override {
 			GameObject::SetActive(active);
 
+			// 有効な間だけ、パラメータの編集画面に表示する
 			if (IsActive()) {
 				debugParame_->RegisterWorld("World", modelComponent_.worldTransform_);
 			} else {

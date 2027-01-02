@@ -164,6 +164,7 @@ void OptionUIManager::Update() {
 			volumeBarBgSprites_[i].color_ = MulAlpha(barBgColor_, alpha);
 			volumeBarBgSprites_[i].Update();
 
+			// 音量の割合に応じてバーの長さを変える
 			volumeBarSprites_[i].position_ = { barLeft, rowY };
 			volumeBarSprites_[i].size_ = { barSize_.x * rate, barSize_.y };
 			volumeBarSprites_[i].color_ = color;

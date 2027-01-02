@@ -146,6 +146,7 @@ namespace GameEngine {
 
 		// AABBの衝突形状を取得
 		CollisionData GetCollisionData() const override {
+			// 基準点の位置に応じて、AABBの最小と最大の座標を求める
 			CollisionData collisionData;
 			Vector3 min = worldPosition_ - (size_ * anchorPoint_);
 			Vector3 max = min + size_;
@@ -229,6 +230,7 @@ namespace GameEngine {
 
 		// オイラー角から座標軸を取得する
 		void UpdateOrientationsFromRotate(const Vector3& rotate) {
+			// 回転行列の各行を、OBBの3軸の向きとして取り出す
 			Matrix4x4 rotationMatrix = Matrix4x4::MakeRotateXMatrix(rotate.x) * (Matrix4x4::MakeRotateYMatrix(rotate.y) * Matrix4x4::MakeRotateZMatrix(rotate.z));
 			orientations_[0] = { rotationMatrix.m[0][0], rotationMatrix.m[0][1], rotationMatrix.m[0][2] };
 			orientations_[1] = { rotationMatrix.m[1][0], rotationMatrix.m[1][1], rotationMatrix.m[1][2] };

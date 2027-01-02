@@ -58,6 +58,7 @@ void main(uint3 id : SV_DispatchThreadID)
             {
                 continue;
             }
+            // 同じ平面に無いピクセルの光は混ぜない
             float3 qDir = GeneratePrimaryRay(uint2(q)).Direction;
             float3 qPos = cameraOrigin + qDir * qHit.t;
             if (abs(dot(qPos - centerPos, Ng)) > planeTolerance)

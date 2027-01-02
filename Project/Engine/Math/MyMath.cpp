@@ -122,6 +122,7 @@ namespace GameEngine {
 		}
 
 		float WrapAngle(float angle) {
+			// 0から2πの範囲に収める。余りが負になる場合は1周分を足す
 			angle = std::fmod(angle, kTwoPi);
 			if (angle < 0.0f) {
 				angle += kTwoPi;
@@ -229,6 +230,7 @@ namespace GameEngine {
 			billboardMatrix.m[3][1] = 0.0f;
 			billboardMatrix.m[3][2] = 0.0f;
 
+			// 速度をカメラから見た向きに変換し、画面上で進む向きを求める
 			Vector3 viewVel;
 			viewVel.x = velocity.x * viewMatrix.m[0][0] + velocity.y * viewMatrix.m[1][0] + velocity.z * viewMatrix.m[2][0];
 			viewVel.y = velocity.x * viewMatrix.m[0][1] + velocity.y * viewMatrix.m[1][1] + velocity.z * viewMatrix.m[2][1];
@@ -257,6 +259,7 @@ namespace GameEngine {
 			// 最初に設定されたZ回転を維持するためのローカル回転
 			Matrix4x4 localRotateMatrix = Matrix4x4::MakeRotateZMatrix(rotateZ);
 
+			// 拡縮、初期の回転、進む向きの回転、ビルボード、平行移動の順に適用する
 			Matrix4x4 scaleMatrix = Matrix4x4::MakeScaleMatrix(scale);
 			Matrix4x4 translateMatrix = Matrix4x4::MakeTranslateMatrix(translate);
 
@@ -315,10 +318,12 @@ namespace GameEngine {
 			float minVal = std::fminf(rgb.x, std::fminf(rgb.y, rgb.z));
 			float delta = maxVal - minVal;
 
+			// 彩度は色の差の割合、明度は一番大きい成分にする
 			float h = 0.0f;
 			float s = (maxVal > 0.0f) ? (delta / maxVal) : 0.0f;
 			float v = maxVal;
 
+			// 一番大きい成分が赤、緑、青のどれかで、色相環を6等分した位置を求める
 			if (delta > 0.0f) {
 				if (maxVal == rgb.x) {
 					h = (rgb.y - rgb.z) / delta;
@@ -335,6 +340,7 @@ namespace GameEngine {
 		}
 
 		Vector3 HSVtoRGB(float h, float s, float v) {
+			// 色相を0から1に収め、6等分した区間の番号と区間内の位置を求める
 			h = h - std::floorf(h);
 			float i = std::floorf(h * 6.0f);
 			float f = h * 6.0f - i;

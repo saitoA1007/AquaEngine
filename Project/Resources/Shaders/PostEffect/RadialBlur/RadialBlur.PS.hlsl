@@ -15,6 +15,7 @@ ConstantBuffer<Material> gMaterial : register(b0);
 
 PixelShaderOutput main(VertexShaderOutput input)
 {
+    // 中心から外側へ位置をずらしながら色を足し合わせる
     float2 direction = input.texcoord - gMaterial.center;
     float3 outputColor = float3(0.0f, 0.0f, 0.0f);
     for (int sampleIndex = 0; sampleIndex < gMaterial.numSamles; ++sampleIndex)

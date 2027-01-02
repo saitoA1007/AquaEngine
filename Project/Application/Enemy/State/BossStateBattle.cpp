@@ -143,8 +143,10 @@ BossBattleState BossStateBattle::SelectWeightedBattleState() {
 	}
 
 	if (totalWeight <= 0) { return result; }
+	// 0から重みの合計未満の乱数を取得
 	uint32_t randomValue = RandomGenerator::Get(int32_t(0), int32_t(totalWeight - 1));
 
+	// 乱数が含まれる重みの範囲を先頭から順に探す
 	for (const auto& item : lotteryList_) {
 		if (randomValue < item.weight) {
 			result = item.behavior;

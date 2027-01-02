@@ -41,6 +41,7 @@ void PostEffectManager::Execute() {
     // 削除済みエフェクトの遅延破棄
     registry_.Tick();
 
+    // グラフが変わった時だけ、実行順を作り直す
     if (graph_.dirty) { RebuildOrder(); }
 
     currentPassName_ = ExecuteGraph(renderPassController_->GetSceneFinalPass());
@@ -54,6 +55,7 @@ std::string PostEffectManager::ExecuteGraph(const std::string& scenePass) {
     const std::string& uiPass = renderPassController_->GetUIPass();
     const int uiRes = frameResources_.Add({ renderPassController_->GetSrvIndex(uiPass), -1, 0, &uiPass });
 
+    // 各ステップの結果がどの画像かを記録する。最初は全てシーンにしておく
     stepRes_.assign(executeSteps_.size(), sceneRes);
 
     // 順序構築に失敗したらシーンを出力する
@@ -246,6 +248,7 @@ int PostEffectManager::FrameResources::AcquireSlot() {
 }
 
 void PostEffectManager::FrameResources::Release(int idx) {
+    // 使い終わった数を数え、誰も使わなくなったら描画先を再利用できるようにする
     Resource& r = resources_[idx];
     r.refCount--;
     if (r.refCount == 0 && r.poolSlot >= 0) { slotBusy_[r.poolSlot] = false; }

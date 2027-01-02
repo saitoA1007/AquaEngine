@@ -41,6 +41,7 @@ Microsoft::WRL::ComPtr<ID3D12Resource> CreateBufferResource(ID3D12Device5* devic
 
 void TransitionResource(ID3D12GraphicsCommandList* commandList, ID3D12Resource* resource,
 	D3D12_RESOURCE_STATES before, D3D12_RESOURCE_STATES after) {
+	// 同じ状態への遷移はエラーになるため、状態が変わらない場合はバリアを張らない
 	if (before == after) { return; }
 	D3D12_RESOURCE_BARRIER barrier{};
 	barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
@@ -52,6 +53,7 @@ void TransitionResource(ID3D12GraphicsCommandList* commandList, ID3D12Resource* 
 }
 
 void UavBarrier(ID3D12GraphicsCommandList* commandList, ID3D12Resource* resource) {
+	// 前の書き込みが終わるまで、次の読み書きを待たせるバリアを張る
 	D3D12_RESOURCE_BARRIER barrier{};
 	barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_UAV;
 	barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;

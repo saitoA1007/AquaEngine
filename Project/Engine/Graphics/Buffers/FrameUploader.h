@@ -71,6 +71,7 @@ namespace GameEngine {
 		/// </summary>
 		template <GpuUploadable T>
 		D3D12_GPU_VIRTUAL_ADDRESS UploadConstant(const T& data) {
+			// 定数バッファは256バイト境界に置く必要があるため、揃えて確保する
 			UploadArray<T> upload = AllocateArray<T>(1, D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT);
 			upload.data[0] = data;
 			return upload.gpuAddress;

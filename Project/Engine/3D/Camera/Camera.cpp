@@ -28,6 +28,7 @@ void Camera::Initialize(const Transform& transform, int clientWidth, int clientH
 }
 
 void Camera::Update() {
+	// ワールド行列の逆行列をビュー行列とし、射影行列と合成する
 	worldMatrix_ = Matrix4x4::MakeAffineMatrix(transform_.scale, transform_.rotate, transform_.translate);
 	viewMatrix_ = Matrix4x4::Inverse(worldMatrix_);
 	vpMatrix_ = viewMatrix_ * projectionMatrix_;
@@ -41,6 +42,7 @@ void Camera::Update() {
 }
 
 void Camera::UpdateFromWorldMatrix() {
+	// 設定済みのワールド行列からビュー行列を求め、射影行列と合成する
 	viewMatrix_ = Matrix4x4::Inverse(worldMatrix_);
 	vpMatrix_ = viewMatrix_ * projectionMatrix_;
 

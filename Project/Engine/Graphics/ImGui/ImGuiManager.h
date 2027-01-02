@@ -81,6 +81,7 @@ namespace GameEngine {
     /// <param name="label">ImGuiのラベル</param>
     static const char* FindLabelEnd(const char* label)
     {
+        // ImGuiで表示されない「##」より前を、表示する文字の終わりとする
         const char* p = label;
         while (*p != '\0')
         {
@@ -143,6 +144,7 @@ namespace GameEngine {
             constexpr ImGuiDataType kDataType = std::is_same_v<T, float> ? ImGuiDataType_Float : ImGuiDataType_S32;
             const char* defaultFmt = std::is_same_v<T, float> ? "   %.2f" : "   %d";
             const char* fmt = format ? format : defaultFmt;
+            // 最小値と最大値が同じ場合は、範囲の制限が無いものとして扱う
             const bool  hasRange = (minV != maxV);
 
             for (int i = 0; i < components; ++i)

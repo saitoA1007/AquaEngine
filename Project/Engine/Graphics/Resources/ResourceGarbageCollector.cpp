@@ -16,11 +16,13 @@ void ResourceGarbageCollector::Add(Microsoft::WRL::ComPtr<ID3D12Resource> resour
 void ResourceGarbageCollector::AddDeferred(std::function<void()> action) {
     if (!action) { return; }
 
+    // フェンスが無い場合は待つ必要が無いので、その場で実行する
     if (fence_ == nullptr) {
         action();
         return;
     }
 
+    // GPUが使い終わる目安として次のフェンスの値を記録し、それまで実行を遅らせる
     releaseQueue_.push({ nullptr, std::move(action), fence_->GetNextFenceValue() });
 }
 
