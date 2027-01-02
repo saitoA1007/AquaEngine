@@ -31,6 +31,9 @@ public:
 	// ステージを元の状態に戻す
 	void Reset();
 
+	// ステージの半径を取得
+	float GetRadius() const { return radius_; }
+
 private:
 	GameEngine::GameObjectManager* objectManager_ = nullptr;
 	GameEngine::Model* wallModel_ = nullptr;
@@ -48,6 +51,9 @@ private:
 	// 半径
 	float radius_ = 20.0f;
 	
+	// 全ての壁で共有する調整値
+	WallParameter wallParameter_;
+
 	// 壁のデータ
 	std::vector<Wall*> walls_;
 

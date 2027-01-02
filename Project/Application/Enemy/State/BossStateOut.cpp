@@ -1,16 +1,23 @@
 #include "pch.h"
 #include "BossStateOut.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "EasingManager.h"
 #include "AudioManager.h"
 using namespace GameEngine;
+
+namespace {
+	// 撃破ムービーの開始位置
+	constexpr Vector3 kDefeatStartPosition = { 0.0f,2.0f,0.0f };
+	// 前後に揺れる速さ
+	constexpr float kSwaySpeedRatioZ = 2.0f;
+}
 
 BossStateOut::BossStateOut(BossStateCommonData& commonData) : stateCommonData_(commonData) {
 
 	std::string subGroup = "StateOutAnimation";
 	int index = 0;
-	stateCommonData_.debugParame->Register("InMaxTime", InmaxTime_, index++, subGroup);
-	stateCommonData_.debugParame->Register("FadeMaxTime", FadeMaxTime_, index++, subGroup);
+	stateCommonData_.debugParame->Register("InMaxTime", inMaxTime_, index++, subGroup);
+	stateCommonData_.debugParame->Register("FadeMaxTime", fadeMaxTime_, index++, subGroup);
 	stateCommonData_.debugParame->Register("StartPosY", startPosY_, index++, subGroup);
 	stateCommonData_.debugParame->Register("EndPosY", endPosY_, index++, subGroup);
 	stateCommonData_.debugParame->Register("SwaySpeed", swaySpeed_, index++, subGroup);
@@ -18,6 +25,7 @@ BossStateOut::BossStateOut(BossStateCommonData& commonData) : stateCommonData_(c
 	stateCommonData_.debugParame->Register("SwayWeithX", swayWeithX_, index++, subGroup);
 	stateCommonData_.debugParame->Register("SwayWeithZ", swayWeithZ_, index++, subGroup);
 	stateCommonData_.debugParame->Register("CycleHeight", cycleHeight_, index++, subGroup);
+	stateCommonData_.debugParame->Register("CycleCount", cycleCount_, index++, subGroup);
 
 	// 音声取得
 	bossDieSH_ = AudioManager::GetInstance().GetHandleByName("BossDie.mp3");
@@ -35,7 +43,7 @@ void BossStateOut::Enter() {
 
 void BossStateOut::StartMovie() {
 	// 初期位置
-	stateCommonData_.worldTransform->transform_.translate = { 0.0f,2.0f,0.0f };
+	stateCommonData_.worldTransform->transform_.translate = kDefeatStartPosition;
 	stateCommonData_.worldTransform->transform_.rotate = { 0.0f,3.2f,0.0f };
 
 	phase_ = Phase::kIn;
@@ -58,13 +66,13 @@ void BossStateOut::Update() {
 		break;
 
 	case BossStateOut::Phase::kIn: {
-		timer_ += FpsCounter::GetGameDeltaTime() / InmaxTime_;
+		timer_ += FpsCounter::GetGameDeltaTime() / inMaxTime_;
 
 		float swayFade = 1.0f - timer_;
 
 		float timeValue = timer_ * swaySpeed_ + swayPhase_;
 		float swayOffsetX = std::sinf(timeValue) * swayWeithX_ * swayFade;
-		float swayOffsetZ = std::sinf(timeValue * 2.0f) * swayWeithZ_ * swayFade;
+		float swayOffsetZ = std::sinf(timeValue * kSwaySpeedRatioZ) * swayWeithZ_ * swayFade;
 
 		Vector3 basePos;
 		basePos.x = 0.0f;
@@ -73,7 +81,7 @@ void BossStateOut::Update() {
 
 		// 縦移動
 		float posY = 0.0f;
-		float totalCycle = timer_ * 3.0f;
+		float totalCycle = timer_ * cycleCount_;
 		float localTimer = std::fmodf(totalCycle, 1.0f);
 
 		if (localTimer <= 0.5f) {
@@ -97,7 +105,7 @@ void BossStateOut::Update() {
 
 	case BossStateOut::Phase::kFade: {
 
-		timer_ += FpsCounter::GetGameDeltaTime() / FadeMaxTime_;
+		timer_ += FpsCounter::GetGameDeltaTime() / fadeMaxTime_;
 
 		if (timer_ >= 1.0f) {
 			// ボスの全ての処理が終了したので撃破ムービーの終了を知らせる

@@ -52,7 +52,7 @@ void DirectionEmitModule::Create(ParticleData& particleData) {
 		Vector3 spreadAxis = Quaternion::RotateVector(perpendicular, spin);
 
 		// spreadAxisを軸に基準方向をばらつき角の範囲で傾ける
-		float tiltAngle = RandomGenerator::Get(0.0f, spreadAngle_ * (std::numbers::pi_v<float> / 180.0f));
+		float tiltAngle = RandomGenerator::Get(0.0f, spreadAngle_ * Math::kDegToRad);
 		Quaternion tilt = Quaternion::MakeRotateAxisAngleQuaternion(spreadAxis, tiltAngle);
 		baseDir = Quaternion::RotateVector(baseDir, tilt);
 	}
@@ -117,7 +117,7 @@ void ShapeEmitModule::Create(ParticleData& particleData) {
 	Vector3 centerPos = particleData.transform.translate;
 
 	switch (emitterShape_.type) {
-	case EmitShapeType::Sphere: {
+	case EmitShapeType::kSphere: {
 		Vector3 randomDir;
 		while (true) {
 			// 立方体の中でランダムに点を取り、球の中に入るまで繰り返す
@@ -137,7 +137,7 @@ void ShapeEmitModule::Create(ParticleData& particleData) {
 		break;
 	}
 
-	case EmitShapeType::Hemisphere: {
+	case EmitShapeType::kHemisphere: {
 		Vector3 randomDir;
 		while (true) {
 			randomDir = RandomGenerator::GetVector3(Vector3(-1, -1, -1), Vector3(1, 1, 1));
@@ -157,13 +157,13 @@ void ShapeEmitModule::Create(ParticleData& particleData) {
 		break;
 	}
 
-	case EmitShapeType::Box: {
+	case EmitShapeType::kBox: {
 		Vector3 half = emitterShape_.boxSize * 0.5f;
 		particleData.transform.translate = RandomGenerator::GetVector3(centerPos - half, centerPos + half);
 		break;
 	}
 
-	case EmitShapeType::Circle: {
+	case EmitShapeType::kCircle: {
 		// XZ平面上の角度をランダムに決める
 		float angle = RandomGenerator::Get(0.0f, 2.0f * std::numbers::pi_v<float>);
 

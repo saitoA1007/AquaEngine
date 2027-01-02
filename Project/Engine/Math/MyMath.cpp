@@ -4,6 +4,11 @@
 #include <cmath>
 #include <algorithm>
 
+namespace {
+	constexpr float kPi = std::numbers::pi_v<float>;
+	constexpr float kTwoPi = 2.0f * kPi;
+}
+
 namespace GameEngine {
 	namespace Math {
 
@@ -33,12 +38,9 @@ namespace GameEngine {
 			return { pitch, yaw, roll };
 		}
 
-		float AngleBetweenRadians(Vector3 v1, Vector3 v2) {
-			v1.Normalize();
-			v2.Normalize();
-
+		float AngleBetweenRadians(const Vector3& v1, const Vector3& v2) {
 			// 内積を求める
-			float dot = v1.Dot(v2);;
+			float dot = Vector3::Normalize(v1).Dot(Vector3::Normalize(v2));
 			dot = std::clamp(dot, -1.0f, 1.0f);
 
 			// 内積から角度を求める
@@ -62,9 +64,9 @@ namespace GameEngine {
 			return viewPos.z <= 0.0f;
 		}
 
-		Vector2 WorldToScreen(const Vector3& pos, const Matrix4x4& VPMatrix, float screenWidth, float screenHeight) {
+		Vector2 WorldToScreen(const Vector3& pos, const Matrix4x4& vpMatrix, float screenWidth, float screenHeight) {
 			// ワールド->正規化デバイス座標
-			Vector3 ndc = Matrix4x4::Transform(pos, VPMatrix);
+			Vector3 ndc = Matrix4x4::Transform(pos, vpMatrix);
 
 			// 正規化デバイス座標->スクリーン座標
 			return Vector2{
@@ -88,12 +90,12 @@ namespace GameEngine {
 		float LerpShortAngle(float a, float b, float t) {
 			float diff = b - a;
 			// -2pi-2piに補正する
-			diff = std::fmodf(diff, TWO_PI);
+			diff = std::fmodf(diff, kTwoPi);
 			// -pi-piに補正する
-			if (diff < -PI) {
-				diff += TWO_PI;
-			} else if (diff > PI) {
-				diff -= TWO_PI;
+			if (diff < -kPi) {
+				diff += kTwoPi;
+			} else if (diff > kPi) {
+				diff -= kTwoPi;
 			}
 			return a + diff * t;
 		}
@@ -102,13 +104,13 @@ namespace GameEngine {
 			float diff = b - a;
 
 			// -2pi-2piに補正する
-			diff = std::fmodf(diff, TWO_PI);
+			diff = std::fmodf(diff, kTwoPi);
 
 			// -pi ~ piに補正
-			if (diff < -PI) {
-				diff += TWO_PI;
-			} else if (diff > PI) {
-				diff -= TWO_PI;
+			if (diff < -kPi) {
+				diff += kTwoPi;
+			} else if (diff > kPi) {
+				diff -= kTwoPi;
 			}
 
 			// 微小差分判定
@@ -120,9 +122,9 @@ namespace GameEngine {
 		}
 
 		float WrapAngle(float angle) {
-			angle = std::fmod(angle, TWO_PI);
+			angle = std::fmod(angle, kTwoPi);
 			if (angle < 0.0f) {
-				angle += TWO_PI;
+				angle += kTwoPi;
 			}
 			return angle;
 		}
@@ -148,19 +150,19 @@ namespace GameEngine {
 			return rayWorld.Normalize();
 		}
 
-		Vector3 Max(Vector3 v1, Vector3 v2) {
+		Vector3 Max(const Vector3& v1, const Vector3& v2) {
 			return Vector3(std::max(v1.x, v2.x), std::max(v1.y, v2.y), std::max(v1.z, v2.z));
 		}
 
-		Vector4 Max(Vector4 v1, Vector4 v2) {
+		Vector4 Max(const Vector4& v1, const Vector4& v2) {
 			return Vector4(std::max(v1.x, v2.x), std::max(v1.y, v2.y), std::max(v1.z, v2.z), std::max(v1.w, v2.w));
 		}
 
-		Vector3 Min(Vector3 v1, Vector3 v2) {
+		Vector3 Min(const Vector3& v1, const Vector3& v2) {
 			return Vector3(std::min(v1.x, v2.x), std::min(v1.y, v2.y), std::min(v1.z, v2.z));
 		}
 
-		Vector4 Min(Vector4 v1, Vector4 v2) {
+		Vector4 Min(const Vector4& v1, const Vector4& v2) {
 			return Vector4(std::min(v1.x, v2.x), std::min(v1.y, v2.y), std::min(v1.z, v2.z), std::min(v1.w, v2.w));
 		}
 
@@ -256,7 +258,7 @@ namespace GameEngine {
 			return scaleMatrix * localRotateMatrix * rotateMatrix * billboardMatrix * translateMatrix;
 		}
 
-		Matrix4x4 MakeWorldMatrixFromEulerRotation(const Vector3 position, const Vector3& rotateEuler, const Vector3& scale) {
+		Matrix4x4 MakeWorldMatrixFromEulerRotation(const Vector3& position, const Vector3& rotateEuler, const Vector3& scale) {
 
 			// 回転行列を作成
 			Quaternion rotate = Quaternion::MakeEulerQuaternion(rotateEuler.x, rotateEuler.y, rotateEuler.z);

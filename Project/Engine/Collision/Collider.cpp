@@ -4,18 +4,18 @@
 
 using namespace GameEngine;
 
-CollisionManager* Collider::collisionManager_ = nullptr;
+CollisionManager* Collider::sCollisionManager = nullptr;
 
 Collider::Collider() {
 	// 登録する
-	if (collisionManager_) {
-		collisionManager_->AddCollider(this);
+	if (sCollisionManager) {
+		sCollisionManager->AddCollider(this);
 	}
 }
 
 Collider::~Collider() {
 	// 登録を解除する
-	if (collisionManager_) {
-		collisionManager_->RemoveCollider(this);
+	if (sCollisionManager) {
+		sCollisionManager->RemoveCollider(this);
 	}
 }

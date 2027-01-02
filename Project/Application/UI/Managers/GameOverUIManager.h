@@ -81,7 +81,7 @@ private:
 
 	bool isEnterAnimation_ = false;
 	float timer_ = 0.0f;
-	float kEnterMaxTime_ = 1.0f;
+	static constexpr float kEnterMaxTime = 1.0f;
 
 private:
 

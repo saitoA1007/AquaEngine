@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Editor/NodeSystem/MaterialNode.h"
 #include <format>
+#include "Common/FileUtils.h"
 #include "Graphics/ImGui/ImGuiManager.h"
 #include "Graphics/Texture/TextureManager.h"
 #include "Editor/NodeSystem/NodeBuilder.h"
@@ -8,13 +9,6 @@ using namespace GameEngine;
 
 namespace {
     constexpr float kTexPreviewSize = 128.0f;
-
-    // テクスチャのファイルか判断
-    bool IsTextureFile(const std::filesystem::path& path) {
-        std::string ext = path.extension().string();
-        for (char& c : ext) { c = static_cast<char>(std::tolower(static_cast<unsigned char>(c))); }
-        return ext == ".png" || ext == ".jpg" || ext == ".jpeg";
-    }
 }
 
 //=======================================================
@@ -29,8 +23,8 @@ MathNode::MathNode(MaterialGraph& g)
 }
 
 void MathNode::DrawNodeUI() {
-    static const char* operationNames[] = { "Add", "Subtract", "Multiply", "Divide" };
-    const char* currentLabel = operationNames[static_cast<int>(operation_)];
+    static constexpr const char* kOperationNames[] = { "Add", "Subtract", "Multiply", "Divide" };
+    const char* currentLabel = kOperationNames[static_cast<int>(operation_)];
 
     // ノード単位でIDが衝突しないよう固定IDにする
     std::string buttonId = std::format("{}###MathOpBtn{}", currentLabel, GetId());
@@ -48,9 +42,9 @@ void MathNode::DrawNodeUI() {
     // ポップアップの実描画はSuspendしている間に行う
     ax::NodeEditor::Suspend();
     if (ImGui::BeginPopup(popupId.c_str())) {
-        for (int i = 0; i < IM_ARRAYSIZE(operationNames); ++i) {
+        for (int i = 0; i < IM_ARRAYSIZE(kOperationNames); ++i) {
             bool isSelected = (i == static_cast<int>(operation_));
-            if (ImGui::Selectable(operationNames[i], isSelected)) {
+            if (ImGui::Selectable(kOperationNames[i], isSelected)) {
                 operation_ = static_cast<MathOperation>(i);
             }
         }
@@ -109,7 +103,7 @@ ConstantNode::ConstantNode(MaterialGraph& g)
     GetOutputs().push_back({ g.GetNextId(), "Value", PinType::kFloat, PinKind::kOutput, GetId() });
 }
 
-std::string ConstantNode::GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const {
+std::string ConstantNode::GenerateHLSL(const std::unordered_map<int, std::string>& /*pinVars*/) const {
     return std::format("float v{} = {};\n", GetOutputs()[0].id, value_);
 }
 
@@ -128,7 +122,7 @@ ColorNode::ColorNode(MaterialGraph& g)
     GetOutputs().push_back({ g.GetNextId(), "RGBA", PinType::kFloat4, PinKind::kOutput, GetId() });
 }
 
-std::string ColorNode::GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const {
+std::string ColorNode::GenerateHLSL(const std::unordered_map<int, std::string>& /*pinVars*/) const {
     return std::format("float4 v{} = float4({}, {}, {}, {});\n",
         GetOutputs()[0].id, color_[0], color_[1], color_[2], color_[3]);
 }
@@ -150,7 +144,7 @@ TextureSampleNode::TextureSampleNode(MaterialGraph& g)
     GetOutputs().push_back({ g.GetNextId(), "RGBA", PinType::kFloat4, PinKind::kOutput, GetId() });
     GetOutputs().push_back({ g.GetNextId(), "RGB",  PinType::kFloat3, PinKind::kOutput, GetId() });
     GetOutputs().push_back({ g.GetNextId(), "A",    PinType::kFloat,  PinKind::kOutput, GetId() });
-    textureName = "tex_" + std::to_string(GetId());
+    textureName_ = "tex_" + std::to_string(GetId());
 }
 
 std::string TextureSampleNode::GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const {
@@ -188,7 +182,7 @@ void TextureSampleNode::DrawNodeUI() {
             ImGuiDragDropFlags_AcceptBeforeDelivery | ImGuiDragDropFlags_AcceptNoDrawDefaultRect);
         if (payload && payload->DataSize > 0) {
             const std::filesystem::path path(static_cast<const char*>(payload->Data));
-            if (IsTextureFile(path)) {
+            if (IsImageFile(path)) {
                 ImGui::GetWindowDrawList()->AddRect(
                     ImGui::GetItemRectMin(), ImGui::GetItemRectMax(),
                     IM_COL32(255, 200, 60, 255), 4.0f, 0, 2.0f);
@@ -236,7 +230,7 @@ CameraNode::CameraNode(MaterialGraph& g)
     GetOutputs().push_back({ g.GetNextId(), "ViewDirection",  PinType::kFloat3, PinKind::kOutput, GetId() });
 }
 
-std::string CameraNode::GenerateHLSL(const std::unordered_map<int, std::string>& pinVars) const {
+std::string CameraNode::GenerateHLSL(const std::unordered_map<int, std::string>& /*pinVars*/) const {
     return std::format(
         "float3 v{0} = gCamera.worldPosition;\n"
         "float3 v{1} = normalize(gCamera.worldPosition - input.worldPosition);\n",
@@ -255,8 +249,8 @@ LightNode::LightNode(MaterialGraph& g)
 }
 
 void LightNode::DrawNodeUI() {
-    static const char* lightTypeNames[] = { "Directional", "Point", "Spot" };
-    const char* currentLabel = lightTypeNames[static_cast<int>(lightType_)];
+    static constexpr const char* kLightTypeNames[] = { "Directional", "Point", "Spot" };
+    const char* currentLabel = kLightTypeNames[static_cast<int>(lightType_)];
 
     std::string buttonId = std::format("{}###LightTypeBtn{}", currentLabel, GetId());
     std::string popupId = std::format("LightTypePopup{}", GetId());
@@ -270,9 +264,9 @@ void LightNode::DrawNodeUI() {
 
     ax::NodeEditor::Suspend();
     if (ImGui::BeginPopup(popupId.c_str())) {
-        for (int i = 0; i < IM_ARRAYSIZE(lightTypeNames); ++i) {
+        for (int i = 0; i < IM_ARRAYSIZE(kLightTypeNames); ++i) {
             bool isSelected = (i == static_cast<int>(lightType_));
-            if (ImGui::Selectable(lightTypeNames[i], isSelected)) {
+            if (ImGui::Selectable(kLightTypeNames[i], isSelected)) {
                 lightType_ = static_cast<LightType>(i);
             }
         }

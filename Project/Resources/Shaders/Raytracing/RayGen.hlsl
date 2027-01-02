@@ -19,8 +19,8 @@ void MainRayGen()
     float3 direction = mul(float4(target.xyz / target.w, 0), mtxViewInv).xyz;
     rayDesc.Direction = normalize(direction);
 
-    rayDesc.TMin = 0.001f;
-    rayDesc.TMax = 100000;
+    rayDesc.TMin = RAY_TMIN;
+    rayDesc.TMax = RAY_TMAX;
 
     Payload payload;
     payload.color = float3(0, 0, 0.5);
@@ -28,7 +28,7 @@ void MainRayGen()
     payload.depth = 1.0f;
 
     RAY_FLAG flags = RAY_FLAG_NONE;
-    uint rayMask = 0xFF;
+    uint rayMask = RAY_MASK_ALL;
 
     TraceRay(
         GetScene(),

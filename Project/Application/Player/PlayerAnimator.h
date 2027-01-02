@@ -1,5 +1,6 @@
 #pragma once
 #include "Application/Utils/AnimationPlayer.h"
+#include "AttackLevel.h"
 
 // プレイヤーのアニメーションタイプ
 enum class PlayerAnimationType {
@@ -59,7 +60,7 @@ public:
 	/// </summary>
 	/// <param name="type">拡縮の種類</param>
 	/// <param name="level">攻撃の強さで強さが変わる</param>
-	void StartScaleAnimation(PlayerScaleAnimationType type, uint32_t level);
+	void StartScaleAnimation(PlayerScaleAnimationType type, AttackLevel level);
 
 	// 拡縮アニメーションを止めて元の大きさに戻す
 	void StopScaleAnimation();

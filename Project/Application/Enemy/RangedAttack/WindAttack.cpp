@@ -1,14 +1,19 @@
 #include "pch.h"
 #include "WindAttack.h"
 #include "Application/CollisionConfig.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "EasingManager.h"
 #include "MyMath.h"
 using namespace GameEngine;
 
+namespace {
+	// 出現するまで置いておく、画面に映らない位置
+	constexpr Vector3 kStandbyPosition = { 0.0f,-10.0f,0.0f };
+}
+
 WindAttack::WindAttack(GameEngine::Model* model, GameEngine::ParticleBehavior* windParticle) : modelComponent_(model) {
 
-	modelComponent_.worldTransform_.transform_.translate = Vector3(0.0f,-10.0f,0.0f);
+	modelComponent_.worldTransform_.transform_.translate = kStandbyPosition;
 	windParticle_ = windParticle;
 
 	// 風パーティクルを開始位置・方向に合わせて発生させる

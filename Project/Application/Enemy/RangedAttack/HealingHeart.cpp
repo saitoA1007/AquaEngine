@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "HealingHeart.h"
 #include <numbers>
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "EasingManager.h"
 #include "Application/CollisionConfig.h"
 using namespace GameEngine;

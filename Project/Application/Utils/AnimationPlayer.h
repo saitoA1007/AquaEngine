@@ -6,7 +6,7 @@
 #include <utility>
 #include "Animator.h"
 #include "AnimationManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "FatalError.h"
 #include "LogManager.h"
 

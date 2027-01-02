@@ -3,7 +3,7 @@
 #include "TextureManager.h"
 #include "FontManager.h"
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 using namespace GameEngine;
 
 namespace {
@@ -43,6 +43,10 @@ PauseUIManager::PauseUIManager(GameEngine::TextureManager* textureManager, GameE
 	// パラメーターを適応
 	debugParame_->Apply();
 
+	// アニメーションで動かす前に、JSONの値を最後の値として保存
+	bgEndAlpha_ = bgSprite_.color_.w;
+	pauseTextEndPosX_ = pauseTextSprite_.position_.x;
+
 	// テクスチャを設定
 	pauseTextSprite_.textureHandle_ = pauseTextGH;
 	playGuideSprite_.textureHandle_ = playGuideGH;
@@ -68,7 +72,13 @@ void PauseUIManager::Initialize() {
 }
 
 void PauseUIManager::Update() {
-	debugParame_->ApplyIfDirty();
+	// エディタで変更された値を、アニメーションの最後の値にも反映する
+	const float preBgAlpha = bgSprite_.color_.w;
+	const float prePauseTextPosX = pauseTextSprite_.position_.x;
+	if (debugParame_->ApplyIfDirty()) {
+		if (bgSprite_.color_.w != preBgAlpha) { bgEndAlpha_ = bgSprite_.color_.w; }
+		if (pauseTextSprite_.position_.x != prePauseTextPosX) { pauseTextEndPosX_ = pauseTextSprite_.position_.x; }
+	}
 
 	// アニメーション
 	if(isAnimation_) {
@@ -107,12 +117,12 @@ void PauseUIManager::Animation() {
 	switch (phase_)
 	{
 	case PauseUIManager::Phase::kIn:
-		timer_ += FpsCounter::GetDeltaTime() / kInMaxTime_;
+		timer_ += FpsCounter::GetDeltaTime() / kInMaxTime;
 
 		// 背景の表示
 		if (timer_ <= 0.5f) {
 			float localT = timer_ / 0.5f;
-			bgSprite_.color_.w = Lerp(0.0f, 0.5f, localT);
+			bgSprite_.color_.w = Lerp(0.0f, bgEndAlpha_, localT);
 		}
 
 		// フレームの移動
@@ -123,7 +133,7 @@ void PauseUIManager::Animation() {
 		// ポーズ文字の移動
 		if (timer_ <= 0.9f) {
 			float localT = timer_ / 0.9f;
-			pauseTextSprite_.position_.x = Lerp(-384.0f, 192.0f, localT, EaseType::kEaseOutQuad);
+			pauseTextSprite_.position_.x = Lerp(-384.0f, pauseTextEndPosX_, localT, EaseType::kEaseOutQuad);
 		}
 
 		// 選択テキストの移動
@@ -137,7 +147,7 @@ void PauseUIManager::Animation() {
 
 		if (timer_ >= 1.0f) {
 			frameSprite_.position_.x = 0.0f;
-			pauseTextSprite_.position_.x = 192.0f;
+			pauseTextSprite_.position_.x = pauseTextEndPosX_;
 			for (size_t i = 0; i < selectUIs_.size(); ++i) {
 				selectUIs_[i]->world_.transform_.translate.x = (static_cast<SelectType>(i) == type_) ? kSelectX : kNormalX;
 			}
@@ -147,10 +157,10 @@ void PauseUIManager::Animation() {
 		break;
 
 	case PauseUIManager::Phase::kOut:
-		timer_ += FpsCounter::GetDeltaTime() / kOutMaxTime_;
+		timer_ += FpsCounter::GetDeltaTime() / kOutMaxTime;
 
 		// 背景の表示
-		bgSprite_.color_.w = Lerp(0.5f, 0.0f, timer_);
+		bgSprite_.color_.w = Lerp(bgEndAlpha_, 0.0f, timer_);
 
 		// フレームの移動
 		frameSprite_.position_.x = Lerp(0.0f, -384.0f, timer_, EaseType::kEaseInQuad);
@@ -158,7 +168,7 @@ void PauseUIManager::Animation() {
 		// ポーズ文字の移動
 		if (timer_ <= 0.9f) {
 			float localT = timer_ / 0.9f;
-			pauseTextSprite_.position_.x = Lerp(192.0f, -384.0f, localT, EaseType::kEaseOutQuad);
+			pauseTextSprite_.position_.x = Lerp(pauseTextEndPosX_, -384.0f, localT, EaseType::kEaseOutQuad);
 		}
 		// 選択テキストの移動
 		if (timer_ <= 0.8f) {

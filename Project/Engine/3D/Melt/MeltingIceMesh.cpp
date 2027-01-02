@@ -2,7 +2,7 @@
 #include "3D/Melt/MeltingIceMesh.h"
 using namespace GameEngine;
 
-ID3D12GraphicsCommandList4* MeltingIceMesh::commandList_ = nullptr;
+ID3D12GraphicsCommandList4* MeltingIceMesh::sCommandList = nullptr;
 
 void MeltingIceMesh::Initialize() {
 	refBuffer_.Create();
@@ -41,7 +41,7 @@ void MeltingIceMesh::FlushIfDirty() {
 	indexBuffer_->Create(pendingIndices_);
 
 	blas_ = std::make_unique<BLAS>();
-	blas_->Create(commandList_, vertexBuffer_->GetView(), indexBuffer_->GetView(),
+	blas_->Create(sCommandList, vertexBuffer_->GetView(), indexBuffer_->GetView(),
 		vertexBuffer_->GetTotalVertices(), indexCount_, false);
 
 	refBuffer_.SetModelData(vertexBuffer_->GetSrvIndex(), indexBuffer_->GetSrvIndex(), 0, 0);

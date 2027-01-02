@@ -16,7 +16,7 @@ namespace {
 	}
 }
 
-DynamicBuffer::DynamicBuffer(ID3D12Device5* device, std::weak_ptr<DynamicBufferRegistry> registry, size_t sizeInBytes) {
+DynamicBuffer::DynamicBuffer(ID3D12Device5* device, const std::weak_ptr<DynamicBufferRegistry>& registry, size_t sizeInBytes) {
 	const size_t size = (sizeInBytes == 0) ? 1 : sizeInBytes;
 	uploadSize_ = size;
 
@@ -78,11 +78,11 @@ std::optional<ByteRange> DynamicBuffer::FindDirtyRange() const {
 	return ByteRange{ first, last };
 }
 
-std::span<const std::byte> DynamicBuffer::GetBytes(ByteRange range) const {
+std::span<const std::byte> DynamicBuffer::GetBytes(const ByteRange& range) const {
 	return std::span<const std::byte>(shadow_).subspan(range.begin, range.Size());
 }
 
-void DynamicBuffer::MarkUploaded(ByteRange range) {
+void DynamicBuffer::MarkUploaded(const ByteRange& range) {
 	std::ranges::copy(GetBytes(range), uploaded_.begin() + range.begin);
 	needsFullUpload_ = false;
 }

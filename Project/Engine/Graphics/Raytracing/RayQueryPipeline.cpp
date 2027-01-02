@@ -4,6 +4,7 @@
 #include <cassert>
 #include <cstddef>
 #include "Common/LogManager.h"
+#include "Graphics/DirectX/CreateBufferResource.h"
 #include "Graphics/PSO/PSOManager.h"
 #include "Graphics/Raytracing/TLAS.h"
 #include "Graphics/Debug/GpuProfiler.h"
@@ -60,13 +61,6 @@ void RayQueryPipeline::CreateBuffers() {
 	causticOutput_.CreateForUAV(pixelCount);
 }
 
-void RayQueryPipeline::UavBarrier(ID3D12GraphicsCommandList4* cmdList, ID3D12Resource* resource) {
-	D3D12_RESOURCE_BARRIER barrier{};
-	barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_UAV;
-	barrier.UAV.pResource = resource;
-	cmdList->ResourceBarrier(1, &barrier);
-}
-
 RayQueryIndices RayQueryPipeline::BuildIndices(const RayQueryFrameParams& params) const {
 	RayQueryIndices indices{};
 	indices.tlas = params.tlasSrvIndex;
@@ -104,9 +98,9 @@ RayQueryIndices RayQueryPipeline::BuildIndices(const RayQueryFrameParams& params
 	indices.causticAccum = causticAccum_.GetUAVIndex();
 	indices.causticOutput = causticOutput_.GetUAVIndex();
 	indices.causticCoarseResolution = kCausticCoarseResolution;
-	indices.causticPhotonResolution = std::clamp(causticSettings_.photonResolution, 1u, kMaxCausticPhotonResolution);
+	indices.causticPhotonResolution = std::clamp(causticSettings_.photonResolution, 1u, CausticSettings::kMaxPhotonResolution);
 	indices.causticEmitRange = (std::max)(causticSettings_.emitRange, 0.1f);
-	indices.causticGatherRadius = std::clamp(causticSettings_.gatherRadius, 1u, kMaxCausticGatherRadius);
+	indices.causticGatherRadius = std::clamp(causticSettings_.gatherRadius, 1u, CausticSettings::kMaxGatherRadius);
 	indices.causticIntensity = causticSettings_.intensity;
 	indices.causticIceShadowDensity = std::clamp(causticSettings_.iceShadowDensity, 0.0f, 1.0f);
 	indices.causticDebugView = (causticEnabled && causticSettings_.debugView) ? 1 : 0;

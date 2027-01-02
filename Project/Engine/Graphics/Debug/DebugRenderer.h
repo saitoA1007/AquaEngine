@@ -69,7 +69,7 @@ namespace GameEngine {
 		/// <summary>
 		/// レイを追加
 		/// </summary>
-		void AddRay(const Segment segment, float length = 10.0f, const Vector4& color = { 0,1,1,1 });
+		void AddRay(const Segment& segment, float length = 10.0f, const Vector4& color = { 0,1,1,1 });
 
 		/// <summary>
 		/// 2Dの円を追加

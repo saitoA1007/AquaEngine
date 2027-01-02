@@ -11,11 +11,11 @@
 namespace {
 	const char* ToString(GameEngine::SrvHeapType type) {
 		switch (type) {
-		case GameEngine::SrvHeapType::Texture:    return "Texture";
-		case GameEngine::SrvHeapType::System:     return "System";
-		case GameEngine::SrvHeapType::Buffer:     return "Buffer";
-		case GameEngine::SrvHeapType::AccessData: return "AccessData";
-		case GameEngine::SrvHeapType::Other:      return "Other";
+		case GameEngine::SrvHeapType::kTexture:    return "Texture";
+		case GameEngine::SrvHeapType::kSystem:     return "System";
+		case GameEngine::SrvHeapType::kBuffer:     return "Buffer";
+		case GameEngine::SrvHeapType::kAccessData: return "AccessData";
+		case GameEngine::SrvHeapType::kOther:      return "Other";
 		default:                                  return "Unknown";
 		}
 	}
@@ -26,25 +26,25 @@ using namespace GameEngine;
 void SrvManager::Initialize(ID3D12Device* device) {
 	device_ = device;
 	// SRV用のヒープを作成する
-	srvHeap_ = CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, kMaxSrvIndex_, true);
+	srvHeap_ = CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, kMaxSrvIndex, true);
 	// DescriptorSizeを取得しておく
 	descriptorSizeSRV_ = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
 
 	// 領域を分割する
 	uint32_t startIndex = 0;
-	ranges_[SrvHeapType::Texture] = { startIndex, static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount), 0,    {} };
+	ranges_[SrvHeapType::kTexture] = { startIndex, static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount), 0,    {} };
 
-	startIndex = static_cast<uint32_t>(SrvHeapTypeCount::TextureMaxCount);
-	ranges_[SrvHeapType::System] = { startIndex, startIndex + static_cast<uint32_t>(SrvHeapTypeCount::SystemMaxCount), startIndex, {} };
+	startIndex = static_cast<uint32_t>(SrvHeapTypeCount::kTextureMaxCount);
+	ranges_[SrvHeapType::kSystem] = { startIndex, startIndex + static_cast<uint32_t>(SrvHeapTypeCount::kSystemMaxCount), startIndex, {} };
 
-	startIndex = startIndex + static_cast<uint32_t>(SrvHeapTypeCount::SystemMaxCount);
-	ranges_[SrvHeapType::AccessData] = { startIndex, startIndex + static_cast<uint32_t>(SrvHeapTypeCount::AccessMaxCount), startIndex, {} };
+	startIndex = startIndex + static_cast<uint32_t>(SrvHeapTypeCount::kSystemMaxCount);
+	ranges_[SrvHeapType::kAccessData] = { startIndex, startIndex + static_cast<uint32_t>(SrvHeapTypeCount::kAccessMaxCount), startIndex, {} };
 
-	startIndex = startIndex + static_cast<uint32_t>(SrvHeapTypeCount::AccessMaxCount);
-	ranges_[SrvHeapType::Buffer] = { startIndex, startIndex + static_cast<uint32_t>(SrvHeapTypeCount::BufferMaxCount), startIndex, {} };
+	startIndex = startIndex + static_cast<uint32_t>(SrvHeapTypeCount::kAccessMaxCount);
+	ranges_[SrvHeapType::kBuffer] = { startIndex, startIndex + static_cast<uint32_t>(SrvHeapTypeCount::kBufferMaxCount), startIndex, {} };
 
-	startIndex = startIndex + static_cast<uint32_t>(SrvHeapTypeCount::BufferMaxCount);
-	ranges_[SrvHeapType::Other] = { startIndex, startIndex + static_cast<uint32_t>(SrvHeapTypeCount::OtherMaxCount), startIndex, {} };
+	startIndex = startIndex + static_cast<uint32_t>(SrvHeapTypeCount::kBufferMaxCount);
+	ranges_[SrvHeapType::kOther] = { startIndex, startIndex + static_cast<uint32_t>(SrvHeapTypeCount::kOtherMaxCount), startIndex, {} };
 }
 
 uint32_t SrvManager::AllocateSrvIndex(SrvHeapType srvHeapType) {
@@ -102,7 +102,7 @@ uint32_t SrvManager::GetStartSrvIndex(SrvHeapType type) {
 }
 
 void SrvManager::LogUsage() const {
-	for (SrvHeapType type : { SrvHeapType::Texture, SrvHeapType::System, SrvHeapType::AccessData, SrvHeapType::Buffer, SrvHeapType::Other }) {
+	for (SrvHeapType type : { SrvHeapType::kTexture, SrvHeapType::kSystem, SrvHeapType::kAccessData, SrvHeapType::kBuffer, SrvHeapType::kOther }) {
 		auto it = ranges_.find(type);
 		if (it == ranges_.end()) {
 			continue;

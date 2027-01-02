@@ -5,7 +5,7 @@ using namespace GameEngine;
 
 void BufferRefManager::Initialize() {
     // アクセスデータを作成
-    bufferRefs_.Create(maxCount_, SrvHeapType::AccessData);
+    bufferRefs_.Create(maxCount_, SrvHeapType::kAccessData);
 }
 
 uint32_t BufferRefManager::AllocateIndex() {

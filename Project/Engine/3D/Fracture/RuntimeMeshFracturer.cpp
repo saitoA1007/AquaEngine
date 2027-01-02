@@ -1,6 +1,7 @@
 #include "pch.h"
 #define NOMINMAX
 #include <algorithm>
+#include <numbers>
 #include "3D/Fracture/RuntimeMeshFracturer.h"
 #include "Math/Geometry.h"
 #include "Math/MyMath.h"
@@ -22,12 +23,9 @@ namespace {
 
 	// 平面をまたぐ三角形の分割
 	void SplitStraddlingTriangle(const VertexData v[3], const float d[3],
-		const Vector3& planeNormal, float planeDist,
 		ClipResult& result, std::vector<std::pair<VertexData, VertexData>>& cutEdges) {
 
-		(void)planeDist;
-
-		auto Lerp = [](const VertexData& a, const VertexData& b, float t) {
+		auto lerp = [](const VertexData& a, const VertexData& b, float t) {
 			VertexData r;
 			r.position = a.position + (b.position - a.position) * t;
 			r.normal = Vector3::Normalize(a.normal + (b.normal - a.normal) * t);
@@ -55,8 +53,8 @@ namespace {
 
 		float tAB = d[a] / (d[a] - d[b]);
 		float tAC = d[a] / (d[a] - d[c]);
-		VertexData pAB = Lerp(v[a], v[b], tAB);
-		VertexData pAC = Lerp(v[a], v[c], tAC);
+		VertexData pAB = lerp(v[a], v[b], tAB);
+		VertexData pAC = lerp(v[a], v[c], tAC);
 
 		VertexData loneTri[3] = { v[a], pAB, pAC };
 		VertexData quad1[3] = { pAB, v[b], v[c] };
@@ -138,15 +136,15 @@ namespace {
 		// キャッピング用の切断エッジ
 		std::vector<std::pair<VertexData, VertexData>> cutEdges;
 
-		auto SignedDist = [&](const Vector3& p) {
+		auto signedDist = [&](const Vector3& p) {
 			return planeNormal.Dot(p) - planeDist;
 			};
 
 		for (size_t i = 0; i < indices.size(); i += 3) {
 			VertexData v[3] = { verts[indices[i]], verts[indices[i + 1]], verts[indices[i + 2]] };
-			float d[3] = { SignedDist(Vector3(v[0].position.x, v[0].position.y, v[0].position.z)),
-				SignedDist(Vector3(v[1].position.x, v[1].position.y, v[1].position.z)),
-				SignedDist(Vector3(v[2].position.x, v[2].position.y, v[2].position.z)) };
+			float d[3] = { signedDist(Vector3(v[0].position.x, v[0].position.y, v[0].position.z)),
+				signedDist(Vector3(v[1].position.x, v[1].position.y, v[1].position.z)),
+				signedDist(Vector3(v[2].position.x, v[2].position.y, v[2].position.z)) };
 
 			// 3頂点が全部同じ側であればそのまま片方に追加
 			if (d[0] >= 0 && d[1] >= 0 && d[2] >= 0) {
@@ -160,30 +158,13 @@ namespace {
 			}
 
 			// 平面をまたぐ三角形からエッジとの交点を計算し、front,backに三角形分割して振り分け
-			SplitStraddlingTriangle(v, d, planeNormal, planeDist, result, cutEdges);
+			SplitStraddlingTriangle(v, d, result, cutEdges);
 		}
 
 		// 切断エッジ群をつないで多角形化から三角形ファンでキャップし、front,back両方に追加
 		CapCutFace(cutEdges, planeNormal, result);
 
 		return result;
-	}
-
-	AABB ComputeBounds(const std::vector<VertexData>& verts) {
-		AABB aabb{};
-		if (verts.empty()) { return aabb; }
-
-		aabb.min = Vector3(verts[0].position.x, verts[0].position.y, verts[0].position.z);
-		aabb.max = Vector3(verts[0].position.x, verts[0].position.y, verts[0].position.z);
-		for (const auto& v : verts) {
-			aabb.min.x = std::min(aabb.min.x, v.position.x);
-			aabb.min.y = std::min(aabb.min.y, v.position.y);
-			aabb.min.z = std::min(aabb.min.z, v.position.z);
-			aabb.max.x = std::max(aabb.max.x, v.position.x);
-			aabb.max.y = std::max(aabb.max.y, v.position.y);
-			aabb.max.z = std::max(aabb.max.z, v.position.z);
-		}
-		return aabb;
 	}
 
 	std::vector<Vector3> GenerateVoronoiSites(const AABB& bounds, const Vector3& impactPos, int numSites) {
@@ -221,7 +202,7 @@ namespace {
 			return;
 		}
 
-		AABB bounds = ComputeBounds(verts);
+		AABB bounds = ComputeAABB(verts);
 		std::vector<Vector3> sites = GenerateVoronoiSites(bounds, impactPos, numSites);
 
 		for (size_t i = 0; i < sites.size(); ++i) {
@@ -265,7 +246,7 @@ namespace {
 			return normals;
 		}
 
-		const float goldenAngle = 3.14159265f * (3.0f - std::sqrt(5.0f));
+		const float goldenAngle = std::numbers::pi_v<float> * (3.0f - std::sqrt(5.0f));
 		for (int i = 0; i < count; ++i) {
 			float y = 1.0f - (static_cast<float>(i) / static_cast<float>(count - 1)) * 2.0f;
 			float radiusAtY = std::sqrt(std::max(0.0f, 1.0f - y * y));

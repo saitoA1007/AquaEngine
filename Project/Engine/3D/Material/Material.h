@@ -48,7 +48,7 @@ namespace GameEngine {
 		/// 色を設定
 		/// </summary>
 		/// <param name="color"></param>
-		void SetColor(Vector4 color) {
+		void SetColor(const Vector4& color) {
 			materialData_->color = color;
 		}
 
@@ -56,7 +56,7 @@ namespace GameEngine {
 		/// specularの色を設定
 		/// </summary>
 		/// <param name="specularColor"></param>
-		void SetSpecularColor(Vector3 specularColor) { materialData_->specularColor = Vector4(specularColor.x, specularColor.y, specularColor.z,1); }
+		void SetSpecularColor(const Vector3& specularColor) { materialData_->specularColor = Vector4(specularColor.x, specularColor.y, specularColor.z,1); }
 
 		/// <summary>
 		/// 透明度を設定
@@ -86,13 +86,13 @@ namespace GameEngine {
 		/// UV行列を設定
 		/// </summary>
 		/// <param name="uvMatrix"></param>
-		void SetUVMatrix(Matrix4x4 uvMatrix) { materialData_->uvTransform = uvMatrix; }
+		void SetUVMatrix(const Matrix4x4& uvMatrix) { materialData_->uvTransform = uvMatrix; }
 
 		/// <summary>
 		/// uvトランスフォームを設定
 		/// </summary>
 		/// <param name="uvTransform"></param>
-		void SetUVTransform(Transform uvTransform);
+		void SetUVTransform(const Transform& uvTransform);
 
 		/// <summary>
 		/// 光沢の設定

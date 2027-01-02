@@ -4,22 +4,24 @@
 #include <algorithm>
 #include "Math/MyMath.h"
 #include "Math/EasingManager.h"
-#include "Common/FPSCounter.h"
+#include "Common/FpsCounter.h"
 #include "3D/Model/Model.h"
 #include "Graphics/PSO/PSOManager.h"
 #include "Graphics/Debug/DebugRenderer.h"
+// シェーダーと共有する値
+#include "Resources/Shaders/SharedConstants.hlsli"
 using namespace GameEngine;
 
-ID3D12GraphicsCommandList4* Animator::commandList_ = nullptr;
-ID3D12RootSignature* Animator::rootSignature_ = nullptr;
-ID3D12PipelineState* Animator::pipelineState_ = nullptr;
+ID3D12GraphicsCommandList4* Animator::sCommandList = nullptr;
+ID3D12RootSignature* Animator::sRootSignature = nullptr;
+ID3D12PipelineState* Animator::sPipelineState = nullptr;
 
 void Animator::StaticInitialize(ID3D12GraphicsCommandList4* commandList, PSOManager* psoManager) {
-	commandList_ = commandList;
+	sCommandList = commandList;
 
 	auto psoData = psoManager->GetDrawPsoData("ComputeAnimation");
-	pipelineState_ = psoData.graphicsPipelineState;
-	rootSignature_ = psoData.rootSignature;
+	sPipelineState = psoData.graphicsPipelineState;
+	sRootSignature = psoData.rootSignature;
 }
 
 void Animator::Initialize(Model* model, const AnimationData* animationData) {
@@ -268,34 +270,34 @@ void Animator::UpdateCompute() {
 		CreateComputeResources();
 	}
 
-	commandList_->SetComputeRootSignature(rootSignature_);
-	commandList_->SetPipelineState(pipelineState_);
+	sCommandList->SetComputeRootSignature(sRootSignature);
+	sCommandList->SetPipelineState(sPipelineState);
 
 	auto* skeleton = model_->GetSkeleton();
 	const auto& meshes = model_->GetMeshes();
 
 	for (uint32_t i = 0; i < meshes.size(); ++i) {
 		auto* outputBuffer = outputVertexBuffers_[i].get();
-		outputBuffer->TransitionUAV(commandList_);
+		outputBuffer->TransitionUAV(sCommandList);
 
-		commandList_->SetComputeRootDescriptorTable(0, skinCluster_->wellBuffer.GetSrvGpuHandle()); // 個体ごとのパレット
-		commandList_->SetComputeRootDescriptorTable(1, meshes[i]->GetVertexBuffer().GetSrvGpuHandle());
-		commandList_->SetComputeRootDescriptorTable(2, skeleton->GetInfluenceBuffer(i)->GetSrvGpuHandle()); // メッシュ固有(共有)
-		commandList_->SetComputeRootDescriptorTable(3, outputBuffer->GetUAVGpuHandle());
-		commandList_->SetComputeRootConstantBufferView(4, skeleton->GetConstantBuffer(i)->GetGpuVirtualAddress());
+		sCommandList->SetComputeRootDescriptorTable(0, skinCluster_->wellBuffer.GetSrvGpuHandle()); // 個体ごとのパレット
+		sCommandList->SetComputeRootDescriptorTable(1, meshes[i]->GetVertexBuffer().GetSrvGpuHandle());
+		sCommandList->SetComputeRootDescriptorTable(2, skeleton->GetInfluenceBuffer(i)->GetSrvGpuHandle()); // メッシュ固有(共有)
+		sCommandList->SetComputeRootDescriptorTable(3, outputBuffer->GetUAVGpuHandle());
+		sCommandList->SetComputeRootConstantBufferView(4, skeleton->GetConstantBuffer(i)->GetGpuVirtualAddress());
 
-		commandList_->Dispatch(UINT(skeleton->GetVerticesNum(i) + 1023) / 1024, 1, 1);
+		sCommandList->Dispatch(UINT(skeleton->GetVerticesNum(i) + SKINNING_GROUP_SIZE - 1) / SKINNING_GROUP_SIZE, 1, 1);
 
-		outputBuffer->TransitionSRV(commandList_);
+		outputBuffer->TransitionSRV(sCommandList);
 
 		// 個体ごとのBLASを構築、更新
 		if (!blases_[i]) {
 			// 初回はスキニング結果からフルビルドする
 			blases_[i] = std::make_unique<BLAS>();
-			blases_[i]->Create(commandList_, outputBuffer->GetView(), meshes[i]->GetIndexBufferView(),
+			blases_[i]->Create(sCommandList, outputBuffer->GetView(), meshes[i]->GetIndexBufferView(),
 				outputBuffer->GetTotalVertices(), meshes[i]->GetTotalIndices(), true);
 		} else {
-			blases_[i]->Update(commandList_, outputBuffer->GetView());
+			blases_[i]->Update(sCommandList, outputBuffer->GetView());
 		}
 	}
 

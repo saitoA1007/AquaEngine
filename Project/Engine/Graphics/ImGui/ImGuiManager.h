@@ -26,7 +26,7 @@ namespace GameEngine {
 		/// </summary>
 		/// <param name="windowsApp"></param>
 		/// <param name="dxCommon"></param>
-		void Initialize(ID3D12Device* device, ID3D12GraphicsCommandList* commandList, DXGI_SWAP_CHAIN_DESC1 swapChainDesc,
+		void Initialize(ID3D12Device* device, ID3D12GraphicsCommandList* commandList, const DXGI_SWAP_CHAIN_DESC1& swapChainDesc,
 			WindowsApp* windowsApp,SrvManager* srvManager);
 
 		/// <summary>
@@ -127,13 +127,13 @@ namespace GameEngine {
             const float availW = ImGui::GetContentRegionAvail().x;
             const float itemWidth = (availW - spacing * (components - 1)) / components;
 
-            static const ImU32 barColors[4] = {
+            static const ImU32 kBarColors[4] = {
                 IM_COL32(220, 50, 30, 255), IM_COL32(110, 190, 20, 255),
                 IM_COL32(30, 120, 230, 255), IM_COL32(220, 220, 220, 255)
             };
-            static const char* ids[4] = { "##X", "##Y", "##Z", "##W" };
+            static constexpr const char* kIds[4] = { "##X", "##Y", "##Z", "##W" };
 
-            constexpr ImGuiDataType dt = std::is_same_v<T, float> ? ImGuiDataType_Float : ImGuiDataType_S32;
+            constexpr ImGuiDataType kDataType = std::is_same_v<T, float> ? ImGuiDataType_Float : ImGuiDataType_S32;
             const char* defaultFmt = std::is_same_v<T, float> ? "   %.2f" : "   %d";
             const char* fmt = format ? format : defaultFmt;
             const bool  hasRange = (minV != maxV);
@@ -143,7 +143,7 @@ namespace GameEngine {
                 if (i > 0) ImGui::SameLine(0, spacing);
                 ImGui::SetNextItemWidth(itemWidth);
 
-                if (ImGui::DragScalar(ids[i], dt, &values[i], speed,
+                if (ImGui::DragScalar(kIds[i], kDataType, &values[i], speed,
                     hasRange ? &minV : nullptr,
                     hasRange ? &maxV : nullptr, fmt))
                     changed = true;
@@ -153,7 +153,7 @@ namespace GameEngine {
                 ImGui::GetWindowDrawList()->AddRectFilled(
                     ImVec2(pMin.x + 2.0f, pMin.y + 2.0f),
                     ImVec2(pMin.x + 2.0f + 3.5f, pMax.y - 2.0f),
-                    barColors[i], 2.0f, ImDrawFlags_RoundCornersLeft);
+                    kBarColors[i], 2.0f, ImDrawFlags_RoundCornersLeft);
             }
             ImGui::EndTable();
         }

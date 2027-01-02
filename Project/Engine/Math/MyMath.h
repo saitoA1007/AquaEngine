@@ -1,4 +1,5 @@
 #pragma once
+#include <numbers>
 #include"Math/Vector2.h"
 #include"Math/Vector3.h"
 #include"Math/Vector4.h"
@@ -6,19 +7,18 @@
 
 #include"Math/Quaternion.h"
 
-static const double M_PI = 3.14159265358979323846;
-constexpr float PI = 3.1415926535f;
-constexpr float TWO_PI = PI * 2.0f;
-
 namespace GameEngine {
 
 	namespace Math {
+
+		// 度数法から弧度法へ変換する係数
+		inline constexpr float kDegToRad = std::numbers::pi_v<float> / 180.0f;
 
 		// 方向からオイラー回転を求める
 		Vector3 DirectionToEuler(const Vector3& direction);
 
 		// 2つのベクトルからなす角を求める
-		float AngleBetweenRadians(Vector3 v1, Vector3 v2);
+		float AngleBetweenRadians(const Vector3& v1, const Vector3& v2);
 
 		// ワールドスクリーン座標変換(ワールド->スクリーン変換)
 		Vector3 Project(const Vector3& worldPosition, const Vector2& viewport, const float& viewportWidth, const float& viewportHeight, const Matrix4x4& viewProjection);
@@ -35,11 +35,11 @@ namespace GameEngine {
 		/// ワールド座標をスクリーン座標に変換する
 		/// </summary>
 		/// <param name="pos">ワールド座標</param>
-		/// <param name="VPMatrix">ビュープロジェクション行列</param>
+		/// <param name="vpMatrix">ビュープロジェクション行列</param>
 		/// <param name="screenWidth">画面の幅</param>
 		/// <param name="screenHeight">画面の高さ</param>
 		/// <returns>スクリーン座標</returns>
-		Vector2 WorldToScreen(const Vector3& pos, const Matrix4x4& VPMatrix, float screenWidth, float screenHeight);
+		Vector2 WorldToScreen(const Vector3& pos, const Matrix4x4& vpMatrix, float screenWidth, float screenHeight);
 
 		// ラジアン角度から方向ベクトルを求める
 		Vector3 PitchToDirection(float pitch);
@@ -56,14 +56,14 @@ namespace GameEngine {
 		float WrapAngle(float angle);
 
 		// マウスの位置からレイの方向を取得
-		Vector3 CalculateRayDirection(Vector2 mousePos, const Matrix4x4& viewMatrix, const Matrix4x4& projectionMatrix, float windowWidth = 1280.0f, float windowHeight = 720.0f);
+		Vector3 CalculateRayDirection(Vector2 mousePos, const Matrix4x4& viewMatrix, const Matrix4x4& projectionMatrix, float windowWidth, float windowHeight);
 
 		// 最大値
-		Vector3 Max(Vector3 v1, Vector3 v2);
-		Vector4 Max(Vector4 v1, Vector4 v2);
+		Vector3 Max(const Vector3& v1, const Vector3& v2);
+		Vector4 Max(const Vector4& v1, const Vector4& v2);
 		// 最小値
-		Vector3 Min(Vector3 v1, Vector3 v2);
-		Vector4 Min(Vector4 v1, Vector4 v2);
+		Vector3 Min(const Vector3& v1, const Vector3& v2);
+		Vector4 Min(const Vector4& v1, const Vector4& v2);
 
 		/// <summary>
 		/// ビルボードを適応させるためのworldMatrixを作成
@@ -78,7 +78,7 @@ namespace GameEngine {
 		Matrix4x4 MakeDirectionalBillboardMatrix(const Vector3& scale, const Vector3& translate, const Matrix4x4& cameraMatrix, const Matrix4x4& viewMatrix, const Vector3& velocity, float rotateZ = 0.0f);
 
 		// クウォータニオンによる回転行列を作成
-		Matrix4x4 MakeWorldMatrixFromEulerRotation(const Vector3 position, const Vector3& rotateEuler, const Vector3& scale);
+		Matrix4x4 MakeWorldMatrixFromEulerRotation(const Vector3& position, const Vector3& rotateEuler, const Vector3& scale);
 
 		/// <summary>
 		/// カメラをターゲットの方向に向かせる

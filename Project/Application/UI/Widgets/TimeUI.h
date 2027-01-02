@@ -14,8 +14,8 @@ public:
 
 	// 数の構造体
 	struct NumInfo {
-		std::unique_ptr<GameEngine::Sprite> sprite_;
-		int32_t num_ = 0;
+		std::unique_ptr<GameEngine::Sprite> sprite;
+		int32_t num = 0;
 	};
 
 public:
@@ -47,9 +47,9 @@ public:
 	// 色の設定
 	void SetColor(Vector3 color) {
 		for (size_t i = 0; i < numSprite_.size(); ++i) {
-			numSprite_[i].sprite_->color_.x = color.x;
-			numSprite_[i].sprite_->color_.y = color.y;
-			numSprite_[i].sprite_->color_.z = color.z;
+			numSprite_[i].sprite->color_.x = color.x;
+			numSprite_[i].sprite->color_.y = color.y;
+			numSprite_[i].sprite->color_.z = color.z;
 		}
 		dotSprite_->color_.x = color.x;
 		dotSprite_->color_.y = color.y;
@@ -59,7 +59,7 @@ public:
 	// 色の設定
 	void SetColor(Vector4 color) {
 		for (size_t i = 0; i < numSprite_.size(); ++i) {
-			numSprite_[i].sprite_->color_ = color;
+			numSprite_[i].sprite->color_ = color;
 			dotSprite_->color_ = color;
 		}
 	}
@@ -67,7 +67,7 @@ public:
 	// 透明度の設定
 	void SetAlpha(float alpha) {
 		for (size_t i = 0; i < numSprite_.size(); ++i) {
-			numSprite_[i].sprite_->color_.w = alpha;
+			numSprite_[i].sprite->color_.w = alpha;
 			dotSprite_->color_.w = alpha;
 		}
 	}

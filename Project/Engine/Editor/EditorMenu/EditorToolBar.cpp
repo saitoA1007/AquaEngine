@@ -32,16 +32,16 @@ void EditorToolBar::Run() {
 	if (ImGui::BeginMainMenuBar()) {
 		ImVec2 imageSize = { 12.0f,12.0f };
 		// playMode_ の状態に応じて表示するボタンを切り替える
-		if (playMode_ == ScenePlayMode::Stop) {
+		if (playMode_ == ScenePlayMode::kStop) {
 			// 停止中の場合、再生する
 			if (ImGui::ImageButton("PlayButton",static_cast<ImTextureID>(playImagesrvHandle_.ptr), imageSize)) {
-				playMode_ = ScenePlayMode::Play;
+				playMode_ = ScenePlayMode::kPlay;
 			}
-		} else if (playMode_ == ScenePlayMode::Play) {
+		} else if (playMode_ == ScenePlayMode::kPlay) {
 			
 			// 再生中の場合、リセットする
 			if (ImGui::ImageButton("ResetButton", static_cast<ImTextureID>(stopImagesrvHandle_.ptr), imageSize)) {
-				playMode_ = ScenePlayMode::Stop;
+				playMode_ = ScenePlayMode::kStop;
 				isPause_ = false;
 			}
 		}
@@ -50,7 +50,7 @@ void EditorToolBar::Run() {
 
 		// 一時停止する
 		if (ImGui::ImageButton("PauseButton", static_cast<ImTextureID>(pauseImagesrvHandle_.ptr), imageSize)) {
-			if (playMode_ == ScenePlayMode::Play) {
+			if (playMode_ == ScenePlayMode::kPlay) {
 				if (isPause_) {
 					isPause_ = false;
 				} else {
@@ -67,11 +67,11 @@ void EditorToolBar::Run() {
 bool EditorToolBar::GetIsActiveUpdate() const {
 	switch (playMode_)
 	{
-	case ScenePlayMode::Play:
+	case ScenePlayMode::kPlay:
 		return true;
 		break;
 
-	case ScenePlayMode::Stop:
+	case ScenePlayMode::kStop:
 		return false;
 		break;
 	}
@@ -84,22 +84,22 @@ void EditorToolBar::UpdateShortcutsKey() {
 	// Ctrl + Pで再生
 	if (io.KeyCtrl && !io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_P, false)) {
 
-		if (playMode_ == ScenePlayMode::Play) {
-			playMode_ = ScenePlayMode::Stop;
-		}else if (playMode_ == ScenePlayMode::Stop) {
-			playMode_ = ScenePlayMode::Play;
+		if (playMode_ == ScenePlayMode::kPlay) {
+			playMode_ = ScenePlayMode::kStop;
+		}else if (playMode_ == ScenePlayMode::kStop) {
+			playMode_ = ScenePlayMode::kPlay;
 		}
 	}
 
 	// Ctrl + Alt + Pで停止する
 	if (io.KeyCtrl && io.KeyAlt && ImGui::IsKeyPressed(ImGuiKey_P, false)) {
-		playMode_ = ScenePlayMode::Stop;
+		playMode_ = ScenePlayMode::kStop;
 		isPause_ = false;
 	}
 
 	// Ctrl + Shift + Pで一時停止
 	if (io.KeyCtrl && io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_P, false)) {
-		if (playMode_ == ScenePlayMode::Play) {
+		if (playMode_ == ScenePlayMode::kPlay) {
 			if (isPause_) {
 				isPause_ = false;
 			} else {

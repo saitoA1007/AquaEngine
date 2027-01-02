@@ -15,7 +15,7 @@ namespace GameEngine {
 	/// </summary>
 	class DestructibleObject : public GameObject {
 	public:
-		DestructibleObject(std::string name, Model* model, uint32_t colliderId, uint32_t colliderAttribute);
+		DestructibleObject(const std::string& name, Model* model, uint32_t colliderId, uint32_t colliderAttribute);
 		~DestructibleObject() = default;
 
 		// 初期化処理

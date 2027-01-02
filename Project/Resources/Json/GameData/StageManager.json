@@ -18,13 +18,10 @@
             ],
             "ModelScale": [
                 2.0,
-                1.0,
-                1.0
+                2.0,
+                1.5
             ],
-            "OffsetWallWidth": -5.0,
-            "RespawnTime": 3.0,
-            "WallHeight": 3.0,
-            "wallDepth": 0.5
+            "RespawnTime": 3.0
         }
     }
 }

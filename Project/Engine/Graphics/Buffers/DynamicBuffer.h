@@ -16,7 +16,7 @@ namespace GameEngine {
 	/// </summary>
 	class DynamicBuffer : private IUploadSource {
 	public:
-		DynamicBuffer(ID3D12Device5* device, std::weak_ptr<DynamicBufferRegistry> registry, size_t sizeInBytes);
+		DynamicBuffer(ID3D12Device5* device, const std::weak_ptr<DynamicBufferRegistry>& registry, size_t sizeInBytes);
 		~DynamicBuffer();
 
 		/// <summary>
@@ -71,12 +71,12 @@ namespace GameEngine {
 		std::optional<ByteRange> FindDirtyRange() const override;
 
 		// 指定範囲の現在の内容
-		std::span<const std::byte> GetBytes(ByteRange range) const override;
+		std::span<const std::byte> GetBytes(const ByteRange& range) const override;
 
 		// コピー先のGPUリソース
 		ID3D12Resource* GetDestination() const override { return resource_.Get(); }
 
 		// 指定範囲を送信済みとして記録する
-		void MarkUploaded(ByteRange range) override;
+		void MarkUploaded(const ByteRange& range) override;
 	};
 }

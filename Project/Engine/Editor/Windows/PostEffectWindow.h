@@ -73,6 +73,6 @@ namespace GameEngine {
 		void ApplyPendingDeletes(PostEffectGraph& graph);
 		bool IsDeletePending(const PostEffectGraph& graph, const Link& link) const;
 
-		std::string GetPreviewPassName(const PostEffectGraph& graph, const PostEffectNode& node) const;
+		std::string GetPreviewPassName(const PostEffectNode& node) const;
 	};
 }

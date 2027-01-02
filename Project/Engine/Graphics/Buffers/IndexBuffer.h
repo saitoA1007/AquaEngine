@@ -13,8 +13,8 @@ namespace GameEngine {
 		~IndexBuffer() {
 			if (isCreated_) {
 				// SRV インデックス解放
-				if (srvManager_) {
-					srvManager_->ReleaseIndex(srvIndex_);
+				if (sSrvManager) {
+					sSrvManager->ReleaseIndex(srvIndex_);
 				}
 				isCreated_ = false;
 			}
@@ -25,7 +25,7 @@ namespace GameEngine {
 			totalIndices_ = static_cast<uint32_t>(indices.size());
 
 			// インデックスバッファを作成
-			resource_ = CreateBufferResource(device_, sizeof(uint32_t) * totalIndices_);
+			resource_ = CreateBufferResource(sDevice, sizeof(uint32_t) * totalIndices_);
 			// リソースの先頭のアドレスから使う
 			indexBufferView_.BufferLocation = resource_->GetGPUVirtualAddress();
 			// 使用するリソースのサイズはインデックス6つ分のサイズ
@@ -44,20 +44,7 @@ namespace GameEngine {
 			indexData = nullptr;
 
 			/// SRVの作成
-			srvIndex_ = srvManager_->AllocateSrvIndex(SrvHeapType::Buffer);
-
-			D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc{};
-			srvDesc.Format = DXGI_FORMAT_UNKNOWN;
-			srvDesc.ViewDimension = D3D12_SRV_DIMENSION_BUFFER;
-			srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
-			srvDesc.Buffer.FirstElement = 0;
-			srvDesc.Buffer.NumElements = totalIndices_;
-			srvDesc.Buffer.StructureByteStride = sizeof(uint32_t);
-			srvDesc.Buffer.Flags = D3D12_BUFFER_SRV_FLAG_NONE;
-
-			srvCpuHandle_ = srvManager_->GetCPUHandle(srvIndex_);
-			srvGpuHandle_ = static_cast<CD3DX12_GPU_DESCRIPTOR_HANDLE>(srvManager_->GetGPUHandle(srvIndex_));
-			device_->CreateShaderResourceView(resource_.Get(), &srvDesc, srvCpuHandle_);
+			CreateStructuredSrv(totalIndices_, sizeof(uint32_t), SrvHeapType::kBuffer);
 
 			isCreated_ = true;
 		}

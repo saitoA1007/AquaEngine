@@ -135,8 +135,6 @@ namespace GameEngine {
         /// インスタンシング描画
         void SubmitInstancing(const Model* model,uint32_t numInstances, WorldTransforms& worldTransforms, const float& alpha = 1.0f, BlendMode blendMode = BlendMode::kBlendModeNormal, const GpuResource* material = nullptr, const std::string& passName = "DefaultPass");
 
-        void SubmitInstancingWboit(const Model* model,uint32_t numInstances, WorldTransforms& worldTransforms, const float& alpha = 1.0f, BlendMode blendMode = BlendMode::kBlendModeNormal, const GpuResource* material = nullptr, const std::string& passName = "WBOITAccumulatePass");
-
         void SubmitParticleCS(const Model* model, uint32_t numInstances, SrvResource* particle, const float& alpha = 1.0f, const std::string& passName = "DefaultPass");
 
         /// スケルタルアニメーション
@@ -230,5 +228,14 @@ namespace GameEngine {
 
         // レイトレーシングをRayQueryで行うか
         bool useRayQuery_ = true;
+
+    private:
+
+        /// <summary>
+        /// アルファ値で不透明・半透明のキューに振り分けて登録
+        /// </summary>
+        /// <param name="request">描画コマンド。passNameのパスに登録する</param>
+        /// <param name="alpha">1.0fなら不透明、それ以外は半透明</param>
+        void PushDraw3dRequest(const Draw3dRequest& request, float alpha);
     };
 }

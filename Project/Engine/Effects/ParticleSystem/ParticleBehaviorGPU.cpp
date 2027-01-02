@@ -1,29 +1,32 @@
 #include "pch.h"
 #include "Effects/ParticleSystem/ParticleBehaviorGPU.h"
 #include "Graphics/PSO/PSOManager.h"
-#include "Common/FPSCounter.h"
+#include "Common/FpsCounter.h"
+// シェーダーと共有する値
+#include "Resources/Shaders/SharedConstants.hlsli"
 using namespace GameEngine;
 
-ID3D12GraphicsCommandList4* ParticleBehaviorGPU::commandList_ = nullptr;
-ID3D12RootSignature* ParticleBehaviorGPU::emitRootSignature_ = nullptr;
-ID3D12PipelineState* ParticleBehaviorGPU::emitPipelineState_ = nullptr;
+ID3D12GraphicsCommandList4* ParticleBehaviorGPU::sCommandList = nullptr;
+ID3D12RootSignature* ParticleBehaviorGPU::sEmitRootSignature = nullptr;
+ID3D12PipelineState* ParticleBehaviorGPU::sEmitPipelineState = nullptr;
 
-ID3D12RootSignature* ParticleBehaviorGPU::updateRootSignature_ = nullptr;
-ID3D12PipelineState* ParticleBehaviorGPU::updatePipelineState_ = nullptr;
+ID3D12RootSignature* ParticleBehaviorGPU::sUpdateRootSignature = nullptr;
+ID3D12PipelineState* ParticleBehaviorGPU::sUpdatePipelineState = nullptr;
 
 void ParticleBehaviorGPU::StaticInitialize(ID3D12GraphicsCommandList4* commandList, PSOManager* psoManager) {
-	commandList_ = commandList;
+	sCommandList = commandList;
 
 	auto psoData = psoManager->GetDrawPsoData("EmitComputeParticle");
-	emitPipelineState_ = psoData.graphicsPipelineState;
-	emitRootSignature_ = psoData.rootSignature;
+	sEmitPipelineState = psoData.graphicsPipelineState;
+	sEmitRootSignature = psoData.rootSignature;
 
 	auto updatePsoData = psoManager->GetDrawPsoData("UpdateComputeParticle");
-	updateRootSignature_ = updatePsoData.rootSignature;
-	updatePipelineState_ = updatePsoData.graphicsPipelineState;
+	sUpdateRootSignature = updatePsoData.rootSignature;
+	sUpdatePipelineState = updatePsoData.graphicsPipelineState;
 }
 
 ParticleBehaviorGPU::ParticleBehaviorGPU(const std::string& name, uint32_t maxNum, Model* model) {
+	assert(maxNum == GPU_PARTICLE_MAX && "シェーダーの最大数と合わせること");
 
 	name_ = name;
 	model_ = model;
@@ -34,19 +37,19 @@ ParticleBehaviorGPU::ParticleBehaviorGPU(const std::string& name, uint32_t maxNu
 	particleData.resize(maxNum);
 
 	// パーティクルデータを作成
-	particleBuffer_.Create(commandList_, particleData);
+	particleBuffer_.Create(sCommandList, particleData);
 
-	std::vector<FreeListIndex> FreeCounterData;
-	FreeCounterData.resize(1);
-	FreeCounterData[0].count = maxNum - 1;
-	gFreeListIndexBuffer_.Create(commandList_, FreeCounterData);
+	std::vector<FreeListIndex> freeCounterData;
+	freeCounterData.resize(1);
+	freeCounterData[0].count = maxNum - 1;
+	freeListIndexBuffer_.Create(sCommandList, freeCounterData);
 
 	std::vector<FreeList> freeListData;
 	freeListData.resize(maxNum);
 	for (uint32_t i = 0; i < maxNum; ++i) {
 		freeListData[i].index = i;
 	}
-	gFreeListBuffer_.Create(commandList_, freeListData);
+	freeListBuffer_.Create(sCommandList, freeListData);
 
 	// エミッターを作成
 	emitterSphere_.Create();
@@ -100,40 +103,40 @@ void ParticleBehaviorGPU::Draw() {
 
 void ParticleBehaviorGPU::UpdateCompute() {
 	// uavに遷移
-	particleBuffer_.TransitionUAV(commandList_);
+	particleBuffer_.TransitionUAV(sCommandList);
 
 	// エミッター
 	EmitParticleDispatch();
 
 	// uavの実行順序を設定
-	particleBuffer_.BarrierUAVForUAV(commandList_);
+	particleBuffer_.BarrierUAVForUAV(sCommandList);
 
 	// 更新
 	UpdateParticleDispatch();
 
 	// srvに遷移
-	particleBuffer_.TransitionSRV(commandList_);
+	particleBuffer_.TransitionSRV(sCommandList);
 }
 
 void ParticleBehaviorGPU::EmitParticleDispatch() {
-	commandList_->SetComputeRootSignature(emitRootSignature_);
-	commandList_->SetPipelineState(emitPipelineState_);
+	sCommandList->SetComputeRootSignature(sEmitRootSignature);
+	sCommandList->SetPipelineState(sEmitPipelineState);
 
-	commandList_->SetComputeRootDescriptorTable(0, particleBuffer_.GetUAVGpuHandle());
-	commandList_->SetComputeRootDescriptorTable(1, gFreeListIndexBuffer_.GetUAVGpuHandle());
-	commandList_->SetComputeRootDescriptorTable(2, gFreeListBuffer_.GetUAVGpuHandle());
-	commandList_->SetComputeRootConstantBufferView(3, emitterSphere_.GetGpuVirtualAddress());
-	commandList_->SetComputeRootConstantBufferView(4, perFrame_.GetGpuVirtualAddress());
-	commandList_->Dispatch(1, 1, 1);
+	sCommandList->SetComputeRootDescriptorTable(0, particleBuffer_.GetUAVGpuHandle());
+	sCommandList->SetComputeRootDescriptorTable(1, freeListIndexBuffer_.GetUAVGpuHandle());
+	sCommandList->SetComputeRootDescriptorTable(2, freeListBuffer_.GetUAVGpuHandle());
+	sCommandList->SetComputeRootConstantBufferView(3, emitterSphere_.GetGpuVirtualAddress());
+	sCommandList->SetComputeRootConstantBufferView(4, perFrame_.GetGpuVirtualAddress());
+	sCommandList->Dispatch(1, 1, 1);
 }
 
 void ParticleBehaviorGPU::UpdateParticleDispatch() {
-	commandList_->SetComputeRootSignature(updateRootSignature_);
-	commandList_->SetPipelineState(updatePipelineState_);
+	sCommandList->SetComputeRootSignature(sUpdateRootSignature);
+	sCommandList->SetPipelineState(sUpdatePipelineState);
 
-	commandList_->SetComputeRootDescriptorTable(0, particleBuffer_.GetUAVGpuHandle());
-	commandList_->SetComputeRootDescriptorTable(1, gFreeListIndexBuffer_.GetUAVGpuHandle());
-	commandList_->SetComputeRootDescriptorTable(2, gFreeListBuffer_.GetUAVGpuHandle());
-	commandList_->SetComputeRootConstantBufferView(3, perFrame_.GetGpuVirtualAddress());
-	commandList_->Dispatch(1, 1, 1);
+	sCommandList->SetComputeRootDescriptorTable(0, particleBuffer_.GetUAVGpuHandle());
+	sCommandList->SetComputeRootDescriptorTable(1, freeListIndexBuffer_.GetUAVGpuHandle());
+	sCommandList->SetComputeRootDescriptorTable(2, freeListBuffer_.GetUAVGpuHandle());
+	sCommandList->SetComputeRootConstantBufferView(3, perFrame_.GetGpuVirtualAddress());
+	sCommandList->Dispatch(1, 1, 1);
 }

@@ -18,7 +18,7 @@ namespace GameEngine {
 		~MeltingIceMesh() = default;
 
 		// BLASの構築に使うコマンドリストを設定
-		static void StaticInitialize(ID3D12GraphicsCommandList4* commandList) { commandList_ = commandList; }
+		static void StaticInitialize(ID3D12GraphicsCommandList4* commandList) { sCommandList = commandList; }
 
 		// 参照用のデータを作る
 		void Initialize();
@@ -49,7 +49,7 @@ namespace GameEngine {
 		MeltingIceMesh(const MeltingIceMesh&) = delete;
 		MeltingIceMesh& operator=(const MeltingIceMesh&) = delete;
 
-		static ID3D12GraphicsCommandList4* commandList_;
+		static ID3D12GraphicsCommandList4* sCommandList;
 
 		// GPUへ反映待ちの形
 		std::vector<VertexData> pendingVertices_;

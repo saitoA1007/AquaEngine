@@ -15,18 +15,18 @@ public:
 	static T Get(T min, T max) {
 		if constexpr (std::is_integral_v<T>) {
 			std::uniform_int_distribution<T> dist(min, max);
-			return dist(randomEngine_);
+			return dist(sRandomEngine);
 		} else if constexpr (std::is_floating_point_v<T>) {
 			std::uniform_real_distribution<T> dist(min, max);
-			return dist(randomEngine_);
+			return dist(sRandomEngine);
 		} else {
 			static_assert(std::is_arithmetic_v<T>, "RandomGenerator::Get は数値型のみ対応しています");
 		}
 	}
 
 	static Vector3 GetVector3(float min, float max);
-	static Vector3 GetVector3(Vector3 min, Vector3 max);
+	static Vector3 GetVector3(const Vector3& min, const Vector3& max);
 private:
 
-	static std::mt19937 randomEngine_;
+	static std::mt19937 sRandomEngine;
 };

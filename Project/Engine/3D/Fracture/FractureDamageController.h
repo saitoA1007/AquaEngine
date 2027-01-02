@@ -61,49 +61,49 @@ namespace GameEngine {
 
 	public:
 
-		float kBreakThreshold_ = 3.0f;
+		float breakThreshold_ = 3.0f;
 		// チャンクが完全破壊された時、命中点から半径このくらいの範囲にある隣接チャンクも巻き込んで切り離す
-		float kBreakDetachRadius_ = 3.0f;
+		float breakDetachRadius_ = 3.0f;
 		// 閾値到達寸前の最大ズレ量
-		float kMaxCrackOffset_ = 0.04f;
+		float maxCrackOffset_ = 0.04f;
 		// 閾値到達寸前の最大ランダム回転
-		float kMaxCrackRotate_ = 0.15f;
+		float maxCrackRotate_ = 0.15f;
 		// 隣接チャンクへ波及させる強さ
-		float kNeighborCrackFactor_ = 0.35f;
+		float neighborCrackFactor_ = 0.35f;
 
 		// ばね物理のパラメータ
-		float kCrackSpringStiffness_ = 400.0f;         // バネ定数
-		float kCrackDamping_ = 30.0f;                  // 減衰係数
-		float kCrackAngularSpringStiffness_ = 250.0f;
-		float kCrackAngularDamping_ = 15.0f;
-		float kCrackImpulseStrength_ = 1.8f;
+		float crackSpringStiffness_ = 400.0f;         // バネ定数
+		float crackDamping_ = 30.0f;                  // 減衰係数
+		float crackAngularSpringStiffness_ = 250.0f;
+		float crackAngularDamping_ = 15.0f;
+		float crackImpulseStrength_ = 1.8f;
 
 		// ランタイムカットの球の中心を、衝突方向と逆側へ半径のこの割合だけ押し込む。
-		float kDentInwardBiasRatio_ = 0.5f;
+		float dentInwardBiasRatio_ = 0.5f;
 
 		// 付着したまま凹ませる際、初回ヒットから最低このくらいの大きさで凹ませる
-		float kMinDentRatio_ = 0.15f;
+		float minDentRatio_ = 0.15f;
 
 		// 付着したまま凹ませる球の半径は、チャンク自身のAABB対角線半分に対してこの割合を超えないようクランプする。
-		float kMaxDentRadiusToChunkRatio_ = 0.6f;
+		float maxDentRadiusToChunkRatio_ = 0.6f;
 
 		// 元に戻る演出で使うバネ物理のパラメータ。
-		float kReassemblySpringStiffness_ = 8.0f;
-		float kReassemblyDamping_ = 6.0f;
-		float kReassemblyAngularSpringStiffness_ = 8.0f;
-		float kReassemblyAngularDamping_ = 6.0f;
+		static constexpr float kReassemblySpringStiffness = 8.0f;
+		static constexpr float kReassemblyDamping = 6.0f;
+		static constexpr float kReassemblyAngularSpringStiffness = 8.0f;
+		static constexpr float kReassemblyAngularDamping = 6.0f;
 		// これ未満なら元の位置・回転へ収束したとみなす
-		float kReassemblySettleThreshold_ = 0.02f;
+		static constexpr float kReassemblySettleThreshold = 0.02f;
 
 		// 落下する破片のパラメータ
-		float kDebrisGravity_ = 9.8f;           // 重力
-		float kDebrisAngularSpeed_ = 3.0f;      // 飛び散る時の回転速度の最大値
+		float debrisGravity_ = 9.8f;           // 重力
+		float debrisAngularSpeed_ = 3.0f;      // 飛び散る時の回転速度の最大値
 		// 地面で跳ねる時のパラメータ
-		float kBounceRestitution_ = 0.4f;       // 反発係数
-		float kBounceFriction_ = 0.7f;          // 跳ねた時に水平方向、回転の速度に掛ける値
-		float kGroundDrag_ = 4.0f;              // 地面を滑っている時の減速
-		float kSleepSpeed_ = 0.3f;              // これ未満の速さになったら止める
-		float kDebrisMinUpSpeed_ = 4.0f;        // 地面がある時、飛び散る破片に与える最低限の上向きの速さ
+		float bounceRestitution_ = 0.4f;       // 反発係数
+		float bounceFriction_ = 0.7f;          // 跳ねた時に水平方向、回転の速度に掛ける値
+		float groundDrag_ = 4.0f;              // 地面を滑っている時の減速
+		float sleepSpeed_ = 0.3f;              // これ未満の速さになったら止める
+		float debrisMinUpSpeed_ = 4.0f;        // 地面がある時、飛び散る破片に与える最低限の上向きの速さ
 
 	private:
 		// モデル
@@ -124,7 +124,7 @@ namespace GameEngine {
 		std::unordered_set<uint32_t> looseChunkIds_;
 
 		// マクロ・マイクロ破片それぞれについて、保持しておくバッチ数の上限
-		size_t kMaxDebrisBatchesPerType_ = 16;
+		static constexpr size_t kMaxDebrisBatchesPerType = 16;
 
 		// 既に切り離し済みのチャンクID
 		std::unordered_set<uint32_t> destroyedChunkIds_;
@@ -203,8 +203,7 @@ namespace GameEngine {
 		void ApplyExplosionImpulse(FractureInstance& instance,
 			const std::vector<uint32_t>& chunkIds, const Vector3& impactPos, float damageRadius);
 
-		void ApplyExplosionImpulseUniform(FractureInstance& instance,
-			const Vector3& impactPos, float strength);
+		void ApplyExplosionImpulseUniform(FractureInstance& instance, float strength);
 
 		// 崩落する破片に、爆発ではなく重力で崩れ落ちるような弱い初速を与える
 		void ApplyCollapseImpulse(FractureInstance& instance);

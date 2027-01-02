@@ -3,8 +3,9 @@
 #include <algorithm>
 #include <cmath>
 #include <numbers>
-#include "ImguiManager.h"
-#include "FPSCounter.h"
+#include "ImGuiManager.h"
+#include "FpsCounter.h"
+#include "ScreenSize.h"
 #include "TLAS.h"
 #include "Application/Demo/IceDemo.h"
 using namespace GameEngine;
@@ -29,7 +30,7 @@ LightingDemoScene::LightingDemoScene(const SceneContext& context)
 	GetInputCommand()->RegisterCommand("LightingDemoZoomOut", { KeyBinding{ DIK_S }, KeyBinding{ DIK_DOWN }, PadButtonBinding{ XINPUT_GAMEPAD_DPAD_DOWN } });
 
 	mainCamera_ = std::make_unique<Camera>();
-	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,std::numbers::pi_v<float>,0.0f},{0.0f,1.0f,cameraDistance_} }, 1280, 720);
+	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,std::numbers::pi_v<float>,0.0f},{0.0f,1.0f,cameraDistance_} }, kRenderWidth, kRenderHeight);
 	mainCamera_->Update();
 
 	// 背景
@@ -147,7 +148,7 @@ LightingDemoScene::LightingDemoScene(const SceneContext& context)
 	auto* iceMiddleModel = GetModelManager()->GetNameByModel("ice_middlePolygon.gltf");
 	iceMiddleModel->SetDefaultIsEnableLight(true);
 	iceMiddleModel->SetDefaultColor({ 1.0f,1.0f,1.0f,0.9f });
-	iceMiddleModel->SetDefaultIOR(1.309f);
+	iceMiddleModel->SetDefaultIOR(kIceIor);
 
 	// 氷のデモ
 	GetGameObjectManager()->AddObject<IceDemo>("IceD", iceMiddleModel);
@@ -235,8 +236,7 @@ void LightingDemoScene::AddIce(Room& room, Model* model, const Vector3& scale, c
 	const size_t meshCount = model->GetMeshes().size();
 	for (size_t i = 0; i < meshCount; ++i) {
 		const uint32_t index = static_cast<uint32_t>(i);
-		ice->SetBufferMaterial(0, iceMaterial->GetMaterialSrvIndex(), index);
-		ice->SetHitGroup(1, index);
+		ice->SetIceMaterial(iceMaterial->GetMaterialSrvIndex(), index);
 		ice->SetInstanceMask(static_cast<uint32_t>(RayInstanceMask::kRayMaskIce), index);
 	}
 
@@ -246,7 +246,7 @@ void LightingDemoScene::AddIce(Room& room, Model* model, const Vector3& scale, c
 }
 
 float LightingDemoScene::GetRoomX(size_t index) const {
-	return -kRoomSpacing_ * static_cast<float>(index);
+	return -kRoomSpacing * static_cast<float>(index);
 }
 
 void LightingDemoScene::Initialize() {
@@ -273,7 +273,7 @@ void LightingDemoScene::Update() {
 	if (GetInputCommand()->IsCommandActive("LightingDemoZoomOut")) {
 		targetCameraDistance_ *= std::exp(kZoomSpeed * deltaTime);
 	}
-	targetCameraDistance_ = std::clamp(targetCameraDistance_, kMinCameraDistance_, kMaxCameraDistance_);
+	targetCameraDistance_ = std::clamp(targetCameraDistance_, kMinCameraDistance, kMaxCameraDistance);
 
 	// 目標へ滑らかに近づける
 	const float follow = 1.0f - std::exp(-8.0f * deltaTime);

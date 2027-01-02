@@ -9,7 +9,7 @@ void Fade::Initialize() {
 	//sprite_ = Sprite::Create({ 0.0f,0.0f }, { 1280.0f,720.0f }, { 0.0f,0.0f }, { 0.0f,0.0f,0.0f,0.0f });
 }
 
-void Fade::Update(float timer) {
+void Fade::Update(float /*timer*/) {
 
 	//if (timer <= 0.5f) {
 	//	float localT = timer / 0.5f;

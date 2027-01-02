@@ -54,8 +54,10 @@ namespace GameEngine {
         const int kWarmUpIgnoreFrames = 10;
         // 安定とみなすのに必要な連続フレーム数
         const int kRequiredStableFrames = 30;
+        // 安定とみなす最低のフレームレート
+        static constexpr float kStableFps = 55.0f;
         // 安定とみなす1フレームの最大時間
-        const float kStableFrameTime = 1.0f / 55.0f;
+        static constexpr float kStableFrameTime = 1.0f / kStableFps;
         // 安定しなくても表示するまでの最大待ち時間
         const std::chrono::seconds kWarmUpTimeout{ 1 };
 

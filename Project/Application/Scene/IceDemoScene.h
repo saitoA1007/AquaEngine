@@ -96,7 +96,7 @@ private: // シーン機能
 	Vector4 color_ = { 1.0f,1.0f,1.0f,1.0f };
 	float roughness_ = 0.5f;
 	// 屈折
-	float ior_ = 1.31f;
+	float ior_ = GameEngine::kIceIor;
 
 	float timer_ = 0.0f;
 	float maxTime_ = 1.0f;
@@ -121,18 +121,18 @@ private: // シーン機能
 	std::vector<size_t> sampleThicknessIndex_;
 
 	// 比較サンプルの原点。破片のデモと重ならないよう離して置く
-	const Vector3 kSampleOrigin_ = { 60.0f, 0.0f, 0.0f };
+	const Vector3 kSampleOrigin = { 60.0f, 0.0f, 0.0f };
 	// 並べる氷の厚さ(ワールド単位)
-	const std::vector<float> kSampleThicknesses_ = { 0.5f, 1.0f, 2.0f, 4.0f, 8.0f };
+	const std::vector<float> kSampleThicknesses = { 0.5f, 1.0f, 2.0f, 4.0f, 8.0f };
 	// 厚さごとの粗さ。同じ厚さの左右の板は同じ値にする
-	std::vector<float> sampleRoughness_ = std::vector<float>(kSampleThicknesses_.size(), 0.0f);
+	std::vector<float> sampleRoughness_ = std::vector<float>(kSampleThicknesses.size(), 0.0f);
 
 	// 右側の板を旧RGBの吸収にするか。falseなら両方スペクトル
 	bool compareLegacy_ = true;
 
 
 	// 計測の原点。他のデモがコースティクスの範囲に入らないよう離して置く
-	const Vector3 kCausticOrigin_ = { -60.0f, 0.0f, 0.0f };
+	const Vector3 kCausticOrigin = { -60.0f, 0.0f, 0.0f };
 	// 格子の1辺に並べる氷の数
 	static constexpr int kCausticGridSize = 8;
 	// 置ける氷の数
@@ -178,7 +178,7 @@ private: // シーン機能
 	float fractureMicroStrength_ = 0.0f;
 
 	// 溶けるデモの原点。他のデモと重ならないよう離して置く
-	const Vector3 kMeltOrigin_ = { 0.0f, 0.0f, 60.0f };
+	const Vector3 kMeltOrigin = { 0.0f, 0.0f, 60.0f };
 	// SDFで溶ける氷。立方体とつららを用意して切り替える
 	std::array<std::unique_ptr<GameEngine::MeltingIceObject>, 2> meltObjects_;
 	// 表示している溶ける氷

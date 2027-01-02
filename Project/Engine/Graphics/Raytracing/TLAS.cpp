@@ -20,17 +20,17 @@ TLAS::~TLAS() {
         if (scratchBuffer_) {
             ResourceGarbageCollector::GetInstance().Add(scratchBuffer_);
         }
-        if (srvManager_) {
-            srvManager_->ReleaseIndex(srvIndex_);
+        if (sSrvManager) {
+            sSrvManager->ReleaseIndex(srvIndex_);
         }
     }
 }
 
-void TLAS::Create(ID3D12GraphicsCommandList4* cmdList, const uint32_t& initialCapacity) {
+void TLAS::Create(const uint32_t& initialCapacity) {
     // SRV用のスロットは容量拡張時も使い回すため、ここで一度だけ確保する
-    srvIndex_ = srvManager_->AllocateSrvIndex(SrvHeapType::AccessData);
-    srvHandleCPU_ = srvManager_->GetCPUHandle(srvIndex_);
-    srvHandleGPU_ = srvManager_->GetGPUHandle(srvIndex_);
+    srvIndex_ = sSrvManager->AllocateSrvIndex(SrvHeapType::kAccessData);
+    srvHandleCPU_ = sSrvManager->GetCPUHandle(srvIndex_);
+    srvHandleGPU_ = sSrvManager->GetGPUHandle(srvIndex_);
 
     AllocateBuffers(initialCapacity == 0 ? 1 : initialCapacity);
     CreateSrv();
@@ -60,11 +60,11 @@ void TLAS::AllocateBuffers(uint32_t capacity) {
 
     // バッファを生成
     D3D12_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO prebuildInfo{};
-    device_->GetRaytracingAccelerationStructurePrebuildInfo(&inputs_, &prebuildInfo);
+    sDevice->GetRaytracingAccelerationStructurePrebuildInfo(&inputs_, &prebuildInfo);
 
     // TLASのデータリソースを作成
     resource_ = CreateBufferResource(
-        device_, prebuildInfo.ResultDataMaxSizeInBytes,
+        sDevice, prebuildInfo.ResultDataMaxSizeInBytes,
         D3D12_HEAP_TYPE_DEFAULT,
         D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE,
         D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS
@@ -73,7 +73,7 @@ void TLAS::AllocateBuffers(uint32_t capacity) {
     // 作業リソースを作成
     uint64_t scratchSize = (std::max)(prebuildInfo.ScratchDataSizeInBytes, prebuildInfo.UpdateScratchDataSizeInBytes);
     scratchBuffer_ = CreateBufferResource(
-        device_, scratchSize,
+        sDevice, scratchSize,
         D3D12_HEAP_TYPE_DEFAULT,
         D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
         D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS
@@ -89,7 +89,7 @@ void TLAS::CreateSrv() {
     srvDesc.ViewDimension = D3D12_SRV_DIMENSION_RAYTRACING_ACCELERATION_STRUCTURE;
     srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
     srvDesc.RaytracingAccelerationStructure.Location = resource_->GetGPUVirtualAddress();
-    device_->CreateShaderResourceView(nullptr, &srvDesc, srvHandleCPU_);
+    sDevice->CreateShaderResourceView(nullptr, &srvDesc, srvHandleCPU_);
 }
 
 void TLAS::EnsureCapacity(uint32_t requiredCount) {
@@ -123,7 +123,7 @@ void TLAS::Update(ID3D12GraphicsCommandList4* cmdList, const std::vector<TLASIns
         instanceDescs[i].Flags = D3D12_RAYTRACING_INSTANCE_FLAG_NONE;
 
         // Transform行列のコピー
-        std::memcpy(instanceDescs[i].Transform, instances[i].transform, sizeof(float) * 12);
+        std::memcpy(instanceDescs[i].Transform, instances[i].transform, sizeof(instanceDescs[i].Transform));
 
         // 対象となるBLASのGPUアドレスを指定
         instanceDescs[i].AccelerationStructure = instances[i].blas->GetGpuVirtualAddress();
@@ -138,7 +138,7 @@ void TLAS::Update(ID3D12GraphicsCommandList4* cmdList, const std::vector<TLASIns
     instanceDescAddress_ = upload.gpuAddress;
 
     // 前フレームとインスタンス数が同じであればトポロジが変わっていないためPERFORM_UPDATEを行い、異なる場合はフルビルドを行う
-    bool canRefit = (activeCount == previousInstanceCount_) && (consecutiveRefitCount_ < kMaxConsecutiveRefits_);
+    bool canRefit = (activeCount == previousInstanceCount_) && (consecutiveRefitCount_ < kMaxConsecutiveRefits);
 
     D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC buildDesc{};
     buildDesc.Inputs = inputs_;
@@ -156,10 +156,7 @@ void TLAS::Update(ID3D12GraphicsCommandList4* cmdList, const std::vector<TLASIns
     cmdList->BuildRaytracingAccelerationStructure(&buildDesc, 0, nullptr);
 
     // バリア生成
-    D3D12_RESOURCE_BARRIER barrier{};
-    barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_UAV;
-    barrier.UAV.pResource = resource_.Get();
-    cmdList->ResourceBarrier(1, &barrier);
+    UavBarrier(cmdList, resource_.Get());
 
     previousInstanceCount_ = activeCount;
 }

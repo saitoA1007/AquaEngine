@@ -32,12 +32,6 @@ namespace GameEngine {
     public: // 生成処理
 
         /// <summary>
-        /// gltfやobjファイルからモデルを生成
-        /// </summary>
-        [[nodiscard]]
-        std::unique_ptr<Model> CreateModel(const std::string& objFilename, const std::string& filename);
-
-        /// <summary>
         /// ファイルを読み込んでCPU上のデータにする
         /// </summary>
         [[nodiscard]]
@@ -48,18 +42,6 @@ namespace GameEngine {
         /// </summary>
         [[nodiscard]]
         std::unique_ptr<Model> BuildModel(const std::string& objFilename, std::unique_ptr<ModelData> parsed);
-
-        /// <summary>
-        /// 球モデルを生成
-        /// </summary>
-        [[nodiscard]]
-        std::unique_ptr<Model> CreateSphere(uint32_t subdivision);
-
-        /// <summary>
-        /// 平面モデルを生成
-        /// </summary>
-        [[nodiscard]]
-        std::unique_ptr<Model> CreatePlane(const Vector2& size);
 
         /// <summary>
         /// グリッド平面モデルを生成
@@ -78,13 +60,6 @@ namespace GameEngine {
         /// </summary>
         [[nodiscard]]
         std::unique_ptr<Model> CreateCylinder(uint32_t cylinderDivide, float topRadius, float bottomRadius, float height);
-
-        /// <summary>
-        /// アニメーションデータを読み込み
-        /// </summary>
-        [[nodiscard]]
-        AnimationData LoadAnimationFile(const std::string& objFilename,
-            const std::string& filename);
 
         /// <summary>
         /// アニメーションデータを読み込む
@@ -109,16 +84,16 @@ namespace GameEngine {
         TextureManager* textureManager_ = nullptr;
         SrvManager* srvManager_ = nullptr;
 
-        static inline const std::string kDirectoryPath_ = "Resources/Models";
+        static inline const std::string kDirectoryPath = "Resources/Models";
 
         // ノード名にこの文字列が含まれていればチャンクと判断する
-        static inline const std::string kFractureChunkMarker_ = "_cell";
+        static inline const std::string kFractureChunkMarker = "_cell";
 
         // 破片ノード同士がこの距離以内ならAABBが近接/重なっているとみなす
-        static constexpr float kFractureAdjacencyThreshold_ = 0.01f;
+        static constexpr float kFractureAdjacencyThreshold = 0.01f;
 
         // アンカー判定：グループの全高に対して、最下端からこの割合以内にあるチャンクを地面固定とみなす
-        static constexpr float kFractureAnchorHeightRatio_ = 0.1f;
+        static constexpr float kFractureAnchorHeightRatio = 0.1f;
 
     private:
 
@@ -172,12 +147,12 @@ namespace GameEngine {
         /// <summary>
         /// 各チャンクのAABBから、同じグループ内で近接、重なっているチャンク同士を隣接として登録する
         /// </summary>
-        void BuildFractureAdjacency(ModelData& modelData, float threshold = kFractureAdjacencyThreshold_);
+        void BuildFractureAdjacency(ModelData& modelData, float threshold = kFractureAdjacencyThreshold);
 
         /// <summary>
         /// 各チャンクの三角形が元の外側の表面か、どの隣接チャンクと接している内部の切断面かを判定する
         /// </summary>
-        void ClassifyFractureFaces(ModelData& modelData, float threshold = kFractureAdjacencyThreshold_);
+        void ClassifyFractureFaces(ModelData& modelData, float threshold = kFractureAdjacencyThreshold);
 
 	};
 }

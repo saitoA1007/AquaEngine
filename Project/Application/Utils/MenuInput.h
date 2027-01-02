@@ -65,18 +65,18 @@ private:
 	Dir stickDir_ = Dir::kMaxCount;
 
 	// 押し続けてからリピートが始まるまでの時間
-	float kRepeatDelay_ = 0.4f;
+	static constexpr float kRepeatDelay = 0.4f;
 	// リピートの間隔
-	float kRepeatInterval_ = 0.1f;
+	static constexpr float kRepeatInterval = 0.1f;
 
 	// スティックは倒しっぱなしになりやすいので、リピートを遅くする
-	float kStickRepeatDelay_ = 0.5f;
-	float kStickRepeatInterval_ = 0.25f;
+	static constexpr float kStickRepeatDelay = 0.5f;
+	static constexpr float kStickRepeatInterval = 0.25f;
 
 	// スティックを倒したと判定する量
-	float kStickPressThreshold_ = 0.5f;
+	static constexpr float kStickPressThreshold = 0.5f;
 	// スティックを戻したと判定する量
-	float kStickReleaseThreshold_ = 0.3f;
+	static constexpr float kStickReleaseThreshold = 0.3f;
 
 private:
 	// 押した瞬間、または押し続けている間一定間隔でtrueを返す

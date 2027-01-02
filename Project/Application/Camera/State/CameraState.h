@@ -17,28 +17,28 @@ public:
 
 private:
 	// 距離
-	float kDistance_ = 40.0f;
+	float distance_ = 40.0f;
 	float offsetY_ = 1.0f;
 
 	// 回転の入力速度
-	float kRotateSpeed_ = 2.0f;
+	float rotateSpeed_ = 2.0f;
 	// 回転の減衰率
-	float kRotateDamping_ = 0.88f;
+	float rotateDamping_ = 0.88f;
 
 	// Y軸回転の初期値
-	float kFollowRotateY_ = -1.2f;
-	float kFollowFov_ = 0.45f;
+	float followRotateY_ = -1.2f;
+	float followFov_ = kDefaultCameraFov;
 
 	// Y軸回転の入力速度
-	float kRotateSpeedY_ = 1.5f;
+	float rotateSpeedY_ = 1.5f;
 	// Y軸回転の範囲
-	float kMinRotateY_ = -std::numbers::pi_v<float> * 0.5f;
-	float kMaxRotateY_ = -0.01f;
+	float minRotateY_ = -std::numbers::pi_v<float> * 0.5f;
+	float maxRotateY_ = -0.01f;
 
 	// 入力し続けた時の最大速度の倍率
-	float kRotateMaxSpeedRate_ = 3.0f;
+	float rotateMaxSpeedRate_ = 3.0f;
 	// 最大速度に達するまでの入力時間
-	float kRotateAccelTime_ = 1.0f;
+	float rotateAccelTime_ = 1.0f;
 
 private:
 	// 入力し続けている時間と向き
@@ -72,29 +72,29 @@ public:
 
 private:
 	// 敵が近くにいる時のFov
-	float kLockOnNearFov_ = 0.75f;
+	float lockOnNearFov_ = 0.75f;
 	// 敵から離れている時の通常Fov
-	float kLockOnFarFov_ = 0.45f;
+	float lockOnFarFov_ = kDefaultCameraFov;
 
 	// Fovが最大になる距離
-	float kLockOnFovMinDist_ = 5.0f;
+	float lockOnFovMinDist_ = 5.0f;
 	// Fovが最小になる距離
-	float kLockOnFovMaxDist_ = 35.0f;
+	float lockOnFovMaxDist_ = 35.0f;
 
-	float kMinLockOnDistance_ = 20.0f;
+	float minLockOnDistance_ = 20.0f;
 	float lockOnPlayerOffsetY_ = 1.0f;
 	float lockOnTargetOffsetY_ = 6.0f;
 	// 旋回速度
 	float lockOnRotateRate_ = 0.06f;
 
 	// プレイヤーを収める画面の範囲(1で画面端、小さいほど内側)
-	float kPlayerViewMarginX_ = 0.8f;
+	float playerViewMarginX_ = 0.8f;
 	// 黒帯で上下が隠れるので横より狭くする
-	float kPlayerViewMarginY_ = 0.65f;
+	float playerViewMarginY_ = 0.65f;
 	// プレイヤーの大きさ
-	float kPlayerViewRadius_ = 1.5f;
+	float playerViewRadius_ = 1.5f;
 	// カメラを後ろに下げる最大距離
-	float kMaxPullBackDistance_ = 40.0f;
+	float maxPullBackDistance_ = 40.0f;
 
 	// ロックオンをオフにした時の音
 	uint32_t lockOnOutSH_ = 0;
@@ -123,16 +123,16 @@ public:
 private:
 
 	// カメラの動く時間
-	float kMoveMaxTime_ = 2.0f;
+	float moveMaxTime_ = 2.0f;
 	// カメラの待機時間
-	float kWaitMaxTime_ = 1.0f;
+	float waitMaxTime_ = 1.0f;
 
-	Vector3 kMovePos_ = { 0.0f,0.0f,0.0f };
-	float kMoveOfferY_ = 0.0f;
-	float kMoveFov_ = 0.9f;
+	Vector3 movePos_ = { 0.0f,0.0f,0.0f };
+	float moveOffsetY_ = 0.0f;
+	float moveFov_ = 0.9f;
 
-	Vector3 kWaitPos_ = { 0.0f,0.0f,0.0f };
-	float kWaitFov_ = 0.7f;
+	Vector3 waitPos_ = { 0.0f,0.0f,0.0f };
+	float waitFov_ = 0.7f;
 private:
 
 	float timer_ = 0.0f;
@@ -150,11 +150,11 @@ public:
 
 private:
 	// カメラの位置
-	Vector3 kPosition_ = { 0.0f,10.0f,-35.0f };
+	Vector3 position_ = { 0.0f,10.0f,-35.0f };
 	// ボスの位置からの注視点の高さ
-	float kTargetOffsetY_ = 6.0f;
+	float targetOffsetY_ = 6.0f;
 	// Fov
-	float kFov_ = 0.6f;
+	float fov_ = 0.6f;
 };
 
 // タイトルカメラ

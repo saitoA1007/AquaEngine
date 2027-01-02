@@ -491,7 +491,7 @@
     <ClCompile Include="Engine\Common\FatalError.cpp">
       <Filter>Engine\Common</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Common\FPSCounter.cpp">
+    <ClCompile Include="Engine\Common\FpsCounter.cpp">
       <Filter>Engine\Common</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Common\JsonSerializer.cpp">
@@ -693,6 +693,9 @@
       <Filter>Engine\Graphics\PSO</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Graphics\PSO\ShaderCompiler.cpp">
+      <Filter>Engine\Graphics\PSO</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Graphics\PSO\ShaderFileTime.cpp">
       <Filter>Engine\Graphics\PSO</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Graphics\Raytracing\BLAS.cpp">
@@ -1007,6 +1010,9 @@
     <ClInclude Include="Application\Player\PlayerActionBase.h">
       <Filter>Application\Player</Filter>
     </ClInclude>
+    <ClInclude Include="Application\Player\AttackLevel.h">
+      <Filter>Application\Player</Filter>
+    </ClInclude>
     <ClInclude Include="Application\Player\PlayerAnimator.h">
       <Filter>Application\Player</Filter>
     </ClInclude>
@@ -1244,7 +1250,13 @@
     <ClInclude Include="Engine\Common\FatalError.h">
       <Filter>Engine\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Common\FPSCounter.h">
+    <ClInclude Include="Engine\Common\FileUtils.h">
+      <Filter>Engine\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Common\FpsCounter.h">
+      <Filter>Engine\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Common\ScreenSize.h">
       <Filter>Engine\Common</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Common\JsonSerializer.h">
@@ -1493,7 +1505,7 @@
     <ClInclude Include="Engine\Graphics\PSO\CopyPSO.h">
       <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\PSO\DrawPSOData.h">
+    <ClInclude Include="Engine\Graphics\PSO\DrawPsoData.h">
       <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\PSO\DXC.h">
@@ -1512,6 +1524,9 @@
       <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\PSO\ShaderCompiler.h">
+      <Filter>Engine\Graphics\PSO</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Graphics\PSO\ShaderFileTime.h">
       <Filter>Engine\Graphics\PSO</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\Raytracing\BLAS.h">
@@ -1899,7 +1914,7 @@
     <FxCompile Include="Resources\Shaders\Raytracing\ChsIceObject.hlsl">
       <Filter>Resources\Shaders\Raytracing</Filter>
     </FxCompile>
-    <FxCompile Include="Resources\Shaders\Raytracing\chsObject.hlsl">
+    <FxCompile Include="Resources\Shaders\Raytracing\ChsObject.hlsl">
       <Filter>Resources\Shaders\Raytracing</Filter>
     </FxCompile>
     <FxCompile Include="Resources\Shaders\Raytracing\Miss.hlsl">
@@ -1927,6 +1942,12 @@
       <Filter>Resources\Shaders</Filter>
     </None>
     <None Include="Resources\Shaders\RandomUtils.hlsli">
+      <Filter>Resources\Shaders</Filter>
+    </None>
+    <None Include="Resources\Shaders\SharedConstants.hlsli">
+      <Filter>Resources\Shaders</Filter>
+    </None>
+    <None Include="Resources\Shaders\IceConstants.hlsli">
       <Filter>Resources\Shaders</Filter>
     </None>
     <None Include="Resources\Shaders\Rasterize\WBOIT.hlsli">

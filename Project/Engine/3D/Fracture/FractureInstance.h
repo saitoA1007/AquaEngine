@@ -138,7 +138,7 @@ namespace GameEngine {
 		D3D12_VERTEX_BUFFER_VIEW instanceIndexBufferView_{};
 
 		// これ未満の三角形数になった破片はそれ以上分割しない
-		size_t kMinTriangleCount = 12;
+		static constexpr size_t kMinTriangleCount = 12;
 
 		// ランタイム分割
 		std::unique_ptr<RuntimeFractureBuffer> runtimeBuffer_;

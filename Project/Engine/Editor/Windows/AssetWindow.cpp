@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Editor/Windows/AssetWindow.h"
+#include "Common/FileUtils.h"
 #include "Graphics/ImGui/ImGuiManager.h"
 
 #include "Graphics/Texture/TextureManager.h"
@@ -20,8 +21,8 @@ AssetWindow::AssetWindow(TextureManager* textureManager) {
     jsonIconTextureHandle_ = textureManager_->GetTextureSrvHandlesGPU(jsonIconGH);
 
     // Resourceフォルダがなければ自動生成
-    if (!std::filesystem::exists(resourcesPath)) {
-        std::filesystem::create_directory(resourcesPath);
+    if (!std::filesystem::exists(kResourcesPath)) {
+        std::filesystem::create_directory(kResourcesPath);
     }
 }
 
@@ -39,11 +40,11 @@ void AssetWindow::Draw(bool& isOpen) {
         ImGui::TableNextColumn();
 
         ImGuiTreeNodeFlags rootFlags = ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_DefaultOpen;
-        if (selectedPath == resourcesPath) { rootFlags |= ImGuiTreeNodeFlags_Selected; }
+        if (selectedPath_ == kResourcesPath) { rootFlags |= ImGuiTreeNodeFlags_Selected; }
 
         if (ImGui::TreeNodeEx("Resources", rootFlags)) {
-            if (ImGui::IsItemClicked()) { selectedPath = resourcesPath; }
-            RenderDirectoryTree(resourcesPath);
+            if (ImGui::IsItemClicked()) { selectedPath_ = kResourcesPath; }
+            RenderDirectoryTree(kResourcesPath);
             ImGui::TreePop();
         }
 
@@ -51,7 +52,7 @@ void AssetWindow::Draw(bool& isOpen) {
         ImGui::TableNextColumn();
 
         // 上部に現在のパスを表示
-        std::string relativePath = std::filesystem::relative(selectedPath, resourcesPath.parent_path()).string();
+        std::string relativePath = std::filesystem::relative(selectedPath_, kResourcesPath.parent_path()).string();
         ImGui::Text("Path: %s", relativePath.c_str());
         ImGui::Separator();
 
@@ -72,7 +73,7 @@ void AssetWindow::RenderDirectoryTree(const std::filesystem::path& path) {
 
         // 各ノードの表示フラグを設定
         ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_OpenOnDoubleClick;
-        if (selectedPath == entry.path()) {
+        if (selectedPath_ == entry.path()) {
             flags |= ImGuiTreeNodeFlags_Selected; // 選択中ならハイライト
         }
 
@@ -88,7 +89,7 @@ void AssetWindow::RenderDirectoryTree(const std::filesystem::path& path) {
 
         // クリックされたら右ペインの表示対象をこのフォルダに切り替える
         if (ImGui::IsItemClicked()) {
-            selectedPath = entry.path();
+            selectedPath_ = entry.path();
         }
 
         if (open) {
@@ -100,7 +101,7 @@ void AssetWindow::RenderDirectoryTree(const std::filesystem::path& path) {
 }
 
 void AssetWindow::RenderContentArea() {
-    if (!std::filesystem::exists(selectedPath)) return;
+    if (!std::filesystem::exists(selectedPath_)) return;
 
     // 1アイテムの横幅を 80px として列数を計算
     float panelWidth = ImGui::GetContentRegionAvail().x;
@@ -108,15 +109,10 @@ void AssetWindow::RenderContentArea() {
     if (columnCount < 1) { columnCount = 1; }
 
     if (ImGui::BeginTable("AssetGrid", columnCount)) {
-        for (const auto& entry : std::filesystem::directory_iterator(selectedPath)) {
+        for (const auto& entry : std::filesystem::directory_iterator(selectedPath_)) {
            
             std::string filename = entry.path().filename().string();
-            std::string ext = entry.path().extension().string();
-
-            // 拡張子を小文字に統一
-            for (char& c : ext) {
-                c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-            }
+            const std::string ext = GetLowerExtension(entry.path());
 
             // 特定の拡張子は飛ばす
             if (ext == ".mtl" || ext == ".bin" || ext == ".dds" || ext == ".wav" || ext == ".mp3") {
@@ -129,7 +125,7 @@ void AssetWindow::RenderContentArea() {
             if (entry.is_directory()) {
                 // フォルダアイコン
                 currentGpuHandle = folderIconTextureHandle_;
-            } else if (ext == ".png" || ext == ".jpg") {
+            } else if (IsImageFile(entry.path())) {
                 uint32_t textureIndex = textureManager_->GetHandleByName(filename);
                 currentGpuHandle = textureManager_->GetTextureSrvHandlesGPU(textureIndex);
             } else if (ext == ".obj" || ext == ".gltf") {
@@ -182,7 +178,7 @@ void AssetWindow::RenderContentArea() {
             // ダブルクリック、ドラッグ&ドロップ
             if (entry.is_directory()) {
                 if (ImGui::IsItemHovered() && ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)) {
-                    selectedPath = entry.path();
+                    selectedPath_ = entry.path();
                     ImGui::EndTable();
                     return;
                 }

@@ -3,6 +3,8 @@
 #include "Graphics/Resources/SrvResource.h"
 #include "Graphics/Raytracing/BLAS.h"
 #include "Externals/DirectXTex/d3dx12.h"
+// シェーダーと共有する値
+#include "Resources/Shaders/SharedConstants.hlsli"
 
 namespace GameEngine {
 
@@ -11,9 +13,9 @@ namespace GameEngine {
 
 	// レイのフィルタリングに使うインスタンスマスク
 	enum class RayInstanceMask {
-		kRayMaskOpaque = 0x01, // 不透明。影レイを完全に遮る
-		kRayMaskIce = 0x02, // 氷などの透過物。影レイを一部だけ遮る
-		kRayMaskAll = 0xFF, // 全てのインスタンス
+		kRayMaskOpaque = RAY_MASK_OPAQUE, // 不透明。影レイを完全に遮る
+		kRayMaskIce = RAY_MASK_ICE, // 氷などの透過物。影レイを一部だけ遮る
+		kRayMaskAll = RAY_MASK_ALL, // 全てのインスタンス
 	};
 
 	// TLASに登録する1つ分のインスタンス情報
@@ -33,7 +35,7 @@ namespace GameEngine {
 		/// <summary>
 		/// 初期容量分のバッファを確保してTLASを初期化する
 		/// </summary>
-		void Create(ID3D12GraphicsCommandList4* cmdList, const uint32_t& initialCapacity);
+		void Create(const uint32_t& initialCapacity);
 
 		/// <summary>
 		/// 更新
@@ -70,7 +72,7 @@ namespace GameEngine {
 		uint32_t consecutiveRefitCount_ = 0;
 
 		// リフィットを連続で許可する上限
-		uint32_t kMaxConsecutiveRefits_ = 4;
+		static constexpr uint32_t kMaxConsecutiveRefits = 4;
 
 		// SRVインデックス
 		uint32_t srvIndex_ = 0;

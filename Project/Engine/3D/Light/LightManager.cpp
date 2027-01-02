@@ -26,21 +26,21 @@ void LightManager::Initialize(const bool& isDirectionalActive, const bool& isPoi
     constBuffer_.Create();
     lightGroupData_ = constBuffer_.GetData();
     // デフォルト値を設定
-    lightGroupData_->directionalLightData_ = directionalLight_->GetDirectionalLightData();
-    lightGroupData_->pointLightData_ = pointLight_->GetPointLightData();
-    lightGroupData_->spotLightData_ = spotLight_->GetSpotLightData();
+    lightGroupData_->directionalLightData = directionalLight_->GetDirectionalLightData();
+    lightGroupData_->pointLightData = pointLight_->GetPointLightData();
+    lightGroupData_->spotLightData = spotLight_->GetSpotLightData();
 }
 
 void LightManager::Update() {
     // 更新
-    if (lightGroupData_->directionalLightData_.active) {
-        lightGroupData_->directionalLightData_ = directionalLight_->GetDirectionalLightData();
+    if (lightGroupData_->directionalLightData.active) {
+        lightGroupData_->directionalLightData = directionalLight_->GetDirectionalLightData();
     }
-    if (lightGroupData_->pointLightData_.active) {
-        lightGroupData_->pointLightData_ = pointLight_->GetPointLightData();
+    if (lightGroupData_->pointLightData.active) {
+        lightGroupData_->pointLightData = pointLight_->GetPointLightData();
     }
-    if (lightGroupData_->spotLightData_.active) {
-        lightGroupData_->spotLightData_ = spotLight_->GetSpotLightData();
+    if (lightGroupData_->spotLightData.active) {
+        lightGroupData_->spotLightData = spotLight_->GetSpotLightData();
     }
 }
 
@@ -60,7 +60,7 @@ void LightManager::SetDirectionalIntensity(const float& intensity) {
     directionalLight_->SetLightIntensity(intensity);
 }
 
-void LightManager::SetDirectionalColor(Vector4 color) {
+void LightManager::SetDirectionalColor(const Vector4& color) {
     directionalLight_->SetLightColor(color);
 }
 

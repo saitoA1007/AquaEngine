@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "PlayerHitAttackEffect.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "EasingManager.h"
 #include "MyMath.h"
 using namespace GameEngine;
@@ -47,5 +47,5 @@ void PlayerHitAttackEffect::Update() {
 
 void PlayerHitAttackEffect::Draw() {
 	// 描画
-	modelComponent_.Draw(GetRenderQueue(),Draw3dType::DefaultAdd);
+	modelComponent_.Draw(GetRenderQueue(),Draw3dType::kDefaultAdd);
 }

@@ -38,7 +38,7 @@ void Engine::Initialize(HINSTANCE hInstance, const std::function<void(SceneRegis
     loadingWindow_.Show(L"AquaEngine", L"Now_Loading");
 
     // サブシステムを生成
-    core_ = std::make_unique<CoreSubsystem>(CoreSubsystemDesc{ L"AquaEngine", 1280, 720, hInstance });
+    core_ = std::make_unique<CoreSubsystem>(CoreSubsystemDesc{ L"AquaEngine", WindowsApp::kWindowWidth, WindowsApp::kWindowHeight, hInstance });
     graphics_ = std::make_unique<GraphicsSubsystem>();
     resource_ = std::make_unique<ResourceSubsystem>();
     input_ = std::make_unique<InputSubsystem>();

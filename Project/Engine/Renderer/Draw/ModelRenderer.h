@@ -43,16 +43,6 @@ namespace GameEngine {
 		static void Draw(const Model* model, WorldTransform& worldTransform, const GpuResource* material = nullptr, const Matrix4x4* localMatrix = nullptr);
 
 		/// <summary>
-		/// 生成したモデルの描画(ライト適応、複数マテリアル対応)
-		/// </summary>
-		/// <param name="worldTransform"></param>
-		/// <param name="VPMatrix"></param>
-		/// <param name="lightGroupResource"></param>
-		/// <param name="cameraResource"></param>
-		/// <param name="material"></param>
-		static void Draw(const Model* model, WorldTransform& worldTransform, GpuResource* lightGroupResource, const GpuResource* material = nullptr);
-
-		/// <summary>
 		/// 生成したモデルの複数描画
 		/// </summary>
 		/// <param name="worldTransforms"></param>
@@ -120,15 +110,39 @@ namespace GameEngine {
 	private:
 
 		// コマンドリスト
-		static ID3D12GraphicsCommandList* commandList_;
+		static ID3D12GraphicsCommandList* sCommandList;
 
 		// srv
-		static SrvManager* srvManager_;
+		static SrvManager* sSrvManager;
 
 		// カメラ定数のGPUアドレス
-		static D3D12_GPU_VIRTUAL_ADDRESS cameraAddress_;
+		static D3D12_GPU_VIRTUAL_ADDRESS sCameraAddress;
 
 		// フレームごとのアップロード領域
-		static FrameUploader* frameUploader_;
+		static FrameUploader* sFrameUploader;
+
+	private:
+
+		/// <summary>
+		/// メッシュの頂点・インデックスバッファとトポロジーを設定
+		/// </summary>
+		/// <param name="mesh"></param>
+		static void BindMesh(const Mesh& mesh);
+
+		/// <summary>
+		/// メッシュを描画。インデックスがなければ頂点だけで描画する
+		/// </summary>
+		/// <param name="mesh"></param>
+		/// <param name="instanceCount">描画するインスタンス数</param>
+		static void DrawMesh(const Mesh& mesh, uint32_t instanceCount);
+
+		/// <summary>
+		/// マテリアルを設定
+		/// </summary>
+		/// <param name="rootIndex">マテリアルを割り当てるルートパラメータの番号</param>
+		/// <param name="model"></param>
+		/// <param name="materialName">デフォルトのマテリアルの名前</param>
+		/// <param name="material">nullptrならモデルが持つデフォルトのマテリアルを使う</param>
+		static void BindMaterial(uint32_t rootIndex, const Model* model, const std::string& materialName, const GpuResource* material);
 	};
 }

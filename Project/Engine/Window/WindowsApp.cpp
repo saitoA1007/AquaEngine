@@ -34,7 +34,7 @@ LRESULT CALLBACK WindowsApp::WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPAR
 	return DefWindowProc(hwnd, msg, wparam, lparam);
 }
 
-void WindowsApp::CreateGameWindow(const std::wstring& title, int32_t kClientWidth, int32_t kClientHeight) {
+void WindowsApp::CreateGameWindow(const std::wstring& title, int32_t clientWidth, int32_t clientHeight) {
 
 	// COMの初期化
 	CoInitializeEx(0, COINIT_MULTITHREADED);
@@ -73,11 +73,11 @@ void WindowsApp::CreateGameWindow(const std::wstring& title, int32_t kClientWidt
 	posY = workArea.top;
 	windowWidth = workArea.right - workArea.left;
 	windowHeight = workArea.bottom - workArea.top;
-	(void)kClientWidth;
-	(void)kClientHeight;
+	(void)clientWidth;
+	(void)clientHeight;
 #else
 	// Release版は指定されたクライアント領域のサイズで表示する
-	wrc_ = { 0,0,kClientWidth,kClientHeight };
+	wrc_ = { 0,0,clientWidth,clientHeight };
 
 	// クライアント領域を元に実際のサイズをwrcを変更してもらう
 	AdjustWindowRect(&wrc_, style, false);

@@ -33,8 +33,7 @@ IceDemo::IceDemo(std::string name, GameEngine::Model* model) : modelComponent_(m
 	debugParame_->Apply();
 
 	// マテリアルを設定
-	modelComponent_.SetBufferMaterial(0, iceMaterial_.GetMaterialSrvIndex());
-	modelComponent_.SetHitGroup(1);
+	modelComponent_.SetIceMaterial(iceMaterial_.GetMaterialSrvIndex());
 	modelComponent_.SetInstanceMask(static_cast<uint32_t>(RayInstanceMask::kRayMaskIce));
 }
 

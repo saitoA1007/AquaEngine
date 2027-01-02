@@ -48,7 +48,7 @@ Text::Text(const Font* font, const std::string& text, uint32_t maxLength) {
 	// 定数バッファを作成
 	constBuffer_.Create();
 	constBufferData_ = constBuffer_.GetData();
-	constBufferData_->WVP = Matrix4x4::MakeIdentity();
+	constBufferData_->wvp = Matrix4x4::MakeIdentity();
 	constBufferData_->color = color_;
 	constBufferData_->atlasSize = { 1.0f,1.0f };
 	constBufferData_->distanceRange = 1.0f;
@@ -73,7 +73,7 @@ void Text::Update() {
 	if (parent_) {
 		worldMatrix *= parent_->GetWorldMatrix();
 	}
-	constBufferData_->WVP = worldMatrix * Sprite::GetOrthoMatrix();
+	constBufferData_->wvp = worldMatrix * Sprite::GetOrthoMatrix();
 }
 
 void Text::SetText(const std::string& text) {

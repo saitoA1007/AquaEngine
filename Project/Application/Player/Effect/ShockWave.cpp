@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "ShockWave.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "EasingManager.h"
 #include "MyMath.h"
 using namespace GameEngine;
@@ -53,9 +53,9 @@ void ShockWave::Update() {
 
 void ShockWave::Draw() {
 	// 描画
-	modelComponent_.Draw(GetRenderQueue(),Draw3dType::DefaultAdd);
+	modelComponent_.Draw(GetRenderQueue(),Draw3dType::kDefaultAdd);
 	if (timer_ <= 0.4f) {
-		planeModelComponent_.Draw(GetRenderQueue(), Draw3dType::DefaultAdd);
+		planeModelComponent_.Draw(GetRenderQueue(), Draw3dType::kDefaultAdd);
 	}
 	
 }

@@ -28,8 +28,8 @@ namespace GameEngine {
         /// <param name="device">デバイス</param>
         /// <param name="dynamicBufferRegistry">CPUが書き込むバッファの転送先</param>
         static void StaticInitialize(ID3D12Device5* device, std::weak_ptr<DynamicBufferRegistry> dynamicBufferRegistry) {
-            device_ = device;
-            dynamicBufferRegistry_ = std::move(dynamicBufferRegistry);
+            sDevice = device;
+            sDynamicBufferRegistry = std::move(dynamicBufferRegistry);
         }
 
         // リソースを取得
@@ -43,8 +43,8 @@ namespace GameEngine {
         static std::shared_ptr<DynamicBuffer> CreateDynamicBuffer(size_t sizeInBytes);
 
     protected:
-        static ID3D12Device5* device_;
-        static std::weak_ptr<DynamicBufferRegistry> dynamicBufferRegistry_;
+        static ID3D12Device5* sDevice;
+        static std::weak_ptr<DynamicBufferRegistry> sDynamicBufferRegistry;
         // リソース
         Microsoft::WRL::ComPtr<ID3D12Resource> resource_;
     };

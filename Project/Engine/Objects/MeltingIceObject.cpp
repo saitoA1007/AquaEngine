@@ -1,7 +1,7 @@
 #include "pch.h"
 #define NOMINMAX
 #include "Objects/MeltingIceObject.h"
-#include "Common/FPSCounter.h"
+#include "Common/FpsCounter.h"
 #include <algorithm>
 #include <chrono>
 using namespace GameEngine;

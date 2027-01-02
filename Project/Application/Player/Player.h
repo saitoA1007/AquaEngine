@@ -16,6 +16,12 @@ class TimeController;
 
 class Player : public GameEngine::GameObject {
 public:
+	// 開始位置
+	static constexpr Vector3 kStartPosition = { 0.0f,2.0f,12.0f };
+	// 登場ムービー後の開始位置
+	static constexpr Vector3 kBattleStartPosition = { 0.0f,2.0f,-10.0f };
+
+public:
 	Player(GameEngine::InputCommand* inputCommand, GameEngine::Model* model, GameEngine::AnimationManager* animationManager, PlayerEffectManager* effectManager);
 	~Player();
 

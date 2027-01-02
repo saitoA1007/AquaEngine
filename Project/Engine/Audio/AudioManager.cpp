@@ -3,11 +3,11 @@
 #include <cassert>
 #include <filesystem>
 #include <algorithm>
-#include <cctype>
 #include <cstring>
 #include <memory>
 #include <stdexcept>
 #include "Common/ConvertString.h"
+#include "Common/FileUtils.h"
 #include "Common/LogManager.h"
 
 #pragma comment(lib,"xaudio2.lib")
@@ -36,8 +36,8 @@ namespace {
 }
 
 AudioManager& AudioManager::GetInstance() {
-	static AudioManager instance;
-	return instance;
+	static AudioManager sInstance;
+	return sInstance;
 }
 
 void AudioManager::Finalize() {
@@ -194,7 +194,7 @@ AudioManager::SoundData AudioManager::SoundLoadWave(const std::string& filename)
 	soundData.bufferSize = static_cast<unsigned int>(waveData.size());
 	soundData.pBuffer = std::move(waveData);
 	soundData.name = filename;
-	soundData.type = WAV;
+	soundData.type = kWAV;
 
 	return soundData;
 }
@@ -215,10 +215,7 @@ uint32_t AudioManager::Load(const std::string& fileName) {
 	}
 
 	// 拡張子からファイルタイプを判別
-	std::filesystem::path path(fileName);
-	std::string extension = path.extension().string();
-	std::transform(extension.begin(), extension.end(), extension.begin(),
-		[](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+	const std::string extension = GetLowerExtension(fileName);
 
 	// 各拡張子をロード
 	if (extension == ".wav") {
@@ -234,13 +231,13 @@ uint32_t AudioManager::Load(const std::string& fileName) {
 	return uint32_t(soundData_.size() - 1);
 }
 
-AudioManager::SoundData AudioManager::SoundLoadMp3(const std::wstring path) {
+AudioManager::SoundData AudioManager::SoundLoadMp3(const std::wstring& path) {
 	using Microsoft::WRL::ComPtr;
 
 	SoundData soundData = {};
 
 	// 音声データを登録
-	soundData.type = MP3;
+	soundData.type = kMP3;
 	soundData.name = ConvertString(path);
 
 	// ソースリーダーの作成
@@ -603,8 +600,6 @@ uint32_t AudioManager::GetHandleByName(const std::string& name) const {
 }
 
 bool AudioManager::IsAudioFile(const std::filesystem::path& path) {
-	std::string ext = path.extension().string();
-	std::transform(ext.begin(), ext.end(), ext.begin(),
-		[](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+	const std::string ext = GetLowerExtension(path);
 	return ext == ".wav" || ext == ".mp3";
 }

@@ -77,7 +77,7 @@ namespace GameEngine {
 			}
 			// 回転の基準となる垂直ベクトルを正規化
 			ortho.Normalize();
-			float theta = PI * easedT;
+			float theta = std::numbers::pi_v<float> * easedT;
 			interpVec = startNorm * std::cosf(theta) + ortho * std::sinf(theta);
 
 		} else {

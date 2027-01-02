@@ -11,13 +11,10 @@
             "AttackPreDownTime": 0.30000001192092896
         },
         "AttackRush": {
-            "PreRushMaxTime": 0.5,
-            "RushChargeLevel1Ratio": 0.0,
             "RushChargeLevel2Ratio": 0.5,
             "RushChargeLevel3Ratio": 1.0,
             "RushChargeMaxTime": 1.5,
             "RushCooldownTime": 0.5,
-            "RushLockMaxTime": 1.0,
             "RushMaxSpeed": 50.0,
             "RushMaxTime": 2.0,
             "RushStopSpeed": 2.0,
@@ -27,7 +24,6 @@
         },
         "Bounce": {
             "WallBounceAwaySpeed": -3.0,
-            "WallBounceLockTime": 0.800000011920929,
             "WallBounceMaxSpeedFactor": 1.5,
             "WallBounceMinSpeedFactor": 0.5,
             "WallBounceReflectFactor": 1.0,

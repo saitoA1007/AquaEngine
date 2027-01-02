@@ -13,6 +13,11 @@
 
 using namespace GameEngine;
 
+namespace {
+	// ヒット演出を出す位置
+	constexpr Vector3 kHitEffectOffset = { 0.0f,10.0f,0.0f };
+}
+
 BossEnemy::BossEnemy(GameEngine::Model* model, GameEngine::Model* eggModel, GameEngine::WorldTransform& playerWorld, GameEngine::AnimationManager* animationManager, BossRangedAttackManager* rangedAttackManager)
 	: modelComponent_(model) {
 
@@ -26,13 +31,12 @@ BossEnemy::BossEnemy(GameEngine::Model* model, GameEngine::Model* eggModel, Game
 	modelComponent_.worldTransform_.Initialize({ {3.0f,3.0f,3.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,0.0f} });
 
 	// 参照するマテリアルを変更
-	uint32_t meshNum = model->GetMeshes().size();
+	uint32_t meshNum = static_cast<uint32_t>(model->GetMeshes().size());
 	iceMaterial_.resize(meshNum);
 	for (uint32_t i = 0; i < meshNum; ++i) {
 		iceMaterial_[i].materialData_->dissolveThreshold = 0.0f;
 		iceMaterial_[i].materialData_->color = {0.0f,0.2f,0.8f,1.0f};
-		modelComponent_.SetBufferMaterial(0, iceMaterial_[i].GetMaterialSrvIndex(), i);
-		modelComponent_.SetHitGroup(1, i);
+		modelComponent_.SetIceMaterial(iceMaterial_[i].GetMaterialSrvIndex(), i);
 	}
 
 	// アニメーション
@@ -194,7 +198,7 @@ void BossEnemy::OnCollisionEnter([[maybe_unused]] const GameEngine::CollisionRes
 				float damage = player->GetDamage();
 				stateCommonData_.health.TakeDamage(static_cast<int32_t>(damage));
 				// ヒット時の演出
-				player->StartHitEffect(stateCommonData_.worldTransform->transform_.translate + Vector3(0.0f,10.0f,0.0f));
+				player->StartHitEffect(stateCommonData_.worldTransform->transform_.translate + kHitEffectOffset);
 				// 戦闘中にダメージを受けた音
 				if (states_.GetCurrentKey() == BossState::kBattle) {
 					AudioManager::GetInstance().Play(bossDamagedSH_, 1.0f, false, "SE");

@@ -20,7 +20,7 @@ namespace GameEngine {
 		virtual ~Collider();
 
 		// 当たり判定管理クラスを取得
-		static void StaticInitialize(CollisionManager* manager) { collisionManager_ = manager; }
+		static void StaticInitialize(CollisionManager* manager) { sCollisionManager = manager; }
 
 		// 衝突形状を取得
 		virtual CollisionData GetCollisionData() const = 0;
@@ -31,7 +31,7 @@ namespace GameEngine {
 
 		// 触れた瞬間を取得するコールバック関数を登録する
 		void SetOnCollisionEnterCallback(std::function<void(const CollisionResult&)> callback) {
-			onCollisionEnterCallback_ = callback;
+			onCollisionEnterCallback_ = std::move(callback);
 		}
 
 		// 衝突開始時に呼ばれる関数
@@ -43,7 +43,7 @@ namespace GameEngine {
 
 		// コールバック関数を登録する
 		void SetOnCollisionStayCallback(std::function<void(const CollisionResult&)> callback) {
-			onCollisionCallback_ = callback;
+			onCollisionCallback_ = std::move(callback);
 		}
 
 		// 衝突時に呼ばれる関数
@@ -56,7 +56,7 @@ namespace GameEngine {
 
 		// 離れた瞬間を取得するコールバック関数を登録する
 		void SetOnCollisionExitCallback(std::function<void(const CollisionResult&)> callback) {
-			onCollisionExitCallback_ = callback;
+			onCollisionExitCallback_ = std::move(callback);
 		}
 
 		// 衝突終了時に呼ばれる関数
@@ -86,7 +86,7 @@ namespace GameEngine {
 
 	protected:
 		// 当たり判定管理
-		static CollisionManager* collisionManager_;
+		static CollisionManager* sCollisionManager;
 
 		// 衝突属性(自分)
 		uint32_t collisionAttribute_ = 0xffffffff;

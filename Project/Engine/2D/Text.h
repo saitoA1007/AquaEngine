@@ -24,7 +24,7 @@ namespace GameEngine {
 
 		// 定数バッファ
 		struct ConstBufferData {
-			Matrix4x4 WVP;
+			Matrix4x4 wvp;
 			Vector4 color;
 			Vector2 atlasSize;
 			float distanceRange;

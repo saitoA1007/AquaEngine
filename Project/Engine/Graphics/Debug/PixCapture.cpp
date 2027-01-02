@@ -26,8 +26,8 @@ namespace {
 }
 
 PixCapture& PixCapture::GetInstance() {
-	static PixCapture instance;
-	return instance;
+	static PixCapture sInstance;
+	return sInstance;
 }
 
 bool PixCapture::Initialize() {

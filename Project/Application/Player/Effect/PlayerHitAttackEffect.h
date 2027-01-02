@@ -1,7 +1,9 @@
 #pragma once
+#include <array>
 #include "GameObject.h"
 #include "ModelComponent.h"
 #include "DebugParameter.h"
+#include "Application/Player/AttackLevel.h"
 
 class PlayerHitAttackEffect : public GameEngine::GameObject {
 public:
@@ -19,38 +21,30 @@ public:
 
 public:
 
-	void Start(Vector3 pos, uint32_t level) {
+	void Start(Vector3 pos, AttackLevel level) {
 		modelComponent_.worldTransform_.transform_.translate = pos;
 		timer_ = 0.0f;
 		SetActive(true);
 
-		// レベルによって大きさを変える
-		float scale = 1.0f;
-		switch (level)
-		{
-		case 1:
-		default:
-			scale = 5.0f;
-			// 蒼
-			modelComponent_.materialData_->color = Vector4(0.0f, 0.0f, 1.0f, 0.7f);
-			break;
-
-		case 2:
-			scale = 10.0f;
-			// 黄
-			modelComponent_.materialData_->color = Vector4(1.0f, 1.0f, 0.0f, 0.7f);
-			break;
-
-		case 3:
-			scale = 15.0f;
-			// 赤
-			modelComponent_.materialData_->color = Vector4(1.0f, 0.0f, 0.0f, 0.7f);
-			break;
-		}
-		modelComponent_.worldTransform_.transform_.scale = Vector3(scale, scale, 1.0f);
+		// レベルによって大きさと色を変える
+		const LevelStyle& style = kLevelStyles[ToAttackLevelIndex(level)];
+		modelComponent_.materialData_->color = style.color;
+		modelComponent_.worldTransform_.transform_.scale = Vector3(style.scale, style.scale, 1.0f);
 	}
 
 private:
+
+	// 攻撃のレベルごとの見た目
+	struct LevelStyle {
+		float scale;
+		Vector4 color;
+	};
+
+	static constexpr std::array<LevelStyle, kAttackLevelCount> kLevelStyles = { {
+		{ 5.0f,  { 0.0f,0.0f,1.0f,0.7f } }, // 蒼
+		{ 10.0f, { 1.0f,1.0f,0.0f,0.7f } }, // 黄
+		{ 15.0f, { 1.0f,0.0f,0.0f,0.7f } }, // 赤
+	} };
 
 	float maxTime_ = 1.0f;
 

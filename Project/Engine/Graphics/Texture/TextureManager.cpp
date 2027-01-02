@@ -2,16 +2,13 @@
 #include "Graphics/Texture/TextureManager.h"
 #include <format>
 #include <filesystem>
-#include <algorithm>
-#include <cctype>
+#include "Common/FileUtils.h"
 #include "Common/LogManager.h"
 #include "Common/FatalError.h"
 using namespace GameEngine;
 
 bool TextureManager::IsDataTexture(const std::string& filePath) {
-	std::string stem = std::filesystem::path(filePath).stem().string();
-	std::transform(stem.begin(), stem.end(), stem.begin(),
-		[](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+	const std::string stem = ToLower(std::filesystem::path(filePath).stem().string());
 
 	static constexpr const char* kKeywords[] = {
 		"_bump", "_normal", "_nrm", "_ddn", "_spec", "_rough",
@@ -23,13 +20,6 @@ bool TextureManager::IsDataTexture(const std::string& filePath) {
 		}
 	}
 	return false;
-}
-
-bool TextureManager::IsImageFile(const std::filesystem::path& path) {
-	std::string ext = path.extension().string();
-	std::transform(ext.begin(), ext.end(), ext.begin(),
-		[](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-	return ext == ".png" || ext == ".jpg" || ext == ".jpeg" || ext == ".bmp" || ext == ".dds";
 }
 
 void TextureManager::Initialize(ID3D12GraphicsCommandList* commandList, SrvManager* srvManager) {

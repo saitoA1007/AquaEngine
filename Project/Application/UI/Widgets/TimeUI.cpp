@@ -13,9 +13,9 @@ TimeUI::TimeUI(std::string name, GameEngine::TextureManager* textureManager) {
 
 	// 画像を生成
 	for (size_t i = 0; i < numSprite_.size(); ++i) {
-		numSprite_[i].sprite_ = std::make_unique<Sprite>();
-		numSprite_[i].sprite_->SetParent(&baseWorld_);
-		numSprite_[i].num_ = numGH_[0];
+		numSprite_[i].sprite = std::make_unique<Sprite>();
+		numSprite_[i].sprite->SetParent(&baseWorld_);
+		numSprite_[i].num = numGH_[0];
 	}
 
 	// 中間点
@@ -28,7 +28,7 @@ TimeUI::TimeUI(std::string name, GameEngine::TextureManager* textureManager) {
 	debugParame_->RegisterWorld("Base", baseWorld_);
 	for (size_t i = 0; i < numSprite_.size(); ++i) {
 		std::string numName = "NumSprite" + std::to_string(i);
-		debugParame_->RegisterSprite(numName, *numSprite_[i].sprite_);
+		debugParame_->RegisterSprite(numName, *numSprite_[i].sprite);
 	}
 	debugParame_->RegisterSprite("DotSprite", *dotSprite_);
 	debugParame_->Apply();
@@ -47,7 +47,7 @@ void TimeUI::Update() {
 	dotSprite_->Update();
 
 	for (auto& sprite : numSprite_) {
-		sprite.sprite_->Update();
+		sprite.sprite->Update();
 	}
 }
 
@@ -55,7 +55,7 @@ void TimeUI::Draw() {
 
 	// 数を描画
 	for (auto& sprite : numSprite_) {
-		GetRenderQueue()->SubmitSprite(sprite.sprite_.get());
+		GetRenderQueue()->SubmitSprite(sprite.sprite.get());
 	}
 
 	// 中間点
@@ -74,21 +74,21 @@ void TimeUI::CalculateTotalCount() {
 	for (size_t i = 0; i < numSprite_.size(); ++i) {
 		if (i == 0) {
 			// 分の10の位
-			numSprite_[i].num_ = minutes / 10;
+			numSprite_[i].num = minutes / 10;
 		} else if (i == 1) {
 			// 分の1の位
-			numSprite_[i].num_ = minutes % 10;
+			numSprite_[i].num = minutes % 10;
 		} else if (i == 2) {
 			// 秒の10の位
-			numSprite_[i].num_ = seconds / 10;
+			numSprite_[i].num = seconds / 10;
 		} else if (i == 3) {
 			// 秒の1の位
-			numSprite_[i].num_ = seconds % 10;
+			numSprite_[i].num = seconds % 10;
 		}
 	}
 
 	// 画像を設定する
 	for (size_t i = 0; i < numSprite_.size(); ++i) {
-		numSprite_[i].sprite_->textureHandle_ = numGH_[numSprite_[i].num_];
+		numSprite_[i].sprite->textureHandle_ = numGH_[numSprite_[i].num];
 	}
 }

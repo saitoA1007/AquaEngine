@@ -2,7 +2,7 @@
 #include "Graphics/RenderPass/RenderPass.h"
 using namespace GameEngine;
 
-RenderPass::RenderPass(const std::string& name, ID3D12GraphicsCommandList* commandList, RenderTexture* renderTexture, Vector4 clearColor) {
+RenderPass::RenderPass(const std::string& name, ID3D12GraphicsCommandList* commandList, RenderTexture* renderTexture, const Vector4& clearColor) {
 	name_ = name;
 	renderTexture_ = renderTexture;
 	commandList_ = commandList;
@@ -33,31 +33,31 @@ RenderPass::RenderPass(const std::string& name, ID3D12GraphicsCommandList* comma
 void RenderPass::PrePass() {
 	switch (mode_)
 	{
-	case GameEngine::RenderTextureMode::RtvOnly: {
+	case GameEngine::RenderTextureMode::kRtvOnly: {
 		// 書き込み状態に遷移
 		renderTexture_->TransitionToRenderTarget(commandList_);
 		break;
 	}
 
-	case GameEngine::RenderTextureMode::DsvOnly: {
+	case GameEngine::RenderTextureMode::kDsvOnly: {
 		// 書き込み状態に遷移
 		renderTexture_->TransitionToRenderTarget(commandList_);
 		break;
 	}
 
-	case GameEngine::RenderTextureMode::RtvAndDsv: {
+	case GameEngine::RenderTextureMode::kRtvAndDsv: {
 		// 書き込み状態に遷移
 		renderTexture_->TransitionToRenderTarget(commandList_);
 		break;
 	}
 
-	case RenderTextureMode::UavOnly: {
+	case RenderTextureMode::kUavOnly: {
 		// UAV状態へ遷移
 		renderTexture_->TransitionToUnorderedAccess(commandList_);
 		break;
 	}
 
-	case RenderTextureMode::RtvAndUav: {
+	case RenderTextureMode::kRtvAndUav: {
 		// まずRTV状態で描画パスを開始する
 		renderTexture_->TransitionToRenderTarget(commandList_);
 		break;
@@ -68,32 +68,32 @@ void RenderPass::PrePass() {
 void RenderPass::SetRenderTarget() {
 	switch (mode_)
 	{
-	case GameEngine::RenderTextureMode::RtvOnly: {
+	case GameEngine::RenderTextureMode::kRtvOnly: {
 		// RTVのみセットする
 		commandList_->OMSetRenderTargets(1, &renderTexture_->GetRtvHandle(), false, nullptr);
 		break;
 	}
 
-	case GameEngine::RenderTextureMode::DsvOnly: {
+	case GameEngine::RenderTextureMode::kDsvOnly: {
 		// DSVのみセットする
 		commandList_->OMSetRenderTargets(0, nullptr, false, &renderTexture_->GetDsvHandle());
 		break;
 	}
 
-	case GameEngine::RenderTextureMode::RtvAndDsv: {
+	case GameEngine::RenderTextureMode::kRtvAndDsv: {
 		// RTVとDSVをセットする
 		commandList_->OMSetRenderTargets(1, &renderTexture_->GetRtvHandle(), false, &renderTexture_->GetDsvHandle());
 		break;
 	}
 
-	case RenderTextureMode::RtvAndUav: {
+	case RenderTextureMode::kRtvAndUav: {
 		// RTVのみセットする
 		commandList_->OMSetRenderTargets(1, &renderTexture_->GetRtvHandle(), false, nullptr);
 		break;
 	}
 	}
 
-	if (mode_ != RenderTextureMode::UavOnly) {
+	if (mode_ != RenderTextureMode::kUavOnly) {
 		// Viewportを設定
 		commandList_->RSSetViewports(1, &viewport_);
 		// Scirssorを設定
@@ -123,19 +123,19 @@ void RenderPass::SetOnlyDsvRenderTarget() {
 void RenderPass::ClearRenderPass() {
 	switch (mode_)
 	{
-	case GameEngine::RenderTextureMode::RtvOnly: {
+	case GameEngine::RenderTextureMode::kRtvOnly: {
 		// 指定した色で画面全体をクリアする
 		commandList_->ClearRenderTargetView(renderTexture_->GetRtvHandle(), clearColor_, 0, nullptr);
 		break;
 	}
 
-	case GameEngine::RenderTextureMode::DsvOnly: {
+	case GameEngine::RenderTextureMode::kDsvOnly: {
 		// 深度クリア
 		commandList_->ClearDepthStencilView(renderTexture_->GetDsvHandle(), D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
 		break;
 	}
 
-	case GameEngine::RenderTextureMode::RtvAndDsv: {
+	case GameEngine::RenderTextureMode::kRtvAndDsv: {
 		// 指定した色で画面全体をクリアする
 		commandList_->ClearRenderTargetView(renderTexture_->GetRtvHandle(), clearColor_, 0, nullptr);
 		// 指定した深度で画面全体をクリアする
@@ -143,7 +143,7 @@ void RenderPass::ClearRenderPass() {
 		break;
 	}
 												 
-	case RenderTextureMode::RtvAndUav: {
+	case RenderTextureMode::kRtvAndUav: {
 		// 指定した色で画面全体をクリアする
 		commandList_->ClearRenderTargetView(renderTexture_->GetRtvHandle(), clearColor_, 0, nullptr);
 		break;

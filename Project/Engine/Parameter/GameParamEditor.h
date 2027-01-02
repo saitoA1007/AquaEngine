@@ -313,7 +313,7 @@ namespace GameEngine {
 			}
 
 			void operator()(const EmitterShape& shape) const {
-				jsonData["_ShapeType"] = EmitShapeTypeNames[static_cast<int>(shape.type)];
+				jsonData["_ShapeType"] = kEmitShapeTypeNames[static_cast<int>(shape.type)];
 				jsonData["_radius"] = shape.radius;
 				jsonData["_emitFromShell"] = shape.emitFromShell;
 				jsonData["_boxSize"] = { shape.boxSize.x, shape.boxSize.y, shape.boxSize.z };
@@ -325,7 +325,7 @@ namespace GameEngine {
 			}
 
 			void operator()(const ColliderShapeData& data) const {
-				jsonData["_ColliderShapeType"] = ShapeTypeNames[static_cast<int>(data.type)];
+				jsonData["_ColliderShapeType"] = kShapeTypeNames[static_cast<int>(data.type)];
 				jsonData["_radius"] = data.radius;
 				jsonData["_anchorPoint"] = { data.anchorPoint.x, data.anchorPoint.y, data.anchorPoint.z };
 				jsonData["_boxSize"] = { data.boxSize.x, data.boxSize.y, data.boxSize.z };
@@ -334,7 +334,7 @@ namespace GameEngine {
 
 			void operator()(const EaseType& value) const {
 				// イージングの名前を保存
-				jsonData["_EaseType"] = EaseTypeNames[static_cast<int>(value)];
+				jsonData["_EaseType"] = kEaseTypeNames[static_cast<int>(value)];
 			}
 
 			void operator()(const EaseCurve& value) const {
@@ -346,7 +346,7 @@ namespace GameEngine {
 						{ "value", key.value },
 						{ "inTangent", key.inTangent },
 						{ "outTangent", key.outTangent },
-						{ "mode", TangentModeNames[static_cast<int>(key.mode)] }
+						{ "mode", kTangentModeNames[static_cast<int>(key.mode)] }
 						});
 				}
 				jsonData["_EaseCurve"] = keys;
@@ -430,7 +430,7 @@ namespace GameEngine {
 		/// <param name="key"></param>
 		/// <param name="value"></param>
 		template<typename T>
-		void SetValue(const std::string& groupName, const std::string& key, T value) {
+		void SetValue(const std::string& groupName, const std::string& key, const T& value) {
 			// グループの参照を取得
 			Group& group = ResolveOrCreateGroup(groupName);
 			// 新しい項目のデータを設定

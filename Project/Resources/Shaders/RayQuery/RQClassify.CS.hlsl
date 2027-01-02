@@ -31,7 +31,7 @@ void IntersectTriangle(RayDesc ray, float3 p0, float3 p1, float3 p2, out float2 
     if (t <= 0.0f)
     {
         float3 position = p0 + barys.x * e1 + barys.y * e2;
-        t = max(dot(position - ray.Origin, ray.Direction), RQ_TMIN);
+        t = max(dot(position - ray.Origin, ray.Direction), RAY_TMIN);
     }
 }
 

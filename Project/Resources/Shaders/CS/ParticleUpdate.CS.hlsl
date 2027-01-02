@@ -1,12 +1,13 @@
 #include "ParticleCS.hlsli"
+#include "../SharedConstants.hlsli"
 
-static const uint kMaxParticles = 1024;
+static const uint kMaxParticles = GPU_PARTICLE_MAX;
 RWStructuredBuffer<ParticleCS> gParticle : register(u0);
 RWStructuredBuffer<int> gFreeListIndex : register(u1);
 RWStructuredBuffer<uint> gFreeList : register(u2);
 ConstantBuffer<PerFrame> gPerFrame : register(b0);
 
-[numthreads(1024, 1, 1)]
+[numthreads(GPU_PARTICLE_MAX, 1, 1)]
 void main(uint3 DTid : SV_DispatchThreadID)
 {
     int particleIndex = DTid.x;

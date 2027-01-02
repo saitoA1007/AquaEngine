@@ -1,4 +1,5 @@
 #pragma once
+#include <numbers>
 #include "GameObject.h"
 #include "ModelComponent.h"
 #include "DebugParameter.h"
@@ -67,7 +68,7 @@ private:
 	float lifeTime_ = 10.0f;
 
 	// モデルを縦向きに起こすためのX軸回転
-	float baseRotateX_ = 1.5707963f;
+	float baseRotateX_ = std::numbers::pi_v<float> * 0.5f;
 
 private:
 	// パラメータ機能

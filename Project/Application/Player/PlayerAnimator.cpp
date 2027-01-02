@@ -2,7 +2,8 @@
 #include "PlayerAnimator.h"
 #include <algorithm>
 #include <cmath>
-#include "FPSCounter.h"
+#include <numbers>
+#include "FpsCounter.h"
 #include "DebugParameter.h"
 using namespace GameEngine;
 
@@ -73,14 +74,14 @@ void PlayerAnimator::StopScaleAnimation() {
 	scale_ = { 1.0f,1.0f,1.0f };
 }
 
-void PlayerAnimator::StartScaleAnimation(PlayerScaleAnimationType type, uint32_t level) {
+void PlayerAnimator::StartScaleAnimation(PlayerScaleAnimationType type, AttackLevel level) {
 	scaleAnimType_ = type;
 	scaleAnimTimer_ = 0.0f;
 
 	// 攻撃の強さに応じて拡縮の強さを変える
 	switch (level) {
-	case 2: scaleAnimStrength_ = scaleAnimLevel2Factor_; break;
-	case 3: scaleAnimStrength_ = scaleAnimLevel3Factor_; break;
+	case AttackLevel::kLevel2: scaleAnimStrength_ = scaleAnimLevel2Factor_; break;
+	case AttackLevel::kLevel3: scaleAnimStrength_ = scaleAnimLevel3Factor_; break;
 	default: scaleAnimStrength_ = scaleAnimLevel1Factor_; break;
 	}
 }
@@ -129,10 +130,9 @@ void PlayerAnimator::UpdateScaleAnimation() {
 	}
 
 	// 減衰しながら揺れるように
-	constexpr float kPi = 3.14159265f;
 	float decay = (1.0f - t) * (1.0f - t);
 	// 着地は衝撃で潰れた状態から始めるためcos、それ以外は0から始まるsin
-	float phase = t * kPi * scaleAnimWobbleCount_;
+	float phase = t * std::numbers::pi_v<float> * scaleAnimWobbleCount_;
 	float wave = (isLand ? std::cosf(phase) : std::sinf(phase)) * decay;
 
 	// 拡縮変化

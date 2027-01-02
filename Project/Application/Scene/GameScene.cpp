@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "GameScene.h"
-#include "ImguiManager.h"
+#include "ImGuiManager.h"
+#include "ScreenSize.h"
 using namespace GameEngine;
 
 #include "PostProcess/PostEffectData.h"
@@ -44,7 +45,7 @@ GameScene::GameScene(const SceneContext& context)
 
 	// メインカメラの初期化
 	mainCamera_ = std::make_unique<Camera>();
-	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,-10.0f} }, 1280, 720);
+	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,-10.0f} }, kRenderWidth, kRenderHeight);
 	// 描画に使用するカメラを設定
 	GetRenderQueue()->SetCamera(mainCamera_.get());
 
@@ -84,6 +85,8 @@ GameScene::GameScene(const SceneContext& context)
 
 	// ステージ
 	auto* stageManager = GetGameObjectManager()->AddObject<StageManager>(GetGameObjectManager(), GetModelManager(), GetTextureManager(), cameraController_);
+	// ボスの移動範囲をステージに合わせる
+	bossEnemy->SetStageRadius(stageManager->GetRadius());
 
 	// 仮の背景の氷オブジェクト。後でオブジェクト設置エディターでマテリアルを変更出来るようにしておく。
 	auto* bgIceRockModel = GetModelManager()->GetNameByModel("BGIceRock.obj");
@@ -95,7 +98,7 @@ GameScene::GameScene(const SceneContext& context)
 	GetGameObjectManager()->AddObject<ParticleBehavior>("BgSnowParticle", 64, GetTextureManager(), planeModel);
 	// 床の近くを流れる吹雪
 	auto* crossPlaneModel = GetModelManager()->GetNameByModel("crossPlane.gltf");
-	GetGameObjectManager()->AddObject<ParticleBehavior>("BgDriftSnowParticle", 160, GetTextureManager(), planeModel);
+	GetGameObjectManager()->AddObject<ParticleBehavior>("BgDriftSnowParticle", 160, GetTextureManager(), crossPlaneModel);
 
 	// タイトル中のUI
 	auto* titleUIManager = GetGameObjectManager()->AddObject<TitleUIManager>(GetTextureManager(), GetFontManager());

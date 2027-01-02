@@ -1,9 +1,10 @@
 #include "pch.h"
 #include "TestScene.h"
-#include "ImguiManager.h"
+#include "ImGuiManager.h"
 #include "PostProcess/PostEffectData.h"
 #include "RandomGenerator.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
+#include "ScreenSize.h"
 #include "Application/CollisionConfig.h"
 #include "Application/Demo/IceDemo.h"
 #include "Application/Demo/FructureDemo.h"
@@ -28,7 +29,7 @@ TestScene::TestScene(const SceneContext& context)
 
 	// メインカメラの初期化
 	mainCamera_ = std::make_unique<Camera>();
-	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,1.0f,-15.0f} }, 1280, 720);
+	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,1.0f,-15.0f} }, kRenderWidth, kRenderHeight);
 	mainCamera_->Update();
 
 	// 背景画像を設定
@@ -105,14 +106,14 @@ TestScene::TestScene(const SceneContext& context)
 	iceMiddleModel_ = GetModelManager()->GetNameByModel("ice_middlePolygon.gltf");
 	iceMiddleModel_->SetDefaultIsEnableLight(true);
 	iceMiddleModel_->SetDefaultColor({ 1.0f,1.0f,1.0f,0.9f });
-	iceMiddleModel_->SetDefaultIOR(1.309f);
+	iceMiddleModel_->SetDefaultIOR(kIceIor);
 	iceMiddleWorld_.Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,2.0f,0.0f} });
 
 	// キューブ氷
 	iceCubeModel_ = GetModelManager()->GetNameByModel("cube.obj");
 	iceCubeModel_->SetDefaultIsEnableLight(true);
 	iceCubeModel_->SetDefaultColor({ 1.0f,1.0f,1.0f,0.9f });
-	iceCubeModel_->SetDefaultIOR(1.309f);
+	iceCubeModel_->SetDefaultIOR(kIceIor);
 	iceCubeWorld_.Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{8.0f,2.0f,0.0f} });
 
 	// 破片のテスト

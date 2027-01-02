@@ -30,22 +30,22 @@ BossStateBattle::BossStateBattle(BossStateCommonData& commonData, Vector3* playe
 
 	// 行動に重み付け
 	lotteryList_ = {
-		{ BossBattleState::kRushAttack,10 },    // 突進攻撃
-		{ BossBattleState::kWait,10 },          // 待機
-		{ BossBattleState::kRotateMove,10 },    // ステージに沿った移動
-		{ BossBattleState::kCrossMove,10 },     // 横断移動
-		{ BossBattleState::kIceFallAttack,10 }, // 氷柱攻撃
-		{ BossBattleState::kWindAttack,10 },    // 風攻撃
+		{ "RushAttack", BossBattleState::kRushAttack,10 },       // 突進攻撃
+		{ "Wait", BossBattleState::kWait,10 },                   // 待機
+		{ "RotateMove", BossBattleState::kRotateMove,10 },       // ステージに沿った移動
+		{ "CrossMove", BossBattleState::kCrossMove,10 },         // 横断移動
+		{ "IceFallAttack", BossBattleState::kIceFallAttack,10 }, // 氷柱攻撃
+		{ "WindAttack", BossBattleState::kWindAttack,10 },       // 風攻撃
 	};
 
 	std::string subGroup = "StatusWeight";
 	int index = 0;
-	stateCommonData_.debugParame->Register("RushAttack", lotteryList_[0].weight, index++, subGroup);
-	stateCommonData_.debugParame->Register("Wait", lotteryList_[1].weight, index++, subGroup);
-	stateCommonData_.debugParame->Register("RotateMove", lotteryList_[2].weight, index++, subGroup);
-	stateCommonData_.debugParame->Register("CrossMove", lotteryList_[3].weight, index++, subGroup);
-	stateCommonData_.debugParame->Register("IceFallAttack", lotteryList_[4].weight, index++, subGroup);
-	stateCommonData_.debugParame->Register("WindAttack", lotteryList_[5].weight, index++, subGroup);
+	for (auto& item : lotteryList_) {
+		stateCommonData_.debugParame->Register(item.name, item.weight, index++, subGroup);
+	}
+
+	// 各行動で共通の値を登録
+	stateCommonData_.debugParame->Register("BaseHeight", battleStateCommonData_.baseHeight, 0, "BattleCommon");
 
 	// 値を登録
 	actions_.ForEach([this](BossBattleActionBase& action) {
@@ -64,6 +64,10 @@ BossStateBattle::BossStateBattle(BossStateCommonData& commonData, Vector3* playe
 }
 
 void BossStateBattle::Enter() {
+	// ステージの半径を受け取る
+	assert(stateCommonData_.stageRadius > 0.0f);
+	battleStateCommonData_.stageRadius = stateCommonData_.stageRadius;
+
 	actions_.ChangeState(BossBattleState::kResetMove);
 
 	// 戦闘中は移動音を鳴らす

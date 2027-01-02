@@ -35,7 +35,7 @@ public:
 	/// <param name="rangeRadius">生成範囲</param>
 	/// <param name="minDistance">最小の離れる距離</param>
 	/// <param name="iceFallNum">生成する数</param>
-	/// <param name="iceFallMaxNum">最大の数</param>
+	/// <param name="iceFallMaxNum">最大の数。kIceFallPoolSizeを超える分は無視される</param>
 	/// <param name="maxIter">試行回数</param>
 	void StartIceFall(float rangeRadius, float minDistance, int iceFallNum, int iceFallMaxNum, int maxIter);
 
@@ -60,6 +60,9 @@ public:
 	void Reset();
 
 private:
+	// あらかじめ用意しておく氷柱の数。同時に出せる数の上限にもなる
+	static constexpr int32_t kIceFallPoolSize = 6;
+
 	GameEngine::GameObjectManager* objectManager_ = nullptr;
 
 	GameEngine::Model* iceFallModel_ = nullptr;

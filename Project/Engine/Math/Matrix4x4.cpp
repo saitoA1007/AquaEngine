@@ -55,7 +55,7 @@ Matrix4x4 Matrix4x4::MakeTranslateMatrix(const Vector3& translate) {
 	return result;
 }
 
-Matrix4x4 Matrix4x4::MakeAffineMatrix(const Vector3& scale, const Vector3& rotate, const Vector3 translate) {
+Matrix4x4 Matrix4x4::MakeAffineMatrix(const Vector3& scale, const Vector3& rotate, const Vector3& translate) {
 	Matrix4x4 scaleMatrix = MakeScaleMatrix(scale);
 	Matrix4x4 rotateMatrix = MakeRotateXMatrix(rotate.x) * (MakeRotateYMatrix(rotate.y) * MakeRotateZMatrix(rotate.z));
 	Matrix4x4 transformMatrix = scaleMatrix * rotateMatrix;
@@ -67,7 +67,7 @@ Matrix4x4 Matrix4x4::MakeAffineMatrix(const Vector3& scale, const Vector3& rotat
 	return result;
 }
 
-Matrix4x4 Matrix4x4::MakeAffineMatrix(const Vector3& scale, const Quaternion& quaternion, const Vector3 translate) {
+Matrix4x4 Matrix4x4::MakeAffineMatrix(const Vector3& scale, const Quaternion& quaternion, const Vector3& translate) {
 
 	// 回転行列
 	Matrix4x4 rotateMatrix = MakeRotateMatrix(quaternion);

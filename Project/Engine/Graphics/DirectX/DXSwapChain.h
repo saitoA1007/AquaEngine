@@ -14,7 +14,7 @@ namespace GameEngine {
 
 		void Initialize(HWND hwnd, uint32_t width, uint32_t height, IDXGIFactory7* dxgiFactory, ID3D12CommandQueue* commandQueue);
 
-		DXGI_SWAP_CHAIN_DESC1 GetSwapChainDesc() const { return swapChainDesc; }
+		DXGI_SWAP_CHAIN_DESC1 GetSwapChainDesc() const { return swapChainDesc_; }
 
 		void Present();
 
@@ -25,7 +25,7 @@ namespace GameEngine {
 
 		Microsoft::WRL::ComPtr<IDXGISwapChain4> swapChain_;
 
-		DXGI_SWAP_CHAIN_DESC1 swapChainDesc{};
+		DXGI_SWAP_CHAIN_DESC1 swapChainDesc_{};
 	};
 }
 

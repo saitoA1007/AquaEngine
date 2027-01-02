@@ -20,8 +20,8 @@ public:
 	/// </summary>
 	/// <returns></returns>
 	static LogManager& GetInstance() {
-		static LogManager instance;
-		return instance;
+		static LogManager sInstance;
+		return sInstance;
 	}
 
 	/// <summary>
@@ -60,7 +60,7 @@ public:
 	const std::unordered_set<std::string>& GetGroups() const { return groups_; }
 
 private:
-	static std::ofstream logStream_;
+	static std::ofstream sLogStream;
 	// ログを保存する
 	std::vector<LogData> logs_;
 	// ログの所属するグループを保存する

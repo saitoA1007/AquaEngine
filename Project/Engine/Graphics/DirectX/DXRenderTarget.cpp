@@ -11,9 +11,9 @@ void DXRenderTarget::Initialize(ID3D12Device* device, IDXGISwapChain4* swapChain
     LogManager::GetInstance().Log("Start　Create TargetView");
 
     // RTVの設定
-    D3D12_RENDER_TARGET_VIEW_DESC rtvDesc_ = {};
-    rtvDesc_.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
-    rtvDesc_.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2D;
+    D3D12_RENDER_TARGET_VIEW_DESC rtvDesc = {};
+    rtvDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
+    rtvDesc.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2D;
 
     // RTV用のヒープでディスクリプタの数は2。RTVはShader内で触るものではないので、ShaderVisibleはfalse
     rtvHeap_ = CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_RTV, 2, false);
@@ -33,11 +33,11 @@ void DXRenderTarget::Initialize(ID3D12Device* device, IDXGISwapChain4* swapChain
     // RTVを2つ作るのでディスクリプタを2つ用意する(スワップチェーンに使用する画面2つ)
     // まず1つ目を作る。
     rtvHandles_[0] = GetCPUDescriptorHandle(rtvHeap_.Get(), descriptorSizeRTV_, 0);
-    device->CreateRenderTargetView(swapChainResources_[0].Get(), &rtvDesc_, rtvHandles_[0]);
+    device->CreateRenderTargetView(swapChainResources_[0].Get(), &rtvDesc, rtvHandles_[0]);
     // 2つ目のディスクリプタハンドルを得る(自力で)
     rtvHandles_[1] = GetCPUDescriptorHandle(rtvHeap_.Get(), descriptorSizeRTV_, 1);
     // 2つ目を作る
-    device->CreateRenderTargetView(swapChainResources_[1].Get(), &rtvDesc_, rtvHandles_[1]);
+    device->CreateRenderTargetView(swapChainResources_[1].Get(), &rtvDesc, rtvHandles_[1]);
 
     // PIX上で識別できるように名前を付ける
     SetDebugName(rtvHeap_.Get(), "RTVHeap");

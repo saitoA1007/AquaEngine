@@ -2,7 +2,7 @@
 #include "LockOnUI.h"
 #include <numbers>
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "MyMath.h"
 #include "WindowsApp.h"
 using namespace GameEngine;
@@ -105,7 +105,7 @@ void LockOnUI::UpdateArrowLayout(const Vector2& screenPos) {
 	world_.transform_.translate = { screenPos.x, screenPos.y, 0.0f };
 	world_.UpdateTransformMatrix();
 
-	const float startAngle = startAngleDeg_ * (std::numbers::pi_v<float> / 180.0f);
+	const float startAngle = startAngleDeg_ * Math::kDegToRad;
 	for (uint32_t i = 0; i < kArrowNum; ++i) {
 		Sprite& sprite = arrowSprites_[i];
 		float angle = startAngle + (2.0f * std::numbers::pi_v<float> / static_cast<float>(kArrowNum)) * static_cast<float>(i);

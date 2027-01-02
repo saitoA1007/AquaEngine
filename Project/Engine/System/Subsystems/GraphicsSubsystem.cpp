@@ -14,6 +14,7 @@
 #include "Graphics/Debug/PixCapture.h"
 #include "Graphics/Debug/GpuProfiler.h"
 #include "Common/ScopedTimer.h"
+#include "Common/ScreenSize.h"
 using namespace GameEngine;
 
 GraphicsSubsystem::GraphicsSubsystem() = default;
@@ -71,7 +72,7 @@ void GraphicsSubsystem::Initialize() {
         // RayQueryによるレイトレーシング用のパイプライン
         psoManager_->DefaultLoadRayQueryPSO();
         rayQueryPipeline_ = std::make_unique<RayQueryPipeline>();
-        rayQueryPipeline_->Initialize(graphicsDevice_->GetDevice(), psoManager_.get(), 1280, 720);
+        rayQueryPipeline_->Initialize(graphicsDevice_->GetDevice(), psoManager_.get(), kRenderWidth, kRenderHeight);
 
         // フレーム全体のGPU時間の計測
         GpuProfiler::GetInstance().Initialize(graphicsDevice_->GetDevice(), graphicsDevice_->GetCommandQueue());

@@ -1,6 +1,6 @@
 #include "pch.h"
 #include"Editor/Windows/PerformanceWindow.h"
-#include"Common/FPSCounter.h"
+#include"Common/FpsCounter.h"
 #include"Graphics/Debug/GpuProfiler.h"
 #include <algorithm>
 #include <numeric>

@@ -104,8 +104,12 @@ private:
 	bool isAnimation_ = false;
 
 	float timer_ = 0.0f;
-	float kInMaxTime_ = 1.0f;
-	float kOutMaxTime_ = 0.8f;
+	static constexpr float kInMaxTime = 1.0f;
+	static constexpr float kOutMaxTime = 0.8f;
+
+	// 表示し終わった時の値
+	float bgEndAlpha_ = 0.0f;
+	float pauseTextEndPosX_ = 0.0f;
 
 private:
 

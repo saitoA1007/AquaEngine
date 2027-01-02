@@ -32,13 +32,9 @@ public:
 private:
 	BossStateCommonData& stateCommonData_;
 
-	uint32_t cout_ = 0;
-
 	float timer_ = 0.0f;
-	float InmaxTime_ = 4.0f;
-	float FadeMaxTime_ = 2.0f;
-
-	bool isSet_ = false;
+	float inMaxTime_ = 4.0f;
+	float fadeMaxTime_ = 2.0f;
 
 	// 高さ
 	float startPosY_ = 0.0f;
@@ -50,6 +46,8 @@ private:
 	float swayWeithX_ = 10.0f;
 	float swayWeithZ_ = 5.0f;
 	float cycleHeight_ = 2.0f;
+	// 上下に動く回数
+	float cycleCount_ = 3.0f;
 
 	Phase phase_ = Phase::kWait;
 

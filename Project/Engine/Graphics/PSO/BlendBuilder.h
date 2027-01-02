@@ -23,7 +23,7 @@ namespace GameEngine {
 		/// <returns></returns>
 		D3D12_BLEND_DESC GetBlendDesc(BlendMode blendMode);
 
-		D3D12_BLEND_DESC CreateBlendDesc(std::vector<BlendMode> blendModes);
+		D3D12_BLEND_DESC CreateBlendDesc(const std::vector<BlendMode>& blendModes);
 
 	private:
 

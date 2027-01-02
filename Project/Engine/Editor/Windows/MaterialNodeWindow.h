@@ -53,9 +53,9 @@ namespace GameEngine {
 		// 左側の表示範囲
 		float leftPanelWidth_ = 240.0f;
 		// 最小幅
-		const float kMinPanelWidth_ = 150.0f;  
+		const float kMinPanelWidth = 150.0f;  
 		// 最大幅
-		const float kMaxPanelWidth_ = 600.0f;  
+		const float kMaxPanelWidth = 600.0f;  
 
 	private:
 
@@ -79,7 +79,7 @@ namespace GameEngine {
 
 		// ノードを登録
 		template<typename T>
-		void RegisterNode(std::string nodeName) {
+		void RegisterNode(const std::string& nodeName) {
 			registerNode_[nodeName] = [](MaterialGraph& graph) {
 				graph.nodes.push_back(std::make_unique<T>(graph));
 			};

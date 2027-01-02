@@ -16,9 +16,9 @@ namespace GameEngine {
 		/// 初期化
 		/// </summary>
 		/// <param name="transform">Scale,Rotate,Translate : 各型Vector3</param>
-		/// <param name="kClientWidth">画面横幅</param>
-		/// <param name="kClientHeight">画面縦幅</param>
-		void Initialize(const Transform& transform, int kClientWidth, int kClientHeight);
+		/// <param name="clientWidth">画面横幅</param>
+		/// <param name="clientHeight">画面縦幅</param>
+		void Initialize(const Transform& transform, int clientWidth, int clientHeight);
 
 		/// <summary>
 		/// カメラの更新処理
@@ -58,35 +58,35 @@ namespace GameEngine {
 		/// カメラの描画範囲を設定
 		/// </summary>
 		/// <param name="fovY">視野</param>
-		/// <param name="kClientWidth">画面の横幅</param>
-		/// <param name="kClientHeight">縦幅</param>
+		/// <param name="clientWidth">画面の横幅</param>
+		/// <param name="clientHeight">縦幅</param>
 		/// <param name="nearPlane">描画する最小の距離</param>
 		/// <param name="farPlane">描画する最大の距離</param>
-		void SetProjectionMatrix(float fovY, int kClientWidth, int kClientHeight, float nearPlane, float farPlane);
+		void SetProjectionMatrix(float fovY, int clientWidth, int clientHeight, float nearPlane, float farPlane);
 
 		Matrix4x4 GetProjectionMatrix() const { return projectionMatrix_; }
 
 		/// <summary>
 		/// ビュープロジェクション行列を設定
 		/// </summary>
-		/// <param name="VPMatrix"></param>
-		void SetVPMatrix(Matrix4x4 VPMatrix) { 
-			VPMatrix_ = VPMatrix;
-			gpuData_.vpMatrix = VPMatrix;
+		/// <param name="vpMatrix"></param>
+		void SetVPMatrix(const Matrix4x4& vpMatrix) { 
+			vpMatrix_ = vpMatrix;
+			gpuData_.vpMatrix = vpMatrix;
 		}
 
 		/// <summary>
 		/// ビュープロジェクション行列を取得
 		/// </summary>
 		/// <returns></returns>
-		Matrix4x4 GetVPMatrix() const { return VPMatrix_; }
+		Matrix4x4 GetVPMatrix() const { return vpMatrix_; }
 
 		/// <summary>
 		/// モデルをカメラ座標に変換する処理
 		/// </summary>
 		/// <param name="worldMatrix"></param>
 		/// <returns></returns>
-		Matrix4x4 MakeWVPMatrix(Matrix4x4 worldMatrix);
+		Matrix4x4 MakeWVPMatrix(const Matrix4x4& worldMatrix);
 
 		/// <summary>
 		/// 別のカメラの内容を受け取る
@@ -109,8 +109,8 @@ namespace GameEngine {
 		// プロジェクション行列
 		Matrix4x4 projectionMatrix_;
 		// ビュープロジェクション行列
-		Matrix4x4 VPMatrix_;
-		Matrix4x4 WVPMatrix_;
+		Matrix4x4 vpMatrix_;
+		Matrix4x4 wvpMatrix_;
 
 		// GPUに送るカメラのデータ
 		CameraForGPU gpuData_{};

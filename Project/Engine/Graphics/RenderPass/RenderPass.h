@@ -10,7 +10,7 @@ namespace GameEngine {
     class RenderPass {
     public:
 
-        RenderPass(const std::string& name, ID3D12GraphicsCommandList* commandList, RenderTexture* renderTexture, Vector4 clearColor);
+        RenderPass(const std::string& name, ID3D12GraphicsCommandList* commandList, RenderTexture* renderTexture, const Vector4& clearColor);
 
         // 描画前処理
         void PrePass();

@@ -1,8 +1,9 @@
 #include "pch.h"
 #include "IceDemoScene.h"
-#include "ImguiManager.h"
+#include "ImGuiManager.h"
 #include "PostProcess/PostEffectData.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
+#include "ScreenSize.h"
 #include "ParticleBehavior.h"
 #include "Application/Demo/IceDemo.h"
 #include "Application/Demo/FructureDemo.h"
@@ -128,7 +129,7 @@ IceDemoScene::IceDemoScene(const SceneContext& context)
 
 	// メインカメラの初期化
 	mainCamera_ = std::make_unique<Camera>();
-	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,1.0f,-15.0f} }, 1280, 720);
+	mainCamera_->Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,1.0f,-15.0f} }, kRenderWidth, kRenderHeight);
 	mainCamera_->Update();
 
 	// デモごとのカメラの初期状態
@@ -146,9 +147,9 @@ IceDemoScene::IceDemoScene(const SceneContext& context)
 	GetRenderQueue()->SetSkyboxTexture(skyboxGH);
 
 	// 破片のテスト
-	auto* testModel_ = GetModelManager()->GetNameByModel("test.gltf");
+	auto* testModel = GetModelManager()->GetNameByModel("test.gltf");
 	// 破片のデモ
-	fractureDemo_ = GetGameObjectManager()->AddObject<FructureDemo>("FructureDemo", GetInputCommand(), testModel_);
+	fractureDemo_ = GetGameObjectManager()->AddObject<FructureDemo>("FructureDemo", GetInputCommand(), testModel);
 
 	// 当たり判定の球は見えないので、同じ位置に球を描く
 	fractureBall_ = std::make_unique<ModelComponent>(GetModelManager()->GetNameByModel("sphereShade.obj"));
@@ -193,7 +194,7 @@ void IceDemoScene::BuildAbsorptionSample() {
 	{
 		auto wall = std::make_unique<ModelComponent>(cubeModel);
 		wall->worldTransform_.Initialize({ {16.0f,7.0f,0.1f},{0.0f,0.0f,0.0f},
-			{kSampleOrigin_.x, kSampleOrigin_.y + kSampleHeight, kSampleOrigin_.z + kWallDistance} });
+			{kSampleOrigin.x, kSampleOrigin.y + kSampleHeight, kSampleOrigin.z + kWallDistance} });
 		wall->materialData_->color = { 1.0f,1.0f,1.0f,1.0f };
 		wall->materialData_->enableLighting = 0;
 		wall->Update();
@@ -201,12 +202,12 @@ void IceDemoScene::BuildAbsorptionSample() {
 	}
 
 	// 厚さごとに、左にスペクトル、右に旧RGBの板を並べる
-	const float firstX = -kPairSpacing * 0.5f * static_cast<float>(kSampleThicknesses_.size() - 1);
-	for (size_t i = 0; i < kSampleThicknesses_.size(); ++i) {
-		const float pairX = kSampleOrigin_.x + firstX + kPairSpacing * static_cast<float>(i);
-		const float y = kSampleOrigin_.y + kSampleHeight;
-		AddSampleSlab({ pairX - kPairOffset, y, kSampleOrigin_.z }, i, false);
-		AddSampleSlab({ pairX + kPairOffset, y, kSampleOrigin_.z }, i, true);
+	const float firstX = -kPairSpacing * 0.5f * static_cast<float>(kSampleThicknesses.size() - 1);
+	for (size_t i = 0; i < kSampleThicknesses.size(); ++i) {
+		const float pairX = kSampleOrigin.x + firstX + kPairSpacing * static_cast<float>(i);
+		const float y = kSampleOrigin.y + kSampleHeight;
+		AddSampleSlab({ pairX - kPairOffset, y, kSampleOrigin.z }, i, false);
+		AddSampleSlab({ pairX + kPairOffset, y, kSampleOrigin.z }, i, true);
 	}
 	ApplySampleAbsorptionMode();
 	ApplySampleRoughness();
@@ -214,7 +215,7 @@ void IceDemoScene::BuildAbsorptionSample() {
 
 void IceDemoScene::AddSampleSlab(const Vector3& frontCenter, size_t thicknessIndex, bool legacyRgb) {
 	Model* cubeModel = GetModelManager()->GetNameByModel("cube.obj");
-	const float thickness = kSampleThicknesses_[thicknessIndex];
+	const float thickness = kSampleThicknesses[thicknessIndex];
 
 	// 色を付けず、吸収による色だけが見えるようにする。
 	auto iceMaterial = std::make_unique<IceMaterial>();
@@ -243,8 +244,7 @@ void IceDemoScene::AddSampleSlab(const Vector3& frontCenter, size_t thicknessInd
 	const size_t meshCount = cubeModel->GetMeshes().size();
 	for (size_t m = 0; m < meshCount; ++m) {
 		const uint32_t index = static_cast<uint32_t>(m);
-		slab->SetBufferMaterial(0, iceMaterial->GetMaterialSrvIndex(), index);
-		slab->SetHitGroup(1, index);
+		slab->SetIceMaterial(iceMaterial->GetMaterialSrvIndex(), index);
 		slab->SetInstanceMask(static_cast<uint32_t>(RayInstanceMask::kRayMaskIce), index);
 	}
 	slab->Update();
@@ -269,7 +269,7 @@ void IceDemoScene::ApplySampleRoughness() {
 }
 
 Vector3 IceDemoScene::GetSampleCameraPosition() const {
-	return { kSampleOrigin_.x, kSampleOrigin_.y + kSampleHeight, kSampleOrigin_.z - kCameraDistance };
+	return { kSampleOrigin.x, kSampleOrigin.y + kSampleHeight, kSampleOrigin.z - kCameraDistance };
 }
 
 void IceDemoScene::BuildCausticLoadSample() {
@@ -279,7 +279,7 @@ void IceDemoScene::BuildCausticLoadSample() {
 	// 光が集まる先の白い床
 	causticFloor_ = std::make_unique<ModelComponent>(cubeModel);
 	causticFloor_->worldTransform_.Initialize({ {kCausticFloorHalf,0.1f,kCausticFloorHalf},{0.0f,0.0f,0.0f},
-		{kCausticOrigin_.x, kCausticOrigin_.y - 0.1f, kCausticOrigin_.z} });
+		{kCausticOrigin.x, kCausticOrigin.y - 0.1f, kCausticOrigin.z} });
 	causticFloor_->materialData_->color = kFloorColorPresets[floorColorIndex_].color;
 	causticFloor_->materialData_->roughness = floorRoughness_;
 	causticFloor_->Update();
@@ -300,8 +300,7 @@ void IceDemoScene::BuildCausticLoadSample() {
 		const size_t meshCount = model->GetMeshes().size();
 		for (size_t m = 0; m < meshCount; ++m) {
 			const uint32_t index = static_cast<uint32_t>(m);
-			ice->SetBufferMaterial(0, causticIceMaterial_->GetMaterialSrvIndex(), index);
-			ice->SetHitGroup(1, index);
+			ice->SetIceMaterial(causticIceMaterial_->GetMaterialSrvIndex(), index);
 			ice->SetInstanceMask(static_cast<uint32_t>(RayInstanceMask::kRayMaskIce), index);
 		}
 		ice->Update();
@@ -325,7 +324,7 @@ void IceDemoScene::BuildMeltSample() {
 	// 溶けて広がる様子が分かるよう、落ち着いた色の床に置く
 	meltFloor_ = std::make_unique<ModelComponent>(cubeModel);
 	meltFloor_->worldTransform_.Initialize({ {kMeltFloorHalf,0.1f,kMeltFloorHalf},{0.0f,0.0f,0.0f},
-		{kMeltOrigin_.x, kMeltOrigin_.y - 0.1f, kMeltOrigin_.z} });
+		{kMeltOrigin.x, kMeltOrigin.y - 0.1f, kMeltOrigin.z} });
 	meltFloor_->materialData_->color = kMeltFloorColor;
 	meltFloor_->materialData_->roughness = 0.6f;
 	meltFloor_->Update();
@@ -346,9 +345,9 @@ void IceDemoScene::BuildMeltSample() {
 		transform.scale = { scale,scale,scale };
 		transform.rotate = { 0.0f,info.yaw,0.0f };
 		transform.translate = {
-			kMeltOrigin_.x - centerX * scale,
-			kMeltOrigin_.y - aabb.min.y * scale,
-			kMeltOrigin_.z - centerZ * scale };
+			kMeltOrigin.x - centerX * scale,
+			kMeltOrigin.y - aabb.min.y * scale,
+			kMeltOrigin.z - centerZ * scale };
 		ice->Initialize();
 		meltObjects_[i] = std::move(ice);
 	}
@@ -381,7 +380,7 @@ void IceDemoScene::UpdateMelt() {
 
 Vector3 IceDemoScene::GetCausticIcePosition(size_t index) const {
 	// 格子の中心に近い順に並べた番号
-	static const std::vector<int> order = [] {
+	static const std::vector<int> kOrder = [] {
 		std::vector<int> cells(kMaxCausticIce);
 		for (int i = 0; i < kMaxCausticIce; ++i) { cells[i] = i; }
 		const float center = static_cast<float>(kCausticGridSize - 1) * 0.5f;
@@ -394,11 +393,11 @@ Vector3 IceDemoScene::GetCausticIcePosition(size_t index) const {
 		return cells;
 	}();
 
-	const int cell = order[index];
+	const int cell = kOrder[index];
 	const float center = static_cast<float>(kCausticGridSize - 1) * 0.5f;
 	const float x = (static_cast<float>(cell % kCausticGridSize) - center) * kCausticIceSpacing;
 	const float z = (static_cast<float>(cell / kCausticGridSize) - center) * kCausticIceSpacing;
-	return { kCausticOrigin_.x + x, kCausticOrigin_.y + kCausticIceHeight, kCausticOrigin_.z + z };
+	return { kCausticOrigin.x + x, kCausticOrigin.y + kCausticIceHeight, kCausticOrigin.z + z };
 }
 
 IceDemoScene::OrbitCamera IceDemoScene::GetDefaultOrbitCamera(DemoView view) const {
@@ -410,14 +409,14 @@ IceDemoScene::OrbitCamera IceDemoScene::GetDefaultOrbitCamera(DemoView view) con
 	}
 	case DemoView::kCausticLoad: {
 		// 斜め上から見下ろし、床と交わる所を注視点にする
-		const Vector3 eye = kCausticOrigin_ + kCausticCameraOffset;
+		const Vector3 eye = kCausticOrigin + kCausticCameraOffset;
 		const float distance = kCausticCameraOffset.y / std::sin(kCausticCameraPitch);
 		const Vector3 forward = GetOrbitForward(0.0f, kCausticCameraPitch);
 		return { eye + forward * distance, 0.0f, kCausticCameraPitch, distance };
 	}
 	case DemoView::kMelt:
 		// 少し見下ろして、氷の側面を流れる水と上面のハイライトが両方見えるようにする
-		return { { kMeltOrigin_.x, kMeltOrigin_.y + kMeltIceHeight * 0.45f, kMeltOrigin_.z }, 0.0f, 0.3f, 7.0f };
+		return { { kMeltOrigin.x, kMeltOrigin.y + kMeltIceHeight * 0.45f, kMeltOrigin.z }, 0.0f, 0.3f, 7.0f };
 	default:
 		return { { 0.0f,1.0f,0.0f }, 0.0f, 0.0f, 15.0f };
 	}
@@ -914,9 +913,9 @@ void IceDemoScene::DebugUpdate() {
 	ImGui::TextWrapped("Each pair has the same thickness. Left: spectral, right: %s.",
 		compareLegacy_ ? "old RGB" : "spectral");
 	ImGui::Text("Thickness (left to right):");
-	for (size_t i = 0; i < kSampleThicknesses_.size(); ++i) {
+	for (size_t i = 0; i < kSampleThicknesses.size(); ++i) {
 		ImGui::SameLine();
-		ImGui::Text("%.1f", kSampleThicknesses_[i]);
+		ImGui::Text("%.1f", kSampleThicknesses[i]);
 	}
 	ImGui::TextWrapped("Thin slabs look the same. In thick slabs the old RGB loses almost all red "
 		"and turns deep blue, while the spectral one keeps some orange and stays brighter cyan.");
@@ -924,10 +923,10 @@ void IceDemoScene::DebugUpdate() {
 	// 厚さごとの粗さ。同じ厚さの左右の板に同じ値を使う
 	ImGui::SeparatorText("Roughness (per thickness)");
 	bool roughnessChanged = false;
-	for (size_t i = 0; i < kSampleThicknesses_.size(); ++i) {
+	for (size_t i = 0; i < kSampleThicknesses.size(); ++i) {
 		ImGui::PushID(static_cast<int>(i));
 		char label[32];
-		snprintf(label, sizeof(label), "Thickness %.1f", kSampleThicknesses_[i]);
+		snprintf(label, sizeof(label), "Thickness %.1f", kSampleThicknesses[i]);
 		roughnessChanged |= ImGui::SliderFloat(label, &sampleRoughness_[i], 0.0f, 1.0f);
 		ImGui::PopID();
 	}

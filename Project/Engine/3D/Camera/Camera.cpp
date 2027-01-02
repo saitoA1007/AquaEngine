@@ -9,13 +9,13 @@ Camera::~Camera() {
 	
 }
 
-void Camera::Initialize(const Transform& transform, int kClientWidth, int kClientHeight) {
+void Camera::Initialize(const Transform& transform, int clientWidth, int clientHeight) {
 	// Matrixの初期化
 	transform_ = transform;
 	worldMatrix_ = Matrix4x4::MakeAffineMatrix(transform.scale, transform.rotate, transform.translate);
 	viewMatrix_ = Matrix4x4::Inverse(worldMatrix_);
-	projectionMatrix_ = Matrix4x4::MakePerspectiveFovMatrix(0.45f, static_cast<float>(kClientWidth) / static_cast<float>(kClientHeight), 0.1f, 1000.0f);
-	VPMatrix_ = viewMatrix_ * projectionMatrix_;
+	projectionMatrix_ = Matrix4x4::MakePerspectiveFovMatrix(0.45f, static_cast<float>(clientWidth) / static_cast<float>(clientHeight), 0.1f, 1000.0f);
+	vpMatrix_ = viewMatrix_ * projectionMatrix_;
 
 
 	// 単位行列を書き込んでおく
@@ -30,10 +30,10 @@ void Camera::Initialize(const Transform& transform, int kClientWidth, int kClien
 void Camera::Update() {
 	worldMatrix_ = Matrix4x4::MakeAffineMatrix(transform_.scale, transform_.rotate, transform_.translate);
 	viewMatrix_ = Matrix4x4::Inverse(worldMatrix_);
-	VPMatrix_ = viewMatrix_ * projectionMatrix_;
+	vpMatrix_ = viewMatrix_ * projectionMatrix_;
 
 	gpuData_.worldPosition = GetWorldPosition();
-	gpuData_.vpMatrix = VPMatrix_;
+	gpuData_.vpMatrix = vpMatrix_;
 	gpuData_.mtxViewInv = worldMatrix_;
 	gpuData_.mtxProjInv = Matrix4x4::Inverse(projectionMatrix_);
 	gpuData_.viewMatrix = viewMatrix_;
@@ -42,23 +42,23 @@ void Camera::Update() {
 
 void Camera::UpdateFromWorldMatrix() {
 	viewMatrix_ = Matrix4x4::Inverse(worldMatrix_);
-	VPMatrix_ = viewMatrix_ * projectionMatrix_;
+	vpMatrix_ = viewMatrix_ * projectionMatrix_;
 
 	gpuData_.worldPosition = GetWorldPosition();
-	gpuData_.vpMatrix = VPMatrix_;
+	gpuData_.vpMatrix = vpMatrix_;
 	gpuData_.mtxViewInv = worldMatrix_;
 	gpuData_.mtxProjInv = Matrix4x4::Inverse(projectionMatrix_);
 	gpuData_.viewMatrix = viewMatrix_;
 	gpuData_.projectionMatrix = projectionMatrix_;
 }
 
-Matrix4x4 Camera::MakeWVPMatrix(Matrix4x4 worldMatrix) {
-	WVPMatrix_ = worldMatrix * (viewMatrix_ * projectionMatrix_);
-	return WVPMatrix_;
+Matrix4x4 Camera::MakeWVPMatrix(const Matrix4x4& worldMatrix) {
+	wvpMatrix_ = worldMatrix * (viewMatrix_ * projectionMatrix_);
+	return wvpMatrix_;
 }
 
-void Camera::SetProjectionMatrix(float fovY, int kClientWidth, int kClientHeight, float nearPlane, float farPlane) {
-	this->projectionMatrix_ = Matrix4x4::MakePerspectiveFovMatrix(fovY, static_cast<float>(kClientWidth) / static_cast<float>(kClientHeight), nearPlane, farPlane);
+void Camera::SetProjectionMatrix(float fovY, int clientWidth, int clientHeight, float nearPlane, float farPlane) {
+	this->projectionMatrix_ = Matrix4x4::MakePerspectiveFovMatrix(fovY, static_cast<float>(clientWidth) / static_cast<float>(clientHeight), nearPlane, farPlane);
 }
 
 void Camera::SetViewMatrix(const Matrix4x4& viewMatrix) {
@@ -80,10 +80,10 @@ void Camera::SetCamera(const Camera& camera) {
 	worldMatrix_ = camera.GetWorldMatrix();
 	projectionMatrix_ = camera.GetProjectionMatrix();
 	viewMatrix_ = camera.GetViewMatrix();
-	VPMatrix_ = camera.GetVPMatrix();
+	vpMatrix_ = camera.GetVPMatrix();
 
 	gpuData_.worldPosition = camera.GetWorldPosition();
-	gpuData_.vpMatrix = VPMatrix_;
+	gpuData_.vpMatrix = vpMatrix_;
 	gpuData_.mtxViewInv = worldMatrix_;
 	gpuData_.mtxProjInv = Matrix4x4::Inverse(camera.GetProjectionMatrix());
 	gpuData_.viewMatrix = camera.GetViewMatrix();

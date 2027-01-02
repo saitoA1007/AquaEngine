@@ -20,9 +20,9 @@ namespace GameEngine {
 		void Create(
 			const std::string& name,
 			uint32_t width,uint32_t height,
-			RenderTextureMode  mode = RenderTextureMode::RtvAndDsv,
+			RenderTextureMode  mode = RenderTextureMode::kRtvAndDsv,
 			DXGI_FORMAT colorFormat = kSceneColorFormat,
-			Vector4 clearColor = { 0.2f,0.2f,0.2f,1.0f }
+			const Vector4& clearColor = { 0.2f,0.2f,0.2f,1.0f }
 		);
 
 		/// <summary>

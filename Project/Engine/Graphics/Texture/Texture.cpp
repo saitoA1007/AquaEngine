@@ -9,8 +9,8 @@ using namespace GameEngine;
 Texture::~Texture() {
 	resource_.Reset();
 	// srvの解放
-	if (srvManager_ && hasSrvIndex_) {
-		srvManager_->ReleaseIndex(srvIndex_);
+	if (sSrvManager && hasSrvIndex_) {
+		sSrvManager->ReleaseIndex(srvIndex_);
 	}
 }
 
@@ -38,7 +38,7 @@ bool Texture::Create(const std::string& filePath, ID3D12GraphicsCommandList* cmd
 	/// GPUにテクスチャリソースを作成
 
 	// テクスチャリソースを作成
-	resource_ = TextureLoader::CreateTextureResource(device_, *metadata);
+	resource_ = TextureLoader::CreateTextureResource(sDevice, *metadata);
 	if (!resource_) {
 		LogManager::GetInstance().Log("Failed to create textureResource for: " + fileName_);
 		return false;
@@ -47,7 +47,7 @@ bool Texture::Create(const std::string& filePath, ID3D12GraphicsCommandList* cmd
 	/// CPUからGPUへデータを送る
 
 	// テクスチャデータをアップロード
-	Microsoft::WRL::ComPtr<ID3D12Resource> intermediateResources = TextureLoader::UploadTextureData(device_, cmdList, resource_.Get(), mipImage_);
+	Microsoft::WRL::ComPtr<ID3D12Resource> intermediateResources = TextureLoader::UploadTextureData(sDevice, cmdList, resource_.Get(), mipImage_);
 	if (!intermediateResources) {
 		LogManager::GetInstance().Log("Failed to upload texture data for: " + fileName_);
 		resource_.Reset();
@@ -60,7 +60,7 @@ bool Texture::Create(const std::string& filePath, ID3D12GraphicsCommandList* cmd
 	/// SRVを作成
 
 	// srvインデックスを取得
-	uint32_t index = srvManager_->AllocateSrvIndex(SrvHeapType::Texture);
+	uint32_t index = sSrvManager->AllocateSrvIndex(SrvHeapType::kTexture);
 	srvIndex_ = index;
 	hasSrvIndex_ = true;
 
@@ -79,10 +79,10 @@ bool Texture::Create(const std::string& filePath, ID3D12GraphicsCommandList* cmd
 	}
 
 	// SRVを作成するDescriptorHeapの場所を決める。
-	srvHandleCPU_ = srvManager_->GetCPUHandle(index);
-	srvHandleGPU_ = srvManager_->GetGPUHandle(index);
+	srvHandleCPU_ = sSrvManager->GetCPUHandle(index);
+	srvHandleGPU_ = sSrvManager->GetGPUHandle(index);
 	// SRVを作成
-	device_->CreateShaderResourceView(resource_.Get(), &srvDesc, srvHandleCPU_);
+	sDevice->CreateShaderResourceView(resource_.Get(), &srvDesc, srvHandleCPU_);
 
 	// テクスチャーの読み込みを完了するログ
 	LogManager::GetInstance().Log("End LoadTexture : " + fileName_ + "\n");

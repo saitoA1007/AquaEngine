@@ -1,8 +1,6 @@
 #pragma once
 #include "Graphics/PSO/DXC.h"
 #include <string>
-#include <filesystem>
-#include <set>
 
 namespace GameEngine {
 
@@ -11,11 +9,11 @@ namespace GameEngine {
 
 		// コンパイルするシェーダータイプ
 		enum class Type {
-			VS,
-			PS,
-			Cs,
+			kVS,
+			kPS,
+			kCS,
 
-			Count
+			kCount
 		};
 
 		/// <summary>
@@ -35,7 +33,7 @@ namespace GameEngine {
 		DXC* dxc_ = nullptr;
 
 		// コンパイルタイプ
-		std::wstring compileTypes[static_cast<size_t>(Type::Count)] = {
+		std::wstring compileTypes_[static_cast<size_t>(Type::kCount)] = {
 			L"vs_6_6",
 			L"ps_6_6",
 			L"cs_6_6",
@@ -67,16 +65,6 @@ namespace GameEngine {
 		/// CSOファイルに保存
 		/// </summary>
 		void SaveCsoFile(const std::wstring& csoPath, IDxcBlob* blob);
-
-		/// <summary>
-		/// HLSLファイルがCSOより新しいかチェック
-		/// </summary>
-		bool IsHlslNewer(const std::wstring& hlslPath, const std::wstring& csoPath);
-
-		/// <summary>
-		/// HLSLと、そこからincludeしているファイルの中で最も新しい更新日時を取得
-		/// </summary>
-		std::filesystem::file_time_type GetLatestWriteTime(const std::filesystem::path& path, std::set<std::filesystem::path>& visited);
 
 		/// <summary>
 		/// HLSLをコンパイルしてCSOとして保存

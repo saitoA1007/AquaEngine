@@ -2,11 +2,16 @@
 #include "IceFall.h"
 #include "HealingHeart.h"
 #include "Application/CollisionConfig.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "EasingManager.h"
 using namespace GameEngine;
 
-IceFall::IceFall(GameEngine::Model* model, GameEngine::Model* fractureModel, Vector3 pos, int32_t& iceFallCurrentNum) :
+namespace {
+	// 出現するまで置いておく、画面に映らない位置
+	constexpr Vector3 kStandbyPosition = { 0.0f,100.0f,0.0f };
+}
+
+IceFall::IceFall(GameEngine::Model* fractureModel, int32_t& iceFallCurrentNum) :
 	iceFallCurrentNum_(iceFallCurrentNum),
 	destructibleObject_("IceFall", fractureModel, static_cast<uint32_t>(CollisionTypeID::kIceFall), kCollisionAttributeEnemy) {
 
@@ -14,7 +19,7 @@ IceFall::IceFall(GameEngine::Model* model, GameEngine::Model* fractureModel, Vec
 	SetActive(false);
 
 	// 初期位置を設定
-	destructibleObject_.worldTransform_.transform_.translate = Vector3(0.0f,100.0f,0.0f);
+	destructibleObject_.worldTransform_.transform_.translate = kStandbyPosition;
 
 	// 当たり判定を無効
 	destructibleObject_.SetIsColliderActive(false);

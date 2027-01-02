@@ -25,7 +25,7 @@ IceMaterial::IceMaterial() {
 	// 影の適応
 	materialData_->isActiveShadow = false;
 	// 屈折率
-	materialData_->ior = 1.31f;
+	materialData_->ior = kIceIor;
 	// 粗さの設定
 	materialData_->roughness = 0.5f;
 	// ノーマルマップ用のテクスチャ

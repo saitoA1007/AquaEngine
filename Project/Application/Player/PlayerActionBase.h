@@ -40,10 +40,10 @@ struct PlayerCommonData {
 	PlayerState state = PlayerState::kNone;
 
 	// プレイヤーのアニメーション管理
-	PlayerAnimator* animator_ = nullptr;
+	PlayerAnimator* animator = nullptr;
 
 	// 演出管理
-	PlayerEffectManager* effectManager_ = nullptr;
+	PlayerEffectManager* effectManager = nullptr;
 };
 
 // プレイヤーアクションの基底クラス

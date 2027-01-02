@@ -17,47 +17,6 @@ void ModelLoader::Initialize(ID3D12GraphicsCommandList4* cmdList,TextureManager*
 }
 
 [[nodiscard]]
-std::unique_ptr<Model> ModelLoader::CreateSphere(uint32_t subdivision) {
-	// インスタンスを生成
-	std::unique_ptr<Model> model = std::make_unique<Model>();
-
-	// メッシュを作成
-	auto tmpMesh = std::make_unique<Mesh>();
-	tmpMesh->CreateSphereMesh(subdivision);
-	model->AddMesh(std::move(tmpMesh));
-
-	// Meshを元にBLASを作成する
-	model->AddBLAS(cmdList_, false);
-
-	// マテリアルを作成
-	std::unique_ptr<Material> tmpMaterial = std::make_unique<Material>();
-	tmpMaterial->Initialize({ 1.0f,1.0f,1.0f,1.0f }, { 1.0f,1.0f,1.0f }, 500.0f, false);
-	std::string materialName = tmpMesh->GetMaterialName();
-	model->AddMaterial(materialName, std::move(tmpMaterial));
-
-	return model;
-}
-
-[[nodiscard]]
-std::unique_ptr<Model> ModelLoader::CreatePlane(const Vector2& size) {
-
-	// インスタンスを生成
-	std::unique_ptr<Model> model = std::make_unique<Model>();
-	// メッシュを作成
-	auto tmpMesh = std::make_unique<Mesh>();
-	tmpMesh->CreatePlaneMesh(size);
-	model->AddMesh(std::move(tmpMesh));
-
-	// マテリアルを作成
-	std::unique_ptr<Material> tmpMaterial = std::make_unique<Material>();
-	tmpMaterial->Initialize({ 1.0f,1.0f,1.0f,1.0f }, { 1.0f,1.0f,1.0f }, 500.0f, false);
-	std::string materialName = tmpMesh->GetMaterialName();
-	model->AddMaterial(materialName, std::move(tmpMaterial));
-
-	return model;
-}
-
-[[nodiscard]]
 std::unique_ptr<Model> ModelLoader::CreateGridPlane(const Vector2& size) {
 
 	// インスタンスを生成
@@ -122,15 +81,16 @@ std::unique_ptr<Model> ModelLoader::CreateCylinder(uint32_t cylinderDivide, floa
 }
 
 std::unique_ptr<ModelData> ModelLoader::ParseModel(const std::string& objFilename, const std::string& filename) {
-	return std::make_unique<ModelData>(LoadModelFile(kDirectoryPath_, objFilename, filename));
+	return std::make_unique<ModelData>(LoadModelFile(kDirectoryPath, objFilename, filename));
 }
 
 std::unique_ptr<Model> ModelLoader::BuildModel(const std::string& objFilename, std::unique_ptr<ModelData> parsed) {
 	LogManager::GetInstance().Log("Start create model");
 
 	std::unique_ptr<Model> model = std::make_unique<Model>();
-	ModelData& modelData = *parsed;   // 以降は従来の CreateModel の本体と同じ
+	ModelData& modelData = *parsed;
 
+	// 破壊のチャンクデータ
 	std::unordered_map<std::string, std::vector<MeshData>> chunkMeshesByGroup;
 
 	// メッシュを作成
@@ -215,110 +175,6 @@ std::unique_ptr<Model> ModelLoader::BuildModel(const std::string& objFilename, s
 }
 
 [[nodiscard]]
-std::unique_ptr<Model> ModelLoader::CreateModel(const std::string& objFilename, const std::string& filename) {
-
-	LogManager::GetInstance().Log("Start create model");
-
-	// インスタンスを生成
-	std::unique_ptr<Model> model = std::make_unique<Model>();
-
-	// Assimpを使ったモデルの生成するログを出す
-	LogManager::GetInstance().Log("Create From Assimp : Start loading Model file: " + filename + objFilename);
-
-	// データを読み込む処理
-	LogManager::GetInstance().Log("Create From Assimp : Loading Model file data");
-
-	ModelData modelData = LoadModelFile(kDirectoryPath_, objFilename, filename);
-
-	// モデルが無事に作成されたログを出す
-	LogManager::GetInstance().Log("Create From Assimp : Success loaded Model file: " + filename + objFilename);
-
-	// 破壊のチャンクデータ
-	std::unordered_map<std::string, std::vector<MeshData>> chunkMeshesByGroup;
-
-	// メッシュを作成
-	for (uint32_t index = 0; index < modelData.meshes.size(); ++index) {
-
-		// 破壊のチャンクデータであれば1つのデータに詰め込む
-		const auto& meshData = modelData.meshes[index];
-		if (meshData.fractureInfo.has_value()) {
-			chunkMeshesByGroup[meshData.fractureInfo->groupName].push_back(meshData);
-		} else {
-			// 破壊データでなければメッシュを作成
-			std::unique_ptr<Mesh> tmpMesh = std::make_unique<Mesh>();
-			tmpMesh->CreateModelMesh(modelData, index);
-
-			model->AddMesh(std::move(tmpMesh));
-		}
-	}
-
-	// Meshを元にBLASを作成する。アニメーションがあればBLASを更新用に作成
-	model->AddBLAS(cmdList_, modelData.isSkeleton);
-
-	uint32_t materialSrvIndex = 0;
-
-	// マテリアルを作成
-	for (uint32_t index = 0; index < modelData.materials.size(); ++index) {
-		std::unique_ptr<Material> tmpMaterial = std::make_unique<Material>();
-		tmpMaterial->Initialize(modelData.materials[index].color, modelData.materials[index].specularColor, modelData.materials[index].shininess, true);
-		materialSrvIndex = tmpMaterial->GetMaterialSrvIndex();
-
-		// テクスチャ情報があればを取得
-		if (!modelData.materials[index].textureFilePath.empty()) {
-			std::string texPath = std::filesystem::path(modelData.materials[index].textureFilePath).filename().string();
-			//uint32_t textureHandle = textureManager_->GetHandleByName(texPath);
-			//tmpMaterial->SetTextureHandle(textureHandle);
-			//tmpMaterial->SetDefaultTexture(textureHandle);
-			tmpMaterial->SetTextureName(texPath);
-		}
-
-		model->AddMaterial(modelData.materials[index].name,std::move(tmpMaterial));
-	}
-
-	// 破壊のチャンクデータを作成する
-	for (auto& [groupName, chunkMeshes] : chunkMeshesByGroup) {
-		auto packedBuffer = std::make_unique<PackedGeometryBuffer>();
-		packedBuffer->Build(chunkMeshes);
-		packedBuffer->BuildBLAS(cmdList_, materialSrvIndex);
-
-		std::vector<FractureChunkEntry> entries;
-		entries.reserve(chunkMeshes.size());
-		for (const auto& meshData : chunkMeshes) {
-			FractureChunkEntry entry;
-			entry.materialName = meshData.materialName;
-			entry.range = packedBuffer->GetRange(meshData.fractureInfo->chunkId);
-			entry.info = meshData.fractureInfo.value();
-			entries.push_back(std::move(entry));
-		}
-
-		model->AddFractureGroup(groupName, std::move(packedBuffer), std::move(entries));
-	}
-
-	// 外部からモデルをロードした時に必要な情報を取得
-	model->SetLoadModelData(modelData.rootNode);
-
-	// ボーンのデータが存在している場合、読み込む
-	if (modelData.isSkeleton) {
-		LogManager::GetInstance().Log(objFilename + " : Load animationData");
-		// ボーン情報を取得する
-		SkeletonData skeletonBone = CreateSkeleton(modelData.rootNode);
-
-		std::unique_ptr<Skeleton> skeleton = std::make_unique<Skeleton>();
-		skeleton->Create(cmdList_, skeletonBone, modelData);
-
-		model->SetSkeleton(std::move(skeleton));
-	}
-
-	// 参照用バッファを作成
-	model->CreateRefBuffer();
-
-	LogManager::GetInstance().Log("End create model");
-
-	return model;
-}
-
-
-[[nodiscard]]
 SkeletonData ModelLoader::CreateSkeleton(const Node& rootNode) {
 
 	SkeletonData skeleton;
@@ -329,58 +185,6 @@ SkeletonData ModelLoader::CreateSkeleton(const Node& rootNode) {
 		skeleton.jointMap.emplace(joint.name, joint.index);
 	}
 	return skeleton;
-}
-
-[[nodiscard]]
-AnimationData ModelLoader::LoadAnimationFile(const std::string& objFilename, const std::string& filename) {
-
-	// Assimpを使ったモデルの生成するログを出す
-	LogManager::GetInstance().Log("Load AnimationData From Assimp : Start loading Model file: " + filename + objFilename);
-
-	AnimationData animation;
-	Assimp::Importer importer;
-	std::string filePath = kDirectoryPath_ + "/" + filename + "/" + objFilename;
-	const aiScene* scene = importer.ReadFile(filePath.c_str(), 0);
-	assert(scene->mNumAnimations != 0); // アニメーションがない
-	aiAnimation* animationAssimp = scene->mAnimations[0];  // 最初のアニメーションだけ採用。
-	animation.duration = float(animationAssimp->mDuration / animationAssimp->mTicksPerSecond); // 時間の単位を秒に変換
-
-	// assimpでは個々のNodeのAnimationをchannelと呼んでいるのでchannelを回してNodeAnimationの情報を取ってくる
-	for (uint32_t channelIndex = 0; channelIndex < animationAssimp->mNumChannels; ++channelIndex) {
-		aiNodeAnim* nodeAnimationAssimp = animationAssimp->mChannels[channelIndex];
-		NodeAnimation& nodeAnimation = animation.nodeAnimations[nodeAnimationAssimp->mNodeName.C_Str()];
-
-		// 位置
-		for (uint32_t keyIndex = 0; keyIndex < nodeAnimationAssimp->mNumPositionKeys; ++keyIndex) {
-			aiVectorKey& keyAssimp = nodeAnimationAssimp->mPositionKeys[keyIndex];
-			KeyframeVector3 keyframe;
-			keyframe.time = float(keyAssimp.mTime / animationAssimp->mTicksPerSecond);  // ここも秒に変換
-			keyframe.value = { -keyAssimp.mValue.x,keyAssimp.mValue.y,keyAssimp.mValue.z }; // 右手->左手
-			nodeAnimation.translate.push_back(keyframe);
-		}
-		// 回転
-		for (uint32_t keyIndex = 0; keyIndex < nodeAnimationAssimp->mNumRotationKeys; ++keyIndex) {
-			aiQuatKey& keyAssimp = nodeAnimationAssimp->mRotationKeys[keyIndex];
-			KeyframeQuaternion keyframe;
-			keyframe.time = float(keyAssimp.mTime / animationAssimp->mTicksPerSecond);
-			keyframe.value = { keyAssimp.mValue.x,-keyAssimp.mValue.y, -keyAssimp.mValue.z, keyAssimp.mValue.w };
-			nodeAnimation.rotate.push_back(keyframe);
-		}
-		// 拡縮
-		for (uint32_t keyIndex = 0; keyIndex < nodeAnimationAssimp->mNumScalingKeys; ++keyIndex) {
-			aiVectorKey& keyAssimp = nodeAnimationAssimp->mScalingKeys[keyIndex];
-			KeyframeVector3 keyframe;
-			keyframe.time = float(keyAssimp.mTime / animationAssimp->mTicksPerSecond);
-			keyframe.value = { keyAssimp.mValue.x,keyAssimp.mValue.y, keyAssimp.mValue.z };
-			nodeAnimation.scale.push_back(keyframe);
-		}
-	}
-
-	// モデルが無事に作成されたログを出す
-	LogManager::GetInstance().Log("Load AnimationData From Assimp : Success loaded Model file: " + filename + objFilename);
-
-	// 解析結果を返す
-	return animation;
 }
 
 [[nodiscard]]
@@ -474,7 +278,7 @@ ModelData ModelLoader::LoadModelFile(const std::string& directoryPath, const std
 	}
 
 	// アニメーションデータの確認をする
-	modelData.isAnimation_ = (scene->mNumAnimations != 0) ? true : false;
+	modelData.isAnimation = (scene->mNumAnimations != 0) ? true : false;
 	uint32_t isSkeleton = false;
 
 	// Material解析
@@ -735,7 +539,7 @@ void ModelLoader::DetectFractureChunks(aiNode* node, const aiMatrix4x4& parentTr
 [[nodiscard]]
 bool ModelLoader::TryExtractFractureGroupName(const std::string& nodeName, std::string& outGroupName) {
 	// _cellを含むノードだけを破壊チャンクと判断
-	size_t pos = nodeName.find(kFractureChunkMarker_);
+	size_t pos = nodeName.find(kFractureChunkMarker);
 	if (pos == std::string::npos) {
 		return false;
 	}
@@ -752,25 +556,9 @@ void ModelLoader::BuildFractureAdjacency(ModelData& modelData, float threshold) 
 			continue;
 		}
 
-		Vector3 aabbMin = { meshData.vertices[0].position.x, meshData.vertices[0].position.y, meshData.vertices[0].position.z };
-		Vector3 aabbMax = aabbMin;
-
-		for (const auto& vertex : meshData.vertices) {
-			aabbMin.x = std::min(aabbMin.x, vertex.position.x);
-			aabbMin.y = std::min(aabbMin.y, vertex.position.y);
-			aabbMin.z = std::min(aabbMin.z, vertex.position.z);
-			aabbMax.x = std::max(aabbMax.x, vertex.position.x);
-			aabbMax.y = std::max(aabbMax.y, vertex.position.y);
-			aabbMax.z = std::max(aabbMax.z, vertex.position.z);
-		}
-
-		meshData.fractureInfo->aabb.min = aabbMin;
-		meshData.fractureInfo->aabb.max = aabbMax;
-		meshData.fractureInfo->centroid = {
-			(aabbMin.x + aabbMax.x) * 0.5f,
-			(aabbMin.y + aabbMax.y) * 0.5f,
-			(aabbMin.z + aabbMax.z) * 0.5f,
-		};
+		const AABB aabb = ComputeAABB(meshData.vertices);
+		meshData.fractureInfo->aabb = aabb;
+		meshData.fractureInfo->centroid = (aabb.min + aabb.max) * 0.5f;
 	}
 
 	// グループごとの高さレンジから、最下層のチャンクを地面に固定されたアンカーとしてマークする
@@ -793,7 +581,7 @@ void ModelLoader::BuildFractureAdjacency(ModelData& modelData, float threshold) 
 		}
 		const HeightRange& range = heightRangeByGroup[meshData.fractureInfo->groupName];
 		float groupHeight = range.maxY - range.minY;
-		float anchorThreshold = range.minY + groupHeight * kFractureAnchorHeightRatio_;
+		float anchorThreshold = range.minY + groupHeight * kFractureAnchorHeightRatio;
 		meshData.fractureInfo->isAnchored = (meshData.fractureInfo->aabb.min.y <= anchorThreshold);
 	}
 

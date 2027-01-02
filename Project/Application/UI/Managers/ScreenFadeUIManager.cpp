@@ -2,7 +2,8 @@
 #include "ScreenFadeUIManager.h"
 #include "TextureManager.h"
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
+#include "ScreenSize.h"
 using namespace GameEngine;
 
 ScreenFadeUIManager::ScreenFadeUIManager() {
@@ -17,7 +18,7 @@ ScreenFadeUIManager::ScreenFadeUIManager() {
 
 	// 画面全体を覆う白いスプライト
 	sprite_.textureHandle_ = 0;
-	sprite_.size_ = { 1280.0f,720.0f };
+	sprite_.size_ = { kScreenWidth,kScreenHeight };
 	sprite_.position_ = { 0.0f,0.0f };
 
 	Initialize();

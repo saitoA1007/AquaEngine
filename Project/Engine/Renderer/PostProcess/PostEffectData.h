@@ -332,7 +332,7 @@ namespace GameEngine {
         }
 
         // 参照する深度テクスチャを設定(全てのフォグで共通)
-        static void SetDepthTextureIndex(uint32_t index) { depthTextureIndex_ = index; }
+        static void SetDepthTextureIndex(uint32_t index) { sDepthTextureIndex = index; }
 
         // パラメータを操作
         void DrawParamUI() override;
@@ -346,7 +346,7 @@ namespace GameEngine {
         ConstantBuffer<FogData> buffer_;
 
         // 深度テクスチャのインデックス
-        static inline uint32_t depthTextureIndex_ = 0;
+        static inline uint32_t sDepthTextureIndex = 0;
     };
 
     // アウトライン

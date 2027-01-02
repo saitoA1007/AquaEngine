@@ -71,7 +71,7 @@ namespace GameEngine {
 
     private:
         // テクスチャ名
-        std::string textureName;
+        std::string textureName_;
         // テクスチャハンドル
         uint32_t textureHandle_ = 0;
         // 入力されたテクスチャ名

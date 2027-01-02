@@ -78,27 +78,6 @@ void ModelManager::FinishLoadAllModel() {
 	loadFiles_.clear();
 }
 
-void ModelManager::RegisterModel(const std::string& modelFile, const std::string& objFileName) {
-
-	// 同名のモデルが登録されている場合は早期リターン
-	auto getName = nameToHandles_.find(objFileName);
-	if (getName != nameToHandles_.end()) {
-		return;
-	}
-
-	// 新しいハンドルを取得
-	uint32_t handle = nextHandle_++;
-
-	// 登録データするを作成
-	ModelEntryData entryData;
-	entryData.name = objFileName;
-	entryData.model = loader_.CreateModel(objFileName, modelFile);
-
-	// 登録する
-	models_[handle] = std::move(entryData);
-	nameToHandles_[objFileName] = handle;
-}
-
 void ModelManager::RegisterModel(const std::string& modelName, std::unique_ptr<Model> model) {
 	// 同名のモデルが登録されている場合は早期リターン
 	auto getName = nameToHandles_.find(modelName);

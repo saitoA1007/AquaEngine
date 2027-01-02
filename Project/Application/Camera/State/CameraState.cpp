@@ -2,7 +2,8 @@
 #include "CameraState.h"
 #include "Application/Camera/CameraController.h"
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
+#include "ScreenSize.h"
 #include "DebugParameter.h"
 #include "AudioManager.h"
 using namespace GameEngine;
@@ -17,16 +18,16 @@ FollowCameraState::FollowCameraState(CameraController* controller, GameEngine::D
 	param->Register("PositionLerpRate", GetCommonData().positionLerpRate, index++, subGroup);
 	param->Register("TargetLerpRate", GetCommonData().targetLerpRate, index++, subGroup);
 	param->Register("OffsetY", offsetY_, index++, subGroup);
-	param->Register("Distance", kDistance_, index++, subGroup);
-	param->Register("RotateSpeed", kRotateSpeed_, index++, subGroup);
-	param->Register("RotateDamping", kRotateDamping_, index++, subGroup);
-	param->Register("RotateY", kFollowRotateY_, index++, subGroup);
-	param->Register("Fov", kFollowFov_, index++, subGroup);
-	param->Register("RotateSpeedY", kRotateSpeedY_, index++, subGroup);
-	param->Register("MinRotateY", kMinRotateY_, index++, subGroup);
-	param->Register("MaxRotateY", kMaxRotateY_, index++, subGroup);
-	param->Register("RotateMaxSpeedRate", kRotateMaxSpeedRate_, index++, subGroup);
-	param->Register("RotateAccelTime", kRotateAccelTime_, index++, subGroup);
+	param->Register("Distance", distance_, index++, subGroup);
+	param->Register("RotateSpeed", rotateSpeed_, index++, subGroup);
+	param->Register("RotateDamping", rotateDamping_, index++, subGroup);
+	param->Register("RotateY", followRotateY_, index++, subGroup);
+	param->Register("Fov", followFov_, index++, subGroup);
+	param->Register("RotateSpeedY", rotateSpeedY_, index++, subGroup);
+	param->Register("MinRotateY", minRotateY_, index++, subGroup);
+	param->Register("MaxRotateY", maxRotateY_, index++, subGroup);
+	param->Register("RotateMaxSpeedRate", rotateMaxSpeedRate_, index++, subGroup);
+	param->Register("RotateAccelTime", rotateAccelTime_, index++, subGroup);
 
 	// 回り込む時にプレイヤーとの距離を保つ
 	GetCommonData().keepDistance = true;
@@ -43,7 +44,7 @@ void FollowCameraState::Enter() {
 	holdY_ = {};
 
 	// Y軸の角度を初期値に戻す
-	GetController()->GetRotateMove().y = std::clamp(kFollowRotateY_, kMinRotateY_, kMaxRotateY_);
+	GetController()->GetRotateMove().y = std::clamp(followRotateY_, minRotateY_, maxRotateY_);
 }
 
 void FollowCameraState::Update(float dt60) {
@@ -87,10 +88,10 @@ void FollowCameraState::Update(float dt60) {
 	}
 
 	// 入力し続けた時間に応じて速くする
-	float targetRotateSpeed = CalcHoldRotateSpeed(input.x, kRotateSpeed_, holdX_);
-	float targetRotateSpeedY = CalcHoldRotateSpeed(input.y, kRotateSpeedY_, holdY_);
+	float targetRotateSpeed = CalcHoldRotateSpeed(input.x, rotateSpeed_, holdX_);
+	float targetRotateSpeedY = CalcHoldRotateSpeed(input.y, rotateSpeedY_, holdY_);
 
-	float currentDamping = std::powf(kRotateDamping_, dt60);
+	float currentDamping = std::powf(rotateDamping_, dt60);
 	rotateVelocityX_ = rotateVelocityX_ * currentDamping + targetRotateSpeed * (1.0f - currentDamping);
 	rotateMove.x += rotateVelocityX_ * FpsCounter::GetGameDeltaTime();
 
@@ -98,20 +99,20 @@ void FollowCameraState::Update(float dt60) {
 	rotateMove.y += rotateVelocityY_ * FpsCounter::GetGameDeltaTime();
 
 	// 水平から真上の手前までに制限する
-	if (rotateMove.y <= kMinRotateY_ || rotateMove.y >= kMaxRotateY_) {
-		rotateMove.y = std::clamp(rotateMove.y, kMinRotateY_, kMaxRotateY_);
+	if (rotateMove.y <= minRotateY_ || rotateMove.y >= maxRotateY_) {
+		rotateMove.y = std::clamp(rotateMove.y, minRotateY_, maxRotateY_);
 		rotateVelocityY_ = 0.0f;
 	}
 
 	Vector3 idealPosition;
-	float distance = kDistance_;
+	float distance = distance_;
 	idealPosition.x = idealTarget.x + distance * std::sinf(rotateMove.y) * std::sinf(rotateMove.x);
 	idealPosition.y = idealTarget.y + distance * std::cosf(rotateMove.y);
 	idealPosition.z = idealTarget.z + distance * std::sinf(rotateMove.y) * std::cosf(rotateMove.x);
 
 	GetCommonData().idealTarget = idealTarget;
 	GetCommonData().idealPosition = idealPosition;
-	GetCommonData().targetFov = kFollowFov_;
+	GetCommonData().targetFov = followFov_;
 }
 
 float FollowCameraState::CalcHoldRotateSpeed(float inputDir, float baseSpeed, HoldInput& hold) {
@@ -125,8 +126,8 @@ float FollowCameraState::CalcHoldRotateSpeed(float inputDir, float baseSpeed, Ho
 	hold.time += FpsCounter::GetGameDeltaTime();
 
 	// 入力時間の割合に応じて、基本速度から最大速度まで上げる
-	float t = (kRotateAccelTime_ > 0.0f) ? std::clamp(hold.time / kRotateAccelTime_, 0.0f, 1.0f) : 1.0f;
-	float speedRate = Lerp(1.0f, kRotateMaxSpeedRate_, t);
+	float t = (rotateAccelTime_ > 0.0f) ? std::clamp(hold.time / rotateAccelTime_, 0.0f, 1.0f) : 1.0f;
+	float speedRate = Lerp(1.0f, rotateMaxSpeedRate_, t);
 	return inputDir * baseSpeed * speedRate;
 }
 
@@ -141,17 +142,17 @@ LockOnCameraState::LockOnCameraState(CameraController* controller, GameEngine::D
 	param->Register("TargetLerpRate", GetCommonData().targetLerpRate, index++, subGroup);
 	param->Register("FovLerpRate", GetCommonData().fovLerpRate, index++, subGroup);
 	param->Register("LockOnRotateRate", lockOnRotateRate_, index++, subGroup);
-	param->Register("MinLockOnDistance", kMinLockOnDistance_, index++, subGroup);
+	param->Register("MinLockOnDistance", minLockOnDistance_, index++, subGroup);
 	param->Register("LockOnPlayerOffsetY", lockOnPlayerOffsetY_, index++, subGroup);
 	param->Register("LockOnTargetOffsetY", lockOnTargetOffsetY_, index++, subGroup);
-	param->Register("LockOnNearFov", kLockOnNearFov_, index++, subGroup);
-	param->Register("LockOnFarFov", kLockOnFarFov_, index++, subGroup);
-	param->Register("LockOnFovMinDist", kLockOnFovMinDist_, index++, subGroup);
-	param->Register("LockOnFovMaxDist", kLockOnFovMaxDist_, index++, subGroup);
-	param->Register("PlayerViewMarginX", kPlayerViewMarginX_, index++, subGroup);
-	param->Register("PlayerViewMarginY", kPlayerViewMarginY_, index++, subGroup);
-	param->Register("PlayerViewRadius", kPlayerViewRadius_, index++, subGroup);
-	param->Register("MaxPullBackDistance", kMaxPullBackDistance_, index++, subGroup);
+	param->Register("LockOnNearFov", lockOnNearFov_, index++, subGroup);
+	param->Register("LockOnFarFov", lockOnFarFov_, index++, subGroup);
+	param->Register("LockOnFovMinDist", lockOnFovMinDist_, index++, subGroup);
+	param->Register("LockOnFovMaxDist", lockOnFovMaxDist_, index++, subGroup);
+	param->Register("PlayerViewMarginX", playerViewMarginX_, index++, subGroup);
+	param->Register("PlayerViewMarginY", playerViewMarginY_, index++, subGroup);
+	param->Register("PlayerViewRadius", playerViewRadius_, index++, subGroup);
+	param->Register("MaxPullBackDistance", maxPullBackDistance_, index++, subGroup);
 
 	// ロックオンをオフにした時の音
 	lockOnOutSH_ = AudioManager::GetInstance().GetHandleByName("LockOnCamera_Out.mp3");
@@ -186,11 +187,11 @@ void LockOnCameraState::Update(float dt60) {
 		dir = { 0.0f, 0.0f, 1.0f };
 	}
 
-	float t = (dist - kLockOnFovMinDist_) / (kLockOnFovMaxDist_ - kLockOnFovMinDist_);
+	float t = (dist - lockOnFovMinDist_) / (lockOnFovMaxDist_ - lockOnFovMinDist_);
 	t = std::clamp(t, 0.0f, 1.0f);
-	float targetFov = Lerp(kLockOnNearFov_, kLockOnFarFov_, t);
+	float targetFov = Lerp(lockOnNearFov_, lockOnFarFov_, t);
 
-	float currentDistance = kMinLockOnDistance_ + dist * 0.6f;
+	float currentDistance = minLockOnDistance_ + dist * 0.6f;
 
 	float targetAngleX = std::atan2f(-dir.x, -dir.z);
 	float angleDiff = Math::GetAngleDiff(rotateMove.x, targetAngleX);
@@ -222,18 +223,18 @@ Vector3 LockOnCameraState::KeepPlayerInView(const Vector3& eye, const Vector3& t
 
 	// プレイヤーをカメラ空間に変換
 	Vector3 toPlayer = playerPos - eye;
-	float x = std::fabs(toPlayer.Dot(right)) + kPlayerViewRadius_;
-	float y = std::fabs(toPlayer.Dot(up)) + kPlayerViewRadius_;
+	float x = std::fabs(toPlayer.Dot(right)) + playerViewRadius_;
+	float y = std::fabs(toPlayer.Dot(up)) + playerViewRadius_;
 	float z = toPlayer.Dot(forward);
 
 	// 画面端から余白を取った範囲
-	float tanHalfY = std::tanf(fovY * 0.5f) * kPlayerViewMarginY_;
-	float tanHalfX = std::tanf(fovY * 0.5f) * (1280.0f / 720.0f) * kPlayerViewMarginX_;
+	float tanHalfY = std::tanf(fovY * 0.5f) * playerViewMarginY_;
+	float tanHalfX = std::tanf(fovY * 0.5f) * kRenderAspect * playerViewMarginX_;
 	if (tanHalfX <= 0.0f || tanHalfY <= 0.0f) { return eye; }
 
 	// 視線方向に沿って下げてもプレイヤーの横と縦の位置は変わらないので、範囲内に収まるのに必要な奥行きとの差だけ下げる
 	float needZ = std::max(x / tanHalfX, y / tanHalfY);
-	float pullBack = std::clamp(needZ - z, 0.0f, kMaxPullBackDistance_);
+	float pullBack = std::clamp(needZ - z, 0.0f, maxPullBackDistance_);
 
 	return eye - forward * pullBack;
 }
@@ -247,13 +248,13 @@ EnterMovieCameraState::EnterMovieCameraState(CameraController* controller, GameE
 	int index = 0;
 	param->Register("PositionLerpRate", GetCommonData().positionLerpRate, index++, subGroup);
 	param->Register("TargetLerpRate", GetCommonData().targetLerpRate, index++, subGroup);
-	param->Register("MovePosition", kMovePos_, index++, subGroup);
-	param->Register("MoveOffsetY", kMoveOfferY_, index++, subGroup);
-	param->Register("WaitPosition", kWaitPos_, index++, subGroup);
-	param->Register("MoveFov", kMoveFov_, index++, subGroup);
-	param->Register("WaitFov", kWaitFov_, index++, subGroup);
-	param->Register("MoveMaxTime", kMoveMaxTime_, index++, subGroup);
-	param->Register("WaitMaxTime", kWaitMaxTime_, index++, subGroup);
+	param->Register("MovePosition", movePos_, index++, subGroup);
+	param->Register("MoveOffsetY", moveOffsetY_, index++, subGroup);
+	param->Register("WaitPosition", waitPos_, index++, subGroup);
+	param->Register("MoveFov", moveFov_, index++, subGroup);
+	param->Register("WaitFov", waitFov_, index++, subGroup);
+	param->Register("MoveMaxTime", moveMaxTime_, index++, subGroup);
+	param->Register("WaitMaxTime", waitMaxTime_, index++, subGroup);
 }
 
 void EnterMovieCameraState::Enter() {
@@ -261,7 +262,7 @@ void EnterMovieCameraState::Enter() {
 	timer_ = 0.0f;
 }
 
-void EnterMovieCameraState::Update(float dt60) {
+void EnterMovieCameraState::Update(float /*dt60*/) {
 
 	Vector3 enemyPos = GetController()->GetTargetWorld()->transform_.translate;
 	GetCommonData().idealTarget = enemyPos;
@@ -270,11 +271,11 @@ void EnterMovieCameraState::Update(float dt60) {
 	{
 	case EnterMovieCameraState::Phase::kMove:
 		
-		timer_ += FpsCounter::GetGameDeltaTime() / kMoveMaxTime_;
+		timer_ += FpsCounter::GetGameDeltaTime() / moveMaxTime_;
 
-		GetCommonData().idealTarget.y += kMoveOfferY_;
-		GetCommonData().idealPosition = kMovePos_;
-		GetCommonData().targetFov = kMoveFov_;
+		GetCommonData().idealTarget.y += moveOffsetY_;
+		GetCommonData().idealPosition = movePos_;
+		GetCommonData().targetFov = moveFov_;
 
 		if (timer_ >= 1.0f) {
 			timer_ = 0.0f;
@@ -284,10 +285,10 @@ void EnterMovieCameraState::Update(float dt60) {
 
 
 	case EnterMovieCameraState::Phase::kWait:
-		timer_ += FpsCounter::GetGameDeltaTime() / kWaitMaxTime_;
+		timer_ += FpsCounter::GetGameDeltaTime() / waitMaxTime_;
 
-		GetCommonData().idealPosition = kWaitPos_;
-		GetCommonData().targetFov = kWaitFov_;
+		GetCommonData().idealPosition = waitPos_;
+		GetCommonData().targetFov = waitFov_;
 
 		if (timer_ >= 1.0f) {
 
@@ -305,9 +306,9 @@ ClearMovieCameraState::ClearMovieCameraState(CameraController* controller, GameE
 	int index = 0;
 	param->Register("PositionLerpRate", GetCommonData().positionLerpRate, index++, subGroup);
 	param->Register("TargetLerpRate", GetCommonData().targetLerpRate, index++, subGroup);
-	param->Register("Position", kPosition_, index++, subGroup);
-	param->Register("TargetOffsetY", kTargetOffsetY_, index++, subGroup);
-	param->Register("Fov", kFov_, index++, subGroup);
+	param->Register("Position", position_, index++, subGroup);
+	param->Register("TargetOffsetY", targetOffsetY_, index++, subGroup);
+	param->Register("Fov", fov_, index++, subGroup);
 
 	// 画面が白で覆われている間に切り替えるので、補間せずに移動する
 	GetCommonData().snapOnEnter = true;
@@ -317,13 +318,13 @@ void ClearMovieCameraState::Enter() {
 
 }
 
-void ClearMovieCameraState::Update(float dt60) {
+void ClearMovieCameraState::Update(float /*dt60*/) {
 	// 固定位置から撃破されたボスを映す
 	Vector3 enemyPos = GetController()->GetTargetWorld()->transform_.translate;
 	GetCommonData().idealTarget = enemyPos;
-	GetCommonData().idealTarget.y += kTargetOffsetY_;
-	GetCommonData().idealPosition = kPosition_;
-	GetCommonData().targetFov = kFov_;
+	GetCommonData().idealTarget.y += targetOffsetY_;
+	GetCommonData().idealPosition = position_;
+	GetCommonData().targetFov = fov_;
 }
 
 //================================================================================
@@ -344,6 +345,6 @@ void TitleCameraState::Enter() {
 
 }
 
-void TitleCameraState::Update(float dt60) {
+void TitleCameraState::Update(float /*dt60*/) {
 
 }

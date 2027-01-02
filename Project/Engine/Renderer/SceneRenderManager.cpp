@@ -11,6 +11,7 @@
 #include "Graphics/Debug/DebugRenderer.h"
 #include "Renderer/Draw/SpriteRenderer.h"
 #include "Graphics/Buffers/FrameUploader.h"
+#include "Common/ScreenSize.h"
 using namespace GameEngine;
 
 void SceneRenderManager::Initialize(ID3D12GraphicsCommandList4* commandList, SrvManager* srvManager, PSOManager* psoManager, RenderPassController* renderPassController,
@@ -37,7 +38,7 @@ void SceneRenderManager::Initialize(ID3D12GraphicsCommandList4* commandList, Srv
     iceFractureCommandSignature_ = psoManager->GetCommandSignature("IceDrawIndexedIndirect");
 
     // tlasを作成
-    tlas_.Create(commandList_, maxRayInstanceNum_);
+    tlas_.Create(maxRayInstanceNum_);
 }
 
 void SceneRenderManager::Begin() {
@@ -145,19 +146,19 @@ void SceneRenderManager::RegisterPSOs(PSOManager* psoManager) {
 
 void SceneRenderManager::CreateRenderPasses() {
     // レイトレーシングで描画するパス
-    renderPassController_->AddPass("RaytracingPass", RenderTextureMode::RtvAndUav);
+    renderPassController_->AddPass("RaytracingPass", RenderTextureMode::kRtvAndUav);
     // レイトレーシング描画の深度情報を記録する。描画に使用しない
-    renderPassController_->AddPass("RaytracingPassDepth", RenderTextureMode::UavOnly, 1280, 720, { 0.0f,0.0f,0.0f,1.0f }, DXGI_FORMAT_R32_FLOAT);
+    renderPassController_->AddPass("RaytracingPassDepth", RenderTextureMode::kUavOnly, kRenderWidth, kRenderHeight, { 0.0f,0.0f,0.0f,1.0f }, DXGI_FORMAT_R32_FLOAT);
     // RayQueryの1次ヒットをラスタライズで求めるVisibility Buffer
-    renderPassController_->AddPass(kVisibilityPassName, RenderTextureMode::RtvAndDsv, 1280, 720, { 0.0f,0.0f,0.0f,0.0f }, DXGI_FORMAT_R32G32_UINT);
+    renderPassController_->AddPass(kVisibilityPassName, RenderTextureMode::kRtvAndDsv, kRenderWidth, kRenderHeight, { 0.0f,0.0f,0.0f,0.0f }, DXGI_FORMAT_R32G32_UINT);
 
     // レイトレとラスタライズを合成する用のパス
     renderPassController_->AddPass("LightingCompositePass");
 
     // 影を描画するパス
-    renderPassController_->AddPass("ShadowPass", RenderTextureMode::DsvOnly, 2048, 2048);
+    renderPassController_->AddPass("ShadowPass", RenderTextureMode::kDsvOnly, 2048, 2048);
     // デフォルトで描画するパス
-    renderPassController_->AddPass("DefaultPass", RenderTextureMode::RtvAndDsv, 1280, 720, { 0.0f,0.0f,0.0f,0.0f });
+    renderPassController_->AddPass("DefaultPass", RenderTextureMode::kRtvAndDsv, kRenderWidth, kRenderHeight, { 0.0f,0.0f,0.0f,0.0f });
 
     // ラスタライズの最終描画
     rasterizeFinalPassName_ = "DefaultPass";
@@ -169,13 +170,13 @@ void SceneRenderManager::CreateRenderPasses() {
     renderPassController_->SetPresentPass(finalPassName_);
 
     // WBOITに使用するパスを作成。半透明描画に使用
-    renderPassController_->AddPass("WBOITAccumulatePass", RenderTextureMode::RtvOnly, 1280, 720, { 0.0f,0.0f,0.0f,0.0f }, DXGI_FORMAT_R16G16B16A16_FLOAT);
-    renderPassController_->AddPass("WBOITResolvePass", RenderTextureMode::RtvOnly, 1280, 720, { 1.0f,1.0f,1.0f,1.0f }, DXGI_FORMAT_R8_UNORM);
+    renderPassController_->AddPass("WBOITAccumulatePass", RenderTextureMode::kRtvOnly, kRenderWidth, kRenderHeight, { 0.0f,0.0f,0.0f,0.0f }, DXGI_FORMAT_R16G16B16A16_FLOAT);
+    renderPassController_->AddPass("WBOITResolvePass", RenderTextureMode::kRtvOnly, kRenderWidth, kRenderHeight, { 1.0f,1.0f,1.0f,1.0f }, DXGI_FORMAT_R8_UNORM);
 
     renderPassController_->AddPass("CompositePass");
 
     // UIを描画するパス。ポストエフェクトが掛からないように分けて、後で合成する
-    renderPassController_->AddPass(uiPassName_, RenderTextureMode::RtvAndDsv, 1280, 720, { 0.0f,0.0f,0.0f,0.0f });
+    renderPassController_->AddPass(uiPassName_, RenderTextureMode::kRtvAndDsv, kRenderWidth, kRenderHeight, { 0.0f,0.0f,0.0f,0.0f });
     renderPassController_->SetUIPass(uiPassName_);
 
     // 実行順序を設定
@@ -204,57 +205,57 @@ void SceneRenderManager::PreDraw(const std::string& psoName) {
 void SceneRenderManager::Execute3dRequest(const Draw3dRequest& request) {
     switch (request.type) {
 
-    case Draw3dType::Default:
-    case Draw3dType::DefaultAdd:
+    case Draw3dType::kDefault:
+    case Draw3dType::kDefaultAdd:
         ModelRenderer::DrawLight(renderQueue_->GetLightResource());
         // 個体ごとのノードアニメーションがあればその行列を使う
         ModelRenderer::Draw(request.model, *request.worldTransform, request.material,
             request.animator ? &request.animator->GetRootLocalMatrix() : nullptr);
         break;
 
-    case Draw3dType::Instancing:
-    case Draw3dType::InstancingAdd:
+    case Draw3dType::kInstancing:
+    case Draw3dType::kInstancingAdd:
         ModelRenderer::DrawInstancing(request.model, request.numInstances, *request.worldTransforms, request.material);
         break;
 
-    case Draw3dType::InstancingWboit:
+    case Draw3dType::kInstancingWboit:
         ModelRenderer::DrawWboitInstancing(request.model, request.numInstances, *request.worldTransforms, renderQueue_->GetWboitResource(), request.material);
         break;
 
-    case Draw3dType::ParticleCS:
+    case Draw3dType::kParticleCS:
         ModelRenderer::DrawParticleCS(request.model, request.numInstances, request.particleCsResource, renderQueue_->GetPerViewResource());
         break;
 
-    case Draw3dType::Animation:
+    case Draw3dType::kAnimation:
         ModelRenderer::DrawAnimation(request.model, *request.worldTransform, renderQueue_->GetLightResource(), request.material,
             request.animator ? request.animator->GetSkinCluster() : nullptr);
         break;
 
-    case Draw3dType::Skybox:
+    case Draw3dType::kSkybox:
         ModelRenderer::DrawSkybox(request.model, *request.worldTransform, request.material);
         break;
 
-    case Draw3dType::ShadowMap:
+    case Draw3dType::kShadowMap:
         ModelRenderer::DrawShadowMap(request.model, *request.worldTransform);
         break;
 
-    case Draw3dType::Grid:
+    case Draw3dType::kGrid:
         ModelRenderer::DrawGrid(request.model, *request.worldTransform);
         break;
 
-    case Draw3dType::DebugLine:
-        ModelRenderer::DrawDebugLine(request.debugRenderer_->GetVertexBufferView(), request.debugRenderer_->GetTotalVertices());
+    case Draw3dType::kDebugLine:
+        ModelRenderer::DrawDebugLine(request.debugRenderer->GetVertexBufferView(), request.debugRenderer->GetTotalVertices());
         break;
 
-    case Draw3dType::Fracture:
+    case Draw3dType::kFracture:
         ModelRenderer::DrawFracture(request.model, *request.fractureInstance, fractureCommandSignature_, renderQueue_->GetLightResource(), request.material);
         break;
 
-    case Draw3dType::RuntimeCutFragments:
+    case Draw3dType::kRuntimeCutFragments:
         ModelRenderer::DrawRuntimeCutFragments(*request.fractureInstance, fractureCommandSignature_, renderQueue_->GetLightResource(), request.material);
         break;
 
-    case Draw3dType::RuntimeCutIceFragments:
+    case Draw3dType::kRuntimeCutIceFragments:
         ModelRenderer::DrawRuntimeCutFragments(*request.fractureInstance, iceFractureCommandSignature_, renderQueue_->GetLightResource(), request.material);
         break;
 
@@ -267,15 +268,15 @@ void SceneRenderManager::Execute3dRequest(const Draw3dRequest& request) {
 void SceneRenderManager::Execute2dRequest(const Draw2dRequest& request) {
     switch (request.type)
     {
-    case Draw2dType::Normal:
+    case Draw2dType::kNormal:
         SpriteRenderer::Draw(request.sprite);
         break;
 
-    case Draw2dType::Add:
+    case Draw2dType::kAdd:
         SpriteRenderer::Draw(request.sprite);
         break;
 
-    case Draw2dType::Text:
+    case Draw2dType::kText:
         SpriteRenderer::Draw(request.text);
         break;
 

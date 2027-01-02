@@ -19,9 +19,9 @@ namespace GameEngine {
 	private:
 		TextureManager* textureManager_ = nullptr;
 
-		const std::filesystem::path resourcesPath = "Resources";
+		const std::filesystem::path kResourcesPath = "Resources";
 		// 現在開いているフォルダ
-		std::filesystem::path selectedPath = "Resources";
+		std::filesystem::path selectedPath_ = "Resources";
 
 		// 画像ハンドル
 		D3D12_GPU_DESCRIPTOR_HANDLE folderIconTextureHandle_{};

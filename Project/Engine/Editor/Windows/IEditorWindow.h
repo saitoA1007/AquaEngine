@@ -30,12 +30,12 @@ namespace GameEngine {
 	/// </summary>
 	namespace EditorShortcut {
 		// 最後にフォーカスが報告されたフレーム
-		inline int localFocusFrame = -100;
+		inline int gLocalFocusFrame = -100;
 
 		// フォーカス中であることを報告する
-		inline void ReportLocalFocus(int frameCount) { localFocusFrame = frameCount; }
+		inline void ReportLocalFocus(int frameCount) { gLocalFocusFrame = frameCount; }
 
 		// 直前のフレームまでにフォーカスが報告されていればtrue
-		inline bool IsLocalWindowFocused(int frameCount) { return localFocusFrame >= frameCount - 1; }
+		inline bool IsLocalWindowFocused(int frameCount) { return gLocalFocusFrame >= frameCount - 1; }
 	}
 }

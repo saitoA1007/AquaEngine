@@ -63,7 +63,10 @@ private:
 
 	bool isEnterAnimation_ = false;
 	float timer_ = 0.0f;
-	float kEnterMaxTime_ = 3.0f;
+	static constexpr float kEnterMaxTime = 3.0f;
+
+	// クリア文字の最後の位置
+	float clearTextEndPosX_ = 0.0f;
 
 private:
 

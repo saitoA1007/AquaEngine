@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "HpBarUI.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "EasingManager.h"
 using namespace GameEngine;
 

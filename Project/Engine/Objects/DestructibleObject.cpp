@@ -1,11 +1,11 @@
 #include "pch.h"
 #define NOMINMAX
 #include "Objects/DestructibleObject.h"
-#include "Common/FPSCounter.h"
+#include "Common/FpsCounter.h"
 #include "Math/MyMath.h"
 using namespace GameEngine;
 
-DestructibleObject::DestructibleObject(std::string name, Model* model, uint32_t colliderId, uint32_t colliderAttribute) {
+DestructibleObject::DestructibleObject(const std::string& name, Model* model, uint32_t colliderId, uint32_t colliderAttribute) {
 	name_ = name;
 	model_ = model;
 	colliderId_ = colliderId;
@@ -50,31 +50,31 @@ DestructibleObject::DestructibleObject(std::string name, Model* model, uint32_t 
 	debugParameter_->Register("CraterRadius", craterRadius_, 0, subGroup);
 	debugParameter_->Register("PlaneCount", planeCount_, 0, subGroup);
 
-	debugParameter_->Register("BreakThreshold", damageController_.kBreakThreshold_, 0, subGroup);
-	debugParameter_->Register("BreakDetachRadius", damageController_.kBreakDetachRadius_, 0, subGroup);
-	debugParameter_->Register("MaxCrackOffset", damageController_.kMaxCrackOffset_, 0, subGroup);
-	debugParameter_->Register("MaxCrackRotate", damageController_.kMaxCrackRotate_, 0, subGroup);
-	debugParameter_->Register("NeighborCrackFactor", damageController_.kNeighborCrackFactor_, 0, subGroup);
+	debugParameter_->Register("BreakThreshold", damageController_.breakThreshold_, 0, subGroup);
+	debugParameter_->Register("BreakDetachRadius", damageController_.breakDetachRadius_, 0, subGroup);
+	debugParameter_->Register("MaxCrackOffset", damageController_.maxCrackOffset_, 0, subGroup);
+	debugParameter_->Register("MaxCrackRotate", damageController_.maxCrackRotate_, 0, subGroup);
+	debugParameter_->Register("NeighborCrackFactor", damageController_.neighborCrackFactor_, 0, subGroup);
 
-	debugParameter_->Register("DentInwardBiasRatio", damageController_.kDentInwardBiasRatio_, 0, subGroup);
-	debugParameter_->Register("MinDentRatio", damageController_.kMinDentRatio_, 0, subGroup);
-	debugParameter_->Register("MaxDentRadiusToChunkRatio", damageController_.kMaxDentRadiusToChunkRatio_, 0, subGroup);
+	debugParameter_->Register("DentInwardBiasRatio", damageController_.dentInwardBiasRatio_, 0, subGroup);
+	debugParameter_->Register("MinDentRatio", damageController_.minDentRatio_, 0, subGroup);
+	debugParameter_->Register("MaxDentRadiusToChunkRatio", damageController_.maxDentRadiusToChunkRatio_, 0, subGroup);
 	// バネ物理
 	subGroup = "Physics";
-	debugParameter_->Register("CrackSpringStiffness", damageController_.kCrackSpringStiffness_, 0, subGroup);
-	debugParameter_->Register("CrackDamping", damageController_.kCrackDamping_, 0, subGroup);
-	debugParameter_->Register("CrackAngularSpringStiffness", damageController_.kCrackAngularSpringStiffness_, 0, subGroup);
-	debugParameter_->Register("CrackAngularDamping", damageController_.kCrackAngularDamping_, 0, subGroup);
-	debugParameter_->Register("CrackImpulseStrength", damageController_.kCrackImpulseStrength_, 0, subGroup);
+	debugParameter_->Register("CrackSpringStiffness", damageController_.crackSpringStiffness_, 0, subGroup);
+	debugParameter_->Register("CrackDamping", damageController_.crackDamping_, 0, subGroup);
+	debugParameter_->Register("CrackAngularSpringStiffness", damageController_.crackAngularSpringStiffness_, 0, subGroup);
+	debugParameter_->Register("CrackAngularDamping", damageController_.crackAngularDamping_, 0, subGroup);
+	debugParameter_->Register("CrackImpulseStrength", damageController_.crackImpulseStrength_, 0, subGroup);
 	// 破片の落下、地面で跳ねる動き
 	subGroup = "Debris";
-	debugParameter_->Register("Gravity", damageController_.kDebrisGravity_, 0, subGroup);
-	debugParameter_->Register("AngularSpeed", damageController_.kDebrisAngularSpeed_, 0, subGroup);
-	debugParameter_->Register("BounceRestitution", damageController_.kBounceRestitution_, 0, subGroup);
-	debugParameter_->Register("BounceFriction", damageController_.kBounceFriction_, 0, subGroup);
-	debugParameter_->Register("GroundDrag", damageController_.kGroundDrag_, 0, subGroup);
-	debugParameter_->Register("SleepSpeed", damageController_.kSleepSpeed_, 0, subGroup);
-	debugParameter_->Register("MinUpSpeed", damageController_.kDebrisMinUpSpeed_, 0, subGroup);
+	debugParameter_->Register("Gravity", damageController_.debrisGravity_, 0, subGroup);
+	debugParameter_->Register("AngularSpeed", damageController_.debrisAngularSpeed_, 0, subGroup);
+	debugParameter_->Register("BounceRestitution", damageController_.bounceRestitution_, 0, subGroup);
+	debugParameter_->Register("BounceFriction", damageController_.bounceFriction_, 0, subGroup);
+	debugParameter_->Register("GroundDrag", damageController_.groundDrag_, 0, subGroup);
+	debugParameter_->Register("SleepSpeed", damageController_.sleepSpeed_, 0, subGroup);
+	debugParameter_->Register("MinUpSpeed", damageController_.debrisMinUpSpeed_, 0, subGroup);
 	// 溶ける表現
 	subGroup = "Melt";
 	IceMaterial::IceMaterialData* iceData = iceMaterial_.GetMaterialData();
@@ -218,18 +218,13 @@ void DestructibleObject::Draw() {
 	if (breakState.HasMicroDebris() || breakState.HasDentedChunks()) {
 		const auto& fractureChunks = model_->GetFractureChunks();
 		if (!fractureChunks.empty()) {
-			const auto& chunks = fractureChunks.begin()->second;
-			Material* drawMaterial = model_->GetMaterial(chunks.front().materialName);
-
 			// 積み上がったマイクロ破片バッチ全てを描画する
 			for (auto& batch : breakState.MicroDebrisBatches()) {
-				//GetRenderQueue()->SubmitRuntimeCutFragments(*batch, &drawMaterial->GetMaterialBuffer());
 				GetRenderQueue()->SubmitRuntimeCutIceFragments(*batch, &iceMaterial_.GetMaterialBuffer());
 			}
 
 			// 付着したまま動的に凹んでいるチャンクを描画する
 			for (auto& [chunkId, instance] : breakState.DentedChunks()) {
-				//GetRenderQueue()->SubmitRuntimeCutFragments(*instance, &drawMaterial->GetMaterialBuffer());
 				GetRenderQueue()->SubmitRuntimeCutIceFragments(*instance, &iceMaterial_.GetMaterialBuffer());
 			}
 		}

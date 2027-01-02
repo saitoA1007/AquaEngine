@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "Editor/EditorMenu/AddObjectBar.h"
 #include <filesystem>
+#include "Common/FileUtils.h"
+#include "Common/ScreenSize.h"
 #include "Math/MyMath.h"
 #include "Editor/DebugCamera.h"
 #include "Editor/Command/EditorCommand.h"
@@ -170,16 +172,16 @@ void AddObjectBar::ApplyGuizmo() {
             relY >= 0.0f && relY <= imageSize.y) {
 
             Vector2 mousePosInGame;
-            mousePosInGame.x = (relX / imageSize.x) * 1280.0f;
-            mousePosInGame.y = (relY / imageSize.y) * 720.0f;
+            mousePosInGame.x = (relX / imageSize.x) * kScreenWidth;
+            mousePosInGame.y = (relY / imageSize.y) * kScreenHeight;
 
             selectedId_ = -1;
 
             if (renderQueue_->GetUseDebugCamera()) {
-                selectedId_ = staticObjectManager_->SelectObject(mousePosInGame, debugCamera_->GetViewMatrix(), debugCamera_->GetProjectionMatrix(), debugCamera_->GetWorldPosition(), 1280.0f, 720.0f);
+                selectedId_ = staticObjectManager_->SelectObject(mousePosInGame, debugCamera_->GetViewMatrix(), debugCamera_->GetProjectionMatrix(), debugCamera_->GetWorldPosition(), kScreenWidth, kScreenHeight);
             } else {
                 Camera& camera = renderQueue_->GetMainCamera();
-                selectedId_ = staticObjectManager_->SelectObject(mousePosInGame, camera.GetViewMatrix(), camera.GetProjectionMatrix(), camera.GetWorldPosition(), 1280.0f, 720.0f);
+                selectedId_ = staticObjectManager_->SelectObject(mousePosInGame, camera.GetViewMatrix(), camera.GetProjectionMatrix(), camera.GetWorldPosition(), kScreenWidth, kScreenHeight);
             }
 
             if (selectedId_ <= -1) {
@@ -227,7 +229,7 @@ void AddObjectBar::ApplyGuizmo() {
 
         // ギズモで編集するための配列にコピー
         float gizmoMatrix[16];
-        std::memcpy(gizmoMatrix, &objectMatrix, sizeof(float) * 16);
+        std::memcpy(gizmoMatrix, &objectMatrix, sizeof(gizmoMatrix));
 
         Matrix4x4 viewMat;
         Matrix4x4 projMat;
@@ -261,11 +263,10 @@ void AddObjectBar::ApplyGuizmo() {
             ImGuizmo::DecomposeMatrixToComponents(gizmoMatrix, translate, rotate, scale);
 
             worldTransform.transform_.translate = { translate[0], translate[1], translate[2] };
-            constexpr float kToRadian = 3.14159265f / 180.0f;
             worldTransform.transform_.rotate = {
-                rotate[0] * kToRadian,
-                rotate[1] * kToRadian,
-                rotate[2] * kToRadian
+                rotate[0] * Math::kDegToRad,
+                rotate[1] * Math::kDegToRad,
+                rotate[2] * Math::kDegToRad
             };
             worldTransform.transform_.scale = { scale[0], scale[1], scale[2] };
 
@@ -296,12 +297,7 @@ void AddObjectBar::ApplyGuizmo() {
 
 void AddObjectBar::AddObjectFromPath(const std::string& filePath) {
     std::filesystem::path path(filePath);
-    std::string ext = path.extension().string();
-
-    // 拡張子を小文字に統一
-    for (char& c : ext) {
-        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-    }
+    const std::string ext = GetLowerExtension(path);
 
     // モデルファイル以外がドロップされた場合は何もしない
     if (ext != ".obj" && ext != ".gltf") {
@@ -312,8 +308,8 @@ void AddObjectBar::AddObjectFromPath(const std::string& filePath) {
     std::string modelName = path.filename().string();
 
     // 同じモデルを複数配置してもオブジェクト名が重複しないように番号を振る
-    static int objectCount = 0;
-    std::string objectName = modelName + "_" + std::to_string(objectCount++);
+    static int sObjectCount = 0;
+    std::string objectName = modelName + "_" + std::to_string(sObjectCount++);
 
     // オブジェクトの追加コマンドを実行
     commandHistory_.Execute(std::make_unique<AddObjectCommand>(staticObjectManager_, objectName, modelName));

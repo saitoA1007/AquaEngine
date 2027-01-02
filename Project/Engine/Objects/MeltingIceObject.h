@@ -77,8 +77,10 @@ namespace GameEngine {
 		// 底面が溶けて浮かないよう、元の底面の高さへ下ろすか
 		bool keepOnGround_ = true;
 
+		// 溶ける途中で1秒間にメッシュを作り直す回数
+		static constexpr float kRebuildFps = 30.0f;
 		// メッシュを作り直す間隔。溶ける途中は毎フレーム作り直さず、この間隔で作り直す
-		float rebuildInterval_ = 1.0f / 30.0f;
+		float rebuildInterval_ = 1.0f / kRebuildFps;
 
 		std::string name_;
 

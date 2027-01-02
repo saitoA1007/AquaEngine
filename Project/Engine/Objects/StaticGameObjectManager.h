@@ -16,7 +16,7 @@ namespace GameEngine {
 	public:
 		
 		// 追加
-		uint32_t AddObject(std::string objecctName, std::string modelName);
+		uint32_t AddObject(const std::string& objecctName, const std::string& modelName);
 
 		// 論理削除
 		void ReleaseObject(uint32_t id);
@@ -46,7 +46,7 @@ namespace GameEngine {
 		ModelManager* modelManager_ = nullptr;
 
 		// ディレクトリ
-		const std::string kDirectoryPath_ = "Resources/Json/GameData/StaticObjectData/";
+		const std::string kDirectoryPath = "Resources/Json/GameData/StaticObjectData/";
 		std::string filePath_ = "StaticObjectData.json";
 
 		// オブジェクト

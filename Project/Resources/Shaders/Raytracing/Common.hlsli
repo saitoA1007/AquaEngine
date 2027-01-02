@@ -1,6 +1,8 @@
 #ifndef COMMON_HLSLI
 #define COMMON_HLSLI
 #include "../LightElement.hlsli"
+#include "../SharedConstants.hlsli"
+#include "../IceConstants.hlsli"
 
 struct Payload
 {
@@ -100,14 +102,6 @@ ByteAddressBuffer GetBuffer(uint index)
     return ResourceDescriptorHeap[NonUniformResourceIndex(index)];
 }
 
-// レイのフィルタリングに使うインスタンスマスク
-#define RAY_MASK_OPAQUE 0x01 // 不透明。影レイを完全に遮る
-#define RAY_MASK_ICE    0x02 // 氷などの透過物。影レイを一部だけ遮る
-#define RAY_MASK_ALL    0xFF // 全てのインスタンス
-
-// 氷が落とす影の濃さ
-static const float ICE_SHADOW_DENSITY = 0.25f;
-
 inline float3 CalcBarycentrics(float2 barys)
 {
     return float3(
@@ -147,7 +141,7 @@ float4 CalcHitAttribute4(float4 vertexAttribute[3], float2 barycentrics)
 inline bool checkRecursiveLimit(inout Payload payload)
 {
     payload.recursive++;
-    if (payload.recursive >= 4)
+    if (payload.recursive >= RAY_MAX_RECURSION)
     {
         // 背景画像を返す
         payload.color = GetBackgroundTexture().SampleLevel(
@@ -179,13 +173,13 @@ float3 Reflection(float3 worldPosition, float3 worldNormal, int recursive)
     float3 reflectDir = reflect(worldRayDir, normalize(worldNormal));
 
     RAY_FLAG flags = RAY_FLAG_NONE;
-    uint rayMask = 0xFF;
+    uint rayMask = RAY_MASK_ALL;
 
     RayDesc rayDesc;
     rayDesc.Origin = worldPosition;
     rayDesc.Direction = reflectDir;
-    rayDesc.TMin = 0.001f;
-    rayDesc.TMax = 100000;
+    rayDesc.TMin = RAY_TMIN;
+    rayDesc.TMax = RAY_TMAX;
 
     Payload reflectPayload;
     reflectPayload.color = float3(0, 0, 0);
@@ -230,13 +224,13 @@ float3 TranslucentRefraction(float3 worldPosition, float3 worldNormal, int recur
     {
         // 裏面をスキップ
         RAY_FLAG flags = RAY_FLAG_CULL_BACK_FACING_TRIANGLES;
-        uint rayMask = 0xFF;
+        uint rayMask = RAY_MASK_ALL;
 
         RayDesc rayDesc;
         rayDesc.Origin = worldPosition;
         rayDesc.Direction = refracted;
-        rayDesc.TMin = 0.001f;
-        rayDesc.TMax = 100000;
+        rayDesc.TMin = RAY_TMIN;
+        rayDesc.TMax = RAY_TMAX;
 
         Payload refractPayload;
         refractPayload.color = float3(0, 0, 0);
@@ -261,8 +255,8 @@ bool ShootShadowRay(float3 origin, float3 direction, uint rayMask = RAY_MASK_ALL
     RayDesc rayDesc;
     rayDesc.Origin = origin;
     rayDesc.Direction = direction;
-    rayDesc.TMin = 0.001f;
-    rayDesc.TMax = 100000;
+    rayDesc.TMin = RAY_TMIN;
+    rayDesc.TMax = RAY_TMAX;
 
     ShadowPayload payload;
     payload.isHit = true;
@@ -332,14 +326,14 @@ float3 GlassBSDF(float3 worldPos, float3 worldNormal, int recursive, float ior, 
     RayDesc refractRay;
     refractRay.Origin = worldPos;
     refractRay.Direction = refracted;
-    refractRay.TMin = 0.001f;
-    refractRay.TMax = 100000.0f;
+    refractRay.TMin = RAY_TMIN;
+    refractRay.TMax = RAY_TMAX;
     
     Payload refractPayload;
     refractPayload.color = float3(0.0f, 0.0f, 0.0f);
     refractPayload.recursive = recursive;
     refractPayload.depth = 0.0f;
-    TraceRay(GetScene(), RAY_FLAG_NONE, 0xFF, 0, 1, 0, refractRay, refractPayload);
+    TraceRay(GetScene(), RAY_FLAG_NONE, RAY_MASK_ALL, 0, 1, 0, refractRay, refractPayload);
     
     // ガラス色で透過光をティント
     float3 refractColor = refractPayload.color * glassColor;
@@ -351,10 +345,7 @@ float3 GlassBSDF(float3 worldPos, float3 worldNormal, int recursive, float ior, 
 }
 
 // 氷のBeer-Lambert則の吸収係数
-static const float3 ICE_ABSORPTION_COEFF = float3(0.80f, 0.25f, 0.04f);
-
-// 影の中の氷にかける色
-static const float3 ICE_SHADOW_TINT = float3(0.80f, 0.87f, 1.00f);
+static const float3 ICE_ABSORPTION_COEFF = float3(ICE_ABSORPTION_RGB_VALUES);
 
 // 氷のレンダリング
 // shadowFactor : 影の中なら0、日向なら1。直接光由来の成分だけを遮るために使う
@@ -372,7 +363,7 @@ float3 IceBSDF(float3 worldPos, float3 worldNormal, int recursive, float ior, fl
     float r0 = (1.0f - ior) / (1.0f + ior);
     r0 = r0 * r0;
     // 氷のr0はior1.31で約1.8%ぐらいでほぼ反射は移りません。ですが、現在はいったんビジュアル面を重視して上限を上げています。
-    r0 = max(r0, 0.3f);
+    r0 = max(r0, ICE_MIN_REFLECTANCE);
     float F = r0 + (1.0f - r0) * pow(1.0f - cosTheta, 5.0f);
     F = saturate(F);
 
@@ -381,7 +372,7 @@ float3 IceBSDF(float3 worldPos, float3 worldNormal, int recursive, float ior, fl
     if (!entering)
     {
         float dist = RayTCurrent();
-        float absorpScale = 1.0f - roughness * 0.6f;
+        float absorpScale = 1.0f - roughness * ICE_ROUGHNESS_ABSORPTION_FADE;
         float3 absorption = ICE_ABSORPTION_COEFF * absorpScale;
         transmittance = BeerLambert(absorption, dist);
     }
@@ -406,14 +397,14 @@ float3 IceBSDF(float3 worldPos, float3 worldNormal, int recursive, float ior, fl
         RayDesc refractRay;
         refractRay.Origin = worldPos;
         refractRay.Direction = refracted;
-        refractRay.TMin = 0.001f;
-        refractRay.TMax = 100000.0f;
+        refractRay.TMin = RAY_TMIN;
+        refractRay.TMax = RAY_TMAX;
 
         Payload refractPayload;
         refractPayload.color = float3(0.0f, 0.0f, 0.0f);
         refractPayload.recursive = recursive;
         refractPayload.depth = 0.0f;
-        TraceRay(GetScene(), RAY_FLAG_NONE, 0xFF, 0, 1, 0, refractRay, refractPayload);
+        TraceRay(GetScene(), RAY_FLAG_NONE, RAY_MASK_ALL, 0, 1, 0, refractRay, refractPayload);
         refractRadiance = refractPayload.color;
     }
     else
@@ -435,7 +426,7 @@ float3 IceBSDF(float3 worldPos, float3 worldNormal, int recursive, float ior, fl
     {
         float3 lightDir = normalize(-gDirectionalLight.direction);
         float3 lightColor = gDirectionalLight.color.rgb * gDirectionalLight.intensity;
-        float scatterStr = roughness * 0.4f;
+        float scatterStr = roughness * ICE_SSS_STRENGTH;
         sssContrib = IceFakeSSS(N, lightDir, worldRayDir, lightColor, scatterStr);
         sssContrib *= (1.0f - F) * shadowFactor;
     }

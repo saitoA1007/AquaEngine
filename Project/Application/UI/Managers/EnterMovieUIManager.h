@@ -3,6 +3,7 @@
 #include "DebugParameter.h"
 #include "Text.h"
 #include "Sprite.h"
+#include "ScreenSize.h"
 
 // 前方宣言
 namespace GameEngine {
@@ -55,8 +56,8 @@ private:
 	GameEngine::Text downtext_;
 
 	// 表示する位置
-	Vector2 upTargetPos_ = { 640.0f,200.0f };
-	Vector2 downTargetPos_ = { 640.0f,520.0f };
+	Vector2 upTargetPos_ = { GameEngine::kScreenCenterX,200.0f };
+	Vector2 downTargetPos_ = { GameEngine::kScreenCenterX,520.0f };
 	// 表示する位置から、動き始める位置までのずれ
 	float moveOffsetY_ = 120.0f;
 

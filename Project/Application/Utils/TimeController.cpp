@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "TimeController.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 using namespace GameEngine;
 
 TimeController::TimeController() {

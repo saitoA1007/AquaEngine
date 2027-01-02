@@ -1,5 +1,8 @@
 {
     "BossEnemy": {
+        "BattleCommon": {
+            "BaseHeight": 5.0
+        },
         "Collider": {
             "AttackDownColliderRadius": 5.0,
             "ColliderOffsetPosY": 3.950000047683716,
@@ -31,7 +34,6 @@
         ],
         "CrossMove": {
             "CrossEndRatio": 0.800000011920929,
-            "DefaultPosY": 5.0,
             "MaxMoveHeight": 4.0,
             "MaxTime": 4.0,
             "UpDownCount": 3.0
@@ -50,7 +52,6 @@
             "RotateSpeed": 6.0
         },
         "RotateMove": {
-            "DefaultPosY": 5.0,
             "MaxMoveHeight": 2.0,
             "MaxTime": 2.0,
             "OffsetStageRadius": 0.0

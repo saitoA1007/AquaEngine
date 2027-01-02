@@ -36,9 +36,9 @@ namespace GameEngine {
 	private:
 
 		// コマンドリスト
-		static ID3D12GraphicsCommandList* commandList_;
+		static ID3D12GraphicsCommandList* sCommandList;
 
 		// テクスチャ
-		static SrvManager* srvManager_;
+		static SrvManager* sSrvManager;
 	};
 }

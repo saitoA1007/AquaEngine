@@ -53,18 +53,9 @@ void FractureInstance::ApplyRuntimeCut(const Fragment& source, const Vector3& im
 	for (uint32_t index = 0; index < numInstance_ && index < fragments.size(); ++index) {
 		const auto& vertices = fragments[index].vertices;
 		if (vertices.empty()) { continue; }
-		Vector3 min = { vertices[0].position.x, vertices[0].position.y, vertices[0].position.z };
-		Vector3 max = min;
-		for (const auto& vertex : vertices) {
-			min.x = std::min(min.x, vertex.position.x);
-			min.y = std::min(min.y, vertex.position.y);
-			min.z = std::min(min.z, vertex.position.z);
-			max.x = std::max(max.x, vertex.position.x);
-			max.y = std::max(max.y, vertex.position.y);
-			max.z = std::max(max.z, vertex.position.z);
-		}
-		Vector3 center = (min + max) * 0.5f;
-		SetPivot(index, center, center.y - min.y);
+		const AABB aabb = ComputeAABB(vertices);
+		Vector3 center = (aabb.min + aabb.max) * 0.5f;
+		SetPivot(index, center, center.y - aabb.min.y);
 	}
 }
 

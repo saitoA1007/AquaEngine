@@ -14,7 +14,7 @@
 #include "Application/Camera/CameraController.h"
 #include "Application/Utils/TimeController.h"
 #include "AudioManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 
 using namespace GameEngine;
 
@@ -203,7 +203,7 @@ void TutorialPhase::Exit() {
 		player_->SetIsDraw(true);
 		// 登場シーン後のプレイヤーの初期位置
 		if (GetCommonData().requestPhase == ScenePhase::kPlay) {
-			player_->SetPlayerPos(Vector3(0.0f, 2.0f, -10.0f));
+			player_->SetPlayerPos(Player::kBattleStartPosition);
 			// ムービー直後はダメージを受けないようにする
 			player_->StartAfterMovieInvincible();
 		}
@@ -289,7 +289,7 @@ void PlayPhase::Exit() {
 	if (GetCommonData().requestPhase != ScenePhase::kPause) {
 		// 計測停止
 		playTimer_.Stop();
-		GetCommonData().playTime_ = playTimer_.GetTimer();
+		GetCommonData().playTime = playTimer_.GetTimer();
 
 		// ロックオンUIを消す
 		playUIManager_->SetLockOn(false, nullptr);
@@ -328,7 +328,7 @@ void PausePhase::Enter() {
 void PausePhase::Update() {
 
 	// 時間を停止する
-	GetCommonData().timeController_->StartStopTime(3600.0f);
+	GetCommonData().timeController->StartStopTime(3600.0f);
 
 	// 上下の入力を更新
 	menuInput_.Update(GetCommonData().inputCommand);
@@ -398,7 +398,7 @@ void PausePhase::Update() {
 void PausePhase::Exit() {
 	// オプションへ行く場合は時間を止めたままにする
 	if (GetCommonData().requestPhase != ScenePhase::kOption) {
-		GetCommonData().timeController_->Reset();
+		GetCommonData().timeController->Reset();
 	}
 	pauseUIManager_->SetActive(false);
 }
@@ -558,7 +558,7 @@ void ClearPhase::Enter() {
 	clearUIManager_->StartEnterAnimation();
 
 	// プレイ時間を取得
-	clearUIManager_->SetTime(GetCommonData().playTime_);
+	clearUIManager_->SetTime(GetCommonData().playTime);
 }
 
 void ClearPhase::Update() {
@@ -614,7 +614,7 @@ void OptionPhase::Update() {
 
 	// ポーズから開いた場合は時間を止めたままにする
 	if (ScenePhase::kPause == returnPhase_) {
-		GetCommonData().timeController_->StartStopTime(3600.0f);
+		GetCommonData().timeController->StartStopTime(3600.0f);
 	}
 
 	constexpr int32_t kItemCount = static_cast<int32_t>(static_cast<uint32_t>(OptionUIManager::Item::kMaxCount));
@@ -668,7 +668,7 @@ void OptionPhase::Exit() {
 
 	// ポーズ以外に戻る場合は時間を戻す
 	if (ScenePhase::kPause != returnPhase_) {
-		GetCommonData().timeController_->Reset();
+		GetCommonData().timeController->Reset();
 	}
 }
 

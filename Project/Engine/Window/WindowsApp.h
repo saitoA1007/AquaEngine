@@ -2,6 +2,7 @@
 #include <Windows.h>
 #include <cstdint>
 #include <string>
+#include "Common/ScreenSize.h"
 
 namespace GameEngine {
 
@@ -11,8 +12,8 @@ namespace GameEngine {
 		~WindowsApp() = default;
 
 		// ウィンドウサイズ
-		static const int32_t kWindowWidth = 1280;
-		static const int32_t kWindowHeight = 720;
+		static constexpr int32_t kWindowWidth = static_cast<int32_t>(kRenderWidth);
+		static constexpr int32_t kWindowHeight = static_cast<int32_t>(kRenderHeight);
 
 	public:
 
@@ -30,8 +31,8 @@ namespace GameEngine {
 		/// ウィンドウの作成
 		/// </summary>
 		/// <param name="title">ウィンドウタイトル</param>
-		/// <param name="kClientWidth">ウィンドウのクライアント領域の横幅</param>
-		/// <param name="kClientHeight">ウィンドウのクライアント領域の縦幅</param>
+		/// <param name="clientWidth">ウィンドウのクライアント領域の横幅</param>
+		/// <param name="clientHeight">ウィンドウのクライアント領域の縦幅</param>
 		void CreateGameWindow(const std::wstring& title, int32_t clientWidth = kWindowWidth, int32_t clientHeight = kWindowHeight);
 
 		/// <summary>

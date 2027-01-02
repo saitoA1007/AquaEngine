@@ -7,6 +7,7 @@
 #include <vector>
 #include "Renderer/PostProcess/IPostEffect.h"
 #include "Graphics/PSO/PSOManager.h"
+#include "Graphics/DirectX/FrameContext.h"
 
 namespace GameEngine {
 
@@ -54,8 +55,8 @@ namespace GameEngine {
         void Tick();
 
     private:
-        // フレームバッファ数以上にする
-        static constexpr int kRetireFrames = 3;
+        // GPUが使い終わるまで待つフレーム数。同時に処理するフレーム数より1つ多くする
+        static constexpr int kRetireFrames = static_cast<int>(kFrameCount) + 1;
         struct Retired { std::unique_ptr<IPostEffect> fx; int framesLeft; };
 
         std::unordered_map<std::string, std::function<std::unique_ptr<IPostEffect>()>> factories_;

@@ -64,8 +64,6 @@ struct IceMaterialData
     float meltWetSpecular;
 };
 
-static const uint VERTEX_STRIDE = 52;
-
 VertexData GetHitVertex(MyAttribute attrib, uint vertexHandle, uint indexHandle, uint vertexOffset, uint indexOffset)
 {
     uint start = PrimitiveIndex() * 3;
@@ -79,7 +77,7 @@ VertexData GetHitVertex(MyAttribute attrib, uint vertexHandle, uint indexHandle,
     {
         uint localIndex = GetBuffer(indexHandle).Load<uint>((start + i) * 4 + indexOffset * 4);
         uint index = localIndex + vertexOffset;
-        VertexData v = GetBuffer(vertexHandle).Load<VertexData>(index * VERTEX_STRIDE);
+        VertexData v = GetBuffer(vertexHandle).Load<VertexData>(index * VERTEX_STRIDE_BYTES);
         
         positions[i] = v.position.xyz;
         normals[i] = v.normal;
@@ -180,14 +178,14 @@ void MainIceObjectCHS(inout Payload payload, MyAttribute attrib)
             float3 lightDir = normalize(-gDirectionalLight.direction);
             float3 halfVec = normalize(lightDir + viewDir);
 
-            float bubbleDiffuse = saturate(dot(bubbleNormalWorld, lightDir)) * 0.4f;
-            float bubbleSpec = pow(saturate(dot(bubbleNormalWorld, halfVec)), 48.0f);
-            float bubbleRim = pow(1.0f - NdotV, 3.0f) * 0.3f;
+            float bubbleDiffuse = saturate(dot(bubbleNormalWorld, lightDir)) * ICE_BUBBLE_DIFFUSE;
+            float bubbleSpec = pow(saturate(dot(bubbleNormalWorld, halfVec)), ICE_BUBBLE_SPECULAR_POWER);
+            float bubbleRim = pow(1.0f - NdotV, ICE_BUBBLE_RIM_POWER) * ICE_BUBBLE_RIM_STRENGTH;
 
             bubbleColor = float3(1.0f, 1.0f, 1.0f) * (bubbleDiffuse + bubbleSpec + bubbleRim) * material.bubbleHighlight;
 
             // 深度に応じて減衰させ、奥にある気泡ほど淡く見せる
-            float3 absorption = float3(0.15f, 0.05f, 0.02f);
+            float3 absorption = ICE_BUBBLE_ABSORPTION;
             float3 depthAttenuation = BeerLambert(absorption, hitDistance);
             bubbleColor *= depthAttenuation;
         }
@@ -284,7 +282,7 @@ void MainIceObjectCHS(inout Payload payload, MyAttribute attrib)
     payload.color += rimLight * shadowFactor;
 
     // バブルを描画。気泡のハイライトは影の中では消える
-    float3 F0Ice = float3(0.02f, 0.02f, 0.02f);
+    float3 F0Ice = ICE_F0;
     float NdotV = saturate(dot(worldNormal, viewDir));
     float surfaceFresnel = F_Schlick(NdotV, F0Ice).x;
     float transmittance = 1.0f - surfaceFresnel;

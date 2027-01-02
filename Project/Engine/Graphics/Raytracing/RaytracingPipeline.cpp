@@ -1,6 +1,9 @@
 #include "pch.h"
 #include "Graphics/Raytracing/RaytracingPipeline.h"
 #include "Graphics/PSO/RootSignatureBuilder.h"
+#include "Common/ScreenSize.h"
+// シェーダーと共有する値
+#include "Resources/Shaders/SharedConstants.hlsli"
 using namespace GameEngine;
 
 void RaytracingPipeline::Initialize(ID3D12Device5* device, SrvManager* srvManager, DXC* dxc) {
@@ -38,7 +41,7 @@ void RaytracingPipeline::CreateGlobalRootsignature() {
 void RaytracingPipeline::CreateStateObject() {
 	LibraryResult raygenResult = rayLibShaderCompiler_.CompileShader(L"Resources/Shaders/Raytracing/RayGen.hlsl");
 	LibraryResult missResult = rayLibShaderCompiler_.CompileShader(L"Resources/Shaders/Raytracing/Miss.hlsl");
-	LibraryResult objectResult = rayLibShaderCompiler_.CompileShader(L"Resources/Shaders/Raytracing/chsObject.hlsl");
+	LibraryResult objectResult = rayLibShaderCompiler_.CompileShader(L"Resources/Shaders/Raytracing/ChsObject.hlsl");
 	LibraryResult iceObjectResult = rayLibShaderCompiler_.CompileShader(L"Resources/Shaders/Raytracing/ChsIceObject.hlsl");
 
 	// 初期化処理
@@ -51,14 +54,14 @@ void RaytracingPipeline::CreateStateObject() {
 	stateObjectBuilder_.AddDXILLibrary(iceObjectResult.blob.Get(), iceObjectResult.exportNames);
 
 	// ヒットグループを設定
-	stateObjectBuilder_.AddHitGroup(AppHitGroups::DefaultModel, L"MainObjectCHS");
-	stateObjectBuilder_.AddHitGroup(AppHitGroups::IceModel, L"MainIceObjectCHS");
+	stateObjectBuilder_.AddHitGroup(AppHitGroups::kDefaultModel, L"MainObjectCHS");
+	stateObjectBuilder_.AddHitGroup(AppHitGroups::kIceModel, L"MainIceObjectCHS");
 
 	// シェーダー設定
-	const uint32_t MaxPayloadSize = sizeof(float) * 3 + sizeof(uint32_t) + sizeof(float);
-	const uint32_t MaxAttributeSize = sizeof(float) * 2;
-	stateObjectBuilder_.SetShaderConfig(MaxPayloadSize, MaxAttributeSize);
-	stateObjectBuilder_.SetPipelineConfig(4);
+	const uint32_t kMaxPayloadSize = sizeof(float) * 3 + sizeof(uint32_t) + sizeof(float);
+	const uint32_t kMaxAttributeSize = sizeof(float) * 2;
+	stateObjectBuilder_.SetShaderConfig(kMaxPayloadSize, kMaxAttributeSize);
+	stateObjectBuilder_.SetPipelineConfig(RAY_MAX_RECURSION);
 
 	// グローバルルートシグネチャを設定
 	stateObjectBuilder_.SetGlobalRootSignature(rootSignatureGlobal_.Get());
@@ -105,23 +108,24 @@ void RaytracingPipeline::CreateShaderTable() {
 	}
 	
 	// hitGroup
+	// 追加する順番はHitGroupIndexと揃える
 	{
 		// デフォルト
-		auto id = rtsoProps->GetShaderIdentifier(AppHitGroups::DefaultModel.c_str());
+		auto id = rtsoProps->GetShaderIdentifier(AppHitGroups::kDefaultModel.c_str());
 		if (id == nullptr) {
 			assert(false && "Not found ShaderIdentifier");
 		}
 		ShaderRecord record;
-		auto& table = record.SetIdentifier(id);
+		record.SetIdentifier(id);
 		shaderTableBuilder_.HitGroup().AddRecord(std::move(record));
 
 		// 氷
-		auto iceId = rtsoProps->GetShaderIdentifier(AppHitGroups::IceModel.c_str());
+		auto iceId = rtsoProps->GetShaderIdentifier(AppHitGroups::kIceModel.c_str());
 		if (iceId == nullptr) {
 			assert(false && "Not found ShaderIdentifier");
 		}
 		ShaderRecord iceRecord;
-		auto& iceTable = iceRecord.SetIdentifier(iceId);
+		iceRecord.SetIdentifier(iceId);
 		shaderTableBuilder_.HitGroup().AddRecord(std::move(iceRecord));
 	}
 
@@ -129,5 +133,5 @@ void RaytracingPipeline::CreateShaderTable() {
 	shaderTableBuilder_.Build(device_);
 
 	// 保存する
-	dispatchRayDesc_ = shaderTableBuilder_.CreateDispatchRaysDesc(1280, 720);
+	dispatchRayDesc_ = shaderTableBuilder_.CreateDispatchRaysDesc(kRenderWidth, kRenderHeight);
 }

@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "DimmerUI.h"
 #include "EasingManager.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 using namespace GameEngine;
 
 DimmerUI::DimmerUI(std::string name, GameEngine::DebugParameter* debugParame, bool isFrameActive) {

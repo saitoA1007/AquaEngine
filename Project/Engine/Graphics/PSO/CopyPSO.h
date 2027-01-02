@@ -13,7 +13,7 @@ namespace GameEngine {
         CopyPSO() = default;
         ~CopyPSO() = default;
 
-        void Initialize(ID3D12Device* device, const std::wstring& vsPath, const std::wstring psPath, DXC* dxc);
+        void Initialize(ID3D12Device* device, const std::wstring& vsPath, const std::wstring& psPath, DXC* dxc);
         void Draw(ID3D12GraphicsCommandList* commandList, D3D12_GPU_DESCRIPTOR_HANDLE inputSRV);
 
         ID3D12RootSignature* GetRootSignature() const { return rootSignature_.Get(); }

@@ -7,8 +7,8 @@
 namespace GameEngine {
 
 	namespace AppHitGroups {
-		static const std::wstring DefaultModel = L"DefaultModel";
-		static const std::wstring IceModel = L"IceModel";
+		static const std::wstring kDefaultModel = L"DefaultModel";
+		static const std::wstring kIceModel = L"IceModel";
 	}
 
 	// レイトレで使用するリソースのヒープインデックス

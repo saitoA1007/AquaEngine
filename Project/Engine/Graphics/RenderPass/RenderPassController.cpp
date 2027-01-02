@@ -9,7 +9,7 @@ void RenderPassController::Initialize(RenderTextureManager* renderTextureManager
 	renderTextureManager_ = renderTextureManager;
 }
 
-void RenderPassController::AddPass(const std::string& name, RenderTextureMode mode, uint32_t wid, uint32_t hei, Vector4 clearColor, DXGI_FORMAT colorFormat) {
+void RenderPassController::AddPass(const std::string& name, RenderTextureMode mode, uint32_t wid, uint32_t hei, const Vector4& clearColor, DXGI_FORMAT colorFormat) {
 	// すでに登録されている場合、早期リターン
 	auto getName = renderPassList_.find(name);
 	if (getName != renderPassList_.end()) {
@@ -43,7 +43,7 @@ void RenderPassController::PrePass(const std::string& name) {
 	render->second->SetRenderTarget();
 }
 
-void RenderPassController::PrePass(std::vector<std::string> names, const std::string dsvName) {
+void RenderPassController::PrePass(const std::vector<std::string>& names, const std::string& dsvName) {
 
 	std::vector<D3D12_CPU_DESCRIPTOR_HANDLE> renderHandleList;
 	renderHandleList.resize(names.size());
@@ -79,10 +79,10 @@ void RenderPassController::PrePass(std::vector<std::string> names, const std::st
 		dsvHandle = render->second->GetDsvHandle();
 
 		// マルチレンダーターゲットを設定
-		commandList_->OMSetRenderTargets(renderHandleList.size(), renderHandleList.data(), false, &dsvHandle);
+		commandList_->OMSetRenderTargets(static_cast<UINT>(renderHandleList.size()), renderHandleList.data(), false, &dsvHandle);
 	} else {
 		// マルチレンダーターゲットを設定
-		commandList_->OMSetRenderTargets(renderHandleList.size(), renderHandleList.data(), false, nullptr);
+		commandList_->OMSetRenderTargets(static_cast<UINT>(renderHandleList.size()), renderHandleList.data(), false, nullptr);
 	}
 }
 
@@ -110,7 +110,7 @@ void RenderPassController::BeginPixEvent(const std::string& name) {
 		if (openName == name) { return; }
 	}
 
-	PixBeginEvent(commandList_, PixColor::Pass, name.c_str());
+	PixBeginEvent(commandList_, PixColor::kPass, name.c_str());
 	openPixEvents_.push_back(name);
 }
 

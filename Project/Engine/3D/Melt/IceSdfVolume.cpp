@@ -3,6 +3,7 @@
 #include "3D/Melt/IceSdfVolume.h"
 #include <algorithm>
 #include <cmath>
+#include "Math/Geometry.h"
 using namespace GameEngine;
 
 namespace {
@@ -160,16 +161,14 @@ void IceSdfVolume::Bake(const std::vector<Vector3>& positions, const std::vector
 	}
 
 	// モデルのAABB
-	Vector3 minP = positions[0];
-	Vector3 maxP = positions[0];
+	AABB bounds = { positions[0], positions[0] };
 	for (const Vector3& p : positions) {
-		minP = { std::min(minP.x, p.x), std::min(minP.y, p.y), std::min(minP.z, p.z) };
-		maxP = { std::max(maxP.x, p.x), std::max(maxP.y, p.y), std::max(maxP.z, p.z) };
+		ExpandAABB(bounds, p);
 	}
-	Vector3 extent = Sub(maxP, minP);
+	Vector3 extent = Sub(bounds.max, bounds.min);
 	float maxExtent = std::max({ extent.x, extent.y, extent.z, 1e-4f });
 	maxExtent_ = maxExtent;
-	bottomY_ = minP.y;
+	bottomY_ = bounds.min.y;
 	height_ = std::max(extent.y, 1e-4f);
 
 	// 外側が必ず格子の端に入るよう、周りに数セルの余白を取る
@@ -180,7 +179,7 @@ void IceSdfVolume::Bake(const std::vector<Vector3>& positions, const std::vector
 	// そうならないよう、格子をセルの半端な量だけずらす
 	const float kGridShift = 0.37f;
 	const float offset = (kPadding + kGridShift) * cellSize_;
-	origin_ = Sub(minP, { offset, offset, offset });
+	origin_ = Sub(bounds.min, { offset, offset, offset });
 	nx_ = static_cast<int>(std::ceil(extent.x / cellSize_)) + 2 + kPadding * 2;
 	ny_ = static_cast<int>(std::ceil(extent.y / cellSize_)) + 2 + kPadding * 2;
 	nz_ = static_cast<int>(std::ceil(extent.z / cellSize_)) + 2 + kPadding * 2;
@@ -204,7 +203,7 @@ void IceSdfVolume::Bake(const std::vector<Vector3>& positions, const std::vector
 
 	// 三角形の向きを調べる。外向きの法線を、どちらの巻き順で作っているか
 	{
-		Vector3 center = Scale(Add(minP, maxP), 0.5f);
+		Vector3 center = Scale(Add(bounds.min, bounds.max), 0.5f);
 		float orientation = 0.0f;
 		for (int t = 0; t < triangleCount; ++t) {
 			Vector3 a, b, c;
@@ -281,12 +280,12 @@ void IceSdfVolume::Bake(const std::vector<Vector3>& positions, const std::vector
 		for (int dk = -1; dk <= 1; dk += 2) {
 			for (int dj = -1; dj <= 1; dj += 2) {
 				for (int di = -1; di <= 1; di += 2) {
-					int iStart = di > 0 ? 1 : nx_ - 2, iEnd = di > 0 ? nx_ : -1;
-					int jStart = dj > 0 ? 1 : ny_ - 2, jEnd = dj > 0 ? ny_ : -1;
-					int kStart = dk > 0 ? 1 : nz_ - 2, kEnd = dk > 0 ? nz_ : -1;
-					for (int k = kStart; k != kEnd; k += dk) {
-						for (int j = jStart; j != jEnd; j += dj) {
-							for (int i = iStart; i != iEnd; i += di) {
+					int startI = di > 0 ? 1 : nx_ - 2, endI = di > 0 ? nx_ : -1;
+					int startJ = dj > 0 ? 1 : ny_ - 2, endJ = dj > 0 ? ny_ : -1;
+					int startK = dk > 0 ? 1 : nz_ - 2, endK = dk > 0 ? nz_ : -1;
+					for (int k = startK; k != endK; k += dk) {
+						for (int j = startJ; j != endJ; j += dj) {
+							for (int i = startI; i != endI; i += di) {
 								int index = Index(i, j, k);
 								Vector3 p = GridPosition(static_cast<float>(i), static_cast<float>(j), static_cast<float>(k));
 								// 進んできた側の7個の隣を調べる
@@ -439,13 +438,13 @@ void IceSdfVolume::Extract(float meltAmount, bool keepOnGround, std::vector<Vert
 					if ((v0 < 0.0f) == (v1 < 0.0f)) {
 						continue;
 					}
-					float t = v0 / (v0 - v1);
+					float crossT = v0 / (v0 - v1);
 					const int* c0 = kCorners[e[0]];
 					const int* c1 = kCorners[e[1]];
 					sum = Add(sum, {
-						c0[0] + (c1[0] - c0[0]) * t,
-						c0[1] + (c1[1] - c0[1]) * t,
-						c0[2] + (c1[2] - c0[2]) * t });
+						c0[0] + (c1[0] - c0[0]) * crossT,
+						c0[1] + (c1[1] - c0[1]) * crossT,
+						c0[2] + (c1[2] - c0[2]) * crossT });
 					++crossings;
 				}
 				Vector3 local = Scale(sum, 1.0f / static_cast<float>(crossings));

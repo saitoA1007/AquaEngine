@@ -5,9 +5,9 @@
 namespace GameEngine::NodeUI {
 
     enum class PinIconType {
-        Circle,    // シンプルな丸
-        Data,      // 丸 + 右向き三角 (データ型ピン)
-        Flow       // D字型 (実行フロー/メインパス用)
+        kCircle,    // シンプルな丸
+        kData,      // 丸 + 右向き三角 (データ型ピン)
+        kFlow       // D字型 (実行フロー/メインパス用)
     };
 
     // ピンアイコン描画関数

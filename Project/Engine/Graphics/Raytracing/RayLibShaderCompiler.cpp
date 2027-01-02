@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Graphics/Raytracing/RayLibShaderCompiler.h"
+#include "Graphics/PSO/ShaderFileTime.h"
 #include <cassert>
 #include <d3dcompiler.h>
 
@@ -16,13 +17,13 @@ LibraryResult RayLibShaderCompiler::CompileShader(const std::wstring& hlslPath) 
     LibraryResult result;
     const std::wstring csoPath = GetCsoPath(hlslPath);
 
-    // CSOがあり、HLSLより新しければ読み込む
-    if (fs::exists(csoPath) && fs::last_write_time(hlslPath) <= fs::last_write_time(csoPath)) {
+    // CSOがあり、HLSLとincludeしているファイルより新しければ読み込む
+    if (!IsHlslNewer(hlslPath, csoPath)) {
         result.blob = LoadCso(csoPath);
     }
     // なければ、または読み込みに失敗したらコンパイルして保存
     if (!result.blob) {
-        result.blob = dxc_->CompileShader(hlslPath, kLibProfile_.c_str(), L"");
+        result.blob = dxc_->CompileShader(hlslPath, kLibProfile.c_str(), L"");
         SaveCso(csoPath, result.blob.Get());
     }
 

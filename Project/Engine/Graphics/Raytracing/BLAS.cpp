@@ -35,11 +35,11 @@ void BLAS::Create(ID3D12GraphicsCommandList4* cmdList,
 
     // 必要なバッファサイズをGPUに計算させる
     D3D12_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO prebuildInfo{};
-    device_->GetRaytracingAccelerationStructurePrebuildInfo(&inputs_, &prebuildInfo);
+    sDevice->GetRaytracingAccelerationStructurePrebuildInfo(&inputs_, &prebuildInfo);
 
     // BLASのデータリソース
     resource_ = CreateBufferResource(
-        device_,
+        sDevice,
         prebuildInfo.ResultDataMaxSizeInBytes,
         D3D12_HEAP_TYPE_DEFAULT,                                       
         D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE, // DXR専用ステート  
@@ -51,7 +51,7 @@ void BLAS::Create(ID3D12GraphicsCommandList4* cmdList,
 
     // 構築に使用する作業メモリ
     scratchBuffer_ = CreateBufferResource(
-        device_,
+        sDevice,
         scratchSize,
         D3D12_HEAP_TYPE_DEFAULT,                                    
         D3D12_RESOURCE_STATE_UNORDERED_ACCESS, // UAVステート              
@@ -66,11 +66,7 @@ void BLAS::Create(ID3D12GraphicsCommandList4* cmdList,
     cmdList->BuildRaytracingAccelerationStructure(&buildDesc, 0, nullptr);
 
     // ビルド完了を待つUAVバリアを張る
-    D3D12_RESOURCE_BARRIER barrier{};
-    barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_UAV;
-    barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
-    barrier.UAV.pResource = resource_.Get();
-    cmdList->ResourceBarrier(1, &barrier);
+    UavBarrier(cmdList, resource_.Get());
 }
 
 void BLAS::Update(ID3D12GraphicsCommandList4* cmdList, const D3D12_VERTEX_BUFFER_VIEW& vertexBufView) {
@@ -94,9 +90,5 @@ void BLAS::Update(ID3D12GraphicsCommandList4* cmdList, const D3D12_VERTEX_BUFFER
     cmdList->BuildRaytracingAccelerationStructure(&buildDesc, 0, nullptr);
 
     // ビルド完了を待つUAVバリアを張る
-    D3D12_RESOURCE_BARRIER barrier{};
-    barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_UAV;
-    barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
-    barrier.UAV.pResource = resource_.Get();
-    cmdList->ResourceBarrier(1, &barrier);
+    UavBarrier(cmdList, resource_.Get());
 }

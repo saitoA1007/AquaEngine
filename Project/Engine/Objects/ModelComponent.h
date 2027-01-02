@@ -23,7 +23,7 @@ namespace GameEngine {
 		void Update();
 
 		// 描画処理
-		void Draw(RenderQueue* renderQueue, const Draw3dType& drawType = Draw3dType::Default, const std::string& passName = "DefaultPass");
+		void Draw(RenderQueue* renderQueue, const Draw3dType& drawType = Draw3dType::kDefault, const std::string& passName = "DefaultPass");
 
 		// レイトレによる描画
 		void DrawRaytracing(RenderQueue* renderQueue);
@@ -43,6 +43,12 @@ namespace GameEngine {
 		// ヒットグループを設定
 		void SetHitGroup(uint32_t hitGroupIndex, uint32_t i = 0) {
 			refBuffers_[i].SetHitGroupIndex(hitGroupIndex);
+		}
+
+		// 氷のマテリアルとヒットグループを設定
+		void SetIceMaterial(uint32_t srvIndex, uint32_t i = 0) {
+			SetBufferMaterial(static_cast<uint32_t>(BufferType::kDefalutMaterial), srvIndex, i);
+			SetHitGroup(static_cast<uint32_t>(HitGroupIndex::kIceModel), i);
 		}
 
 		// レイキャスト時のフィルタリング用マスクを設定

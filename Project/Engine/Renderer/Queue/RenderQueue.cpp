@@ -12,6 +12,7 @@
 #include "Renderer/Queue/DrawRequest.h"
 #include "3D/Animation/Animator.h"
 #include "Math/MyMath.h"
+#include "Common/ScreenSize.h"
 using namespace GameEngine;
 
 RenderQueue::RenderQueue() {
@@ -20,7 +21,7 @@ RenderQueue::RenderQueue() {
 
 void RenderQueue::Initialize() {
     // カメラを設定
-    mainCamera_.Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,-10.0f} }, 1280, 720);
+    mainCamera_.Initialize({ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,-10.0f} }, kRenderWidth, kRenderHeight);
 
     // 平行光源ライト
     directionalData_.active = true;
@@ -76,8 +77,8 @@ void RenderQueue::Update() {
 void RenderQueue::SubmitSprite(const Sprite* sprite, const std::string& passName) {
 
     Draw2dRequest request;
-    request.type = Draw2dType::Normal;
-    request.layer = RenderLayer::Sprite;
+    request.type = Draw2dType::kNormal;
+    request.layer = RenderLayer::kSprite;
     request.sprite = sprite;
     // 登録
     draw2dQueueList_[passName][request.layer][Get2dPsoName(request.type)].push_back(request);
@@ -86,8 +87,8 @@ void RenderQueue::SubmitSprite(const Sprite* sprite, const std::string& passName
 void RenderQueue::SubmitText(const Text* text, const std::string& passName) {
 
     Draw2dRequest request;
-    request.type = Draw2dType::Text;
-    request.layer = RenderLayer::Sprite;
+    request.type = Draw2dType::kText;
+    request.layer = RenderLayer::kSprite;
     request.text = text;
     // 登録
     draw2dQueueList_[passName][request.layer][Get2dPsoName(request.type)].push_back(request);
@@ -95,49 +96,37 @@ void RenderQueue::SubmitText(const Text* text, const std::string& passName) {
 
 void RenderQueue::SubmitModel(const Model* model, WorldTransform& worldTransform, const float& alpha, const GpuResource* material, const std::string& passName) {
     Draw3dRequest request;
-    request.type = Draw3dType::Default;
-    request.layer = RenderLayer::Opaque;
+    request.type = Draw3dType::kDefault;
+    request.layer = RenderLayer::kOpaque;
     request.passName = passName;
     request.model = model;
     request.worldTransform = &worldTransform;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitAddModel(const Model* model, WorldTransform& worldTransform, const float& alpha, const GpuResource* material, const std::string& passName) {
     Draw3dRequest request;
-    request.type = Draw3dType::DefaultAdd;
-    request.layer = RenderLayer::Opaque;
+    request.type = Draw3dType::kDefaultAdd;
+    request.layer = RenderLayer::kOpaque;
     request.passName = passName;
     request.model = model;
     request.worldTransform = &worldTransform;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitInstancing(const Model* model, uint32_t numInstances, WorldTransforms& worldTransforms, const float& alpha, BlendMode blendMode, const GpuResource* material, const std::string& passName) {
     Draw3dRequest request;
-    request.layer = RenderLayer::Opaque;
+    request.layer = RenderLayer::kOpaque;
     // ブレンド設定
     switch (blendMode)
     {
     case GameEngine::kBlendModeNormal:
     default:
-        request.type = Draw3dType::Instancing;
+        request.type = Draw3dType::kInstancing;
         break;
 
     case GameEngine::kBlendModeNone:
@@ -145,7 +134,7 @@ void RenderQueue::SubmitInstancing(const Model* model, uint32_t numInstances, Wo
     case GameEngine::kBlendModeSubtract:
     case GameEngine::kBlendModeMultily:
     case GameEngine::kBlendModeScreen:
-        request.type = Draw3dType::InstancingAdd;
+        request.type = Draw3dType::kInstancingAdd;
         break;
     }
 
@@ -155,96 +144,43 @@ void RenderQueue::SubmitInstancing(const Model* model, uint32_t numInstances, Wo
     request.worldTransforms = &worldTransforms;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
-}
-
-void RenderQueue::SubmitInstancingWboit(const Model* model, uint32_t numInstances, WorldTransforms& worldTransforms, const float& alpha, BlendMode blendMode, const GpuResource* material, const std::string& passName) {
-    Draw3dRequest request;
-    request.layer = RenderLayer::Opaque;
-    // ブレンド設定
-    switch (blendMode)
-    {
-    case GameEngine::kBlendModeNormal:
-    default:
-        request.type = Draw3dType::InstancingWboit;
-        break;
-
-    case GameEngine::kBlendModeNone:
-    case GameEngine::kBlendModeAdd:
-    case GameEngine::kBlendModeSubtract:
-    case GameEngine::kBlendModeMultily:
-    case GameEngine::kBlendModeScreen:
-        request.type = Draw3dType::InstancingWboit;
-        break;
-    }
-
-    request.passName = passName;
-    request.model = model;
-    request.numInstances = numInstances;
-    request.worldTransforms = &worldTransforms;
-    request.material = material;
-
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitParticleCS(const Model* model, uint32_t numInstances, SrvResource* particle, const float& alpha, const std::string& passName) {
     Draw3dRequest request;
-    request.layer = RenderLayer::Opaque;
-    request.type = Draw3dType::ParticleCS;
+    request.layer = RenderLayer::kOpaque;
+    request.type = Draw3dType::kParticleCS;
     request.passName = passName;
     request.model = model;
     request.numInstances = numInstances;
     request.particleCsResource = particle;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitAnimation(const Model* model, WorldTransform& worldTransform, const float& alpha, const GpuResource* material, const std::string& passName, const Animator* animator) {
     Draw3dRequest request;
     request.animator = animator;
     if (model->IsSkeleton()) {
-        request.type = Draw3dType::Animation;
-        request.layer = RenderLayer::Animation;
+        request.type = Draw3dType::kAnimation;
+        request.layer = RenderLayer::kAnimation;
     } else {
-        request.type = Draw3dType::Default;
-        request.layer = RenderLayer::Opaque;
+        request.type = Draw3dType::kDefault;
+        request.layer = RenderLayer::kOpaque;
     }
     request.passName = passName;
     request.model = model;
     request.worldTransform = &worldTransform;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitSkybox(const Model* model, WorldTransform& worldTransform, const GpuResource* material, const std::string& passName) {
     Draw3dRequest request;
-    request.type = Draw3dType::Skybox;
-    request.layer = RenderLayer::Skybox;
+    request.type = Draw3dType::kSkybox;
+    request.layer = RenderLayer::kSkybox;
     request.passName = passName;
     request.model = model;
     request.worldTransform = &worldTransform;
@@ -256,8 +192,8 @@ void RenderQueue::SubmitSkybox(const Model* model, WorldTransform& worldTransfor
 
 void RenderQueue::SubmitShadowMap(const Model* model, WorldTransform& worldTransform, const std::string& passName) {
     Draw3dRequest request;
-    request.type = Draw3dType::ShadowMap;
-    request.layer = RenderLayer::Shadow;
+    request.type = Draw3dType::kShadowMap;
+    request.layer = RenderLayer::kShadow;
     request.passName = passName;
     request.model = model;
     request.worldTransform = &worldTransform;
@@ -268,8 +204,8 @@ void RenderQueue::SubmitShadowMap(const Model* model, WorldTransform& worldTrans
 
 void RenderQueue::SubmitGrid(const Model* model, WorldTransform& worldTransform, const std::string& passName) {
     Draw3dRequest request;
-    request.type = Draw3dType::Grid;
-    request.layer = RenderLayer::Grid;
+    request.type = Draw3dType::kGrid;
+    request.layer = RenderLayer::kGrid;
     request.passName = passName;
     request.model = model;
     request.worldTransform = &worldTransform;
@@ -281,10 +217,10 @@ void RenderQueue::SubmitGrid(const Model* model, WorldTransform& worldTransform,
 void RenderQueue::SubmitDebugLine(const DebugRenderer* debugRenderer, const std::string& passName) {
     if (!debugRenderer->IsEnabled()) { return; }
     Draw3dRequest request;
-    request.type = Draw3dType::DebugLine;
-    request.layer = RenderLayer::Debug;
+    request.type = Draw3dType::kDebugLine;
+    request.layer = RenderLayer::kDebug;
     request.passName = passName;
-    request.debugRenderer_ = debugRenderer;
+    request.debugRenderer = debugRenderer;
 
     // 不透明描画に登録
     draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
@@ -369,7 +305,7 @@ void RenderQueue::SubmitRaytracingModel(Model* model, WorldTransform& worldTrans
 
         // 座標を設定
         Matrix4x4 matrix = Matrix4x4::Transpose(worldMatrix);
-        std::memcpy(&data.transform, &matrix, sizeof(float) * 12);
+        std::memcpy(&data.transform, &matrix, sizeof(data.transform));
 
         // データを登録
         raytracingDrawQueueList_.push_back(std::move(data));
@@ -379,21 +315,15 @@ void RenderQueue::SubmitRaytracingModel(Model* model, WorldTransform& worldTrans
 void RenderQueue::SubmitFracture(const Model* model, FractureInstance& fractureInstance, const float& alpha, const GpuResource* material, const std::string& passName) {
     
     Draw3dRequest request;
-    request.layer = RenderLayer::Opaque;
+    request.layer = RenderLayer::kOpaque;
     // ブレンド設定
-    request.type = Draw3dType::Fracture;
+    request.type = Draw3dType::kFracture;
     request.passName = passName;
     request.model = model;
     request.fractureInstance = &fractureInstance;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitRaytracingFracture(Model* model, FractureInstance& fractureInstance, WorldTransform& worldTransform) {
@@ -422,7 +352,7 @@ void RenderQueue::SubmitRaytracingFracture(Model* model, FractureInstance& fract
             // 座標
             Matrix4x4 finalMatrix = fractureInstance.GetChunkWorldMatrix(i) * worldTransform.GetWorldMatrix();
             Matrix4x4 matrix = Matrix4x4::Transpose(finalMatrix);
-            std::memcpy(&data.transform, &matrix, sizeof(float) * 12);
+            std::memcpy(&data.transform, &matrix, sizeof(data.transform));
 
             // データを登録
             raytracingDrawQueueList_.push_back(std::move(data));
@@ -444,7 +374,7 @@ void RenderQueue::SubmitRaytracingFractureStaticMesh(const FractureStaticMesh& s
     data.instanceID = staticMesh.GetRefIndex();
     // 静的なチャンクは動かないので、オブジェクトのワールド行列をそのまま使う
     Matrix4x4 matrix = Matrix4x4::Transpose(worldTransform.GetWorldMatrix());
-    std::memcpy(&data.transform, &matrix, sizeof(float) * 12);
+    std::memcpy(&data.transform, &matrix, sizeof(data.transform));
 
     // データを登録
     raytracingDrawQueueList_.push_back(std::move(data));
@@ -460,63 +390,61 @@ void RenderQueue::SubmitRaytracingMeltingIce(const MeltingIceMesh& mesh, WorldTr
     data.instanceMask = mesh.GetInstanceMask();
     data.instanceID = mesh.GetRefIndex();
     Matrix4x4 matrix = Matrix4x4::Transpose(worldTransform.GetWorldMatrix());
-    std::memcpy(&data.transform, &matrix, sizeof(float) * 12);
+    std::memcpy(&data.transform, &matrix, sizeof(data.transform));
 
     raytracingDrawQueueList_.push_back(std::move(data));
 }
 
 void RenderQueue::SubmitRuntimeCutFragments(FractureInstance& fractureInstance, const GpuResource* material, const float& alpha, const std::string& passName) {
     Draw3dRequest request;
-    request.layer = RenderLayer::Opaque;
+    request.layer = RenderLayer::kOpaque;
     // ブレンド設定
-    request.type = Draw3dType::RuntimeCutFragments;
+    request.type = Draw3dType::kRuntimeCutFragments;
     request.passName = passName;
     request.fractureInstance = &fractureInstance;
     request.material = material;
 
-    if (alpha == 1.0f) {
-        // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
-    } else {
-        // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
-    }
+    PushDraw3dRequest(request, alpha);
 }
 
 void RenderQueue::SubmitRuntimeCutIceFragments(FractureInstance& fractureInstance, const GpuResource* material, const float& alpha, const std::string& passName) {
     Draw3dRequest request;
-    request.layer = RenderLayer::Opaque;
+    request.layer = RenderLayer::kOpaque;
     // ブレンド設定
-    request.type = Draw3dType::RuntimeCutIceFragments;
+    request.type = Draw3dType::kRuntimeCutIceFragments;
     request.passName = passName;
     request.fractureInstance = &fractureInstance;
     request.material = material;
 
+    PushDraw3dRequest(request, alpha);
+}
+
+void RenderQueue::PushDraw3dRequest(const Draw3dRequest& request, float alpha) {
     if (alpha == 1.0f) {
         // 不透明描画に登録
-        draw3dQueueList_[passName][request.layer][Get3dPsoName(request.type)].push_back(request);
+        draw3dQueueList_[request.passName][request.layer][Get3dPsoName(request.type)].push_back(request);
     } else {
         // 半透明描画に登録
-        translucentDrawQueueList_[passName].push_back(request);
+        translucentDrawQueueList_[request.passName].push_back(request);
     }
 }
 
 const char* RenderQueue::Get3dPsoName(Draw3dType type) {
     switch (type) {
-    case Draw3dType::Default: { return "Default3D"; }
-    case Draw3dType::DefaultAdd: { return "Additive3D"; }
-    case Draw3dType::Instancing: { return "Instancing3D"; }
-    case Draw3dType::InstancingAdd: { return "AdditiveInstancing3D"; }
-    case Draw3dType::InstancingWboit: { return "wboit3D"; }
-    case Draw3dType::ParticleCS: { return "CSParticle3D"; }
-    case Draw3dType::Animation: { return "Animation"; }
-    case Draw3dType::Skybox: { return "Skybox"; }
-    case Draw3dType::ShadowMap: { return "ShadowMap"; }
-    case Draw3dType::Grid: { return "Grid"; }
-    case Draw3dType::DebugLine: { return "Line"; }
-    case Draw3dType::Fracture: { return "Fracture3D"; }
-    case Draw3dType::RuntimeCutFragments: { return "Fracture3D"; }
-    case Draw3dType::RuntimeCutIceFragments: { return "IceFracture3D"; }
+    case Draw3dType::kDefault: { return "Default3D"; }
+    case Draw3dType::kDefaultAdd: { return "Additive3D"; }
+    case Draw3dType::kInstancing: { return "Instancing3D"; }
+    case Draw3dType::kInstancingAdd: { return "AdditiveInstancing3D"; }
+    case Draw3dType::kInstancingWboit: { return "wboit3D"; }
+    case Draw3dType::kParticleCS: { return "CSParticle3D"; }
+    case Draw3dType::kAnimation: { return "Animation"; }
+    case Draw3dType::kSkybox: { return "Skybox"; }
+    case Draw3dType::kShadowMap: { return "ShadowMap"; }
+    case Draw3dType::kGrid: { return "Grid"; }
+    case Draw3dType::kDebugLine: { return "Line"; }
+    case Draw3dType::kFracture: { return "Fracture3D"; }
+    case Draw3dType::kRuntimeCutFragments: { return "Fracture3D"; }
+    case Draw3dType::kRuntimeCutIceFragments: { return "IceFracture3D"; }
     default: { return "Default3D"; }
     }
 }
@@ -524,9 +452,9 @@ const char* RenderQueue::Get3dPsoName(Draw3dType type) {
 const char* RenderQueue::Get2dPsoName(Draw2dType type) {
     switch (type)
     {
-    case GameEngine::Draw2dType::Normal: { return "DefaultSprite"; }
-    case GameEngine::Draw2dType::Add: { return "AdditiveSprite"; }
-    case GameEngine::Draw2dType::Text: { return "Text"; }
+    case GameEngine::Draw2dType::kNormal: { return "DefaultSprite"; }
+    case GameEngine::Draw2dType::kAdd: { return "AdditiveSprite"; }
+    case GameEngine::Draw2dType::kText: { return "Text"; }
     default: { return "DefaultSprite"; }
     }
 }

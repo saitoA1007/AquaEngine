@@ -36,8 +36,11 @@ struct BossBattleStateCommonData {
     // プレイヤーの位置
     const Vector3* playerPos;
 
-    // ステージの半径
-    float stageRadius = 20.0f;
+    // ステージの半径。戦闘の開始時に設定される
+    float stageRadius = 0.0f;
+
+    // 移動する時のY軸の基本位置
+    float baseHeight = 5.0f;
 
     // 状態
     BossBattleState state = BossBattleState::kWait;

@@ -20,7 +20,7 @@ namespace GameEngine {
 	private:
 		DXC* dxc_ = nullptr;
 
-		const std::wstring kLibProfile_ = L"lib_6_6";
+		const std::wstring kLibProfile = L"lib_6_6";
 
 #ifdef _DEBUG
 		const std::wstring csoDirectory_ = L"Resources/Shaders/Compiled/Debug/";

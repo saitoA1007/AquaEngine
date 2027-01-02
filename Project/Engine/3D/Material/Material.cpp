@@ -40,6 +40,6 @@ void Material::Initialize(const Vector4& color, const Vector3& specularColor,con
 	materialData_->dissolveThreshold = 0.5f;
 }
 
-void Material::SetUVTransform(Transform uvTransform) {
+void Material::SetUVTransform(const Transform& uvTransform) {
 	materialData_->uvTransform = Matrix4x4::MakeAffineMatrix(uvTransform.scale, uvTransform.rotate, uvTransform.translate);
 }

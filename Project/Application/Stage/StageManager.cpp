@@ -4,6 +4,7 @@
 #include "Floor.h"
 #include "BgRockField.h"
 #include "TextureManager.h"
+#include "IceMaterial.h"
 using namespace GameEngine;
 
 StageManager::StageManager(GameEngine::GameObjectManager* objectManager, GameEngine::ModelManager* modelManager, GameEngine::TextureManager* textureManager, CameraController* camera) {
@@ -16,7 +17,7 @@ StageManager::StageManager(GameEngine::GameObjectManager* objectManager, GameEng
 	auto* wallModel = modelManager->GetNameByModel("wall.obj");
 	wallModel->SetDefaultIsEnableLight(true);
 	wallModel->SetDefaultColor({ 1,1,1,0.9f });
-	wallModel->SetDefaultIOR(1.31f);
+	wallModel->SetDefaultIOR(kIceIor);
 
 	// 地面用の画像を取得
 	uint32_t iceNormalGH = textureManager->GetHandleByName("stone_tiles_02_nor_gl_1k_nrm.png");
@@ -55,8 +56,12 @@ void StageManager::Reset() {
 }
 
 void StageManager::Update() {
-	debugParame_->ApplyIfDirty();
-
+	// エディタで変更された値を全ての壁に反映する
+	if (debugParame_->ApplyIfDirty()) {
+		for (Wall* wall : walls_) {
+			wall->ApplyParameter();
+		}
+	}
 }
 
 void StageManager::Draw() {
@@ -94,7 +99,7 @@ void StageManager::GenerateWalls() {
 		transform.rotate = Vector3(0.0f, rotateY, 0.0f);
 		transform.translate = tmpPos;
 
-		auto* wall = objectManager_->AddObject<Wall>(wallModel_, wallFractureModel_, debugParame_.get());
+		auto* wall = objectManager_->AddObject<Wall>(wallModel_, wallFractureModel_, &wallParameter_);
 		wall->SetParameter(transform);
 		wall->SetCamera(camera_);
 
@@ -108,4 +113,16 @@ void StageManager::RegisterParameter() {
 	debugParame_->Register("CenterPos", centerPos_,index++, subGroup);
 	debugParame_->Register("MaxSideNumber", maxSideNumber_, index++, subGroup);
 	debugParame_->Register("Radius", radius_, index++, subGroup);
+
+	index = 0;
+	subGroup = "Wall";
+	debugParame_->Register("ModelScale", wallParameter_.modelScale, index++, subGroup);
+	debugParame_->Register("ColliderSize", wallParameter_.colliderSize, index++, subGroup);
+	debugParame_->Register("RespawnTime", wallParameter_.respawnTime, index++, subGroup);
+	debugParame_->Register("ReassembleDestroyedRatio", wallParameter_.reassembleDestroyedRatio, index++, subGroup);
+	debugParame_->Register("FloorPosY", wallParameter_.floorPosY, index++, subGroup);
+	debugParame_->Register("HitShakeIntensity", wallParameter_.hitShakeIntensity, index++, subGroup);
+	debugParame_->Register("ShakeDuration", wallParameter_.shakeDuration, index++, subGroup);
+	debugParame_->Register("HitVibrationIntensity", wallParameter_.hitVibrationIntensity, index++, subGroup);
+	debugParame_->Register("HitVibrationDuration", wallParameter_.hitVibrationDuration, index++, subGroup);
 }

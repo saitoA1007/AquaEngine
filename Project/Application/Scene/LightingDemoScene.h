@@ -86,15 +86,15 @@ private:
 	size_t currentRoom_ = 0;
 
 	// 部屋同士の間隔
-	const float kRoomSpacing_ = 3.0f;
+	const float kRoomSpacing = 3.0f;
 
 	// カメラの位置
 	float cameraX_ = 0.0f;
 	// 部屋の中心からカメラまでの距離。W,Sで変える
 	float cameraDistance_ = 5.0f;
 	float targetCameraDistance_ = 5.0f;
-	const float kMinCameraDistance_ = 1.5f;
-	const float kMaxCameraDistance_ = 14.0f;
+	const float kMinCameraDistance = 1.5f;
+	const float kMaxCameraDistance = 14.0f;
 
 	// 平行光源。コーネルボックスは手前が開いているので、カメラ側から奥へ照らす
 	Vector3 lightDir_ = { -0.25f, -0.45f, -1.0f };

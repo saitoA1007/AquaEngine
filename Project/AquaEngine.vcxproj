@@ -376,7 +376,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="Engine\Graphics\PSO\DXC.cpp" />
-    <ClCompile Include="Engine\Common\FPSCounter.cpp" />
+    <ClCompile Include="Engine\Common\FpsCounter.cpp" />
     <ClCompile Include="Engine\Graphics\Resources\ResourceGarbageCollector.cpp" />
     <ClCompile Include="Engine\Graphics\Debug\PixCapture.cpp" />
     <ClCompile Include="Engine\Graphics\Debug\GpuProfiler.cpp" />
@@ -471,6 +471,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\Graphics\PSO\PSOManager.cpp" />
     <ClCompile Include="Engine\Graphics\PSO\RasterizerBuilder.cpp" />
     <ClCompile Include="Engine\Graphics\PSO\ShaderCompiler.cpp" />
+    <ClCompile Include="Engine\Graphics\PSO\ShaderFileTime.cpp" />
     <ClCompile Include="Engine\Graphics\PSO\CopyPSO.cpp" />
     <ClCompile Include="Engine\Graphics\RenderPass\RenderPass.cpp" />
     <ClCompile Include="Engine\Graphics\RenderPass\RenderPassController.cpp" />
@@ -668,9 +669,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="main.cpp">
-      <Optimization Condition="'$(Configuration)|$(Platform)'=='Development|x64'">MaxSpeed</Optimization>
-    </ClCompile>
+    <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Application\Camera\CameraController.h" />
@@ -703,6 +702,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Application\Player\PlayerActionBase.h" />
     <ClInclude Include="Application\Player\Player.h" />
     <ClInclude Include="Application\Player\PlayerAction.h" />
+    <ClInclude Include="Application\Player\AttackLevel.h" />
     <ClInclude Include="Application\Player\PlayerAnimator.h" />
     <ClInclude Include="Application\Player\PlayerEffectManager.h" />
     <ClInclude Include="Application\Scene\GameScene.h" />
@@ -782,6 +782,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\Objects\MeltingIceObject.h" />
     <ClInclude Include="Engine\Common\ParallelFor.h" />
     <ClInclude Include="Engine\Common\ScopedTimer.h" />
+    <ClInclude Include="Engine\Common\ScreenSize.h" />
     <ClInclude Include="Engine\System\Engine.h" />
     <ClInclude Include="Engine\System\Base\EngineContext.h" />
     <ClInclude Include="Engine\System\Base\EngineSubsystemBase.h" />
@@ -864,6 +865,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\Collision\UserData.h" />
     <ClInclude Include="Engine\Common\ConvertString.h" />
     <ClInclude Include="Engine\Common\FatalError.h" />
+    <ClInclude Include="Engine\Common\FileUtils.h" />
     <ClInclude Include="Application\Utils\AnimationPlayer.h" />
     <ClInclude Include="Application\Utils\Health.h" />
     <ClInclude Include="Application\Utils\IState.h" />
@@ -880,7 +882,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
     <ClInclude Include="Engine\Graphics\PSO\DXC.h" />
-    <ClInclude Include="Engine\Common\FPSCounter.h" />
+    <ClInclude Include="Engine\Common\FpsCounter.h" />
     <ClInclude Include="Engine\Graphics\Resources\ResourceGarbageCollector.h" />
     <ClInclude Include="Engine\Graphics\Buffers\FrameUploader.h" />
     <ClInclude Include="Engine\Graphics\Buffers\DynamicBufferRegistry.h" />
@@ -988,11 +990,12 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\Renderer\PostProcess\PostEffectManager.h" />
     <ClInclude Include="Engine\Graphics\PSO\BlendBuilder.h" />
     <ClInclude Include="Engine\Graphics\PSO\BlendMode.h" />
-    <ClInclude Include="Engine\Graphics\PSO\DrawPSOData.h" />
+    <ClInclude Include="Engine\Graphics\PSO\DrawPsoData.h" />
     <ClInclude Include="Engine\Graphics\PSO\InputLayoutBuilder.h" />
     <ClInclude Include="Engine\Graphics\PSO\PSOManager.h" />
     <ClInclude Include="Engine\Graphics\PSO\RasterizerBuilder.h" />
     <ClInclude Include="Engine\Graphics\PSO\ShaderCompiler.h" />
+    <ClInclude Include="Engine\Graphics\PSO\ShaderFileTime.h" />
     <ClInclude Include="Engine\Graphics\PSO\CopyPSO.h" />
     <ClInclude Include="Engine\Graphics\RenderPass\RenderPass.h" />
     <ClInclude Include="Engine\Graphics\RenderPass\RenderPassController.h" />
@@ -1051,6 +1054,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <None Include="Resources\Shaders\Fracture.hlsli" />
     <None Include="Resources\Shaders\NoiseUtils.hlsli" />
     <None Include="Resources\Shaders\RandomUtils.hlsli" />
+    <None Include="Resources\Shaders\SharedConstants.hlsli" />
+    <None Include="Resources\Shaders\IceConstants.hlsli" />
     <None Include="Resources\Shaders\Rasterize\WBOIT.hlsli" />
     <None Include="Resources\Shaders\Raytracing\Common.hlsli" />
   </ItemGroup>
@@ -1216,7 +1221,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </FxCompile>
-    <FxCompile Include="Resources\Shaders\Raytracing\chsObject.hlsl">
+    <FxCompile Include="Resources\Shaders\Raytracing\ChsObject.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Library</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Library</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Development|x64'">Library</ShaderType>

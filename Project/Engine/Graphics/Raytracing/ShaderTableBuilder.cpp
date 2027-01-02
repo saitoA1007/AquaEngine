@@ -10,9 +10,9 @@ void ShaderTableBuilder::Build(ID3D12Device* device) {
     }
 
     // 各テーブルのサイズをD3D12_RAYTRACING_SHADER_TABLE_BYTE_ALIGNMENTに揃える
-    UINT raygenSize = Align(raygenTable_.TableSize(), TABLE_ALIGN);
-    UINT missSize = Align(missTable_.TableSize(), TABLE_ALIGN);
-    UINT hitgroupSize = Align(hitgroupTable_.TableSize(), TABLE_ALIGN);
+    UINT raygenSize = Align(raygenTable_.TableSize(), kTableAlign);
+    UINT missSize = Align(missTable_.TableSize(), kTableAlign);
+    UINT hitgroupSize = Align(hitgroupTable_.TableSize(), kTableAlign);
     UINT totalSize = raygenSize + missSize + hitgroupSize;
 
     // UPLOADヒープにGPU バッファを作成する

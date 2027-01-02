@@ -2,7 +2,7 @@
 #include "PlayerEffectManager.h"
 #include "Effect/ShockWave.h"
 #include "Effect/ShockFloor.h"
-#include "FPSCounter.h"
+#include "FpsCounter.h"
 #include "MyMath.h"
 using namespace GameEngine;
 
@@ -195,8 +195,6 @@ void PlayerEffectManager::Draw() {
 
 void PlayerEffectManager::StartShockWave(Vector3 pos) {
 
-	return;
-
 	// 描画
 	objectManager_->AddObject<ShockWave>(shockModel_, planeXYmodel_, blastGH_, shockGH_, dissolveNoiseGH_, pos);
 
@@ -214,7 +212,7 @@ void PlayerEffectManager::StartShockWave(Vector3 pos) {
 }
 
 
-void PlayerEffectManager::StartHitEffect(Vector3 pos, uint32_t level) {
+void PlayerEffectManager::StartHitEffect(Vector3 pos, AttackLevel level) {
 	playerHitAttackEffect_->Start(pos, level);
 
 	if (playerHitAttackEffects_.empty()) { return; }
